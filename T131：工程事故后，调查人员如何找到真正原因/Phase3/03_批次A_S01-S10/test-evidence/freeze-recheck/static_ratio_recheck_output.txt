@@ -1,11 +1,14 @@
-# static_ratio_recheck 实际运行输出（批次 A 静止比例复核）
+# static_ratio_recheck 实际运行输出（批次 A 静止比例复核 · V1.2 可移植版）
 # 生成时间：2026-12-05（用户本地 UTC+8）
-# 运行目录：Phase3\03_批次A_S01-S10\test-evidence\freeze-recheck
-# 环境：Python 3.13.18 / Windows / 读取 results\*.recheck.json（只读，未改任何视频与 JSON）
+# 运行位置：GitHub 工作副本的对应目录（脚本按 __file__ 定位 results/，与本机绝对路径无关）：
+#   ...\AIProject\T131：...\Phase3\03_批次A_S01-S10\test-evidence\freeze-recheck
+# 运行环境：Python 3.13.18 ｜ ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers ｜ Windows
+# 只读：未改任何视频与 JSON；阈值 n=0.0005、最短段 d=0.8 s（=24 帧）均未改动
 
 ===== [1] static_ratio_recheck.py（帧级 / 段级 / 逐镜 / 剔除 S01+S02） =====
 命令：python static_ratio_recheck.py
-[batch] frames=1200 n=0.0005 d=0.8 fps=30.0
+[env] results dir = G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\_github_upload\_work\AIProject\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\freeze-recheck\results
+[batch] frames=1200 n=0.0005 d=0.8 fps=30.0 min_len=24f
 [batch] intervals 14 段
 [batch] intervals 合计 27.07s
 [batch] 帧级 <= 0.0005: 1028/1200 = 85.7% -> 34.27s
@@ -49,14 +52,15 @@
   13   36.700 -  37.933   1.23s
   14   37.933 -  40.000   2.07s
 [intervals] 合计 27.067s = 67.7% of 40.000s
-[intervals] 注：端点取参考帧 pts，故与逐帧连段求和的 26.60s 差 0.47s，属取整差，非第三种口径
+[intervals] 注：每段 duration 从「最后一个非冻结帧」的 pts 起算，故每段比该段冻结帧数多 1 帧；
+            14 段共多 14 帧，与逐帧连段的 26.60s 差 0.467s，见 boundary_check.py
 
-===== 交叉核对（手算，与脚本输出一致） =====
-14 段逐段求和：2.73+1.37+0.90+1.37+1.67+2.63+2.27+2.67+2.67+1.13+3.10+1.27+1.23+2.07 = 27.07 s
-27.07 / 40.000 = 67.7%
-帧级 1028 / 1200 = 85.7% = 34.27 s；逐镜 1027 / 1200 = 85.6% = 34.23 s（差 1 帧为边界帧归属）
-34.27 - 26.60 = 7.67 s = 60 个 <0.8 s 短顿点（脚本 [1] 第 5 行给出 74 段 / 34.27 s 与 60 段 / 7.67 s）
+===== 关键值核对（与任务书要求逐条比对） =====
+帧级整条        1028/1200 = 85.7% = 34.27 s   ✔
+段级逐帧连续段  14 段 / 26.60 s              ✔
+段级区间端点    27.067 s                     ✔
+逐镜帧级合计    1027/1200 = 85.6% = 34.23 s  ✔
 
-# 说明：34.0 s 不是任何口径的结果（见时间轴文档 §4 的 V1.2 修正记录）。
+# 34.0 s 不是任何口径的结果（见时间轴文档 §4 的 V1.2 修正记录）。
 # 校验和（本文件 SHA-256，不含本行）：
-dfd2f96302234aca1fc52f39c1af6561e04c864fbbb4602208932c0afa313a6b
+9d89347e14ee87fa6802abb8fa8b5425bf62553a84636658b87cf5128394e8aa

@@ -31,4 +31,5 @@ for i, x in enumerate(iv, 1):
     print(f"  {i:2d}  {a:7.3f} - {b:7.3f}  {b - a:5.2f}s")
 
 print(f"[intervals] 合计 {tot:.3f}s = {tot / duration * 100:.1f}% of {duration:.3f}s")
-print("[intervals] 注：端点取参考帧 pts，故与逐帧连段求和的 26.60s 差 0.47s，属取整差，非第三种口径")
+print("[intervals] 注：每段 duration 从「最后一个非冻结帧」的 pts 起算，故每段比该段冻结帧数多 1 帧；")
+print("            14 段共多 14 帧，与逐帧连段的 26.60s 差 0.467s，见 boundary_check.py")
