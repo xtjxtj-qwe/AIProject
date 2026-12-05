@@ -1,0 +1,240 @@
+{
+  "elements": {
+    "header_kicker": [
+      96,
+      56,
+      416,
+      80
+    ],
+    "header_title": [
+      96,
+      86,
+      582,
+      132
+    ],
+    "plate": [
+      308.2,
+      307.5,
+      860,
+      772.5
+    ],
+    "ruler_with_ticks": [
+      903,
+      305.5,
+      926,
+      774.5
+    ],
+    "value_block": [
+      930,
+      502,
+      1180,
+      616
+    ],
+    "side_block": [
+      1420,
+      306,
+      1824,
+      414
+    ],
+    "footnote": [
+      96,
+      1002,
+      1824,
+      1038
+    ]
+  },
+  "pairs": [
+    {
+      "a": "header_kicker",
+      "b": "header_title",
+      "overlap": false,
+      "intersection": [
+        320,
+        -6
+      ]
+    },
+    {
+      "a": "header_kicker",
+      "b": "plate",
+      "overlap": false,
+      "intersection": [
+        107.8,
+        -227.5
+      ]
+    },
+    {
+      "a": "header_kicker",
+      "b": "ruler_with_ticks",
+      "overlap": false,
+      "intersection": [
+        -487,
+        -225.5
+      ]
+    },
+    {
+      "a": "header_kicker",
+      "b": "value_block",
+      "overlap": false,
+      "intersection": [
+        -514,
+        -422
+      ]
+    },
+    {
+      "a": "header_kicker",
+      "b": "side_block",
+      "overlap": false,
+      "intersection": [
+        -1004,
+        -226
+      ]
+    },
+    {
+      "a": "header_kicker",
+      "b": "footnote",
+      "overlap": false,
+      "intersection": [
+        320,
+        -922
+      ]
+    },
+    {
+      "a": "header_title",
+      "b": "plate",
+      "overlap": false,
+      "intersection": [
+        273.8,
+        -175.5
+      ]
+    },
+    {
+      "a": "header_title",
+      "b": "ruler_with_ticks",
+      "overlap": false,
+      "intersection": [
+        -321,
+        -173.5
+      ]
+    },
+    {
+      "a": "header_title",
+      "b": "value_block",
+      "overlap": false,
+      "intersection": [
+        -348,
+        -370
+      ]
+    },
+    {
+      "a": "header_title",
+      "b": "side_block",
+      "overlap": false,
+      "intersection": [
+        -838,
+        -174
+      ]
+    },
+    {
+      "a": "header_title",
+      "b": "footnote",
+      "overlap": false,
+      "intersection": [
+        486,
+        -870
+      ]
+    },
+    {
+      "a": "plate",
+      "b": "ruler_with_ticks",
+      "overlap": false,
+      "intersection": [
+        -43,
+        465.0
+      ]
+    },
+    {
+      "a": "plate",
+      "b": "value_block",
+      "overlap": false,
+      "intersection": [
+        -70,
+        114
+      ]
+    },
+    {
+      "a": "plate",
+      "b": "side_block",
+      "overlap": false,
+      "intersection": [
+        -560,
+        106.5
+      ]
+    },
+    {
+      "a": "plate",
+      "b": "footnote",
+      "overlap": false,
+      "intersection": [
+        551.8,
+        -229.5
+      ]
+    },
+    {
+      "a": "ruler_with_ticks",
+      "b": "value_block",
+      "overlap": false,
+      "intersection": [
+        -4,
+        114
+      ]
+    },
+    {
+      "a": "ruler_with_ticks",
+      "b": "side_block",
+      "overlap": false,
+      "intersection": [
+        -494,
+        108
+      ]
+    },
+    {
+      "a": "ruler_with_ticks",
+      "b": "footnote",
+      "overlap": false,
+      "intersection": [
+        23,
+        -227.5
+      ]
+    },
+    {
+      "a": "value_block",
+      "b": "side_block",
+      "overlap": false,
+      "intersection": [
+        -240,
+        -88
+      ]
+    },
+    {
+      "a": "value_block",
+      "b": "footnote",
+      "overlap": false,
+      "intersection": [
+        250,
+        -386
+      ]
+    },
+    {
+      "a": "side_block",
+      "b": "footnote",
+      "overlap": false,
+      "intersection": [
+        404,
+        -588
+      ]
+    }
+  ],
+  "overlaps": [],
+  "outside_safe_area": [],
+  "pass": true
+}

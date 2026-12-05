@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-12-05T12:09:46.003Z",
+  "source": "../../src/scenes/ScaleCalibration.tsx",
+  "cam_start": {
+    "scale": 1.1,
+    "anchorScreen": {
+      "x": 1060,
+      "y": 580
+    }
+  },
+  "cam_end": {
+    "scale": 1.55,
+    "anchorScreen": {
+      "x": 860,
+      "y": 540
+    }
+  },
+  "derived": {
+    "edge_top_start": {
+      "x": 1060,
+      "y": 415
+    },
+    "edge_bot_start": {
+      "x": 1060,
+      "y": 745
+    },
+    "edge_top_end": {
+      "x": 860,
+      "y": 307.5
+    },
+    "edge_bot_end": {
+      "x": 860,
+      "y": 772.5
+    },
+    "span_start": 330,
+    "span_end": 465,
+    "ruler_x_end": 912,
+    "tick_step": 46.5
+  },
+  "checks": [
+    {
+      "id": "G1",
+      "item": "首帧倍率",
+      "expect": "1.10 ±0.01",
+      "actual": "1.100",
+      "ok": true
+    },
+    {
+      "id": "G2",
+      "item": "首帧 P2 屏幕位置",
+      "expect": "(1060,580) ±2px",
+      "actual": "(1060,580)",
+      "ok": true
+    },
+    {
+      "id": "G3",
+      "item": "末帧倍率",
+      "expect": "1.55 ±0.01",
+      "actual": "1.550",
+      "ok": true
+    },
+    {
+      "id": "G4",
+      "item": "末帧 P2 屏幕位置（S08 承接）",
+      "expect": "(860,540) ±2px",
+      "actual": "(860,540)",
+      "ok": true
+    },
+    {
+      "id": "G5",
+      "item": "被测自由边 = Q0 的 B→C 边",
+      "expect": "x=760, y=280–580",
+      "actual": "x=760, y=280–580",
+      "ok": true
+    },
+    {
+      "id": "G6",
+      "item": "末帧板边屏幕位置（竖直）",
+      "expect": "x=860，y=307.5–772.5",
+      "actual": "x=860，y=307.5–772.5",
+      "ok": true
+    },
+    {
+      "id": "G7",
+      "item": "首帧板边跨度量程",
+      "expect": "330px（300×1.10）",
+      "actual": "330px",
+      "ok": true
+    },
+    {
+      "id": "G8",
+      "item": "末帧跨度量程",
+      "expect": "465px（300×1.55）",
+      "actual": "465px",
+      "ok": true
+    },
+    {
+      "id": "G9",
+      "item": "标尺 x（末帧）",
+      "expect": "912（板边 +52）",
+      "actual": "912",
+      "ok": true
+    },
+    {
+      "id": "G10",
+      "item": "标尺与板边间距",
+      "expect": "52px ±4",
+      "actual": "52px",
+      "ok": true
+    },
+    {
+      "id": "G11",
+      "item": "刻度档数",
+      "expect": "11",
+      "actual": "11",
+      "ok": true
+    },
+    {
+      "id": "G12",
+      "item": "刻度等距",
+      "expect": "46.5px ±1",
+      "actual": "46.5px",
+      "ok": true
+    },
+    {
+      "id": "G13",
+      "item": "P3 在末帧的屏幕位置（S08 起手用）",
+      "expect": "(860,772.5)",
+      "actual": "(860,772.5)",
+      "ok": true
+    },
+    {
+      "id": "G14",
+      "item": "P2 锚点 B0 坐标",
+      "expect": "(760,430)",
+      "actual": "(760,430)",
+      "ok": true
+    },
+    {
+      "id": "L-数值暂不展示",
+      "item": "旧文案/旧组件「数值暂不展示」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    },
+    {
+      "id": "L-标定对象已确认",
+      "item": "旧文案/旧组件「标定对象已确认」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    },
+    {
+      "id": "L-ScaleBar",
+      "item": "旧文案/旧组件「ScaleBar」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    },
+    {
+      "id": "L-数值待定",
+      "item": "旧文案/旧组件「数值待定」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    },
+    {
+      "id": "L-标定对象尚未定案",
+      "item": "旧文案/旧组件「标定对象尚未定案」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    },
+    {
+      "id": "L-½ in",
+      "item": "旧文案/旧组件「½ in」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    },
+    {
+      "id": "L-0.5 in",
+      "item": "旧文案/旧组件「0.5 in」不再出现",
+      "expect": "0 命中",
+      "actual": "MeasureSteps:无 / ScaleCalibration:无",
+      "ok": true
+    }
+  ],
+  "all_pass": true
+}

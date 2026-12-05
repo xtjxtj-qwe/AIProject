@@ -3,7 +3,8 @@ import { Composition, Sequence } from "remotion";
 import { H, W } from "./theme";
 import { BridgeOverview } from "./scenes/BridgeOverview";
 import { NodeLayers } from "./scenes/NodeLayers";
-import { RefLine, Perspective, ScaleBar, Deflection } from "./scenes/MeasureSteps";
+import { RefLine, Perspective, Deflection } from "./scenes/MeasureSteps";
+import { ScaleCalibration } from "./scenes/ScaleCalibration";
 import { RangeResult } from "./scenes/RangeResult";
 import { EndGrid } from "./scenes/EndGrid";
 import { PhotoPlaceholder } from "./components/PhotoPlaceholder";
@@ -49,7 +50,7 @@ const BatchA: React.FC = () => (
       <Perspective />
     </Sequence>
     <Sequence from={690} durationInFrames={90}>
-      <ScaleBar />
+      <ScaleCalibration />
     </Sequence>
     <Sequence from={780} durationInFrames={90}>
       <Deflection />
@@ -72,7 +73,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="04-node" component={NodeLayers} durationInFrames={150} fps={FPS} width={W} height={H} />
       <Composition id="05-refline" component={RefLine} durationInFrames={90} fps={FPS} width={W} height={H} />
       <Composition id="06-perspective" component={Perspective} durationInFrames={90} fps={FPS} width={W} height={H} />
-      <Composition id="07-scale" component={ScaleBar} durationInFrames={90} fps={FPS} width={W} height={H} />
+      <Composition id="07-scale" component={ScaleCalibration} durationInFrames={90} fps={FPS} width={W} height={H} />
       <Composition id="08-deflection" component={Deflection} durationInFrames={90} fps={FPS} width={W} height={H} />
       <Composition id="09-range" component={RangeResult} durationInFrames={150} fps={FPS} width={W} height={H} />
       <Composition id="10-grid" component={EndGrid} durationInFrames={180} fps={FPS} width={W} height={H} />

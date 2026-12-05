@@ -166,68 +166,9 @@ export const Perspective: React.FC = () => {
   );
 };
 
-/** 步骤三：比例标定（数值留空） */
-export const ScaleBar: React.FC = () => {
-  const frame = useCurrentFrame();
-  const grow = anim(frame, 6, 18);
-  const tag = anim(frame, 0, 8);
-
-  // 竖向标尺：沿板边量一个已知跨度（数值待定）
-  const rx = OX + EDGE_X + 52;
-  const yTop = OY + EDGE_TOP;
-  const total = 300;
-  const len = total * grow;
-
-  return (
-    <Sheet
-      kicker="测量方法 ｜ MEASUREMENT METHOD"
-      title="拿一个图纸上已知的尺寸，换算出比例"
-      footnote="重建 1999 年照片测量流程的解释性示意，非现场影像。"
-      delay={0}
-    >
-      <g transform={`translate(${OX} ${OY})`}>
-        <GussetEnd bow={BOW} />
-      </g>
-
-      {/* 竖向标尺（沿板边） */}
-      <line x1={rx} y1={yTop} x2={rx} y2={yTop + len} stroke={C.text} strokeWidth={1.6} />
-      <line x1={rx - 14} y1={yTop} x2={rx + 14} y2={yTop} stroke={C.text} strokeWidth={1.4} />
-      <line x1={rx - 14} y1={yTop + 1} x2={rx + 14} y2={yTop + 1} stroke={C.text} strokeWidth={1.4} />
-      {Array.from({ length: 11 }).map((_, i) => {
-        const ty = yTop + (total / 10) * i;
-        if (ty > yTop + len) return null;
-        const tall = i % 5 === 0;
-        return <line key={i} x1={rx} y1={ty} x2={rx + (tall ? 14 : 8)} y2={ty} stroke={C.text} strokeWidth={1.2} />;
-      })}
-      <line x1={rx - 14} y1={yTop + len} x2={rx + 14} y2={yTop + len} stroke={C.amber} strokeWidth={1.4} opacity={grow > 0.98 ? 1 : 0} />
-
-      {/* 数值占位：留空 */}
-      <g opacity={grow}>
-        <rect x={OX + 40} y={640} width={340} height={104} rx={2} fill={C.panel} stroke={C.rule} strokeWidth={0.75} strokeDasharray="4 3" />
-        <text x={OX + 56} y={666} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
-          已知尺寸（比例标定用）
-        </text>
-        <text x={OX + 56} y={696} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          数值暂不展示
-        </text>
-        <text x={OX + 56} y={718} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
-          标定对象已确认：节点板边缘竖向跨度
-        </text>
-      </g>
-
-      <Side
-        step="03"
-        name="比例标定"
-        lines={[
-          "像素本身没有长度，必须用图纸已知的尺寸换算。",
-          "选择的尺寸要与待测部位同平面、同距离，",
-          "并且尽量长，以减少端点判读的误差。",
-        ]}
-        opacity={tag}
-      />
-    </Sheet>
-  );
-};
+/* 步骤三（比例标定）已按 T09 迁出：见 `scenes/ScaleCalibration.tsx`。
+ * 旧的竖向标尺 + 340×104 数值卡片 + 占位数值文案整体删除，
+ * 不在本文件保留任何旧文案或死代码，避免与已确认的 D-02（正式展示 28.98 in）冲突。 */
 
 /** 步骤四：端部最大偏移 */
 export const Deflection: React.FC = () => {

@@ -1,0 +1,76 @@
+{
+  "file": "src/scenes/ScaleCalibration.tsx",
+  "tokens": {
+    "T.minFact": 15,
+    "T.note": 13
+  },
+  "nodes": [
+    {
+      "n": 1,
+      "line": 121,
+      "text": "28.98 in",
+      "fontSize_raw": "24",
+      "fontSize": 24,
+      "fill": "C.amber",
+      "class": "fact"
+    },
+    {
+      "n": 2,
+      "line": 124,
+      "text": "节点板边缘竖向跨度",
+      "fontSize_raw": "T.minFact",
+      "fontSize": 15,
+      "fill": "C.sub",
+      "class": "fact"
+    },
+    {
+      "n": 3,
+      "line": 127,
+      "text": "不是弯曲量",
+      "fontSize_raw": "T.minFact",
+      "fontSize": 15,
+      "fill": "C.sub",
+      "class": "fact"
+    },
+    {
+      "n": 4,
+      "line": 130,
+      "text": "NTSB 报告第 12–13 页",
+      "fontSize_raw": "T.minFact",
+      "fontSize": 15,
+      "fill": "C.sub",
+      "class": "fact"
+    },
+    {
+      "n": 5,
+      "line": 137,
+      "text": "03 / 比例标定",
+      "fontSize_raw": "20",
+      "fontSize": 20,
+      "fill": "C.text",
+      "class": "fact"
+    },
+    {
+      "n": 6,
+      "line": 141,
+      "text": "标尺贴住自由边，量程就是板边的竖向跨度。",
+      "fontSize_raw": "T.minFact",
+      "fontSize": 15,
+      "fill": "C.sub",
+      "class": "fact"
+    },
+    {
+      "n": 7,
+      "line": 144,
+      "text": "数值只用于像素换算，不作变形结论。",
+      "fontSize_raw": "T.minFact",
+      "fontSize": 15,
+      "fill": "C.sub",
+      "class": "fact"
+    }
+  ],
+  "problems": [],
+  "C_dim_refs": 0,
+  "below_13_nodes": 0,
+  "pass": true
+}
