@@ -1,14 +1,14 @@
 ========================================================================
 T03 · S01 档案卡镜头 · 渲染日志
 工程目录：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
-生成时间：2026-12-05 18:38:27 +0800
+生成时间：2026-12-05 19:43:41 +0800
 渲染对象：Composition `01-photo-a`（1920×1080 / 30 fps / 90 帧）
 说明：由 test-evidence/t03/t03_render.py 实际调用 remotion CLI 并捕获输出与退出码。
 ========================================================================
 
 [still f00]
 $ .\node_modules\.bin\remotion.cmd still src/index.ts 01-photo-a test-evidence/t03/stills/f00.png --frame=0
-  执行时间 : 2026-12-05 18:38:27 +0800
+  执行时间 : 2026-12-05 19:43:41 +0800
   --- stdout（末 3 行）---
 Rendered 0/1
 Rendered 1/1
@@ -19,7 +19,7 @@ Rendered 1/1
 
 [still f12]
 $ .\node_modules\.bin\remotion.cmd still src/index.ts 01-photo-a test-evidence/t03/stills/f12.png --frame=12
-  执行时间 : 2026-12-05 18:38:40 +0800
+  执行时间 : 2026-12-05 19:43:57 +0800
   --- stdout（末 3 行）---
 Rendered 0/1
 Rendered 1/1
@@ -30,7 +30,7 @@ Rendered 1/1
 
 [still f22]
 $ .\node_modules\.bin\remotion.cmd still src/index.ts 01-photo-a test-evidence/t03/stills/f22.png --frame=22
-  执行时间 : 2026-12-05 18:38:52 +0800
+  执行时间 : 2026-12-05 19:44:09 +0800
   --- stdout（末 3 行）---
 Rendered 0/1
 Rendered 1/1
@@ -41,7 +41,7 @@ Rendered 1/1
 
 [still f40]
 $ .\node_modules\.bin\remotion.cmd still src/index.ts 01-photo-a test-evidence/t03/stills/f40.png --frame=40
-  执行时间 : 2026-12-05 18:39:05 +0800
+  执行时间 : 2026-12-05 19:44:25 +0800
   --- stdout（末 3 行）---
 Rendered 0/1
 Rendered 1/1
@@ -52,7 +52,7 @@ Rendered 1/1
 
 [still f78]
 $ .\node_modules\.bin\remotion.cmd still src/index.ts 01-photo-a test-evidence/t03/stills/f78.png --frame=78
-  执行时间 : 2026-12-05 18:39:18 +0800
+  执行时间 : 2026-12-05 19:44:39 +0800
   --- stdout（末 3 行）---
 Rendered 0/1
 Rendered 1/1
@@ -63,7 +63,7 @@ Rendered 1/1
 
 [still f89]
 $ .\node_modules\.bin\remotion.cmd still src/index.ts 01-photo-a test-evidence/t03/stills/f89.png --frame=89
-  执行时间 : 2026-12-05 18:39:30 +0800
+  执行时间 : 2026-12-05 19:44:54 +0800
   --- stdout（末 3 行）---
 Rendered 0/1
 Rendered 1/1
@@ -74,7 +74,7 @@ Rendered 1/1
 
 [render PNG 序列 0–89]
 $ .\node_modules\.bin\remotion.cmd render src/index.ts 01-photo-a test-evidence/t03/frames --sequence --image-format=png --frames=0-89
-  执行时间 : 2026-12-05 18:39:42 +0800
+  执行时间 : 2026-12-05 19:45:09 +0800
   --- stdout（末 3 行）---
 Rendered 89/90
 Rendered 90/90
@@ -85,11 +85,11 @@ Rendered 90/90
 
 [render 预览 mp4]
 $ .\node_modules\.bin\remotion.cmd render src/index.ts 01-photo-a test-evidence/t03/preview_S01_90f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
-  执行时间 : 2026-12-05 18:40:04 +0800
+  执行时间 : 2026-12-05 19:45:32 +0800
   --- stdout（末 3 行）---
 Encoded 72/90
 Encoded 90/90
-[34m○                    test-evidence/t03/preview_S01_90f.mp4[39m [90m425.8 kB[39m
+[34m○                    test-evidence/t03/preview_S01_90f.mp4[39m [90m477.7 kB[39m
   --- stderr ---
 (空)
   exit code : 0

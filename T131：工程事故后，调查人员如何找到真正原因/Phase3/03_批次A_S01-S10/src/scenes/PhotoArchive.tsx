@@ -18,8 +18,8 @@ export const FIELDS: ReadonlyArray<readonly [string, string]> = [
   ["摄制单位", "University of Minnesota"],
   ["对象", "U10 East 节点（东桁架）"],
   ["来源", "NTSB HWY07MH024 报告内嵌影像"],
-  ["原始像素", "640 × 480 px"],
-  ["本画面说明", "等比呈现，未锐化／未修复"],
+  ["内嵌图像尺寸", "640 × 480 px"],
+  ["当前画面状态", "仅保留素材槽，照片待授权置入"],
 ];
 
 /** 单行档案：12px 上移 + 淡入，行间 2 帧 */
@@ -122,9 +122,9 @@ export const PhotoArchive: React.FC = () => {
       >
         <Sheet
           kicker="档案影像 ｜ ARCHIVE"
-          title="一张 1999 年的现场照片"
-          subtitle="640 × 480 原始像素，未放大、未修图"
-          footnote="本图为档案照片的等比呈现；画面文字与表格为项目整理。"
+          title="1999 年现场照片 · 档案信息卡"
+          subtitle="候选影像尺寸 640 × 480 px（NTSB PDF 内嵌 JPEG）"
+          footnote="当前仅显示档案信息与素材占位框，照片尚未置入；画面文字与表格为项目整理。"
         >
           <Slot />
           {FIELDS.map(([label, value], i) => (
