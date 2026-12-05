@@ -1,0 +1,4 @@
+(node:41064) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///G:/mywork/AI/Motion/project/T131%EF%BC%9A%E5%B7%A5%E7%A8%8B%E4%BA%8B%E6%95%85%E5%90%8E%EF%BC%8C%E8%B0%83%E6%9F%A5%E4%BA%BA%E5%91%98%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E7%9C%9F%E6%AD%A3%E5%8E%9F%E5%9B%A0/Phase3/03_%E6%89%B9%E6%AC%A1A_S01-S10/test-evidence/t01/t01_geometry.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -7,6 +7,7 @@ import { RefLine, Perspective, ScaleBar, Deflection } from "./scenes/MeasureStep
 import { RangeResult } from "./scenes/RangeResult";
 import { EndGrid } from "./scenes/EndGrid";
 import { PhotoPlaceholder } from "./components/PhotoPlaceholder";
+import { GussetTestCard } from "./t01/GussetTestCard";
 
 const FPS = 30;
 
@@ -77,6 +78,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="09-range" component={RangeResult} durationInFrames={150} fps={FPS} width={W} height={H} />
       <Composition id="10-grid" component={EndGrid} durationInFrames={180} fps={FPS} width={W} height={H} />
       <Composition id="batch-a" component={BatchA} durationInFrames={1200} fps={FPS} width={W} height={H} />
+      {/* T01 组件测试卡：只在开发/验收时使用，不进入 batch-a 时间线 */}
+      <Composition
+        id="t01-gusset"
+        component={GussetTestCard}
+        durationInFrames={60}
+        fps={FPS}
+        width={W}
+        height={H}
+        defaultProps={{ scale: 1, bow: 0, markers: true }}
+      />
     </>
   );
 };

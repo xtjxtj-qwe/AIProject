@@ -1,0 +1,189 @@
+# T01 渲染命令与日志（2026-12-05 17:39:46 重跑，覆盖早期含失败尝试的日志）
+# 环境: v22.23.2 / remotion 4.0.548 / Windows PowerShell 7
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/f00.png --frame=0
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f00.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f00.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/f15.png --frame=15
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f15.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f15.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/f30.png --frame=30
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f30.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f30.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/f45.png --frame=45
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f45.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f45.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/f59.png --frame=59
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f59.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\f59.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/cam190.png --frame=30 --props=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\props\cam190.json
+props: {"scale":1.9,"bow":0,"markers":true}
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\cam190.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\cam190.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/bow44.png --frame=30 --props=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\props\bow44.json
+props: {"scale":1,"bow":44,"markers":true}
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\bow44.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\bow44.png[39m
+exit=0
+
+$ .\node_modules\.bin\remotion.cmd still src/index.ts t01-gusset test-evidence/t01/stills/layer-off.png --frame=30 --props=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\props\layer-off.json
+props: {"scale":1,"bow":0,"markers":false}
+Bundling 6%
+Bundling 32%
+Bundling 38%
+Bundling 54%
+Bundling 65%
+Bundling 71%
+Bundling 76%
+Bundling 81%
+Bundling 87%
+Bundling 92%
+Bundling 98%
+Bundling 100%
+Getting composition
+[90mComposition          t01-gusset[39m
+[90mFormat               png[39m
+[90mOutput               G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\layer-off.png[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 1/1
+[34m○                    G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t01\stills\layer-off.png[39m
+exit=0

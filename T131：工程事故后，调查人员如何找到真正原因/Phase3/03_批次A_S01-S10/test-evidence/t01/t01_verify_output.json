@@ -1,0 +1,143 @@
+{
+  "task": "T01 pixel verify",
+  "checks": {
+    "A_五帧一致": {
+      "ok": true,
+      "unique_sha256": [
+        "2297bab2300dc62ff5f30453213bfdb561df4a31406d08fae7c9092f81445fbb"
+      ],
+      "detail": "5 帧渲染结果 SHA-256 唯一值 1 个"
+    },
+    "B_默认相机锚点": {
+      "ok": true,
+      "detail": "误差阈值 ≤2px"
+    },
+    "B2_1.9倍相机锚点": {
+      "ok": true,
+      "detail": "误差阈值 ≤2px"
+    },
+    "C_标记层可关闭": {
+      "ok": true,
+      "detail": "markers=off 时琥珀像素 0 个（应为 0）"
+    }
+  },
+  "anchors": {
+    "default_camera": [
+      {
+        "anchor": "P1",
+        "expected": [
+          620,
+          300
+        ],
+        "measured": [
+          619.5,
+          299.5
+        ],
+        "error_px": 0.71,
+        "pixels": 16
+      },
+      {
+        "anchor": "P2",
+        "expected": [
+          760,
+          430
+        ],
+        "measured": [
+          759.5,
+          429.5
+        ],
+        "error_px": 0.71,
+        "pixels": 20
+      },
+      {
+        "anchor": "P3",
+        "expected": [
+          760,
+          580
+        ],
+        "measured": [
+          759.1,
+          579.29
+        ],
+        "error_px": 1.15,
+        "pixels": 21
+      },
+      {
+        "anchor": "P4",
+        "expected": [
+          700,
+          640
+        ],
+        "measured": [
+          699.5,
+          639.5
+        ],
+        "error_px": 0.71,
+        "pixels": 18
+      }
+    ],
+    "camera_1_9": [
+      {
+        "anchor": "P1",
+        "expected": [
+          494.0,
+          183.0
+        ],
+        "measured": [
+          493.63,
+          182.63
+        ],
+        "error_px": 0.52,
+        "pixels": 68
+      },
+      {
+        "anchor": "P2",
+        "expected": [
+          760.0,
+          430.0
+        ],
+        "measured": [
+          759.62,
+          429.88
+        ],
+        "error_px": 0.4,
+        "pixels": 72
+      },
+      {
+        "anchor": "P3",
+        "expected": [
+          760.0,
+          715.0
+        ],
+        "measured": [
+          759.63,
+          714.63
+        ],
+        "error_px": 0.52,
+        "pixels": 68
+      },
+      {
+        "anchor": "P4",
+        "expected": [
+          646.0,
+          829.0
+        ],
+        "measured": [
+          645.82,
+          828.73
+        ],
+        "error_px": 0.32,
+        "pixels": 71
+      }
+    ]
+  },
+  "frames": {
+    "f00.png": "2297bab2300dc62ff5f30453213bfdb561df4a31406d08fae7c9092f81445fbb",
+    "f15.png": "2297bab2300dc62ff5f30453213bfdb561df4a31406d08fae7c9092f81445fbb",
+    "f30.png": "2297bab2300dc62ff5f30453213bfdb561df4a31406d08fae7c9092f81445fbb",
+    "f45.png": "2297bab2300dc62ff5f30453213bfdb561df4a31406d08fae7c9092f81445fbb",
+    "f59.png": "2297bab2300dc62ff5f30453213bfdb561df4a31406d08fae7c9092f81445fbb"
+  },
+  "passed": 4,
+  "failed": 0
+}

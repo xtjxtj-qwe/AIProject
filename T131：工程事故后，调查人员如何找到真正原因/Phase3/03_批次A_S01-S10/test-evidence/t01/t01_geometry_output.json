@@ -1,0 +1,58 @@
+{
+  "task": "T01 geometry check",
+  "generated_at": "2026-12-05T09:39:17.365Z",
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "id": "G1 包围盒与 Q0 区分",
+      "ok": true,
+      "detail": "bbox=680×620 含 Q0=true Q0 命中包围盒角=false"
+    },
+    {
+      "id": "G2 Q0 四顶点",
+      "ok": true,
+      "detail": "{\"A\":{\"x\":420,\"y\":288},\"B\":{\"x\":760,\"y\":280},\"C\":{\"x\":760,\"y\":580},\"D\":{\"x\":404,\"y\":636}}"
+    },
+    {
+      "id": "G3 自由边竖直",
+      "ok": true,
+      "detail": "x=760 y=280–580（高度 300）"
+    },
+    {
+      "id": "G4 锚点与顶点关系",
+      "ok": true,
+      "detail": "P1 命中顶点=false P4 命中顶点=false P2 命中顶点=false P3≡C=true"
+    },
+    {
+      "id": "G5 P2/P3 语义",
+      "ok": true,
+      "detail": "P2=(760,430) P3=(760,580)"
+    },
+    {
+      "id": "G6 默认相机变换",
+      "ok": true,
+      "detail": "transform=\"translate(300 150) scale(1)\""
+    },
+    {
+      "id": "G7 相机投影",
+      "ok": true,
+      "detail": "默认恒等=true；1.9× 下 P3=(760.0,715.0) 期望=(760,715)"
+    },
+    {
+      "id": "G8 B0/局部往返",
+      "ok": true,
+      "detail": "P1–P4 往返误差 <1e-3"
+    },
+    {
+      "id": "G9 铆钉边界",
+      "ok": true,
+      "detail": "数量=61 全部离自由边 ≥18px=true"
+    },
+    {
+      "id": "G10 等比缩放",
+      "ok": true,
+      "detail": "宽比=1.9000 高比=1.9000（期望 1.9）"
+    }
+  ]
+}
