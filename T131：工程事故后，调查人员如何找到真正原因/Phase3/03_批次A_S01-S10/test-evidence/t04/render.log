@@ -1,0 +1,122 @@
+========================================================================
+T04 · S02「缩略图 + 矢量主体」· 渲染日志
+工程目录：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+生成时间：2026-12-05 22:36:31 +0800
+渲染对象：Composition `02-photo-b`（1920×1080 / 30 fps / 150 帧 / 5.000 s）
+说明：由 test-evidence/t04/t04_render.py 实际调用 remotion CLI 并捕获输出与退出码。
+关键静帧：f000 / f012 / f024 / f040 / f064 / f100 / f149（任务单 §十.D 要求的最小集合）。
+未渲染 batch-a、未渲染 S01/S03–S10。
+========================================================================
+
+[still f000]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f000.png --frame=0
+  执行时间 : 2026-12-05 22:36:31 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f000.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f012]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f012.png --frame=12
+  执行时间 : 2026-12-05 22:36:54 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f012.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f024]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f024.png --frame=24
+  执行时间 : 2026-12-05 22:37:08 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f024.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f040]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f040.png --frame=40
+  执行时间 : 2026-12-05 22:37:22 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f040.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f064]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f064.png --frame=64
+  执行时间 : 2026-12-05 22:37:50 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f064.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f100]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f100.png --frame=100
+  执行时间 : 2026-12-05 22:38:03 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f100.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f149]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 02-photo-b test-evidence/t04/stills/f149.png --frame=149
+  执行时间 : 2026-12-05 22:38:26 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m+                    test-evidence/t04/stills/f149.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[render PNG 序列 0–149]
+$ .\node_modules\.bin\remotion.cmd render src/index.ts 02-photo-b test-evidence/t04/frames --sequence --image-format=png --frames=0-149
+  执行时间 : 2026-12-05 22:38:48 +0800
+  --- stdout（末 3 行）---
+Rendered 149/150
+Rendered 150/150
+[34m○                    test-evidence/t04/frames[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[render 预览 mp4]
+$ .\node_modules\.bin\remotion.cmd render src/index.ts 02-photo-b test-evidence/t04/preview_S02_150f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+  执行时间 : 2026-12-05 22:39:41 +0800
+  --- stdout（末 3 行）---
+Encoded 120/150
+Encoded 150/150
+[34m+                    test-evidence/t04/preview_S02_150f.mp4[39m [90m398.5 kB[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+========================================================================
+退出码汇总
+  第 1 条命令 : 0
+  第 2 条命令 : 0
+  第 3 条命令 : 0
+  第 4 条命令 : 0
+  第 5 条命令 : 0
+  第 6 条命令 : 0
+  第 7 条命令 : 0
+  第 8 条命令 : 0
+  第 9 条命令 : 0
+  非零退出码数：0
+========================================================================

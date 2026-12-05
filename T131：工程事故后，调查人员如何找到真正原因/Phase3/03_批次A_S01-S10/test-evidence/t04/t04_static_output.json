@@ -1,0 +1,69 @@
+{
+  "tokens": {
+    "minFact": 15,
+    "note": 13
+  },
+  "checks": {
+    "S1-composition": {
+      "desc": "Composition `02-photo-b` 独立存在、150 帧、1920×1080、30fps",
+      "expect": "id=02-photo-b duration=150 width=1920 height=1080 fps=30",
+      "actual": "<Composition id=\"02-photo-b\" component={PhotoB} durationInFrames={150} fps={FPS} width={W} height={H} />",
+      "pass": true
+    },
+    "S2-timeline": {
+      "desc": "batch-a 十段镜头 from/时长与基线一致，总长 1200 帧",
+      "expect": "[(0, 90), (90, 150), (240, 120), (360, 150), (510, 90), (600, 90), (690, 90), (780, 90), (870, 150), (1020, 180)] / total 1200",
+      "actual": "[(0, 90), (90, 150), (240, 120), (360, 150), (510, 90), (600, 90), (690, 90), (780, 90), (870, 150), (1020, 180)] / total 1200",
+      "pass": true
+    },
+    "S3-no-photo": {
+      "desc": "S02 源码不引用任何照片/位图（无 import 图片、无 staticFile、无 <Img>）",
+      "expect": "0 处",
+      "actual": "0 处",
+      "pass": true
+    },
+    "S4-no-deps": {
+      "desc": "未安装/升级/删除依赖（package.json 与 lockfile 逐字节未变）",
+      "expect": "两份文件 SHA-256 与基线一致",
+      "actual": "一致",
+      "pass": true
+    },
+    "S5-t01-geometry": {
+      "desc": "gusset-b0.ts 与 Gusset.tsx 逐字节未改（Q0 / P1–P4 / B0 相机公式不变）",
+      "expect": "两份文件 SHA-256 与开工基线一致",
+      "actual": "一致",
+      "pass": true
+    },
+    "S6-markers-off": {
+      "desc": "GussetB0 以 markers={false} 调用（T01 测试标记不进正式画面），且杆件开启",
+      "expect": "markers={false} 且 存在 members（默认 true，显式或省略均可）",
+      "actual": "markers={false}",
+      "pass": true
+    },
+    "S7-no-numbers": {
+      "desc": "源码不含任何测量数值（28.98 / 0.69–0.81 / 0.5 in 等）",
+      "expect": "0 命中",
+      "actual": "0 命中",
+      "pass": true
+    },
+    "S8-no-dim-text": {
+      "desc": "所有文字节点不使用 C.dim 承载",
+      "expect": "0 处",
+      "actual": "0 处",
+      "pass": true
+    },
+    "S9-font-tokens": {
+      "desc": "三类来源说明用 T.minFact(15)，槽标记用 T.note(13)",
+      "expect": "15 / 13",
+      "actual": "文字齐全=True；T.minFact 用量=2，T.note 用量=2",
+      "pass": true
+    },
+    "S10-s01-intact": {
+      "desc": "S01 画面未改（PhotoArchive.tsx 哈希不变）；S02 不再使用旧 PhotoPlaceholder",
+      "expect": "PhotoArchive SHA 一致 且 Root 不再渲染 PhotoPlaceholder",
+      "actual": "PhotoArchive=F59627C91C08A73F；PhotoPlaceholder 引用=0",
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

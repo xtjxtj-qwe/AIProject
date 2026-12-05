@@ -1,0 +1,148 @@
+{
+  "tokens": {
+    "minFact": 15,
+    "note": 13
+  },
+  "nodes": [
+    {
+      "size": 15,
+      "token": "T.minFact",
+      "text": "待授权 · 不嵌入照片",
+      "weight": null,
+      "fill": "C.sub",
+      "fill_dim": false
+    },
+    {
+      "size": 13,
+      "token": "T.note",
+      "text": "C1 候选影像槽 · 0.5× · 待授权",
+      "weight": null,
+      "fill": "C.sub",
+      "fill_dim": false
+    },
+    {
+      "size": 13,
+      "token": "T.note",
+      "text": "来源区分 ｜ SOURCE",
+      "weight": null,
+      "fill": "C.sub",
+      "fill_dim": false
+    },
+    {
+      "size": 15,
+      "token": "T.minFact",
+      "text": "s",
+      "weight": null,
+      "fill": "C.sub",
+      "fill_dim": false
+    }
+  ],
+  "boxes": {
+    "kicker": [
+      96,
+      58,
+      252.24000000000007,
+      78
+    ],
+    "title": [
+      96,
+      92,
+      628.0,
+      130
+    ],
+    "subtitle": [
+      96,
+      146,
+      366.0,
+      168
+    ],
+    "slot_label": [
+      140,
+      672,
+      338.6400000000001,
+      692
+    ],
+    "slot": [
+      140,
+      700,
+      460,
+      940
+    ],
+    "sources": [
+      1560,
+      268,
+      1740.0,
+      410
+    ],
+    "plate": [
+      583,
+      190,
+      1324,
+      954
+    ],
+    "footnote": [
+      96,
+      1006,
+      1824,
+      1042
+    ]
+  },
+  "overlaps": [],
+  "checks": {
+    "F1-min-px": {
+      "desc": "全部文字节点 ≥13px（T.note）",
+      "expect": ">= 13",
+      "actual": 13,
+      "pass": true
+    },
+    "F2-no-dim": {
+      "desc": "无文字使用 C.dim",
+      "expect": 0,
+      "actual": 0,
+      "pass": true
+    },
+    "F3-sources": {
+      "desc": "三类来源说明三行均 ≥15px（T.minFact）且文本完整",
+      "expect": "3 行 / >= 15",
+      "actual": "3 行 ['原始照片：左下缩略图', '本画面：项目自绘结构示意', '线条与铆钉不代表照片像素']；渲染节点字号 15",
+      "pass": true
+    },
+    "F4-slot-label": {
+      "desc": "素材槽上方标记 ≥13px",
+      "expect": ">= 13",
+      "actual": 13,
+      "pass": true
+    },
+    "F5-slot-inner": {
+      "desc": "槽内说明 ≥15px",
+      "expect": ">= 15",
+      "actual": 15,
+      "pass": true
+    },
+    "L1-overlap": {
+      "desc": "版面盒两两不相交（页眉/素材槽/来源说明/板件/页脚）",
+      "expect": "0 处相交",
+      "actual": "0 处",
+      "pass": true
+    },
+    "L2-outside": {
+      "desc": "版面盒均在安全区内（左右 ≥96px，上下留边）",
+      "expect": "0 处越界",
+      "actual": "0 处",
+      "pass": true
+    },
+    "L3-sources-right": {
+      "desc": "三类来源说明在板件右侧、互不压叠",
+      "expect": "sources.x0 > plate.x1",
+      "actual": "1560 vs 1324",
+      "pass": true
+    },
+    "L4-slot-above-foot": {
+      "desc": "素材槽底界与页脚分隔线（y=1004）留空",
+      "expect": "gap > 40px",
+      "actual": 66,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

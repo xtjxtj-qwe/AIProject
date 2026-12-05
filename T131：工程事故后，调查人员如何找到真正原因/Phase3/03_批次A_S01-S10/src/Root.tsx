@@ -7,8 +7,8 @@ import { RefLine, Perspective, Deflection } from "./scenes/MeasureSteps";
 import { ScaleCalibration } from "./scenes/ScaleCalibration";
 import { RangeResult } from "./scenes/RangeResult";
 import { EndGrid } from "./scenes/EndGrid";
-import { PhotoPlaceholder } from "./components/PhotoPlaceholder";
 import { PhotoArchive } from "./scenes/PhotoArchive";
+import { PhotoStructure } from "./scenes/PhotoStructure";
 import { GussetTestCard } from "./t01/GussetTestCard";
 
 const FPS = 30;
@@ -20,13 +20,7 @@ const Shot: React.FC<{ children: React.ReactNode; frames: number }> = ({ childre
 
 const PhotoA: React.FC = () => <PhotoArchive />;
 
-const PhotoB: React.FC = () => (
-  <PhotoPlaceholder
-    duration={150}
-    zoomTo={2.6}
-    note="C1 候选素材已入库；正式画面方案（画幅与推近倍率）未定、正式使用状态待确认；此处仅以取景框示意，不嵌入照片、不使用任何替代影像。"
-  />
-);
+const PhotoB: React.FC = () => <PhotoStructure />;
 
 /** 批次 A 结构版整条时间线（1200 帧） */
 const BatchA: React.FC = () => (
