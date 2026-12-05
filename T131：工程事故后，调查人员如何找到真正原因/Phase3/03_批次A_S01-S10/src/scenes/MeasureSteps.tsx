@@ -20,7 +20,7 @@ const Side: React.FC<{
   opacity: number;
 }> = ({ step, name, lines, opacity }) => (
   <g opacity={opacity}>
-    <text x={1080} y={330} fontFamily={F.mono} fontSize={15} fill={C.dim} letterSpacing={2}>
+    <text x={1080} y={330} fontFamily={F.mono} fontSize={15} fill={C.sub} letterSpacing={2}>
       {step}
     </text>
     <text x={1080} y={368} fontFamily={F.sans} fontSize={26} fontWeight={500} fill={C.text}>

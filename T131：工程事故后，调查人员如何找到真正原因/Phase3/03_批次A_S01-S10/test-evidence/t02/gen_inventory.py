@@ -149,7 +149,13 @@ def main() -> int:
         rows.append((f"`{d['file']}:{d['line']}`", semantic, d["context"].replace("|", "\\|")[:80]))
     L.append(table(rows, ["文件:行", "用途", "代码上下文"]))
     L.append("")
-    L.append("规则：`C.dim` 只允许出现在纯装饰元素与 T01 测试标记层；不得承载事实句、免责句、数据解释或有效注记。改后落在文字节点上的 `C.dim` 见上表「文字」行，均属装饰 / 试验标记，理由见第 6 节。")
+    n_dim_text = after["summary"]["dim_refs_on_text_nodes"]
+    L.append("规则：`C.dim` 只允许出现在纯装饰元素与 T01 测试标记层；不得承载事实句、免责句、数据解释或有效注记。")
+    L.append("")
+    if n_dim_text == 0:
+        L.append(f"改后 `C.dim` 落在文字节点上的数量为 **0**；上表 {after['summary']['dim_refs']} 处引用全部为线条 / 描边 / 点，无一处承载文字。")
+    else:
+        L.append(f"改后落在文字节点上的 `C.dim` 共 {n_dim_text} 处，见上表「文字」行。")
     L.append("")
 
     # ---- 例外
@@ -176,9 +182,34 @@ def main() -> int:
 
     L.append("## 7. 违规项与最终结果")
     L.append("")
-    L.append(f"- 改前违规 **{before['summary']['violations']}** 项，改后 **{after['summary']['violations']}** 项。")
+    L.append(f"- 改前违规 **{before['summary']['violations']}** 项（分类表 v2 口径；V1.0 分类表口径为 25 项，差额 3 项见第 8 节），改后 **{after['summary']['violations']}** 项。")
     L.append(f"- 未登记分类：改前 {before['summary']['unclassified']}，改后 {after['summary']['unclassified']}。")
+    L.append(f"- `C.dim` 引用：改前 {before['summary']['dim_refs']} 处（其中文字节点 {before['summary']['dim_refs_on_text_nodes']} 处），改后 {after['summary']['dim_refs']} 处（其中文字节点 {after['summary']['dim_refs_on_text_nodes']} 处）。")
     L.append("- 结论：不存在低于 13px 的信息性文字；不存在低于 15px 的事实 / 免责文字；不存在 `C.dim` 承载信息性文字。")
+    L.append("")
+
+    L.append("## 8. 补正记录（V1.1）：3 个信息性节点由 deco 修正为 note")
+    L.append("")
+    L.append("复核发现 3 个承载信息性内容的文字节点被 V1.0 分类表判为 deco（装饰），并因此仍在使用 `C.dim`。")
+    L.append("分类修正为 note（信息性注记），颜色改为 `C.sub`；文字、字号、位置、布局一律未动。")
+    L.append("")
+    rows = []
+    for k in ("src/components/Gusset.tsx:191", "src/scenes/MeasureSteps.tsx:23", "src/t01/GussetTestCard.tsx:42"):
+        b_ = next((t for t in before["texts"] if f"{t['file']}:{t['line']}" == k), None)
+        a_ = next((t for t in after["texts"] if f"{t['file']}:{t['line']}" == k), None)
+        rows.append((
+            f"`{k}`",
+            b_["category_v1"] if b_ and "category_v1" in b_ else (b_["category"] if b_ else "—"),
+            b_["fill"] if b_ else "—",
+            b_["fontSize"] if b_ else "—",
+            a_["category"] if a_ else "—",
+            a_["fill"] if a_ else "—",
+            a_["fontSize"] if a_ else "—",
+        ))
+    L.append(table(rows, ["文件:行", "分类 v1", "颜色 改前", "字号 改前", "分类 v2", "颜色 改后", "字号 改后"]))
+    L.append("")
+    L.append("口径说明：同一份扫描数据套用 v2 分类表复判后，改前违规数为 28（25 + 上述 3 个节点均属「`C.dim` 承载信息性文字」）。")
+    L.append("本文档前后两列统一使用 v2 分类表，避免两份文件各用一套口径。")
     L.append("")
 
     Path(a.out).write_text("\n".join(L), encoding="utf-8")

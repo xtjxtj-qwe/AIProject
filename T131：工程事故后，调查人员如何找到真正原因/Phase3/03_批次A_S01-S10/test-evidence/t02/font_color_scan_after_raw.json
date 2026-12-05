@@ -9,8 +9,8 @@
     "text_nodes": 58,
     "violations": 0,
     "unclassified": 58,
-    "dim_refs": 18,
-    "dim_refs_on_text_nodes": 3,
+    "dim_refs": 15,
+    "dim_refs_on_text_nodes": 0,
     "hex_literals": 8,
     "fontSize_histogram": {
       "13.0": 15,
@@ -33,7 +33,7 @@
       "file": "src/components/Gusset.tsx",
       "line": 191,
       "fontSize": "14",
-      "fill": "C.dim",
+      "fill": "C.sub",
       "text": "BBOX 680×620（含杆件伸出段，非板面轮廓）",
       "category": "UNCLASSIFIED",
       "category_reason": "未登记分类",
@@ -297,7 +297,7 @@
       "file": "src/scenes/MeasureSteps.tsx",
       "line": 23,
       "fontSize": "15",
-      "fill": "C.dim",
+      "fill": "C.sub",
       "text": "…",
       "category": "UNCLASSIFIED",
       "category_reason": "未登记分类",
@@ -660,7 +660,7 @@
       "file": "src/t01/GussetTestCard.tsx",
       "line": 42,
       "fontSize": "13",
-      "fill": "C.dim",
+      "fill": "C.sub",
       "text": "{`scale=$… · bow=$… · markers=$… · 仅用于组件几何验证`}",
       "category": "UNCLASSIFIED",
       "category_reason": "未登记分类",
@@ -837,11 +837,6 @@
       "context": "stroke={C.dim}"
     },
     {
-      "file": "src/components/Gusset.tsx",
-      "line": 191,
-      "context": "<text x={boxTL.x + 6} y={boxTL.y - 8} fontFamily='\"Noto Sans SC\",\"Microsoft YaHei\",sans-serif' fontSize={14} fill={C.dim"
-    },
-    {
       "file": "src/components/Minimap.tsx",
       "line": 40,
       "context": "<rect x={x} y={y} width={w} height={h} rx={2} fill={C.bg} stroke={C.dim} strokeWidth={0.75} />"
@@ -873,11 +868,6 @@
     },
     {
       "file": "src/scenes/MeasureSteps.tsx",
-      "line": 23,
-      "context": "<text x={1080} y={330} fontFamily={F.mono} fontSize={15} fill={C.dim} letterSpacing={2}>"
-    },
-    {
-      "file": "src/scenes/MeasureSteps.tsx",
       "line": 123,
       "context": "stroke={C.dim}"
     },
@@ -905,11 +895,6 @@
       "file": "src/scenes/RangeResult.tsx",
       "line": 52,
       "context": "<line x1={v(t)} y1={AY} x2={v(t)} y2={AY + 9} stroke={C.dim} strokeWidth={1} />"
-    },
-    {
-      "file": "src/t01/GussetTestCard.tsx",
-      "line": 42,
-      "context": "<text x={96} y={1032} fontFamily='\"Noto Sans SC\",\"Microsoft YaHei\",sans-serif' fontSize={13} fill={C.dim}>"
     }
   ],
   "hex_literals": [

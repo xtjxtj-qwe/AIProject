@@ -1,0 +1,1169 @@
+{
+  "task": "T02 font/color static scan (before state, re-judged with classify v2)",
+  "root": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10",
+  "thresholds": {
+    "minFact": 15,
+    "minNote": 13
+  },
+  "summary": {
+    "text_nodes": 58,
+    "violations": 28,
+    "unclassified": 0,
+    "dim_refs": 39,
+    "dim_refs_on_text_nodes": 22,
+    "hex_literals": 8,
+    "fontSize_histogram": {
+      "10": 2,
+      "11": 4,
+      "12": 8,
+      "13": 13,
+      "14": 11,
+      "15": 8,
+      "16": 1,
+      "17": 1,
+      "18": 1,
+      "20": 2,
+      "22": 1,
+      "24": 2,
+      "26": 1,
+      "28": 1,
+      "30": 1,
+      "38": 1
+    },
+    "violations_v1_classify": 25
+  },
+  "texts": [
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 191,
+      "fontSize": "14",
+      "fill": "C.dim",
+      "text": "BBOX 680×620（含杆件伸出段，非板面轮廓）",
+      "category": "note",
+      "category_reason": "包围盒尺寸与性质说明（BBOX 680×620，含杆件伸出段、非板面轮廓），承载几何信息，按注记口径判定（14px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
+      "problems": [
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "包围盒尺寸与性质说明（BBOX 680×620，含杆件伸出段、非板面轮廓），承载几何信息，按注记口径判定（14px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
+      "category_v1": "deco"
+    },
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 201,
+      "fontSize": "15",
+      "fill": "C.sub",
+      "text": "…",
+      "category": "deco",
+      "category_reason": "T01 测试标记层的 Q0 顶点标号，仅测试卡开启",
+      "problems": [],
+      "ok": true,
+      "category_v2": "deco",
+      "category_reason_v2": "T01 测试标记层的 Q0 顶点标号，仅测试卡开启",
+      "category_v1": "deco"
+    },
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 217,
+      "fontSize": "15",
+      "fill": "C.amber",
+      "text": "…",
+      "category": "deco",
+      "category_reason": "T01 测试标记层的 P1–P4 锚点标号，仅测试卡开启",
+      "problems": [],
+      "ok": true,
+      "category_v2": "deco",
+      "category_reason_v2": "T01 测试标记层的 P1–P4 锚点标号，仅测试卡开启",
+      "category_v1": "deco"
+    },
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 225,
+      "fontSize": "14",
+      "fill": "C.amber",
+      "text": "自由边 B→C · x=760 · y=280–580",
+      "category": "deco",
+      "category_reason": "T01 测试标记层的自由边标注，仅测试卡开启",
+      "problems": [],
+      "ok": true,
+      "category_v2": "deco",
+      "category_reason_v2": "T01 测试标记层的自由边标注，仅测试卡开启",
+      "category_v1": "deco"
+    },
+    {
+      "file": "src/components/Minimap.tsx",
+      "line": 41,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "全桥定位",
+      "category": "brand",
+      "category_reason": "缩略图标题「全桥定位」，镜头级标识而非事实句",
+      "problems": [
+        "注记字号 12 < 13"
+      ],
+      "ok": false,
+      "category_v2": "brand",
+      "category_reason_v2": "缩略图标题「全桥定位」，镜头级标识而非事实句",
+      "category_v1": "brand"
+    },
+    {
+      "file": "src/components/Minimap.tsx",
+      "line": 55,
+      "fontSize": "10",
+      "fill": "C.dim",
+      "text": "…",
+      "category": "note",
+      "category_reason": "缩略图区域名（当前观察区域），图形元素标签",
+      "problems": [
+        "注记字号 10 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "缩略图区域名（当前观察区域），图形元素标签",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 68,
+      "fontSize": "30",
+      "fill": "C.sub",
+      "text": "素材位待置入",
+      "category": "fact",
+      "category_reason": "占位框主文案「素材位待置入」",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "占位框主文案「素材位待置入」",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 71,
+      "fontSize": "20",
+      "fill": "C.dim",
+      "text": "C1 · MVC-010F",
+      "category": "fact",
+      "category_reason": "素材编号 C1 · MVC-010F，事实标识",
+      "problems": [
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "素材编号 C1 · MVC-010F，事实标识",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 77,
+      "fontSize": "16",
+      "fill": "C.sub",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "S01/S02 占位说明行（含素材状态与待确认事项）",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "S01/S02 占位说明行（含素材状态与待确认事项）",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 85,
+      "fontSize": "13",
+      "fill": "C.dim",
+      "text": "占位镜头 · 不含任何历史照片或仿制影像",
+      "category": "fact",
+      "category_reason": "免责句：占位镜头不含任何历史照片或仿制影像",
+      "problems": [
+        "事实/免责字号 13 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "免责句：占位镜头不含任何历史照片或仿制影像",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 38,
+      "fontSize": "14",
+      "fill": "C.sub",
+      "text": "…",
+      "category": "brand",
+      "category_reason": "栏目名 kicker，镜头级标识",
+      "problems": [],
+      "ok": true,
+      "category_v2": "brand",
+      "category_reason_v2": "栏目名 kicker，镜头级标识",
+      "category_v1": "brand"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 52,
+      "fontSize": "38",
+      "fill": "C.text",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "主标题，核心结论句",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "主标题，核心结论句",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 67,
+      "fontSize": "18",
+      "fill": "C.sub",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "副标题，事实补充",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "副标题，事实补充",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 92,
+      "fontSize": "13",
+      "fill": "C.dim",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "页脚脚注（来源与口径说明）",
+      "problems": [
+        "事实/免责字号 13 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "页脚脚注（来源与口径说明）",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/BridgeOverview.tsx",
+      "line": 91,
+      "fontSize": "15",
+      "fill": "C.sub",
+      "text": "1,907 ft ／ 581 m",
+      "category": "fact",
+      "category_reason": "桥长标注 1,907 ft / 581 m",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "桥长标注 1,907 ft / 581 m",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/BridgeOverview.tsx",
+      "line": 101,
+      "fontSize": "14",
+      "fill": "C.sub",
+      "text": "坍塌段 ≈ 1,000 ft",
+      "category": "fact",
+      "category_reason": "坍塌段长度标注 1,000 ft",
+      "problems": [
+        "事实/免责字号 14 < 15"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "坍塌段长度标注 1,000 ft",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/BridgeOverview.tsx",
+      "line": 131,
+      "fontSize": "20",
+      "fill": "C.blue",
+      "text": "U10",
+      "category": "fact",
+      "category_reason": "节点编号 U10，事实标识",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "节点编号 U10，事实标识",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/BridgeOverview.tsx",
+      "line": 134,
+      "fontSize": "13",
+      "fill": "C.sub",
+      "text": "主桁节点",
+      "category": "note",
+      "category_reason": "「主桁节点」为 U10 的部件类别标注，非数值解释",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "「主桁节点」为 U10 的部件类别标注，非数值解释",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 106,
+      "fontSize": "15",
+      "fill": "p > 0.5 ? C.text : C.sub",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "四类统计的类别名（可检出位移等），事实分类",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "四类统计的类别名（可检出位移等），事实分类",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 109,
+      "fontSize": "22",
+      "fill": "p > 0.5 ? (g.key === \"det\" ? C.amber : C.text) : C.sub",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "四类统计的计数数值",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "四类统计的计数数值",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 121,
+      "fontSize": "11",
+      "fill": "C.dim",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "类别附注：受压侧 / 不等于绝对无变形，属数据解释与事实边界",
+      "problems": [
+        "事实/免责字号 11 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "类别附注：受压侧 / 不等于绝对无变形，属数据解释与事实边界",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 133,
+      "fontSize": "15",
+      "fill": "C.sub",
+      "text": "合计",
+      "category": "fact",
+      "category_reason": "合计行标签",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "合计行标签",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 136,
+      "fontSize": "28",
+      "fill": "C.text",
+      "text": "16",
+      "category": "fact",
+      "category_reason": "合计数值 16",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "合计数值 16",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 143,
+      "fontSize": "13",
+      "fill": "C.sub",
+      "text": "「未见可检出位移」只表示照片上看不出来，不等于该处绝对没有变形。",
+      "category": "fact",
+      "category_reason": "事实边界句：未见可检出位移不等于绝对无变形",
+      "problems": [
+        "事实/免责字号 13 < 15"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "事实边界句：未见可检出位移不等于绝对无变形",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 23,
+      "fontSize": "15",
+      "fill": "C.dim",
+      "text": "…",
+      "category": "note",
+      "category_reason": "四步流程编号 01–04，承载流程顺序信息，按注记口径判定（15px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
+      "problems": [
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "四步流程编号 01–04，承载流程顺序信息，按注记口径判定（15px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
+      "category_v1": "deco"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 26,
+      "fontSize": "26",
+      "fill": "C.text",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "四步标题（建立参考线等），结论句",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "四步标题（建立参考线等），结论句",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 31,
+      "fontSize": "14",
+      "fill": "i === 0 ? C.sub : C.dim",
+      "text": "…",
+      "category": "fact",
+      "category_reason": "右侧解释正文三行，方法说明",
+      "problems": [
+        "事实/免责字号 14 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "右侧解释正文三行，方法说明",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 66,
+      "fontSize": "13",
+      "fill": "C.sub",
+      "text": "若板未弯，这条边应落在此线上",
+      "category": "fact",
+      "category_reason": "参考线含义说明「若板未弯，这条边应落在此线上」",
+      "problems": [
+        "事实/免责字号 13 < 15"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "参考线含义说明「若板未弯，这条边应落在此线上」",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 73,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "零点",
+      "category": "note",
+      "category_reason": "零点的位置标签，数据标签",
+      "problems": [
+        "注记字号 12 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "零点的位置标签，数据标签",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 151,
+      "fontSize": "13",
+      "fill": "C.text",
+      "text": "正投影平面",
+      "category": "note",
+      "category_reason": "「正投影平面」为图形元素标签",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "「正投影平面」为图形元素标签",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 207,
+      "fontSize": "11",
+      "fill": "C.dim",
+      "text": "已知尺寸（比例标定用）",
+      "category": "fact",
+      "category_reason": "「已知尺寸（比例标定用）」说明卡片用途",
+      "problems": [
+        "事实/免责字号 11 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "「已知尺寸（比例标定用）」说明卡片用途",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 210,
+      "fontSize": "17",
+      "fill": "C.sub",
+      "text": "数值暂不展示",
+      "category": "fact",
+      "category_reason": "「数值暂不展示」为镜头状态说明",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "「数值暂不展示」为镜头状态说明",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 213,
+      "fontSize": "10",
+      "fill": "C.dim",
+      "text": "标定对象已确认：节点板边缘竖向跨度",
+      "category": "fact",
+      "category_reason": "「标定对象已确认：节点板边缘竖向跨度」为关键事实",
+      "problems": [
+        "事实/免责字号 10 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "「标定对象已确认：节点板边缘竖向跨度」为关键事实",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 260,
+      "fontSize": "15",
+      "fill": "C.amber",
+      "text": "Δ",
+      "category": "fact",
+      "category_reason": "Δ 符号标注，对应偏移量",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "Δ 符号标注，对应偏移量",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 268,
+      "fontSize": "11",
+      "fill": "C.dim",
+      "text": "弯曲幅度已放大，非真实比例",
+      "category": "fact",
+      "category_reason": "免责句：弯曲幅度已放大，非真实比例",
+      "problems": [
+        "事实/免责字号 11 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "免责句：弯曲幅度已放大，非真实比例",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 40,
+      "fontSize": "14",
+      "fill": "C.dim",
+      "text": "全桥",
+      "category": "brand",
+      "category_reason": "第一级视图名「全桥」",
+      "problems": [],
+      "ok": true,
+      "category_v2": "brand",
+      "category_reason_v2": "第一级视图名「全桥」",
+      "category_v1": "brand"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 64,
+      "fontSize": "14",
+      "fill": "C.text",
+      "text": "上弦杆",
+      "category": "note",
+      "category_reason": "构件名标签「上弦杆」",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "构件名标签「上弦杆」",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 69,
+      "fontSize": "14",
+      "fill": "C.text",
+      "text": "受压斜杆",
+      "category": "note",
+      "category_reason": "构件名标签「受压斜杆」",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "构件名标签「受压斜杆」",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 72,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "实线加粗 = 受压侧",
+      "category": "note",
+      "category_reason": "编码图例「实线加粗 = 受压侧」",
+      "problems": [
+        "注记字号 12 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "编码图例「实线加粗 = 受压侧」",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 77,
+      "fontSize": "14",
+      "fill": "C.text",
+      "text": "受拉斜杆",
+      "category": "note",
+      "category_reason": "构件名标签「受拉斜杆」",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "构件名标签「受拉斜杆」",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 80,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "虚线 = 受拉侧",
+      "category": "note",
+      "category_reason": "编码图例「虚线 = 受拉侧」",
+      "problems": [
+        "注记字号 12 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "编码图例「虚线 = 受拉侧」",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 92,
+      "fontSize": "13",
+      "fill": "C.dim",
+      "text": "上弦",
+      "category": "note",
+      "category_reason": "部件名标签「上弦」",
+      "problems": [
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "部件名标签「上弦」",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 118,
+      "fontSize": "14",
+      "fill": "C.blue",
+      "text": "U10 East · 内侧",
+      "category": "note",
+      "category_reason": "节点标识标签 U10 East · 内侧（定位框标注）",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "节点标识标签 U10 East · 内侧（定位框标注）",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 121,
+      "fontSize": "13",
+      "fill": "C.sub",
+      "text": "内侧即西侧板",
+      "category": "fact",
+      "category_reason": "方位事实「内侧即西侧板」",
+      "problems": [
+        "事实/免责字号 13 < 15"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "方位事实「内侧即西侧板」",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 124,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "端部 = 这页要测量的那条边",
+      "category": "fact",
+      "category_reason": "定义说明「端部 = 这页要测量的那条边」",
+      "problems": [
+        "事实/免责字号 12 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "定义说明「端部 = 这页要测量的那条边」",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 131,
+      "fontSize": "13",
+      "fill": "C.dim",
+      "text": "板形区分",
+      "category": "note",
+      "category_reason": "分区对照小标题；D-03 已定改名为「东西分区标识」，改字属内容变更，本轮不动",
+      "problems": [
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "分区对照小标题；D-03 已定改名为「东西分区标识」，改字属内容变更，本轮不动",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 142,
+      "fontSize": "13",
+      "fill": "C.blue",
+      "text": "East 圆角",
+      "category": "note",
+      "category_reason": "东侧板标注 East 圆角（定位框内标注）",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "东侧板标注 East 圆角（定位框内标注）",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 153,
+      "fontSize": "13",
+      "fill": "C.sub",
+      "text": "West 切角 + 斜纹",
+      "category": "note",
+      "category_reason": "西侧板标注 West 切角 + 斜纹",
+      "problems": [],
+      "ok": true,
+      "category_v2": "note",
+      "category_reason_v2": "西侧板标注 West 切角 + 斜纹",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 43,
+      "fontSize": "11",
+      "fill": "C.dim",
+      "text": "弯曲幅度已放大，非真实比例",
+      "category": "fact",
+      "category_reason": "免责句：弯曲幅度已放大，非真实比例",
+      "problems": [
+        "事实/免责字号 11 < 15",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "免责句：弯曲幅度已放大，非真实比例",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 53,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "…",
+      "category": "note",
+      "category_reason": "刻度数值 0.60–0.90，数据标签",
+      "problems": [
+        "注记字号 12 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "刻度数值 0.60–0.90，数据标签",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 58,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "in",
+      "category": "note",
+      "category_reason": "单位标签 in",
+      "problems": [
+        "注记字号 12 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "单位标签 in",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 68,
+      "fontSize": "24",
+      "fill": "C.amber",
+      "text": "0.69",
+      "category": "fact",
+      "category_reason": "区间下界 0.69",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "区间下界 0.69",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 71,
+      "fontSize": "24",
+      "fill": "C.amber",
+      "text": "0.81",
+      "category": "fact",
+      "category_reason": "区间上界 0.81",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "区间上界 0.81",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 89,
+      "fontSize": "15",
+      "fill": "C.text",
+      "text": "朝西",
+      "category": "fact",
+      "category_reason": "方向「朝西」",
+      "problems": [],
+      "ok": true,
+      "category_v2": "fact",
+      "category_reason_v2": "方向「朝西」",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 92,
+      "fontSize": "12",
+      "fill": "C.dim",
+      "text": "towards the west",
+      "category": "note",
+      "category_reason": "方向英文译文 towards the west",
+      "problems": [
+        "注记字号 12 < 13",
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "方向英文译文 towards the west",
+      "category_v1": "note"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 99,
+      "fontSize": "13",
+      "fill": "C.sub",
+      "text": "这是区间，不是单值：报告给的是估计范围，不能据此指认某一个具体端点。",
+      "category": "fact",
+      "category_reason": "事实边界句：这是区间，不是单值",
+      "problems": [
+        "事实/免责字号 13 < 15"
+      ],
+      "ok": false,
+      "category_v2": "fact",
+      "category_reason_v2": "事实边界句：这是区间，不是单值",
+      "category_v1": "fact"
+    },
+    {
+      "file": "src/t01/GussetTestCard.tsx",
+      "line": 39,
+      "fontSize": "14",
+      "fill": "C.sub",
+      "text": "T01 组件测试卡 ｜ 非正式镜头",
+      "category": "deco",
+      "category_reason": "T01 测试卡角标「非正式镜头」，不进正式画面",
+      "problems": [],
+      "ok": true,
+      "category_v2": "deco",
+      "category_reason_v2": "T01 测试卡角标「非正式镜头」，不进正式画面",
+      "category_v1": "deco"
+    },
+    {
+      "file": "src/t01/GussetTestCard.tsx",
+      "line": 42,
+      "fontSize": "13",
+      "fill": "C.dim",
+      "text": "{`scale=$… · bow=$… · markers=$… · 仅用于组件几何验证`}",
+      "category": "note",
+      "category_reason": "测试卡参数读数（scale / bow / markers）与用途说明，承载实测参数信息，按注记口径判定（13px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
+      "problems": [
+        "C.dim 承载信息性文字"
+      ],
+      "ok": false,
+      "category_v2": "note",
+      "category_reason_v2": "测试卡参数读数（scale / bow / markers）与用途说明，承载实测参数信息，按注记口径判定（13px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
+      "category_v1": "deco"
+    }
+  ],
+  "dynamic_text": [],
+  "dim_refs": [
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 54,
+      "context": "<circle key={`r${r}-${c}`} cx={rx} cy={ry} r={2.6} fill=\"none\" stroke={C.dim} strokeWidth={1} opacity={0.9} />"
+    },
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 156,
+      "context": "<circle key={i} cx={p.x} cy={p.y} r={3.2} fill=\"none\" stroke={C.dim} strokeWidth={1} opacity={0.9} />"
+    },
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 187,
+      "context": "stroke={C.dim}"
+    },
+    {
+      "file": "src/components/Gusset.tsx",
+      "line": 191,
+      "context": "<text x={boxTL.x + 6} y={boxTL.y - 8} fontFamily='\"Noto Sans SC\",\"Microsoft YaHei\",sans-serif' fontSize={14} fill={C.dim"
+    },
+    {
+      "file": "src/components/Minimap.tsx",
+      "line": 40,
+      "context": "<rect x={x} y={y} width={w} height={h} rx={2} fill={C.bg} stroke={C.dim} strokeWidth={0.75} />"
+    },
+    {
+      "file": "src/components/Minimap.tsx",
+      "line": 41,
+      "context": "<text x={x + 14} y={y + 22} fontFamily={F.sans} fontSize={12} fill={C.dim} letterSpacing={1.2}>"
+    },
+    {
+      "file": "src/components/Minimap.tsx",
+      "line": 61,
+      "context": "fill={C.dim}"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 52,
+      "context": "<rect x={boxX} y={boxY} width={boxW} height={boxH} fill={C.panel} stroke={C.dim} strokeWidth={1.5} strokeDasharray=\"8 6\""
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 71,
+      "context": "<text x={W / 2} y={boxY + boxH / 2 + 28} textAnchor=\"middle\" fontFamily={F.mono} fontSize={20} fill={C.dim} letterSpacin"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 84,
+      "context": "<line x1={PAD} y1={1004} x2={PAD + (W - PAD * 2) * barW} y2={1004} stroke={C.dim} strokeWidth={2} />"
+    },
+    {
+      "file": "src/components/PhotoPlaceholder.tsx",
+      "line": 85,
+      "context": "<text x={PAD} y={1032} fontFamily={F.sans} fontSize={13} fill={C.dim}>"
+    },
+    {
+      "file": "src/components/Sheet.tsx",
+      "line": 98,
+      "context": "fill={C.dim}"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 70,
+      "context": "stroke={g.key === \"nop\" ? C.rule : g.key === \"det\" ? C.text : C.dim}"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 77,
+      "context": "<line key={k} x1={x + 10 + k * 20} y1={y + CELL} x2={x + 10 + k * 20 + 40} y2={y} stroke={C.dim} strokeWidth={1} />"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 102,
+      "context": "stroke={g.key === \"nop\" ? C.rule : C.dim}"
+    },
+    {
+      "file": "src/scenes/EndGrid.tsx",
+      "line": 121,
+      "context": "<text x={1110} y={y + 22} fontFamily={F.sans} fontSize={11} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 23,
+      "context": "<text x={1080} y={330} fontFamily={F.mono} fontSize={15} fill={C.dim} letterSpacing={2}>"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 31,
+      "context": "<text key={i} x={1080} y={432 + i * 30} fontFamily={F.sans} fontSize={14} fill={i === 0 ? C.sub : C.dim}>"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 73,
+      "context": "<text x={x - 18} y={bottom + 28} textAnchor=\"end\" fontFamily={F.sans} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 123,
+      "context": "stroke={C.dim}"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 134,
+      "context": "return <line key={`h${k}`} x1={corners[0][0]} y1={yA} x2={corners[1][0]} y2={yB} stroke={C.dim} strokeWidth={0.8} />;"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 139,
+      "context": "return <line key={`v${k}`} x1={xA} y1={corners[0][1]} x2={xB} y2={corners[3][1]} stroke={C.dim} strokeWidth={0.8} />;"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 207,
+      "context": "<text x={OX + 56} y={666} fontFamily={F.sans} fontSize={11} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 213,
+      "context": "<text x={OX + 56} y={718} fontFamily={F.sans} fontSize={10} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/MeasureSteps.tsx",
+      "line": 268,
+      "context": "<text x={OX + 40} y={OY + EDGE_BOT + 44} fontFamily={F.sans} fontSize={11} fill={C.dim} opacity={tag}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 40,
+      "context": "<text x={480} y={392} fontFamily={F.sans} fontSize={14} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 72,
+      "context": "<text x={560} y={674} fontFamily={F.sans} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 80,
+      "context": "<text x={1120} y={674} fontFamily={F.sans} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 92,
+      "context": "<text x={342} y={274} fontFamily={F.sans} fontSize={13} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 105,
+      "context": "return <circle key={`${r}-${c}`} cx={cx} cy={cy} r={2.6} fill=\"none\" stroke={C.dim} strokeWidth={1} />;"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 124,
+      "context": "<text x={822} y={682} fontFamily={F.sans} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 131,
+      "context": "<text x={1180} y={318} fontFamily={F.sans} fontSize={13} fill={C.dim} letterSpacing={1.4}>"
+    },
+    {
+      "file": "src/scenes/NodeLayers.tsx",
+      "line": 149,
+      "context": "<line key={i} x1={1180 + i * 14} y1={616} x2={1180 + i * 14 + 28} y2={520} stroke={C.dim} strokeWidth={1} />"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 43,
+      "context": "<text x={150} y={640} fontFamily={F.sans} fontSize={11} fill={C.dim} opacity={axisIn}>"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 52,
+      "context": "<line x1={v(t)} y1={AY} x2={v(t)} y2={AY + 9} stroke={C.dim} strokeWidth={1} />"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 53,
+      "context": "<text x={v(t)} y={AY + 32} textAnchor=\"middle\" fontFamily={F.mono} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 58,
+      "context": "<text x={AX0 - 26} y={AY + 5} textAnchor=\"end\" fontFamily={F.sans} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/scenes/RangeResult.tsx",
+      "line": 92,
+      "context": "<text x={v(hi) + 34} y={AY - 102} fontFamily={F.sans} fontSize={12} fill={C.dim}>"
+    },
+    {
+      "file": "src/t01/GussetTestCard.tsx",
+      "line": 42,
+      "context": "<text x={96} y={1032} fontFamily='\"Noto Sans SC\",\"Microsoft YaHei\",sans-serif' fontSize={13} fill={C.dim}>"
+    }
+  ],
+  "hex_literals": [
+    {
+      "file": "src/theme.ts",
+      "line": 10,
+      "hex": "#0E1116",
+      "context": "bg: \"#0E1116\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 11,
+      "hex": "#11151B",
+      "context": "panel: \"#11151B\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 12,
+      "hex": "#2A313A",
+      "context": "rule: \"#2A313A\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 13,
+      "hex": "#EDEFF2",
+      "context": "text: \"#EDEFF2\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 14,
+      "hex": "#8C97A6",
+      "context": "sub: \"#8C97A6\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 15,
+      "hex": "#454F5C",
+      "context": "dim: \"#454F5C\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 16,
+      "hex": "#D8A23B",
+      "context": "amber: \"#D8A23B\","
+    },
+    {
+      "file": "src/theme.ts",
+      "line": 17,
+      "hex": "#2E6FA8",
+      "context": "blue: \"#2E6FA8\","
+    }
+  ]
+}

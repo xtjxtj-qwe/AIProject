@@ -1,59 +1,25 @@
-# T02 静态扫描日志（2026-12-05 18:00:06）
-# 环境：Windows PowerShell 7 / Python Python 3.13.18 / node v22.23.2
-# 说明：本任务不执行任何 Remotion 渲染命令。
+ "=================================================================="
+  "T02 字号 / 颜色令牌静态扫描 · 日志（V1.1 补正后重跑）"
+  "时间：2026-12-05"
+  "=================================================================="
+  ""
+  "[1] 生成修正分类表 v2（deco -> note ×3）"
+  (python test-evidence/t02/make_classify_v2.py 2>&1)
+  "exit=$LASTEXITCODE"
+  ""
+  "[2] 改后状态复扫（分类表 v2）"
+  "命令：python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after.json --classify test-evidence/t02/font_color_classify_v2.json"
+  (python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after.json --classify test-evidence/t02/font_color_classify_v2.json 2>&1)
+  "exit=$LASTEXITCODE"
+  ""
+  "[3] 改后状态原始扫描（不加载分类表，全部 UNCLASSIFIED，用于证明 58 节点解析稳定）"
+  (python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after_raw.json --classify test-evidence/t02/_nonexistent.json 2>&1 | Select-Object -First 6)
+  ""
+  "[4] 改前状态用 v2 分类表复判（源码已变更，直接对 font_color_scan_before.json 复判，判定函数复用 judge）"
+  (python test-evidence/t02/rejudge_before_v2.py --before test-evidence/t02/font_color_scan_before.json --classify test-evidence/t02/font_color_classify_v2.json --out test-evidence/t02/font_color_scan_before_v2.json 2>&1 | Select-Object -First 4)
+  ""
+  "[5] 类型检查"
+  $env:Path="C:\Program Files\nodejs;$env:Path"
+  (npx --no-install tsc --noEmit 2>&1)
+  "tsc exit=$LASTEXITCODE"
 
-## 1. 实施前基线扫描
-$ python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_before.json --classify test-evidence/t02/font_color_classify_before.json
-text nodes        : 58
-violations        : 25
-unclassified      : 0
-C.dim refs        : 39  (其中落在文字节点行上 22)
-hex literals      : 8
-fontSize histogram: {'10': 2, '11': 4, '12': 8, '13': 13, '14': 11, '15': 8, '16': 1, '17': 1, '18': 1, '20': 2, '22': 1, '24': 2, '26': 1, '28': 1, '30': 1, '38': 1}
-
-[当前违规]
-  src/components/Minimap.tsx:41  12  C.dim  brand  注记字号 12 < 13
-  src/components/Minimap.tsx:55  10  C.dim  note  注记字号 10 < 13; C.dim 承载信息性文字
-  src/components/PhotoPlaceholder.tsx:71  20  C.dim  fact  C.dim 承载信息性文字
-  src/components/PhotoPlaceholder.tsx:85  13  C.dim  fact  事实/免责字号 13 < 15; C.dim 承载信息性文字
-  src/components/Sheet.tsx:92  13  C.dim  fact  事实/免责字号 13 < 15; C.dim 承载信息性文字
-  src/scenes/BridgeOverview.tsx:101  14  C.sub  fact  事实/免责字号 14 < 15
-  src/scenes/EndGrid.tsx:121  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
-  src/scenes/EndGrid.tsx:143  13  C.sub  fact  事实/免责字号 13 < 15
-  src/scenes/MeasureSteps.tsx:31  14  i === 0 ? C.sub : C.dim  fact  事实/免责字号 14 < 15; C.dim 承载信息性文字
-  src/scenes/MeasureSteps.tsx:66  13  C.sub  fact  事实/免责字号 13 < 15
-  src/scenes/MeasureSteps.tsx:73  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
-  src/scenes/MeasureSteps.tsx:207  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
-  src/scenes/MeasureSteps.tsx:213  10  C.dim  fact  事实/免责字号 10 < 15; C.dim 承载信息性文字
-  src/scenes/MeasureSteps.tsx:268  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
-  src/scenes/NodeLayers.tsx:72  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
-  src/scenes/NodeLayers.tsx:80  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
-  src/scenes/NodeLayers.tsx:92  13  C.dim  note  C.dim 承载信息性文字
-  src/scenes/NodeLayers.tsx:121  13  C.sub  fact  事实/免责字号 13 < 15
-  src/scenes/NodeLayers.tsx:124  12  C.dim  fact  事实/免责字号 12 < 15; C.dim 承载信息性文字
-  src/scenes/NodeLayers.tsx:131  13  C.dim  note  C.dim 承载信息性文字
-  src/scenes/RangeResult.tsx:43  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
-  src/scenes/RangeResult.tsx:53  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
-  src/scenes/RangeResult.tsx:58  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
-  src/scenes/RangeResult.tsx:92  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
-  src/scenes/RangeResult.tsx:99  13  C.sub  fact  事实/免责字号 13 < 15
-
-## 2. 实施后复扫（生成原始扫描 + 对齐分类表）
-$ python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after_raw.json
-$ python test-evidence/t02/make_after_classify.py --before-json ...before.json --after-json ...after_raw.json --before-classify ...classify_before.json --out ...classify_after.json
-$ python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after.json --classify test-evidence/t02/font_color_classify_after.json
-text nodes        : 58
-violations        : 0
-unclassified      : 0
-C.dim refs        : 18  (其中落在文字节点行上 3)
-hex literals      : 8
-fontSize histogram: {13.0: 15, 14.0: 9, 15.0: 22, 16.0: 1, 17.0: 1, 18.0: 1, 20.0: 2, 22.0: 1, 24.0: 2, 26.0: 1, 28.0: 1, 30.0: 1, 38.0: 1}
-
-## 3. 清单生成
-$ python test-evidence/t02/gen_inventory.py --before ...before.json --after ...after.json --out test-evidence/t02/font_color_inventory.md
-written test-evidence/t02/font_color_inventory.md
-
-## 4. TypeScript 静态检查
-$ npx tsc --noEmit
-(无输出)
-exit=0

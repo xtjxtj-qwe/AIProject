@@ -188,7 +188,7 @@ export const GussetB0: React.FC<GussetB0Props> = ({
             strokeWidth={1}
             strokeDasharray="10 6"
           />
-          <text x={boxTL.x + 6} y={boxTL.y - 8} fontFamily='"Noto Sans SC","Microsoft YaHei",sans-serif' fontSize={14} fill={C.dim}>
+          <text x={boxTL.x + 6} y={boxTL.y - 8} fontFamily='"Noto Sans SC","Microsoft YaHei",sans-serif' fontSize={14} fill={C.sub}>
             BBOX 680×620（含杆件伸出段，非板面轮廓）
           </text>
 

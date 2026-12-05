@@ -9,8 +9,8 @@
     "text_nodes": 58,
     "violations": 0,
     "unclassified": 0,
-    "dim_refs": 18,
-    "dim_refs_on_text_nodes": 3,
+    "dim_refs": 15,
+    "dim_refs_on_text_nodes": 0,
     "hex_literals": 8,
     "fontSize_histogram": {
       "13.0": 15,
@@ -33,10 +33,10 @@
       "file": "src/components/Gusset.tsx",
       "line": 191,
       "fontSize": "14",
-      "fill": "C.dim",
+      "fill": "C.sub",
       "text": "BBOX 680×620（含杆件伸出段，非板面轮廓）",
-      "category": "deco",
-      "category_reason": "T01 测试标记层的包围盒说明，仅测试卡开启，不进任何正式画面",
+      "category": "note",
+      "category_reason": "包围盒尺寸与性质说明（BBOX 680×620，含杆件伸出段、非板面轮廓），承载几何信息，按注记口径判定（14px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
       "problems": [],
       "ok": true
     },
@@ -297,10 +297,10 @@
       "file": "src/scenes/MeasureSteps.tsx",
       "line": 23,
       "fontSize": "15",
-      "fill": "C.dim",
+      "fill": "C.sub",
       "text": "…",
-      "category": "deco",
-      "category_reason": "步骤序号 01–04，版式序号，不承载事实",
+      "category": "note",
+      "category_reason": "四步流程编号 01–04，承载流程顺序信息，按注记口径判定（15px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
       "problems": [],
       "ok": true
     },
@@ -660,10 +660,10 @@
       "file": "src/t01/GussetTestCard.tsx",
       "line": 42,
       "fontSize": "13",
-      "fill": "C.dim",
+      "fill": "C.sub",
       "text": "{`scale=$… · bow=$… · markers=$… · 仅用于组件几何验证`}",
-      "category": "deco",
-      "category_reason": "T01 测试卡参数行（scale/bow/markers），仅验收用",
+      "category": "note",
+      "category_reason": "测试卡参数读数（scale / bow / markers）与用途说明，承载实测参数信息，按注记口径判定（13px ≥ T.note 13px）；补正说明：V1.0 判为 deco 属误分类",
       "problems": [],
       "ok": true
     }
@@ -837,11 +837,6 @@
       "context": "stroke={C.dim}"
     },
     {
-      "file": "src/components/Gusset.tsx",
-      "line": 191,
-      "context": "<text x={boxTL.x + 6} y={boxTL.y - 8} fontFamily='\"Noto Sans SC\",\"Microsoft YaHei\",sans-serif' fontSize={14} fill={C.dim"
-    },
-    {
       "file": "src/components/Minimap.tsx",
       "line": 40,
       "context": "<rect x={x} y={y} width={w} height={h} rx={2} fill={C.bg} stroke={C.dim} strokeWidth={0.75} />"
@@ -873,11 +868,6 @@
     },
     {
       "file": "src/scenes/MeasureSteps.tsx",
-      "line": 23,
-      "context": "<text x={1080} y={330} fontFamily={F.mono} fontSize={15} fill={C.dim} letterSpacing={2}>"
-    },
-    {
-      "file": "src/scenes/MeasureSteps.tsx",
       "line": 123,
       "context": "stroke={C.dim}"
     },
@@ -905,11 +895,6 @@
       "file": "src/scenes/RangeResult.tsx",
       "line": 52,
       "context": "<line x1={v(t)} y1={AY} x2={v(t)} y2={AY + 9} stroke={C.dim} strokeWidth={1} />"
-    },
-    {
-      "file": "src/t01/GussetTestCard.tsx",
-      "line": 42,
-      "context": "<text x={96} y={1032} fontFamily='\"Noto Sans SC\",\"Microsoft YaHei\",sans-serif' fontSize={13} fill={C.dim}>"
     }
   ],
   "hex_literals": [

@@ -39,7 +39,7 @@ export const GussetTestCard: React.FC<GussetTestProps> = ({
         <text x={96} y={74} fontFamily='"Noto Sans SC","Microsoft YaHei",sans-serif' fontSize={14} fill={C.sub}>
           T01 组件测试卡 ｜ 非正式镜头
         </text>
-        <text x={96} y={1032} fontFamily='"Noto Sans SC","Microsoft YaHei",sans-serif' fontSize={13} fill={C.dim}>
+        <text x={96} y={1032} fontFamily='"Noto Sans SC","Microsoft YaHei",sans-serif' fontSize={13} fill={C.sub}>
           {`scale=${scale.toFixed(2)} · bow=${bow} · markers=${markers ? "on" : "off"} · 仅用于组件几何验证`}
         </text>
       </svg>
