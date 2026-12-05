@@ -16,14 +16,14 @@ const Shot: React.FC<{ children: React.ReactNode; frames: number }> = ({ childre
 );
 
 const PhotoA: React.FC = () => (
-  <PhotoPlaceholder duration={90} note="候选素材已定位（C1：MVC-010F 拼图 3）；构图与倍率待确认，此处不使用任何生成或重绘影像。" />
+  <PhotoPlaceholder duration={90} note="C1 候选素材已具备，正式镜头采用方案及使用状态待确认；当前结构版暂不嵌入照片。" />
 );
 
 const PhotoB: React.FC = () => (
   <PhotoPlaceholder
     duration={150}
     zoomTo={2.6}
-    note="推近意图以取景框示意，画幅与倍率待确认；不使用任何替代影像。"
+    note="C1 候选素材已入库；正式画面方案（画幅与推近倍率）未定、正式使用状态待确认；此处仅以取景框示意，不嵌入照片、不使用任何替代影像。"
   />
 );
 

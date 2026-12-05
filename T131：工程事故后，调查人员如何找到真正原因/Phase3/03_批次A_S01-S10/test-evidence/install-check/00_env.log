@@ -1,0 +1,5 @@
+# node/npm 版本
+node -v => v22.23.2
+npm -v => 10.9.8
+npm config get registry => https://registry.npmmirror.com/
+OS => Microsoft Windows NT 10.0.19045.0
