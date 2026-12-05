@@ -4,7 +4,7 @@
 > 基线提交：`faf6d9a8b11ce861a0fff1fccf745f8181649f61`
 > 版本说明：V1.0 → V1.1（授权状态/命名/口径勘误）→ **V1.2（定点修复 S10 标题、静止段表 13/14 与 34.0/27.07 矛盾、文件清单与脚本输出）→ V1.2 补正（脚本去除本机绝对路径；26.60/27.067 与 1028/1027 的差异逐段逐帧核对）**。逐条见 `批次A_整体审片报告勘误_V1.2.md` 第十四、十五节；V1.0、V1.1 原文分别另存 `_V1.0_历史版.md`、`_V1.1_历史版.md`。
 > 本轮性质：只审查与报告修订，不修改。未重渲、未改源码、未动 Phase 2 / A06 / 方案图、未进批次 B/C。
-> 结论状态：**V1.2 统计证据最终补正完成，等待人工复核；批次 A 动态视觉验收仍未完成。不构成批次 A 视觉验收通过。**
+> 结论状态：**V1.2 像素差异换算与因果证据补正完成，等待人工复核；批次 A 动态视觉验收仍未完成。不构成批次 A 视觉验收通过。**
 
 ---
 
@@ -93,7 +93,9 @@
 | 直接分歧（3） | 410、521、882 | 分歧帧两侧的**参考帧相同**（401/401、518/518、876/876），两侧 MAFD 分列 0.0005 两侧，间距 5.4e-06～4.0e-05 |
 | 传播（6） | 417、426、522、892、894、895 | 分歧帧两侧的**参考帧已不同**（如 426：refB 417 / refS 410；895：refB 894 / refS 892），该帧只是被分叉的基准帧放大 |
 
-像素反事实（同一视频内部把对侧参考帧代入后重算 MAFD）：6 处传播帧的判定随即变为对侧判定，代入残差 1.0e-06～3.9e-05，远小于两侧判定余量——即这 6 处与"是否接近阈值"无关，是 3 次起源分歧的后果。3 处直接分歧则确实贴着阈值：整条 0.000465686/0.000497988/0.000502655 vs 单镜 0.000505576/0.000503418/0.000489728。同帧跨版本解码差可测：Y 平均绝对差 0.022–0.070 级（MAFD 口径约 9e-05～2.7e-04）、差异像素 3.0–7.2 万个。5 正 4 反，**净 +1**。**差异究竟来自编码量化还是渲染期差异，本轮未逐参数核对，标为待核实。**
+像素反事实（同一视频内部把对侧参考帧代入后重算 MAFD）：6 处传播帧的判定随即变为对侧判定，代入残差 1.0e-06～3.9e-05，远小于两侧判定余量——即这 6 处与"是否接近阈值"无关，是 3 次起源分歧的后果。3 处直接分歧则确实贴着阈值：整条 0.000465686/0.000497988/0.000502655 vs 单镜 0.000505576/0.000503418/0.000489728。9 处的跨版本同时间帧全样本归一化像素差异（MAFD 尺度）为 **0.000062353–0.000195289**（均值 0.000148819；=(Y-SAD+UV-SAD)/3,110,400/256），它衡量两版在同一时间点的全帧像素差异，**不是任一版视频自身的 MAFD**。5 正 4 反，**净 +1**。
+
+**3 处起源分歧的 2×2 对照**（`origin_causal_check.py`：当前帧取整条/单镜 × 参考帧取整条/单镜）：d1 = 0.000466 / 0.000498 / 0.000503；d3（只换参考帧版本）= 0.000632 / 0.000543 / 0.000540；d4（只换当前帧版本）= 0.000600 / 0.000543 / 0.000540；d2 = 0.000506 / 0.000503 / 0.000490。**任一侧替换都足以把 mafd 从 0.00047–0.00050 抬到 0.00054–0.00063 并跨过 0.0005** —— 判定对两侧版本都敏感；但 MAFD 非线性、两版均为独立编码，无法拆分两侧各占多少。**差异究竟来自编码量化还是渲染期差异，本轮未逐参数核对，标为待核实。**
 
 检测器原表 14 段逐段明细见 `批次A_整体时间轴与镜头接触表_V1.2.md` §4，边界核对、像素实测与参考帧追踪的完整输出见同文 §6、`test-evidence/freeze-recheck/boundary_check_output.txt`、`static_ratio_recheck_output.txt` 与 `ref_trace_output.txt`。
 
@@ -275,7 +277,7 @@
 
 ## 11. 工具与 Skill 调用记录
 
-**实际调用**：ffprobe（11 个 MP4 参数核验）、ffmpeg（抽帧/接触表/切点/裁切/定点帧解码）、Python（逐帧 MAFD 复核：`test-evidence/freeze-recheck/static_ratio_recheck.py`、`static_ratio_recheck_intervals.py`、`boundary_check.py`、`frame_diff_check.py`、`ref_trace.py`，输出分别存 `static_ratio_recheck_output.txt`、`boundary_check_output.txt`、`ref_trace_output.txt`，均已入仓）、PowerShell（调色板对比度）、Read（9 个源码文件）。
+**实际调用**：ffprobe（11 个 MP4 参数核验）、ffmpeg（抽帧/接触表/切点/裁切/定点帧解码）、Python（逐帧 MAFD 复核：`test-evidence/freeze-recheck/static_ratio_recheck.py`、`static_ratio_recheck_intervals.py`、`boundary_check.py`、`frame_diff_check.py`、`ref_trace.py`、`origin_causal_check.py`，输出分别存 `static_ratio_recheck_output.txt`、`boundary_check_output.txt`、`ref_trace_output.txt`、`origin_causal_output.txt`，均已入仓）、PowerShell（调色板对比度）、Read（9 个源码文件）。
 
 **评估后未调用**：Remotion CLI（任务书禁重渲）、OpenMotion（需本地 Studio + MCP，未接入）、byted-mediakit-video（Cloud 模式、需授权上传）、byted-mediakit-motion-graphics（依赖未装的 hyperframes）、GitHub MCP 读 MP4（连接器仅处理纯文本）。
 
@@ -299,9 +301,11 @@
 | `test-evidence/freeze-recheck/boundary_check_output.txt` | 补正新增（本轮重生成） | boundary_check + frame_diff_check 运行输出 + 结论摘要 |
 | `test-evidence/freeze-recheck/ref_trace.py` | 最终补正新增 | 参考帧链重建 + 逐帧追踪 + 像素反事实 |
 | `test-evidence/freeze-recheck/ref_trace_output.txt` | 最终补正新增 | ref_trace 运行输出 |
+| `test-evidence/freeze-recheck/origin_causal_check.py` | 像素换算补正新增 | 3 处起源分歧的 2×2 像素因果对照 |
+| `test-evidence/freeze-recheck/origin_causal_output.txt` | 像素换算补正新增 | origin_causal_check 运行输出 |
 
 **历史版（内容一字未动，仅供追溯）**：`批次A_整体审片报告_V1.0_历史版.md`、`批次A_整体审片报告_V1.1_历史版.md`、`批次A_S01-S10逐镜头视觉诊断_V1.0_历史版.md`、`…_V1.1_历史版.md`、`批次A_整体时间轴与镜头接触表_V1.0_历史版.md`、`…_V1.1_历史版.md`、`批次A_整体审片报告勘误_V1.1_历史版.md`。
 
 **未覆盖**：连续播放（缓动、抖动、节奏观感）、暗部压缩伪影、音画、4K 输出可读性。本轮新增文件未纳入 SHA-256 清单（清单最新仍为 `SHA256_批次A结构版_V1.4.md`，57 项，避免口径混用）。
 
-**最终状态：V1.2 统计证据最终补正完成，等待人工复核；批次 A 动态视觉验收仍未完成。不得宣布验收通过。**
+**最终状态：V1.2 像素差异换算与因果证据补正完成，等待人工复核；批次 A 动态视觉验收仍未完成。不得宣布验收通过。**

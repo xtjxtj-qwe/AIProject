@@ -134,11 +134,13 @@ batch-a 的 14 段起止与日志逐段相同（0.267 / 6.633 / 12.333 / 13.867 
 | `static_ratio_recheck.py` | 帧级 / 段级 / 逐镜 / 剔除 S01+S02 | 帧级 1028/1200=85.7%（34.27 s）；≥0.8 s 段 14 段/26.60 s；≥1 帧段 74 段（<0.8 s 60 段/7.67 s）；逐镜 1027/1200=85.6%（34.23 s）；剔除 S01+S02 839/960=87.4%（27.97 s） |
 | `static_ratio_recheck_intervals.py` | 14 段起止、逐段时长、合计 | 14 段 **27.067 s = 67.7%** |
 | `boundary_check.py` | 14 段边界逐段核对 + 1028/1027 逐帧定位 | 每段「端点折帧 − 冻结帧」= 1；不一致 9 处（5 正 4 反） |
-| `frame_diff_check.py` | 同一帧在整条/单镜两版中的解码像素实测 | Y 均差 0.022–0.070 级（MAFD 口径 9e-05～2.7e-04），差异像素 2.98–7.21 万 |
+| `frame_diff_check.py` | 同一帧在整条/单镜两版中的解码像素实测 | Y 均差 0.022–0.070 级；全样本归一化差异（MAFD 尺度）0.000062353–0.000195289；差异像素 2.98–7.21 万 |
 | `ref_trace.py` | 重建整条/单镜参考帧链 + 像素反事实 | 直接分歧 3 处（410/521/882）、传播 6 处（417/426/522/892/894/895）；代入残差 1.0e-06～3.9e-05 |
 | `static_ratio_recheck_output.txt` | 前两个脚本 stdout + 手算核对 + SHA-256 | — |
 | `boundary_check_output.txt` | boundary_check + frame_diff_check 的 stdout + 结论摘要 | SHA-256 cfa1519c…80bb5 |
 | `ref_trace_output.txt` | ref_trace 的 stdout（A 追踪表 / B 区间结论 / C 反事实 / D 结论） | SHA-256 b4cc0c26…7e06b |
+| `origin_causal_check.py` | 3 处起源分歧的 2×2 像素因果对照 | 任一侧换版本即翻转（0.00047–0.00050 → 0.00054–0.00063） |
+| `origin_causal_output.txt` | origin_causal_check 的 stdout | SHA-256 a7c8c590…a1daea |
 
 **口径纪律（三个数，各有所指）**
 
@@ -155,4 +157,4 @@ batch-a 的 14 段起止与日志逐段相同（0.267 / 6.633 / 12.333 / 13.867 
 
 **34.0 s 已作废**：它来自一张只有 13 行、且把相邻段跨空隙合并的表格相加；14 段真值为 27.07 s。详见时间轴文档 V1.2 §4。
 
-**三份输出的校验和写法**：文件末行 `# 校验和（SHA-256 = 本行以上全部文本，换行原样）`，即对该行之前的全部字节（含换行）做 SHA-256，可直接用 `sha256sum` 对文件前缀复算。三份输出的记录值：`boundary_check_output.txt` cfa1519c…80bb5；`ref_trace_output.txt` b4cc0c26…7e06b；`static_ratio_recheck_output.txt` d87a3d9c…94e43。
+**四份输出的校验和写法**：文件末行 `# 校验和（SHA-256 = 本行以上全部文本，换行原样）`，即对该行之前的全部字节做 SHA-256。记录值：`boundary_check_output.txt` 5915049f…ef1e0；`origin_causal_output.txt` a7c8c590…a1daea；`ref_trace_output.txt` b4cc0c26…7e06b；`static_ratio_recheck_output.txt` d87a3d9c…94e43。
