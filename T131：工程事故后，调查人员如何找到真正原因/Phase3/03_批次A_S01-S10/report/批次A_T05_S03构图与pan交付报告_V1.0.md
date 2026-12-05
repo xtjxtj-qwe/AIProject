@@ -157,6 +157,6 @@ pan 用 `interpolate(frame, [0, 100], [0, -150], { clamp })`，未带 easing（�
 | 内容 | SHA |
 |---|---|
 | 实施前基线 | `0148e641a148f12f82b0b5aae626eac37a193537` |
-| T05 实施：源码 + 证据 + 报告 V1.0 | `__T05_COMMIT__` |
+| T05 实施：源码 + 证据 + 报告 V1.0 | `8807cc51aefc794fa7987f2e5b009c872c27b5cf` |
 
-报告 SHA 回填：`__T05_REPORT_SHA__`
+报告 SHA 回填：（本文件）
