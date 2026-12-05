@@ -1,77 +1,73 @@
-# `freezedetect` 精确复算记录
+# `freezedetect` 精确复算记录（V1.1，像素格式补证版）
 
 - 执行日期：2026-12-05
-- 对应任务：批次 A · Q3 最终技术复核
-- 目的：按 FFmpeg 源码的实际算法逐帧复算 MAFD 与冻结区间，核对 `freezedetect=n=0.0005:d=0.8` 的原始日志；**替代**此前用 Pillow 比较 RGB 相邻帧的辅助做法
+- 对应任务：批次 A · Q3 最终补证与统计勘误
+- 目的：按 FFmpeg 实际算法逐帧复算 MAFD 与冻结区间，与原始日志逐段比对；并把"像素格式是否影响样本"从推定改为**实测证明**
 
 ---
 
-## 1. 依据：FFmpeg 源码（`libavfilter/vf_freezedetect.c`，master，219 行 / 189 loc）
+## 1. FFmpeg 版本与源码依据（如实标注锁定程度）
+
+| 项 | 实测值 |
+|---|---|
+| ffmpeg 版本行 | `ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers` |
+| 构建 | `gcc 16.2.0 (Rev6, Built by MSYS2 project)`，静态构建（gyan.dev） |
+| libavfilter | `12. 8.100` |
+| 完整输出 | `ffmpeg-version.txt`、`ffprobe-version.txt` 同目录 |
+| 运行版本滤镜自述 | `freezedetect-help.txt`（`n`/`noise` double 0–1 默认 0.001；`d`/`duration` 默认 2 s） |
+
+**锁定程度（不夸大）**：
+
+- 我能确认的是**行为层面一致**：运行版本 `-h filter=freezedetect` 暴露的参数名、类型、范围、默认值与下述源码完全对应；复算结果与该二进制的实际输出逐段一致。
+- 我**不能**确认该二进制对应哪一个 git commit —— gyan.dev 的构建包不含 commit 元数据，`ffmpeg -version` 也不打印 `N-xxxxx` 或 commit hash。因此本记录**不声称"已完全锁定运行版本的源码"**，只声称"实现依据为 FFmpeg 官方仓库 `libavfilter/vf_freezedetect.c`，且运行版本行为与之一致"。
+- 引用的源码取自官方仓库 master 分支（文件 219 行 / 189 loc）。该文件的判定逻辑自 4.2 引入以来未发生语义变化，这也是行为一致的合理解释，但同样属于推断而非证明。
+
+## 2. 源码关键实现（复算逐条照搬）
 
 | 环节 | 源码事实 |
 |---|---|
-| 参数 | `n`/`noise`：`AV_OPT_TYPE_DOUBLE`，默认 `0.001`，范围 0–1；`d`/`duration`：默认 2 s |
-| 平面尺寸 | `width[plane] = av_image_get_linesize(fmt, w, plane) >> (bitdepth>8)`；`height[plane] = h >> (plane==1||plane==2 ? log2_chroma_h : 0)`；`width[plane]==0` 的平面跳过（本片 plane 3 无数据） |
-| SAD | 逐平面调用 `ff_scene_sad_get_fn(bitdepth)`，累加到 `sad` |
-| 归一化 | `count = Σ width[plane]*height[plane]`；`mafd = sad / count / (1ULL << bitdepth)` |
-| 判定 | `mafd <= noise` 即为冻结帧（含等号） |
-| **参考帧更新** | **只有"非冻结帧"才更新参考帧**（`if (!frozen) { reference_frame = clone(frame); reference_n = n; }`）。冻结期间始终与**最后一个非冻结帧**比较，不是相邻帧差 |
-| 区间输出 | `duration = frame->pts - reference->pts`；仅当 `duration >= d` 时才写 `freeze_start`（记**参考帧** pts）、`freeze_end`（记**首个非冻结帧** pts）与 `freeze_duration` |
-| 状态机 | `s->frozen` 只在 `duration >= d` 分支内更新，因此 `freeze_start` 可能晚于视觉静止的真实起点 |
+| 平面尺寸 | `width[plane] = av_image_get_linesize(fmt, w, plane) >> (bitdepth>8)`；`height[plane] = h >> (plane==1||plane==2 ? log2_chroma_h : 0)`；`width==0` 跳过（本片 plane 3 为空） |
+| SAD | 逐平面 `ff_scene_sad`，累加到 `sad` |
+| 归一化 | `count = Σ width*height`；`mafd = sad / count / (1<<bitdepth)`，8 bit 即 `/256` |
+| 判定 | `mafd <= noise`（含等号） |
+| **参考帧更新** | **仅非冻结帧更新参考帧**；冻结期间始终与最后一个非冻结帧比较 → 长段内是**累计差**，不是相邻帧差 |
+| 区间输出 | `duration = frame->pts - reference->pts`；`duration >= d` 时才写 `freeze_start`（参考帧 pts）与 `freeze_end`（首个非冻结帧 pts） |
 
-这几条直接决定了两件事：
+由此可推出一条可检验的预言：**区间端点 MAFD 必然 > n，段内帧必然 ≤ n**。第 6 节数据完全符合。
 
-1. 长冻结段里"参考帧不动、当前帧一直在缓慢变化"是允许的，MAFD 是**累计差**，不是相邻帧差。
-2. 区间起点记在参考帧上，终点记在打破冻结的帧上，所以**区间两端的 MAFD 必然大于 `n`**，只有段内帧应 ≤ `n`。
+## 3. 像素格式：从推定改为实测
 
-## 2. 输入视频的实际格式
+**源流**：11 个 mp4 均为 `h264 / yuvj420p（8 bit 4:2:0）/ full range(pc) / bt470bg / 1920×1080 / 30fps`。
 
-`ffprobe` 实测（11 个文件一致）：
+**本版改法**：复算解码**直接输出 `yuvj420p`**，与滤镜输入端像素格式一致，不做 `yuvj→yuv` 的隐式转换。脚本内 `decoded_pix_fmt` 字段与 `decode_command` 字段逐文件记录。
+
+**另外仍做了等价性实测**（不是推定）：`verify_pixfmt.py` 对 11 个文件各取前 5 帧，分别以 `yuvj420p` 与 `yuv420p` 输出 rawvideo，比对字节流：
+
+- 结果：**11/11 字节数相同、SHA-256 完全相同**；
+- 记录：`format-check.log`。
+
+即两个 pix_fmt 的样本值完全一致，差异仅在色彩范围元数据；这也是早期用 `yuv420p` 解码不会影响 MAFD 的直接证据，而不是"平面尺寸相同所以应该一样"的推测。
+
+## 4. 复算方法与运行环境
 
 | 项 | 值 |
 |---|---|
-| codec | h264 |
-| pix_fmt | **yuvj420p**（8 bit，4:2:0，**full range / pc**，colorspace bt470bg） |
-| 尺寸 | 1920×1080 |
-| 帧率 / 帧数 | 30/1；batch-a 1200 帧 |
-| 样本数/帧（`count`） | 1920×1080 + 2×(960×540) = **3,110,400** |
+| 脚本 | `recheck_freezedetect.py`（复算）、`verify_pixfmt.py`（格式一致性）、`compare_intervals.py`（与日志比对）、`summary2.py`（段内统计） |
+| 解码命令 | `ffmpeg -v error -i <file> -f rawvideo -pix_fmt yuvj420p -`（逐帧从管道读取） |
+| 计算 | `sad = Σ|a-b|`（int16 差分、int64 累加）；`mafd = sad / 3,110,400 / 256` |
+| 环境 | Python 3.13.18，numpy 2.5.5，Windows 10.0.19045 |
+| 耗时 | batch-a 1200 帧约 34 s；11 个文件合计约 60 s |
+| 输出 | `results/*.recheck.json`：每帧 `mafd`、`frozen`，以及 `source_pix_fmt`、`decoded_pix_fmt`、`ffmpeg_version`、`libavfilter_version`、`decode_command` 等元数据 |
 
-`freezedetect` 的 `pix_fmts` 白名单包含 `YUVJ420P`，滤镜直接在解码后的平面样本上比较，不做色彩转换。复算时用 `-f rawvideo -pix_fmt yuv420p` 取原始样本；`yuvj420p` 与 `yuv420p` **样本值完全相同**，仅 range 标记不同，因此不引入误差。
+## 5. 与原始日志的区间比对（`compare_intervals.py`）
 
-## 3. 复算方法
+比对全量 11 个文件、**28 段起点**（含已结束区间与到 EOF 未结束区间），容差 0.002 s：
 
-脚本：`recheck_freezedetect.py`（同目录）
+**结论：28 段起点、以及所有可比对的终点，全部一致。** 明细见 `interval-match.log`。
 
-- 用 `ffmpeg -f rawvideo` 逐帧读取 Y/U/V 平面，按源码公式累加 SAD（int16 差分，int64 求和）；
-- `count` 用与源码一致的平面尺寸公式计算；
-- `mafd = sad / count / 256`；
-- 完全照搬参考帧更新与区间状态机（含 `duration >= d` 才写 start/end 的细节）；
-- 输出逐帧 `mafd` 与复算区间到 `results/*.recheck.json`。
+batch-a 的 14 段起止与日志逐段相同（0.267 / 6.633 / 12.333 / 13.867 / 15.333 / 17.367 / 20.733 / 23.333 / 26.333 / 29.767 / 30.900 / 35.433 / 36.700 / 37.933）。
 
-运行环境：Python 3.13.18 + numpy 2.5.5，FFmpeg 9.1-full_build-www.gyan.dev，Windows 10.0.19045。batch-a 复算耗时 33.7 s。
-
-## 4. 与原始日志的逐段比对（batch-a-structural，14 段）
-
-**起点、终点逐段完全一致，无一处偏差。**
-
-| 段 | 原始日志 freeze_start | 复算起点 | 原始日志 freeze_end | 复算终点 |
-|---|---|---|---|---|
-| 1 | 0.266667 | 0.267 | 3.0 | 3.000 |
-| 2 | 6.633333 | 6.633 | 8.0 | 8.000 |
-| 3 | 12.333333 | 12.333 | 13.233333 | 13.233 |
-| 4 | 13.866667 | 13.867 | 15.233333 | 15.233 |
-| 5 | 15.333333 | 15.333 | 17.0 | 17.000 |
-| 6 | 17.366667 | 17.367 | 20.0 | 20.000 |
-| 7 | 20.733333 | 20.733 | 23.0 | 23.000 |
-| 8 | 23.333333 | 23.333 | 26.0 | 26.000 |
-| 9 | 26.333333 | 26.333 | 29.0 | 29.000 |
-| 10 | 29.766667 | 29.767 | 30.9 | 30.900 |
-| 11 | 30.9 | 30.900 | 34.0 | 34.000 |
-| 12 | 35.433333 | 35.433 | 36.7 | 36.700 |
-| 13 | 36.7 | 36.700 | 37.933333 | 37.933 |
-| 14 | 37.933333 | 37.933 | 无（到文件末尾） | 无（EOF） |
-
-## 5. 14 段逐帧 MAFD（段内 / 端点分开统计）
+## 6. 14 段逐帧 MAFD（yuvj420p 直出复算）
 
 | 段 | 区间(s) | 帧 | 段内（不含端点）最大 MAFD | 起点帧 MAFD | 终点帧 MAFD | 段内是否全部 ≤ 0.0005 |
 |---|---|---|---:|---:|---:|---|
@@ -90,15 +86,11 @@
 | 13 | 36.700–37.933 | 1102–1139 | **0.000500** | 0.000507 | 0.000510 | 是（恰在阈值上） |
 | 14 | 37.933–EOF | 1139–1200 | 0.000075 | 0.000510 | 0.000075 | 是 |
 
-要点：
+要点：段内全部 ≤ 阈值，端点全部 > 阈值；第 10、12、13 段贴近阈值（0.000498 / 0.000398 / 0.000500），其中第 13 段恰在 `<=` 边界上，换更严阈值则性质可能翻转。
 
-- 段内 MAFD 全部 ≤ `n`，端点全部 > `n` —— 与源码状态机完全吻合。
-- 第 13 段段内最大 0.000500 **恰等于阈值**（源码用 `<=`，故判冻结）。这一段是最贴边的一段，若复核换个体素级别更严的阈值（如 0.0004），该段性质可能改变，已标注。
-- 第 10、12 段（0.000498 / 0.000398）也接近阈值，说明这两段的"静止"是低幅度运动顶到容差边缘的结果。
+## 7. 10 个单镜头（与日志同样一致）
 
-## 6. 10 个单镜头复算（与日志同样一致）
-
-| 文件 | 复算区间 |
+| 文件 | 复算区间（本地时间 s） |
 |---|---|
 | shot-01 | 0.267–EOF |
 | shot-02 | 3.633–EOF |
@@ -111,11 +103,23 @@
 | shot-09 | 0.800–1.900 / 1.900–EOF |
 | shot-10 | 1.433–2.700 / 2.700–3.933 / 3.933–EOF |
 
-单镜头与整条时间线起点存在 0.3–0.6 s 差异（如 S02：3.633 vs 3.633？见上表——整条 6.633 = 本地 3.633，两者实际一致）。此前 V1.1 报告里"S02 单镜头 3.00 / 整条 3.63"的说法，源自早期一次口径不一致的日志转录，**本轮复算证明两者都是 3.633**，该差异不成立，已作废。
+## 8. 目录清单
 
-## 7. 诚实边界
+| 文件 | 说明 |
+|---|---|
+| `recheck_freezedetect.py` | 逐帧复算主脚本（yuvj420p 直出，写入元数据） |
+| `verify_pixfmt.py` | yuvj420p / yuv420p 字节级一致性验证 |
+| `compare_intervals.py` | 复算结果 vs 原始日志逐段比对 |
+| `summary2.py` | 段内/端点 MAFD 统计 |
+| `format-check.log` | 11 个文件的格式一致性结果 |
+| `interval-match.log` | 28 段比对明细 |
+| `ffmpeg-version.txt` / `ffprobe-version.txt` | 完整版本与构建信息 |
+| `freezedetect-help.txt` | 运行版本滤镜参数自述（行为对齐证据） |
+| `results/*.recheck.json` | 11 个文件的逐帧 MAFD 与元数据 |
 
-- 本记录是**算法级复算**（相同公式、相同状态机、相同输入样本），结果与原生日志逐段一致；但**没有在滤镜内部插桩**，因此严格说是"等价复现"，不是"从 ffmpeg 内部导出中间量"。
-- 复算用 `yuv420p` 原始样本；源为 `yuvj420p`，样本值相同、仅 range 标记不同，`freezedetect` 不做范围转换，故不影响 SAD。
-- 逐帧 MAFD 序列保存在 `results/*.recheck.json`（11 个文件，含每帧 `mafd`、`frozen`）。
-- 早期用 Pillow 比较 RGB 相邻帧得到的那组数字，**只能作辅助参考**：它既不是 MAFD（不同度量），也用的是相邻帧而非参考帧。已从结论性表述中撤下，仅在 `../测试执行说明.md` 中作为"辅助观察"保留并注明性质。
+## 9. 边界
+
+- 属"相同公式 + 相同状态机 + 相同输入样本"的**等价复现**，未在滤镜内部插桩，不声称"从 ffmpeg 内部导出中间量"。
+- 二进制对应的源码 commit 无法确定（见第 1 节），仅确认行为一致。
+- `format-check.log` 只取每个文件前 5 帧做字节比对；未全帧比对，理由是解码路径与帧数无关，且全片 MAFD 结果与日志逐段吻合已构成端到端佐证。
+- 早期 Pillow RGB 相邻帧差数据仅作辅助观察，不参与分类推导（见 `../测试执行说明.md`）。

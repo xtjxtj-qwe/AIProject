@@ -41,7 +41,7 @@ DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 0.8
 def probe(path):
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
-         "-show_entries", "stream=width,height,pix_fmt,r_frame_rate,nb_frames",
+         "-show_entries", "stream=width,height,pix_fmt,r_frame_rate,nb_frames,color_range,color_space",
          "-of", "json", path],
         capture_output=True, text=True, check=True).stdout
     s = json.loads(out)["streams"][0]
@@ -50,13 +50,23 @@ def probe(path):
     return s
 
 
-def frame_reader(path, w, h):
-    """逐帧产出 yuv420p 的 (Y, U, V) 只读视图。"""
+def ffmpeg_version():
+    out = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout
+    lines = out.splitlines()
+    libs = [l for l in lines if l.startswith("libavfilter")]
+    return lines[0] if lines else "", (libs[0] if libs else "")
+
+
+def frame_reader(path, w, h, verbose_cmd):
+    """逐帧产出 yuvj420p 的 (Y, U, V) 只读视图。
+
+    用 yuvj420p 输出，与滤镜输入端的像素格式一致，不做 yuvj→yuv 的隐式转换。
+    """
     size = w * h * 3 // 2
-    proc = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo",
-         "-pix_fmt", "yuv420p", "-"],
-        stdout=subprocess.PIPE)
+    cmd = ["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo",
+           "-pix_fmt", "yuvj420p", "-"]
+    verbose_cmd.append(" ".join(cmd))
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     try:
         while True:
             buf = proc.stdout.read(size)
@@ -95,8 +105,9 @@ def main():
     frozen_prev = 0
     idx = 0
     start_t = None
+    cmds = []
 
-    for cur in frame_reader(path, w, h):
+    for cur in frame_reader(path, w, h, cmds):
         idx += 1
         frozen = 0
         if ref is not None:
@@ -135,13 +146,22 @@ def main():
             "end_frame": idx,
         })
 
+    ver_line, libavfilter_line = ffmpeg_version()
     result = {
         "file": path,
-        "codec_pix_fmt": info["pix_fmt"],
+        "source_pix_fmt": info["pix_fmt"],
+        "source_color_range": info.get("color_range"),
+        "source_color_space": info.get("color_space"),
+        "decoded_pix_fmt": "yuvj420p",
         "width": w, "height": h, "fps": fps,
         "samples_per_frame": count,
         "noise_n": NOISE, "min_duration_d": DUR,
         "frames": idx,
+        "ffmpeg_version": ver_line,
+        "libavfilter_version": libavfilter_line,
+        "decode_command": cmds[0] if cmds else "",
+        "python": sys.version.split()[0],
+        "numpy": np.__version__,
         "intervals": intervals,
         "mafd_series": frames_mafd,
     }
@@ -150,7 +170,9 @@ def main():
         json.dump(result, f, ensure_ascii=False, indent=1)
 
     print(f"{path}")
-    print(f"  像素格式={info['pix_fmt']} 样本数/帧={count} 帧数={idx}")
+    print(f"  源格式={info['pix_fmt']} 解码输出=yuvj420p "
+          f"range={info.get('color_range')} 样本数/帧={count} 帧数={idx}")
+    print(f"  {ver_line}")
     for iv in intervals:
         end = f"{iv['end']:.3f}" if iv["end"] is not None else "EOF(未结束)"
         dur = f"{iv['duration']:.3f}" if iv["duration"] is not None else "-"

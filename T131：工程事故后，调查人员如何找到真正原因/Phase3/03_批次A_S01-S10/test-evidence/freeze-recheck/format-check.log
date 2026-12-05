@@ -1,0 +1,19 @@
+# 像素格式一致性验证（yuvj420p vs yuv420p）
+# 每个文件取前 5 帧，输出 rawvideo 后比对字节流
+# ffmpeg: ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+
+| 文件 | 字节数 | yuvj420p SHA-256 | yuv420p SHA-256 | 完全一致 |
+|---|---:|---|---|---|
+| batch-a-structural.mp4 | 15552000 | `50a7dd2a42fdd10b…` | `50a7dd2a42fdd10b…` | 是 |
+| shot-01-photo-a.mp4 | 15552000 | `50a7dd2a42fdd10b…` | `50a7dd2a42fdd10b…` | 是 |
+| shot-02-photo-b.mp4 | 15552000 | `78905c96347d91c4…` | `78905c96347d91c4…` | 是 |
+| shot-03-bridge.mp4 | 15552000 | `cc0bf96cfa232c5b…` | `cc0bf96cfa232c5b…` | 是 |
+| shot-04-node.mp4 | 15552000 | `0bb60de4af69aa5a…` | `0bb60de4af69aa5a…` | 是 |
+| shot-05-refline.mp4 | 15552000 | `379af9d8fcc05cf8…` | `379af9d8fcc05cf8…` | 是 |
+| shot-06-perspective.mp4 | 15552000 | `f00a62c3dc89b9bd…` | `f00a62c3dc89b9bd…` | 是 |
+| shot-07-scale.mp4 | 15552000 | `27d6fb7f2b493a08…` | `27d6fb7f2b493a08…` | 是 |
+| shot-08-deflection.mp4 | 15552000 | `eef4f981c6756d5e…` | `eef4f981c6756d5e…` | 是 |
+| shot-09-range.mp4 | 15552000 | `1a2352a3a9b8ed88…` | `1a2352a3a9b8ed88…` | 是 |
+| shot-10-grid.mp4 | 15552000 | `92f58512a24dd84d…` | `92f58512a24dd84d…` | 是 |
+
+**结论**：11 个文件逐一比对，全部一致。两种 pix_fmt 的样本字节完全相同，差异仅在色彩范围元数据。

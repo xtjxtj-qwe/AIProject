@@ -1,6 +1,9 @@
 {
  "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\preview\\shot-03-bridge.mp4",
- "codec_pix_fmt": "yuvj420p",
+ "source_pix_fmt": "yuvj420p",
+ "source_color_range": "pc",
+ "source_color_space": "bt470bg",
+ "decoded_pix_fmt": "yuvj420p",
  "width": 1920,
  "height": 1080,
  "fps": 30.0,
@@ -8,6 +11,11 @@
  "noise_n": 0.0005,
  "min_duration_d": 0.8,
  "frames": 120,
+ "ffmpeg_version": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "libavfilter_version": "libavfilter    12.  8.100 / 12.  8.100",
+ "decode_command": "ffmpeg -v error -i G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\preview\\shot-03-bridge.mp4 -f rawvideo -pix_fmt yuvj420p -",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
  "intervals": [],
  "mafd_series": [
   {

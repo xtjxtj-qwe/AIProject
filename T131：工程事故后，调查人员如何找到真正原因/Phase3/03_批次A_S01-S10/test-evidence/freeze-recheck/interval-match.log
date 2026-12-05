@@ -1,0 +1,53 @@
+# 复算区间 vs 原始 freezedetect 日志
+
+## batch-a-structural（日志 14 段 / 复算 14 段，全部一致）
+  1. 日志 start=0.267 end=3.000 | 复算 start=0.267 end=3.000 | 一致
+  2. 日志 start=6.633 end=8.000 | 复算 start=6.633 end=8.000 | 一致
+  3. 日志 start=12.333 end=13.233 | 复算 start=12.333 end=13.233 | 一致
+  4. 日志 start=13.867 end=15.233 | 复算 start=13.867 end=15.233 | 一致
+  5. 日志 start=15.333 end=17.000 | 复算 start=15.333 end=17.000 | 一致
+  6. 日志 start=17.367 end=20.000 | 复算 start=17.367 end=20.000 | 一致
+  7. 日志 start=20.733 end=23.000 | 复算 start=20.733 end=23.000 | 一致
+  8. 日志 start=23.333 end=26.000 | 复算 start=23.333 end=26.000 | 一致
+  9. 日志 start=26.333 end=29.000 | 复算 start=26.333 end=29.000 | 一致
+  10. 日志 start=29.767 end=30.900 | 复算 start=29.767 end=30.900 | 一致
+  11. 日志 start=30.900 end=34.000 | 复算 start=30.900 end=34.000 | 一致
+  12. 日志 start=35.433 end=36.700 | 复算 start=35.433 end=36.700 | 一致
+  13. 日志 start=36.700 end=37.933 | 复算 start=36.700 end=37.933 | 一致
+  14. 日志 start=37.933 end=EOF | 复算 start=37.933 end=EOF | 一致
+
+## shot-01-photo-a（日志 1 段 / 复算 1 段，全部一致）
+  1. 日志 start=0.267 end=EOF | 复算 start=0.267 end=EOF | 一致
+
+## shot-02-photo-b（日志 1 段 / 复算 1 段，全部一致）
+  1. 日志 start=3.633 end=EOF | 复算 start=3.633 end=EOF | 一致
+
+## shot-03-bridge（日志 0 段 / 复算 0 段，全部一致）
+
+## shot-04-node（日志 3 段 / 复算 3 段，全部一致）
+  1. 日志 start=0.333 end=1.233 | 复算 start=0.333 end=1.233 | 一致
+  2. 日志 start=2.167 end=3.233 | 复算 start=2.167 end=3.233 | 一致
+  3. 日志 start=3.333 end=EOF | 复算 start=3.333 end=EOF | 一致
+
+## shot-05-refline（日志 1 段 / 复算 1 段，全部一致）
+  1. 日志 start=0.333 end=EOF | 复算 start=0.333 end=EOF | 一致
+
+## shot-06-perspective（日志 1 段 / 复算 1 段，全部一致）
+  1. 日志 start=0.733 end=EOF | 复算 start=0.733 end=EOF | 一致
+
+## shot-07-scale（日志 1 段 / 复算 1 段，全部一致）
+  1. 日志 start=0.333 end=EOF | 复算 start=0.333 end=EOF | 一致
+
+## shot-08-deflection（日志 1 段 / 复算 1 段，全部一致）
+  1. 日志 start=0.333 end=EOF | 复算 start=0.333 end=EOF | 一致
+
+## shot-09-range（日志 2 段 / 复算 2 段，全部一致）
+  1. 日志 start=0.800 end=1.900 | 复算 start=0.800 end=1.900 | 一致
+  2. 日志 start=1.900 end=EOF | 复算 start=1.900 end=EOF | 一致
+
+## shot-10-grid（日志 3 段 / 复算 3 段，全部一致）
+  1. 日志 start=1.433 end=2.700 | 复算 start=1.433 end=2.700 | 一致
+  2. 日志 start=2.700 end=3.933 | 复算 start=2.700 end=3.933 | 一致
+  3. 日志 start=3.933 end=EOF | 复算 start=3.933 end=EOF | 一致
+
+**合计比对 28 段起点；结论：全部一致**（容差 0.002s）
