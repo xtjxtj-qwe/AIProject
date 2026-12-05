@@ -22,5 +22,16 @@ export const F = {
   mono: 'Consolas,"SF Mono","Courier New",monospace',
 } as const;
 
+/**
+ * 字号语义令牌（T02 收口）
+ * - minFact = 15：事实信息、关键说明、免责说明、重要数据解释的最低字号
+ * - note    = 13：注记、脚注、图形元素标签的最低字号
+ * 低于 13 只允许纯装饰性字符（步骤序号、试验标记层），且必须在报告里写明理由。
+ */
+export const T = {
+  minFact: 15,
+  note: 13,
+} as const;
+
 /** 全片统一缓动 */
 export const EASE = Easing.bezier(0.16, 1, 0.3, 1);

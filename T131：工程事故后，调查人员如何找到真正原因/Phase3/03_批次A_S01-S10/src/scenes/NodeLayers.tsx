@@ -3,7 +3,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { Truss } from "../components/Truss";
 import { Minimap } from "../components/Minimap";
-import { C, EASE, F } from "../theme";
+import { C, EASE, F, T } from "../theme";
 
 const fade = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
@@ -37,7 +37,7 @@ export const NodeLayers: React.FC = () => {
       <g opacity={l1}>
         <Truss x={280} y={430} w={1360} h={96} panels={14} strokeWidth={1.4} opacity={0.85} />
         <rect x={846} y={416} width={112} height={124} fill="none" stroke={C.blue} strokeWidth={1.4} strokeDasharray="5 4" />
-        <text x={480} y={392} fontFamily={F.sans} fontSize={14} fill={C.dim}>
+        <text x={480} y={392} fontFamily={F.sans} fontSize={14} fill={C.sub}>
           全桥
         </text>
       </g>
@@ -69,7 +69,7 @@ export const NodeLayers: React.FC = () => {
           <text x={560} y={652} fontFamily={F.sans} fontSize={14} fill={C.text}>
             受压斜杆
           </text>
-          <text x={560} y={674} fontFamily={F.sans} fontSize={12} fill={C.dim}>
+          <text x={560} y={674} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
             实线加粗 = 受压侧
           </text>
         </g>
@@ -77,7 +77,7 @@ export const NodeLayers: React.FC = () => {
           <text x={1120} y={652} fontFamily={F.sans} fontSize={14} fill={C.text}>
             受拉斜杆
           </text>
-          <text x={1120} y={674} fontFamily={F.sans} fontSize={12} fill={C.dim}>
+          <text x={1120} y={674} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
             虚线 = 受拉侧
           </text>
         </g>
@@ -89,7 +89,7 @@ export const NodeLayers: React.FC = () => {
       <g opacity={l3}>
         {/* 上弦 */}
         <rect x={330} y={286} width={430} height={96} fill={C.panel} stroke={C.sub} strokeWidth={1.5} />
-        <text x={342} y={274} fontFamily={F.sans} fontSize={13} fill={C.dim}>
+        <text x={342} y={274} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
           上弦
         </text>
 
@@ -118,17 +118,17 @@ export const NodeLayers: React.FC = () => {
           <text x={822} y={634} fontFamily={F.sans} fontSize={14} fill={C.blue}>
             U10 East · 内侧
           </text>
-          <text x={822} y={658} fontFamily={F.sans} fontSize={13} fill={C.sub}>
+          <text x={822} y={658} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
             内侧即西侧板
           </text>
-          <text x={822} y={682} fontFamily={F.sans} fontSize={12} fill={C.dim}>
+          <text x={822} y={684} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
             端部 = 这页要测量的那条边
           </text>
         </g>
 
         {/* 东西板形对照：形状 + 填充方式区分 */}
         <g>
-          <text x={1180} y={318} fontFamily={F.sans} fontSize={13} fill={C.dim} letterSpacing={1.4}>
+          <text x={1180} y={318} fontFamily={F.sans} fontSize={T.note} fill={C.sub} letterSpacing={1.4}>
             板形区分
           </text>
 

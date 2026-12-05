@@ -3,7 +3,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { Truss } from "../components/Truss";
 import { Minimap } from "../components/Minimap";
-import { C, EASE, F } from "../theme";
+import { C, EASE, F, T } from "../theme";
 
 /**
  * 整桥定位。
@@ -98,7 +98,7 @@ export const BridgeOverview: React.FC = () => {
           <line x1={980} y1={682} x2={BX + BW} y2={682} stroke={C.sub} strokeWidth={1} strokeDasharray="6 4" />
           <line x1={980} y1={674} x2={980} y2={690} stroke={C.sub} strokeWidth={1} />
           <line x1={BX + BW} y1={674} x2={BX + BW} y2={690} stroke={C.sub} strokeWidth={1} />
-          <text x={BX + BW} y={712} textAnchor="end" fontFamily={F.mono} fontSize={14} fill={C.sub}>
+          <text x={BX + BW} y={712} textAnchor="end" fontFamily={F.mono} fontSize={T.minFact} fill={C.sub}>
             坍塌段 ≈ 1,000 ft
           </text>
         </g>

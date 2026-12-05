@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { C, EASE, F, H, PAD, W } from "../theme";
+import { C, EASE, F, H, PAD, T, W } from "../theme";
 
 type Props = {
   kicker: string;
@@ -93,9 +93,9 @@ export const Sheet: React.FC<Props> = ({
               x={PAD}
               y={1032}
               fontFamily={F.sans}
-              fontSize={13}
+              fontSize={T.minFact}
               fontWeight={400}
-              fill={C.dim}
+              fill={C.sub}
             >
               {footnote}
             </text>

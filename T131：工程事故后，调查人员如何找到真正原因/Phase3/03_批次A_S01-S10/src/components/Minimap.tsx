@@ -1,5 +1,5 @@
 import React from "react";
-import { C, F } from "../theme";
+import { C, F, T } from "../theme";
 import { Truss } from "./Truss";
 
 type Props = {
@@ -38,7 +38,7 @@ export const Minimap: React.FC<Props> = ({
   return (
     <g opacity={opacity}>
       <rect x={x} y={y} width={w} height={h} rx={2} fill={C.bg} stroke={C.dim} strokeWidth={0.75} />
-      <text x={x + 14} y={y + 22} fontFamily={F.sans} fontSize={12} fill={C.dim} letterSpacing={1.2}>
+      <text x={x + 14} y={y + 22} fontFamily={F.sans} fontSize={T.note} fill={C.sub} letterSpacing={1.2}>
         全桥定位
       </text>
       <Truss x={x + 14} y={trussY} w={innerW} h={trussH} panels={14} strokeWidth={0.9} dense />
@@ -57,8 +57,8 @@ export const Minimap: React.FC<Props> = ({
         y={y + 22}
         textAnchor="end"
         fontFamily={F.sans}
-        fontSize={10}
-        fill={C.dim}
+        fontSize={T.note}
+        fill={C.sub}
         opacity={0.9}
       >
         {label}

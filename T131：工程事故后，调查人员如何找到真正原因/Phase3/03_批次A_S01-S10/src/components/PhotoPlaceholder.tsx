@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { C, EASE, F, H, PAD, W } from "../theme";
+import { C, EASE, F, H, PAD, T, W } from "../theme";
 
 type Props = {
   /** 占位说明行 */
@@ -68,7 +68,7 @@ export const PhotoPlaceholder: React.FC<Props> = ({ note, zoomTo = 1, duration }
         <text x={W / 2} y={boxY + boxH / 2 - 12} textAnchor="middle" fontFamily={F.sans} fontSize={30} fill={C.sub} letterSpacing={4}>
           素材位待置入
         </text>
-        <text x={W / 2} y={boxY + boxH / 2 + 28} textAnchor="middle" fontFamily={F.mono} fontSize={20} fill={C.dim} letterSpacing={3}>
+        <text x={W / 2} y={boxY + boxH / 2 + 28} textAnchor="middle" fontFamily={F.mono} fontSize={20} fill={C.sub} letterSpacing={3}>
           C1 · MVC-010F
         </text>
       </g>
@@ -82,7 +82,7 @@ export const PhotoPlaceholder: React.FC<Props> = ({ note, zoomTo = 1, duration }
       <g opacity={fade * 0.7}>
         <line x1={PAD} y1={1004} x2={W - PAD} y2={1004} stroke={C.rule} strokeWidth={0.75} />
         <line x1={PAD} y1={1004} x2={PAD + (W - PAD * 2) * barW} y2={1004} stroke={C.dim} strokeWidth={2} />
-        <text x={PAD} y={1032} fontFamily={F.sans} fontSize={13} fill={C.dim}>
+        <text x={PAD} y={1032} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           占位镜头 · 不含任何历史照片或仿制影像
         </text>
       </g>

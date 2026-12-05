@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetEnd } from "../components/Gusset";
-import { C, EASE, F } from "../theme";
+import { C, EASE, F, T } from "../theme";
 
 const OX = 420;
 const OY = 176;
@@ -28,7 +28,7 @@ const Side: React.FC<{
     </text>
     <line x1={1080} y1={392} x2={1460} y2={392} stroke={C.rule} strokeWidth={0.75} />
     {lines.map((l, i) => (
-      <text key={i} x={1080} y={432 + i * 30} fontFamily={F.sans} fontSize={14} fill={i === 0 ? C.sub : C.dim}>
+      <text key={i} x={1080} y={432 + i * 30} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
         {l}
       </text>
     ))}
@@ -63,14 +63,14 @@ export const RefLine: React.FC = () => {
       {/* 说明引线 */}
       <g opacity={grow}>
         <line x1={x} y1={OY + 60} x2={x + 74} y2={OY + 60} stroke={C.rule} strokeWidth={0.8} />
-        <text x={x + 84} y={OY + 65} fontFamily={F.sans} fontSize={13} fill={C.sub}>
+        <text x={x + 84} y={OY + 65} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           若板未弯，这条边应落在此线上
         </text>
       </g>
 
       {/* 标出零点 */}
       <g opacity={grow}>
-        <text x={x - 18} y={bottom + 28} textAnchor="end" fontFamily={F.sans} fontSize={12} fill={C.dim}>
+        <text x={x - 18} y={bottom + 28} textAnchor="end" fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
           零点
         </text>
       </g>
@@ -148,7 +148,7 @@ export const Perspective: React.FC = () => {
 
       {/* 目标正投影矩形 */}
       <rect x={420} y={300} width={460} height={384} fill="none" stroke={C.text} strokeWidth={1} strokeDasharray="5 5" opacity={t} />
-      <text x={420} y={288} fontFamily={F.sans} fontSize={13} fill={C.text} opacity={t}>
+      <text x={420} y={288} fontFamily={F.sans} fontSize={T.note} fill={C.sub} opacity={t}>
         正投影平面
       </text>
 
@@ -204,13 +204,13 @@ export const ScaleBar: React.FC = () => {
       {/* 数值占位：留空 */}
       <g opacity={grow}>
         <rect x={OX + 40} y={640} width={340} height={104} rx={2} fill={C.panel} stroke={C.rule} strokeWidth={0.75} strokeDasharray="4 3" />
-        <text x={OX + 56} y={666} fontFamily={F.sans} fontSize={11} fill={C.dim}>
+        <text x={OX + 56} y={666} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           已知尺寸（比例标定用）
         </text>
         <text x={OX + 56} y={696} fontFamily={F.sans} fontSize={17} fill={C.sub}>
           数值暂不展示
         </text>
-        <text x={OX + 56} y={718} fontFamily={F.sans} fontSize={10} fill={C.dim}>
+        <text x={OX + 56} y={718} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           标定对象已确认：节点板边缘竖向跨度
         </text>
       </g>
@@ -265,7 +265,7 @@ export const Deflection: React.FC = () => {
       <circle cx={tipX} cy={midY} r={5 + 10 * spot} fill="none" stroke={C.amber} strokeWidth={1.4} opacity={spot * 0.8} />
       <circle cx={tipX} cy={midY} r={3} fill={C.amber} opacity={spot} />
 
-      <text x={OX + 40} y={OY + EDGE_BOT + 44} fontFamily={F.sans} fontSize={11} fill={C.dim} opacity={tag}>
+      <text x={OX + 40} y={OY + EDGE_BOT + 44} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub} opacity={tag}>
         弯曲幅度已放大，非真实比例
       </text>
 

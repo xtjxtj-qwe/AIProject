@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetEnd } from "../components/Gusset";
-import { C, EASE, F } from "../theme";
+import { C, EASE, F, T } from "../theme";
 
 const anim = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
@@ -40,7 +40,7 @@ export const RangeResult: React.FC = () => {
         <GussetEnd bow={44} edgeColor={C.amber} rivets={false} />
         <line x1={EDGE_X} y1={EDGE_TOP - 40} x2={EDGE_X} y2={EDGE_BOT + 40} stroke={C.sub} strokeWidth={1.2} strokeDasharray="6 5" />
       </g>
-      <text x={150} y={640} fontFamily={F.sans} fontSize={11} fill={C.dim} opacity={axisIn}>
+      <text x={150} y={640} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub} opacity={axisIn}>
         弯曲幅度已放大，非真实比例
       </text>
 
@@ -50,12 +50,12 @@ export const RangeResult: React.FC = () => {
         {[0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9].map((t) => (
           <g key={t}>
             <line x1={v(t)} y1={AY} x2={v(t)} y2={AY + 9} stroke={C.dim} strokeWidth={1} />
-            <text x={v(t)} y={AY + 32} textAnchor="middle" fontFamily={F.mono} fontSize={12} fill={C.dim}>
+            <text x={v(t)} y={AY + 32} textAnchor="middle" fontFamily={F.mono} fontSize={T.note} fill={C.sub}>
               {t.toFixed(2)}
             </text>
           </g>
         ))}
-        <text x={AX0 - 26} y={AY + 5} textAnchor="end" fontFamily={F.sans} fontSize={12} fill={C.dim}>
+        <text x={AX0 - 26} y={AY + 5} textAnchor="end" fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
           in
         </text>
       </g>
@@ -89,14 +89,14 @@ export const RangeResult: React.FC = () => {
         <text x={v(hi) + 34} y={AY - 122} fontFamily={F.sans} fontSize={15} fill={C.text}>
           朝西
         </text>
-        <text x={v(hi) + 34} y={AY - 102} fontFamily={F.sans} fontSize={12} fill={C.dim}>
+        <text x={v(hi) + 34} y={AY - 102} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
           towards the west
         </text>
       </g>
 
       {/* 事实边界 */}
       <g opacity={note}>
-        <text x={AX0} y={840} fontFamily={F.sans} fontSize={13} fill={C.sub}>
+        <text x={AX0} y={840} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           这是区间，不是单值：报告给的是估计范围，不能据此指认某一个具体端点。
         </text>
       </g>

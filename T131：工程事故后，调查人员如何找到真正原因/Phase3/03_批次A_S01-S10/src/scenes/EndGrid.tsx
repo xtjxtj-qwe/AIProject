@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
-import { C, EASE, F } from "../theme";
+import { C, EASE, F, T } from "../theme";
 
 const anim = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
@@ -118,7 +118,7 @@ export const EndGrid: React.FC = () => {
                 {g.n}
               </text>
               {g.note ? (
-                <text x={1110} y={y + 22} fontFamily={F.sans} fontSize={11} fill={C.dim}>
+                <text x={1110} y={y + 24} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
                   {g.note}
                 </text>
               ) : null}
@@ -140,7 +140,7 @@ export const EndGrid: React.FC = () => {
 
       {/* 事实边界 */}
       <g opacity={total}>
-        <text x={300} y={806} fontFamily={F.sans} fontSize={13} fill={C.sub}>
+        <text x={300} y={808} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           「未见可检出位移」只表示照片上看不出来，不等于该处绝对没有变形。
         </text>
       </g>

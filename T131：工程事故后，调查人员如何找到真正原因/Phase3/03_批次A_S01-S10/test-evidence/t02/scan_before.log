@@ -1,0 +1,33 @@
+text nodes        : 58
+violations        : 25
+unclassified      : 0
+C.dim refs        : 39  (其中落在文字节点行上 22)
+hex literals      : 8
+fontSize histogram: {'10': 2, '11': 4, '12': 8, '13': 13, '14': 11, '15': 8, '16': 1, '17': 1, '18': 1, '20': 2, '22': 1, '24': 2, '26': 1, '28': 1, '30': 1, '38': 1}
+
+[当前违规]
+  src/components/Minimap.tsx:41  12  C.dim  brand  注记字号 12 < 13
+  src/components/Minimap.tsx:55  10  C.dim  note  注记字号 10 < 13; C.dim 承载信息性文字
+  src/components/PhotoPlaceholder.tsx:71  20  C.dim  fact  C.dim 承载信息性文字
+  src/components/PhotoPlaceholder.tsx:85  13  C.dim  fact  事实/免责字号 13 < 15; C.dim 承载信息性文字
+  src/components/Sheet.tsx:92  13  C.dim  fact  事实/免责字号 13 < 15; C.dim 承载信息性文字
+  src/scenes/BridgeOverview.tsx:101  14  C.sub  fact  事实/免责字号 14 < 15
+  src/scenes/EndGrid.tsx:121  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/EndGrid.tsx:143  13  C.sub  fact  事实/免责字号 13 < 15
+  src/scenes/MeasureSteps.tsx:31  14  i === 0 ? C.sub : C.dim  fact  事实/免责字号 14 < 15; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:66  13  C.sub  fact  事实/免责字号 13 < 15
+  src/scenes/MeasureSteps.tsx:73  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:207  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:213  10  C.dim  fact  事实/免责字号 10 < 15; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:268  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:72  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:80  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:92  13  C.dim  note  C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:121  13  C.sub  fact  事实/免责字号 13 < 15
+  src/scenes/NodeLayers.tsx:124  12  C.dim  fact  事实/免责字号 12 < 15; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:131  13  C.dim  note  C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:43  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:53  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:58  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:92  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:99  13  C.sub  fact  事实/免责字号 13 < 15
