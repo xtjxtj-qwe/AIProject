@@ -18,7 +18,7 @@ import {
  * 画面里只有三样东西：
  *   1) 左下 320×240 的候选影像槽（空槽、待授权，不放任何照片像素）；
  *   2) 主画面 = T01 已验收的 GussetB0 项目自绘板端（markers=false）；
- *   3) 右侧三类来源说明，明确区分"原始照片 / 项目自绘结构 / 非照片像素"。
+ *   3) 右侧三类来源说明，明确区分"候选照片槽 / 项目自绘结构 / 非照片像素"。
  *
  * 本镜头不出现任何测量数值，也不把自由边参考线说成已测得的变形。
  */
@@ -50,7 +50,7 @@ const cameraAt = (scale: number): Camera => ({
 
 /** 右侧三类来源说明 */
 const SOURCES: ReadonlyArray<string> = [
-  "原始照片：左下缩略图",
+  "候选照片：左下素材槽",
   "本画面：项目自绘结构示意",
   "线条与铆钉不代表照片像素",
 ];
@@ -130,7 +130,9 @@ export const PhotoStructure: React.FC = () => {
       >
         {/* 主画面：项目自绘板端（复用 T01 GussetB0，markers 关闭） */}
         <g opacity={plateIn}>
-          <GussetB0 camera={cam} markers={false} members edgeColor={C.sub} />
+          {/* 只给节点板本体 + 铆钉：B0 的杆件在包围盒边界被截断，短镜头内无法交代连接关系，
+              故不展示杆件（与 S07 同一取舍），避免把断裂感读成"结构已连接" */}
+          <GussetB0 camera={cam} markers={false} members={false} edgeColor={C.sub} />
         </g>
 
         {/* 自由边强调线：只叠颜色与线宽，不改板件几何 */}

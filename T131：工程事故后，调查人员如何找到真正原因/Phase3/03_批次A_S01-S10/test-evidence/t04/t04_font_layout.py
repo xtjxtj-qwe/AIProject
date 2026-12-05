@@ -56,7 +56,7 @@ for m in re.finditer(r"<text\b([\s\S]*?)>([\s\S]*?)</text>", SCENE):
 
 too_small = [n for n in nodes if n["size"] < NOTE]
 dim_text = [n for n in nodes if n["fill_dim"]]
-SRC_LINES = ["原始照片：", "本画面：", "线条与铆钉不代表照片像素"]
+SRC_LINES = ["候选照片：", "本画面：", "线条与铆钉不代表照片像素"]
 # 三行文案在 SOURCES 数组里，由 map 渲染；校验数组内容 + 渲染节点的字号
 src_arr = re.search(r"const SOURCES[^=]*=\s*\[([\s\S]*?)\];", SCENE)
 src_items = re.findall(r'"([^"]+)"', src_arr.group(1)) if src_arr else []
@@ -74,7 +74,7 @@ checks = {
                    "actual": (f"{len(src_items)} 行 {src_items}；渲染节点字号 "
                               f"{src_node[0]['size'] if src_node else '缺失'}"),
                    "pass": (len(src_items) == 3
-                            and all(s in "".join(src_items) for s in ("原始照片", "本画面", "不代表照片像素"))
+                            and all(s in "".join(src_items) for s in ("候选照片", "本画面", "不代表照片像素"))
                             and bool(src_node) and src_node[0]["size"] >= MIN_FACT)},
     "F4-slot-label": {"desc": "素材槽上方标记 ≥13px", "expect": f">= {NOTE}",
                       "actual": slot_label[0]["size"] if slot_label else None,

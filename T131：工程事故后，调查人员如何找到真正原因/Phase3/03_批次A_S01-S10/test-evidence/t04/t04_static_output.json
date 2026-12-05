@@ -35,13 +35,13 @@
       "pass": true
     },
     "S6-markers-off": {
-      "desc": "GussetB0 以 markers={false} 调用（T01 测试标记不进正式画面），且杆件开启",
-      "expect": "markers={false} 且 存在 members（默认 true，显式或省略均可）",
-      "actual": "markers={false}",
+      "desc": "GussetB0 以 markers={false} 调用（T01 测试标记不进正式画面），且杆件关闭 members={false}",
+      "expect": "markers={false} 且 members={false}",
+      "actual": "markers={false} / members={false}",
       "pass": true
     },
     "S7-no-numbers": {
-      "desc": "源码不含任何测量数值（28.98 / 0.69–0.81 / 0.5 in 等）",
+      "desc": "源码不含任何测量数值（28.98 / 0.69–0.81 / 0.5 in 等），也不把空素材槽称作「缩略图」",
       "expect": "0 命中",
       "actual": "0 命中",
       "pass": true

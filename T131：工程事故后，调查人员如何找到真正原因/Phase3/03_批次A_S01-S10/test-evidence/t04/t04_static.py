@@ -112,22 +112,26 @@ checks["S5-t01-geometry"] = {
 }
 
 # ---------- 6. 组件调用方式 ----------
+gusset_call = SCENE.split("<GussetB0")[-1].split("/>")[0] if "<GussetB0" in SCENE else ""
 checks["S6-markers-off"] = {
-    "desc": "GussetB0 以 markers={false} 调用（T01 测试标记不进正式画面），且杆件开启",
-    "expect": "markers={false} 且 存在 members（默认 true，显式或省略均可）",
-    "actual": ("markers={false}" if "markers={false}" in SCENE else "缺 markers={false}"),
-    "pass": ("markers={false}" in SCENE and "markers={true}" not in SCENE
-             and "<GussetB0" in SCENE and "members" in SCENE),
+    "desc": "GussetB0 以 markers={false} 调用（T01 测试标记不进正式画面），且杆件关闭 members={false}",
+    "expect": "markers={false} 且 members={false}",
+    "actual": ("markers={false} / members={false}"
+               if ("markers={false}" in gusset_call and "members={false}" in gusset_call) else "不匹配"),
+    "pass": ("markers={false}" in gusset_call and "members={false}" in gusset_call
+             and "markers={true}" not in gusset_call and "members={true}" not in gusset_call),
 }
 
-# ---------- 7. 无测量数值 ----------
+# ---------- 7. 无测量数值 / 不把空槽称作缩略图 ----------
 FORBIDDEN = ["28.98", "0.69", "0.81", "0.5 in", "½", "inch", "in."]
 found = [s for s in FORBIDDEN if s in SCENE]
+WRONG_WORDING = ["缩略图"]     # 槽是空的，不能出现"缩略图"这类让人以为已放置照片的说法
+wrong = [s for s in WRONG_WORDING if s in SCENE]
 checks["S7-no-numbers"] = {
-    "desc": "源码不含任何测量数值（28.98 / 0.69–0.81 / 0.5 in 等）",
+    "desc": "源码不含任何测量数值（28.98 / 0.69–0.81 / 0.5 in 等），也不把空素材槽称作「缩略图」",
     "expect": "0 命中",
-    "actual": f"命中 {found}" if found else "0 命中",
-    "pass": not found,
+    "actual": (f"数值命中 {found}；措辞命中 {wrong}" if (found or wrong) else "0 命中"),
+    "pass": not found and not wrong,
 }
 
 # ---------- 8. 事实文字不用 C.dim ----------
@@ -142,7 +146,7 @@ checks["S8-no-dim-text"] = {
 }
 
 # ---------- 9. 字号令牌 ----------
-SRC_LINES = ["原始照片：", "本画面：", "线条与铆钉不代表照片像素"]
+SRC_LINES = ["候选照片：左下素材槽", "本画面：项目自绘结构示意", "线条与铆钉不代表照片像素"]
 line_ok = all(s in SCENE for s in SRC_LINES)
 size_ok = "fontSize={T.minFact}" in SCENE and "fontSize={T.note}" in SCENE
 checks["S9-font-tokens"] = {

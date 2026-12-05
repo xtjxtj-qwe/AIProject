@@ -141,10 +141,10 @@ inkp = near(plate_reg, RGB["sub"], 40)
 pb = bbox(inkp)
 pb = None if pb is None else [pb[0] + 520, pb[1] + 190, pb[2] + 520, pb[3] + 190]
 ok_plate = bool(pb and pb[0] >= 556 and pb[2] <= 1504 and pb[1] >= 186 and pb[3] <= 998
-                and inkp.sum() > 3000)
+                and inkp.sum() > 1500)
 res["checks"]["plate"] = {
     "desc": "板端结构在 f149 完整可见，落在设计区 x 560–1500 / y 190–990 内（距画布边缘 ≥96px）",
-    "expect": "bbox ⊂ [556,186,1504,998]，结构墨迹 >3000px",
+    "expect": "bbox ⊂ [556,186,1504,998]，结构墨迹 >1500px（members 关闭后只剩板面轮廓 + 铆钉）",
     "value": {"bbox": pb, "ink_px": int(inkp.sum())},
     "pass": ok_plate,
 }
