@@ -187,7 +187,7 @@ npx tsc --noEmit
 |---|---|
 | 实施前基线 | `a87914a315b9bcb9f30ebd5bcea1b3bdda13eb29` |
 | T01 代码 + 测试证据提交 | `86fd3a8e342dc29f762239693c1643b5aed4b94c`（22 文件，+1240 行） |
-| 本报告提交 | 见紧随其后的报告提交（`批次A_T01_Gusset组件交付报告_V1.0.md`） |
+| 本报告提交 | `db9316b2c53f023d04bc351a9c70126cad8865c3`（1 文件，+213 行）；本行 SHA 回填为其后一次仅改本行的提交 |
 
 已 `git push origin HEAD:main`，并以 `git ls-remote` 复核远端 `refs/heads/main` 指向 `86fd3a8`。
 
