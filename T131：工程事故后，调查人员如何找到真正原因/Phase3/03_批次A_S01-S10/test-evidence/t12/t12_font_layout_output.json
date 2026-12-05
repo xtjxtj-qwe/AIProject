@@ -1,0 +1,126 @@
+{
+  "tokens": {
+    "minFact": 15,
+    "note": 13
+  },
+  "nodes": [
+    {
+      "size": 28,
+      "token": "28",
+      "kind": "literal",
+      "text": "`合计 $total 个端部`",
+      "fill_dim": false,
+      "family": "sans"
+    },
+    {
+      "size": 13,
+      "token": "T.note",
+      "kind": "token",
+      "text": "g.label",
+      "fill_dim": false,
+      "family": "sans"
+    },
+    {
+      "size": 24,
+      "token": "24",
+      "kind": "literal",
+      "text": "g.n",
+      "fill_dim": false,
+      "family": "mono"
+    },
+    {
+      "size": 13,
+      "token": "T.note",
+      "kind": "token",
+      "text": "g.note",
+      "fill_dim": false,
+      "family": "sans"
+    },
+    {
+      "size": 15,
+      "token": "T.minFact",
+      "kind": "token",
+      "text": "「未见可检出位移」只表示照片上看不出来，不等于该处绝对没",
+      "fill_dim": false,
+      "family": "sans"
+    },
+    {
+      "size": 20,
+      "token": "20",
+      "kind": "literal",
+      "text": "7 处检出位移；未见可检出 ≠ 无变形",
+      "fill_dim": false,
+      "family": "sans"
+    }
+  ],
+  "checks": {
+    "F1-min-px": {
+      "desc": "全部文字节点 ≥13px（T.note）",
+      "expect": ">= 13",
+      "actual": 13,
+      "pass": true
+    },
+    "F2-no-dim": {
+      "desc": "无文字使用 C.dim",
+      "expect": 0,
+      "actual": 0,
+      "pass": true
+    },
+    "F3-conclusion": {
+      "desc": "结论条字号 ≥20px",
+      "expect": ">= 20",
+      "actual": 20,
+      "pass": true
+    },
+    "F4-note": {
+      "desc": "事实注记 ≥15px（T.minFact）",
+      "expect": ">= 15",
+      "actual": 15,
+      "pass": true
+    },
+    "F5-legend": {
+      "desc": "图例说明 13px、计数 24px",
+      "expect": "13 / 24",
+      "actual": "13 / 28",
+      "pass": true
+    },
+    "L1-overlap": {
+      "desc": "元素两两不相交",
+      "expect": 0,
+      "actual": 0,
+      "pass": true
+    },
+    "L2-outside": {
+      "desc": "元素不越出安全区（PAD=96）",
+      "expect": 0,
+      "actual": 0,
+      "pass": true
+    },
+    "L3-grid-right": {
+      "desc": "网格右界 ≤ 图例左界 1180",
+      "expect": "<= 1180",
+      "actual": 896,
+      "pass": true
+    },
+    "L4-title-vs-total": {
+      "desc": "标题与合计同一行不重叠",
+      "expect": "gap > 0",
+      "actual": 1076.9,
+      "pass": true
+    },
+    "L5-conclusion-vs-footer": {
+      "desc": "结论条不覆盖页脚分隔线（1004）",
+      "expect": "< 1004",
+      "actual": 960,
+      "pass": true
+    },
+    "L6-legend-vs-total": {
+      "desc": "图例不与合计重叠（合计在上、图例在下）",
+      "expect": "gap > 0",
+      "actual": 190,
+      "pass": true
+    }
+  },
+  "overlaps": [],
+  "all_pass": true
+}

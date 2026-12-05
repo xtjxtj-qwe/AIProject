@@ -1,0 +1,108 @@
+========================================================================
+T12 · S10「16 个端部的统计结果」· 渲染日志
+工程目录：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+生成时间：2026-12-05 21:04:10 +0800
+渲染对象：Composition `10-grid`（1920×1080 / 30 fps / 180 帧）
+说明：由 test-evidence/t12/t12_render.py 实际调用 remotion CLI 并捕获输出与退出码。
+========================================================================
+
+[still f000]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 10-grid test-evidence/t12/stills/f000.png --frame=0
+  执行时间 : 2026-12-05 21:04:10 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t12/stills/f000.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f030]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 10-grid test-evidence/t12/stills/f030.png --frame=30
+  执行时间 : 2026-12-05 21:04:27 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t12/stills/f030.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f060]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 10-grid test-evidence/t12/stills/f060.png --frame=60
+  执行时间 : 2026-12-05 21:04:41 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t12/stills/f060.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f104]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 10-grid test-evidence/t12/stills/f104.png --frame=104
+  执行时间 : 2026-12-05 21:04:55 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t12/stills/f104.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f126]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 10-grid test-evidence/t12/stills/f126.png --frame=126
+  执行时间 : 2026-12-05 21:05:10 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t12/stills/f126.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f179]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 10-grid test-evidence/t12/stills/f179.png --frame=179
+  执行时间 : 2026-12-05 21:05:26 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t12/stills/f179.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[render PNG 序列 0–179]
+$ .\node_modules\.bin\remotion.cmd render src/index.ts 10-grid test-evidence/t12/frames --sequence --image-format=png --frames=0-179
+  执行时间 : 2026-12-05 21:05:42 +0800
+  --- stdout（末 3 行）---
+Rendered 179/180
+Rendered 180/180
+[34m○                    test-evidence/t12/frames[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[render 预览 mp4]
+$ .\node_modules\.bin\remotion.cmd render src/index.ts 10-grid test-evidence/t12/preview_S10_180f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+  执行时间 : 2026-12-05 21:06:14 +0800
+  --- stdout（末 3 行）---
+Encoded 144/180
+Encoded 180/180
+[34m○                    test-evidence/t12/preview_S10_180f.mp4[39m [90m170.1 kB[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+========================================================================
+退出码汇总
+  第 1 条命令 : 0
+  第 2 条命令 : 0
+  第 3 条命令 : 0
+  第 4 条命令 : 0
+  第 5 条命令 : 0
+  第 6 条命令 : 0
+  第 7 条命令 : 0
+  第 8 条命令 : 0
+  非零退出码数：0
+========================================================================

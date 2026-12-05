@@ -1,0 +1,121 @@
+{
+  "file": "src/scenes/EndGrid.tsx",
+  "checks": {
+    "S1-title": {
+      "desc": "主标题为新口径，全片无旧标题",
+      "expect": [
+        "16 个端部，7 处检出位移",
+        "无旧标题"
+      ],
+      "actual": [
+        true,
+        []
+      ],
+      "pass": true
+    },
+    "S2-grid": {
+      "desc": "网格 4×4 参数",
+      "expect": "CELL=104 GAP=20 X0=420 Y0=300",
+      "actual": "CELL=104 GAP=20 X0=420 Y0=300",
+      "pass": true
+    },
+    "S3-counts": {
+      "desc": "四类计数 7/5/2/2，合计 16",
+      "expect": [
+        7,
+        5,
+        2,
+        2,
+        16
+      ],
+      "actual": [
+        7,
+        5,
+        2,
+        2,
+        16
+      ],
+      "pass": true
+    },
+    "S4-conclusion": {
+      "desc": "结论条：蓝 2px 竖条 + 20px 文本",
+      "expect": [
+        "y=908",
+        "width=2",
+        "20px",
+        "7 处检出位移；未见可检出 ≠ 无变形"
+      ],
+      "actual": [
+        "y=908",
+        "width=2",
+        "20",
+        true
+      ],
+      "pass": true
+    },
+    "S5-note": {
+      "desc": "事实注记保留且 ≥15px（T.minFact）",
+      "expect": [
+        "T.minFact",
+        "15"
+      ],
+      "actual": [
+        true,
+        "15"
+      ],
+      "pass": true
+    },
+    "S6-total": {
+      "desc": "合计：28px，y=124，右端对齐 x=1824",
+      "expect": [
+        "28px",
+        "y=124",
+        "x=1824",
+        "textAnchor=end"
+      ],
+      "actual": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    "S7-legend": {
+      "desc": "图例：起点 1180、色块 22×22、说明 13px、计数 24px 粗体",
+      "expect": [
+        "LX=1180",
+        "BLOCK=22",
+        "T.note=13",
+        "24/700"
+      ],
+      "actual": [
+        1180.0,
+        22.0,
+        "13",
+        true
+      ],
+      "pass": true
+    },
+    "S8-dim": {
+      "desc": "无文字使用 C.dim（dim 只用于描边/装饰）",
+      "expect": 0,
+      "actual": 0,
+      "pass": true
+    },
+    "S9-timeline": {
+      "desc": "S10 时间线 1020+180 与 Composition 10-grid 180 未动",
+      "expect": [
+        "from=1020",
+        "180",
+        "10-grid 180"
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "pass": true
+    }
+  },
+  "all_pass": true
+}
