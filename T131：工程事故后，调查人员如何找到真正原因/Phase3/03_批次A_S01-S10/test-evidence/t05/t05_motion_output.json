@@ -1,0 +1,124 @@
+{
+  "scene": "S03 / 03-bridge",
+  "script": "test-evidence/t05/t05_motion.py",
+  "all_pass": true,
+  "pass_count": 10,
+  "total": 10,
+  "checks": {
+    "M1-top-edge": {
+      "desc": "桥梁上边缘（上弦顶）实测 y，允许 292–320，目标 306",
+      "expect": "292 ≤ y ≤ 320",
+      "actual": {
+        "f000": 305,
+        "f119": 305
+      },
+      "pass": true
+    },
+    "M2-pan": {
+      "desc": "pan 起点 0、终点 −150（±8）；0–100 帧平均速度 45±2 px/s；相邻帧位移 1.5±0.2px；无 0 位移",
+      "expect": "总位移 150±8；累计位移与 1.5px/帧 线性的最大残差 ≤1.0px；任意 10 帧窗口速度 1.3–1.7px/帧；平均 45±2 px/s",
+      "actual": {
+        "total_px": -150.0,
+        "mean_step": 1.5,
+        "speed_px_s": 45.0,
+        "max_residual_px": 0.033,
+        "win_min": 1.496,
+        "win_max": 1.503,
+        "cum_at": {
+          "0": 0.0,
+          "10": 15.0,
+          "25": 37.5,
+          "50": 75.0,
+          "75": 112.5,
+          "100": 150.0
+        }
+      },
+      "pass": true
+    },
+    "M3-stop": {
+      "desc": "全部元素画完后（f112 起）桥体与标注静止，只剩 minimap 边框脉冲",
+      "expect": "f112 vs f119 排除 minimap 后最大像素差 ≤ 2",
+      "actual": {
+        "max_diff": 0.0,
+        "changed_px": 0
+      },
+      "pass": true
+    },
+    "M4-ruler": {
+      "desc": "f034 全长标尺已生长完成，实线落在 y≈216，横跨桥长",
+      "expect": "216 附近存在 ≥1200px 的连续灰线",
+      "actual": {
+        "rows": [
+          215,
+          216
+        ]
+      },
+      "pass": true
+    },
+    "M5-crash": {
+      "desc": "f044 坍塌段虚线已框定，落在 y≈520，且为断续虚线",
+      "expect": "存在 515–525 的灰虚线行，且该行像素数 < 线段长度 × 0.8（断续）",
+      "actual": {
+        "rows": [
+          519,
+          520
+        ],
+        "dash_px": 538
+      },
+      "pass": true
+    },
+    "M6-u10-box": {
+      "desc": "f076 U10 蓝框已完整生长：宽≈132（1 榀），下边贴合下弦 y≈470",
+      "expect": "|宽−132| ≤ 4 且 |下边−470| ≤ 4",
+      "actual": {
+        "x0": 925,
+        "x1": 1058,
+        "y0": 297,
+        "y1": 470,
+        "px": 360
+      },
+      "pass": true
+    },
+    "M7-link": {
+      "desc": "f112 U10 框与坍塌段之间已有 1px C.sub 竖线（x≈956，y 472–519）",
+      "expect": "该列 472–519 内亮像素 ≥ 40 行",
+      "actual": {
+        "col": 956,
+        "lit_rows": 47
+      },
+      "pass": true
+    },
+    "M8-minimap": {
+      "desc": "minimap 卡片实测宽高 ≈ 384×150",
+      "expect": "|w−384| ≤ 2 且 |h−150| ≤ 2",
+      "actual": {
+        "w": 384,
+        "h": 150,
+        "x0": 1440,
+        "y0": 690
+      },
+      "pass": true
+    },
+    "M9-water": {
+      "desc": "河面线 4 条，位于桥体下方，亮度低于桥梁主体",
+      "expect": "4 条独立行，y ∈ [790, 910]",
+      "actual": {
+        "rows": [
+          805,
+          835,
+          867,
+          899
+        ]
+      },
+      "pass": true
+    },
+    "M10-no-long-static": {
+      "desc": "全片最长完全静止段（排除 minimap）不超过设计中的 100–119 收束停顿",
+      "expect": "max_static_run ≤ 20",
+      "actual": {
+        "max_static_run": 18
+      },
+      "pass": true
+    }
+  }
+}

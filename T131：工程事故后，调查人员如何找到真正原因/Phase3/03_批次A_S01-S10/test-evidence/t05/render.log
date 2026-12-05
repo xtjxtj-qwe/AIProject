@@ -1,0 +1,134 @@
+========================================================================
+T05 · S03「构图与 pan」· 渲染日志
+工程目录：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+生成时间：2026-12-05 23:21:23 +0800
+渲染对象：Composition `03-bridge`（1920×1080 / 30 fps / 120 帧 / 4.000 s）
+说明：由 test-evidence/t05/t05_render.py 实际调用 remotion CLI 并捕获输出与退出码。
+关键静帧：f000 / f012 / f034 / f044 / f062 / f076 / f100 / f119（任务单 §九 要求的最小集合）。
+未渲染 batch-a、未渲染 S01/S02/S04–S10。
+========================================================================
+
+[still f000]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f000.png --frame=0
+  执行时间 : 2026-12-05 23:21:23 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f000.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f012]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f012.png --frame=12
+  执行时间 : 2026-12-05 23:21:36 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f012.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f034]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f034.png --frame=34
+  执行时间 : 2026-12-05 23:21:51 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f034.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f044]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f044.png --frame=44
+  执行时间 : 2026-12-05 23:22:04 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f044.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f062]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f062.png --frame=62
+  执行时间 : 2026-12-05 23:22:18 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f062.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f076]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f076.png --frame=76
+  执行时间 : 2026-12-05 23:22:31 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f076.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f100]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f100.png --frame=100
+  执行时间 : 2026-12-05 23:22:45 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f100.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[still f119]
+$ .\node_modules\.bin\remotion.cmd still src/index.ts 03-bridge test-evidence/t05/stills/f119.png --frame=119
+  执行时间 : 2026-12-05 23:22:58 +0800
+  --- stdout（末 3 行）---
+Rendered 0/1
+Rendered 1/1
+[34m○                    test-evidence/t05/stills/f119.png[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[render PNG 序列 0–119]
+$ .\node_modules\.bin\remotion.cmd render src/index.ts 03-bridge test-evidence/t05/frames --sequence --image-format=png --frames=0-119
+  执行时间 : 2026-12-05 23:23:11 +0800
+  --- stdout（末 3 行）---
+Rendered 119/120
+Rendered 120/120
+[34m○                    test-evidence/t05/frames[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+[render 预览 mp4]
+$ .\node_modules\.bin\remotion.cmd render src/index.ts 03-bridge test-evidence/t05/preview_S03_120f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+  执行时间 : 2026-12-05 23:23:36 +0800
+  --- stdout（末 3 行）---
+Encoded 96/120
+Encoded 120/120
+[34m○                    test-evidence/t05/preview_S03_120f.mp4[39m [90m823.1 kB[39m
+  --- stderr ---
+(空)
+  exit code : 0
+
+========================================================================
+退出码汇总
+  第 1 条命令 : 0
+  第 2 条命令 : 0
+  第 3 条命令 : 0
+  第 4 条命令 : 0
+  第 5 条命令 : 0
+  第 6 条命令 : 0
+  第 7 条命令 : 0
+  第 8 条命令 : 0
+  第 9 条命令 : 0
+  第 10 条命令 : 0
+  非零退出码数：0
+========================================================================

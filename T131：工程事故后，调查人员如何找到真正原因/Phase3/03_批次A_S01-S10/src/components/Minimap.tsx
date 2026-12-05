@@ -15,6 +15,13 @@ type Props = {
   progress?: number;
   label?: string;
   opacity?: number;
+  /**
+   * 版式档位。默认 "default" 与既有各镜头完全一致（y+44 / 桁架高 30）；
+   * "large" 供 T05 的 384×150 使用，把桁架与框选下移放大以填满卡片。
+   */
+  size?: "default" | "large";
+  /** 边框高亮脉冲 0–1（0 = 原样），供 T05 收束视线 */
+  highlight?: number;
 };
 
 /** 全桥定位缩略图：当前区域框一律用图面蓝，不用琥珀 */
@@ -28,16 +35,27 @@ export const Minimap: React.FC<Props> = ({
   progress = 1,
   label = "当前观察区域",
   opacity = 1,
+  size = "default",
+  highlight = 0,
 }) => {
   const innerW = w - 28;
-  const trussH = 30;
-  const trussY = y + 44;
+  const trussH = size === "large" ? 44 : 30;
+  const trussY = size === "large" ? y + 72 : y + 44;
   const boxW = innerW * span;
   const boxX = x + 14 + innerW * center - boxW / 2;
 
   return (
     <g opacity={opacity}>
-      <rect x={x} y={y} width={w} height={h} rx={2} fill={C.bg} stroke={C.dim} strokeWidth={0.75} />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={2}
+        fill={C.bg}
+        stroke={highlight > 0 ? C.blue : C.dim}
+        strokeWidth={highlight > 0 ? 0.75 + highlight * 1.25 : 0.75}
+      />
       <text x={x + 14} y={y + 22} fontFamily={F.sans} fontSize={T.note} fill={C.sub} letterSpacing={1.2}>
         全桥定位
       </text>

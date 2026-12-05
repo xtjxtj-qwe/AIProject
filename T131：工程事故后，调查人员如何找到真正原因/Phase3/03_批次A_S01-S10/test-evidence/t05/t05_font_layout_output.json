@@ -1,0 +1,117 @@
+{
+  "scene": "S03 / 03-bridge",
+  "script": "test-evidence/t05/t05_font_layout.py",
+  "all_pass": true,
+  "pass_count": 8,
+  "total": 8,
+  "checks": {
+    "F1-size-set": {
+      "desc": "场景文字字号只在 13 / 15 / 20 三档，且不低于 13",
+      "expect": "sizes ⊆ {13,15,20} 且 min ≥ 13",
+      "actual": {
+        "explicit": [
+          20
+        ],
+        "tokens": [
+          "T.minFact",
+          "T.note"
+        ]
+      },
+      "pass": [
+        "T.minFact",
+        "T.note"
+      ]
+    },
+    "F2-token-mapping": {
+      "desc": "注记（主桁节点 / minimap 标题与区段标签）用 13px；事实行用 15px",
+      "expect": "主桁节点=13、minimap 两处=13、事实行=15",
+      "actual": {
+        "label_13": true,
+        "minimap_note_x2": true,
+        "fact_15": true
+      },
+      "pass": true
+    },
+    "F3-footnote": {
+      "desc": "页脚在 f119 可见，15px（T.minFact），单行",
+      "expect": "墨迹高度 12–17px（15px 中文行）且宽度 > 500px",
+      "actual": {
+        "x0": 96,
+        "x1": 685,
+        "y0": 1019,
+        "y1": 1033,
+        "h": 15,
+        "w": 590
+      },
+      "pass": true
+    },
+    "F4-u10": {
+      "desc": "U10 字标 20px，位于桥体上方、不与上弦线相接",
+      "expect": "墨迹高度 12–18px，且 y1 ≤ 258（在桥体上边缘 306 之上）",
+      "actual": {
+        "x0": 891,
+        "x1": 990,
+        "y0": 239,
+        "y1": 252,
+        "h": 14,
+        "w": 100
+      },
+      "pass": true
+    },
+    "F5-ruler-text": {
+      "desc": "1,907 ft ／ 581 m 为 15px，且与标尺线（y≈216）分离、不相压",
+      "expect": "文字墨迹高 10–16px，文字底边 y1 ≤ 206（不与 y=216 标尺线相压）",
+      "actual": {
+        "text": {
+          "x0": 1571,
+          "x1": 1709,
+          "y0": 190,
+          "y1": 204,
+          "h": 15,
+          "w": 139
+        },
+        "line": {
+          "x0": 1500,
+          "x1": 1710,
+          "y0": 213,
+          "y1": 219,
+          "h": 7,
+          "w": 211
+        }
+      },
+      "pass": true
+    },
+    "F6-crash-text": {
+      "desc": "坍塌段 ≈ 1,000 ft 为 15px，位于虚线下侧且不与 minimap 卡片相交",
+      "expect": "墨迹高 10–16px，y1 < 690（minimap 顶边）",
+      "actual": {
+        "x0": 1572,
+        "x1": 1708,
+        "y0": 533,
+        "y1": 548,
+        "h": 16,
+        "w": 137
+      },
+      "pass": true
+    },
+    "F7-minimap-text": {
+      "desc": "minimap 顶部两处标签均 13px，且未被裁切",
+      "expect": "墨迹高 7–12px，横向跨度 > 200px（左右两处标签）",
+      "actual": {
+        "x0": 1455,
+        "x1": 1808,
+        "y0": 701,
+        "y1": 712,
+        "h": 12,
+        "w": 354
+      },
+      "pass": true
+    },
+    "F8-no-overlap": {
+      "desc": "U10 字标 / 全长标尺文字 / 坍塌段文字 三者互不重叠",
+      "expect": "重叠对数 = 0",
+      "actual": 0,
+      "pass": true
+    }
+  }
+}
