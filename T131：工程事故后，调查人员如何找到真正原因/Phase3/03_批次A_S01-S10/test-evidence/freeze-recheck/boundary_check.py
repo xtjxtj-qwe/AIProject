@@ -24,6 +24,13 @@ def load(n):
 def flags(d, n=N):
     return [(x["mafd"] is not None and x["mafd"] <= n) for x in d["mafd_series"]]
 
+def ref_chain(fl):
+    """参考帧链：ref(i)=i-1（第 i-1 帧非冻结），否则 ref(i)=ref(i-1)。1-based，0 表示无参考。"""
+    r = [0] * (len(fl) + 1)
+    for i in range(1, len(fl) + 1):
+        r[i] = 0 if i == 1 else ((i - 1) if not fl[i - 2] else r[i - 1])
+    return r
+
 b = load("batch-a-structural.mp4.recheck.json")
 fps = float(b["fps"])
 total = int(b["frames"])
@@ -82,9 +89,10 @@ shots = sorted(glob.glob(os.path.join(R, "shot-*.recheck.json")))
 off = 0
 tot = 0
 mismatch = []
+REFB = ref_chain(FB)
 print(f"{'file':32s} {'frames':>6} {'frozen':>6} {'global frame range':>20}")
 for p in shots:
-    d = load(os.path.basename(p)); f = flags(d)
+    d = load(os.path.basename(p)); f = flags(d); rf = ref_chain(f)
     name = os.path.basename(p).replace(".recheck.json", "")
     print(f"{name:32s} {len(f):6d} {sum(f):6d} {str(off+1)+'-'+str(off+len(f)):>20}")
     for i in range(len(f)):
@@ -95,6 +103,7 @@ for p in shots:
                 "g": g + 1, "t": g / fps, "shot": name, "sf": i + 1,
                 "b": FB[g], "s": f[i],
                 "bmafd": b["mafd_series"][g]["mafd"], "smafd": d["mafd_series"][i]["mafd"],
+                "refb": REFB[g + 1], "refs": off + rf[i + 1],
             })
     off += len(f)
 
@@ -102,16 +111,25 @@ print()
 print(f"整条帧级冻结 {sum(FB)} 帧；逐镜求和 {tot} 帧；净差 {sum(FB) - tot} 帧")
 print(f"逐帧标记不一致的位置：{len(mismatch)} 处")
 print()
-print(f"{'#':>2} {'全局帧':>6} {'时间(s)':>8} {'镜头':32s} {'镜内帧':>6} {'整条判冻结':>10} {'单镜判冻结':>10} {'整条MAFD':>11} {'单镜MAFD':>11} {'阈值侧':>8}")
+print(f"{'#':>2} {'全局帧':>6} {'时间(s)':>8} {'镜头':20s} {'镜内帧':>6} {'整条判冻结':>10} {'单镜判冻结':>10} {'整条MAFD':>11} {'单镜MAFD':>11} {'refB':>5} {'refS':>5}")
 for k, x in enumerate(mismatch, 1):
-    side_b = "冻结" if x["b"] else "非冻结"
-    print(f"{k:>2} {x['g']:>6d} {x['t']:>8.3f} {x['shot']:32s} {x['sf']:>6d} {str(x['b']):>10} {str(x['s']):>10} {x['bmafd']:>11.9f} {x['smafd']:>11.9f} {side_b:>8}")
+    print(f"{k:>2} {x['g']:>6d} {x['t']:>8.3f} {x['shot']:20s} {x['sf']:>6d} {str(x['b']):>10} {str(x['s']):>10} {x['bmafd']:>11.9f} {x['smafd']:>11.9f} {x['refb']:>5d} {x['refs']:>5d}")
 print()
 nb = sum(1 for x in mismatch if x["b"] and not x["s"])
 ns = sum(1 for x in mismatch if x["s"] and not x["b"])
 print(f"分类：整条判冻结、单镜判非冻结 {nb} 帧；单镜判冻结、整条判非冻结 {ns} 帧；净差 {nb - ns} 帧")
-print("共同点：所有不一致帧的 MAFD 都在 0.00050 ± 0.00027 内，属阈值边缘。")
-print("说明：整条与单镜是各自独立编码的 MP4（见 frame_diff_check.py 的像素实测），")
-print("      解码后同一帧的像素并非逐比特相同，MAFD 在第四位小数上出现偏差，")
-print("      跨过 0.0005 就翻转判定；又因只有非冻结帧更新参考帧，一次翻转会带动后续参考帧漂移。")
-print("      因此差异不是「某一帧归属错」，而是 9 帧阈值边缘帧的净效果。")
+direct = [x for x in mismatch if x["refb"] == x["refs"]]
+prop = [x for x in mismatch if x["refb"] != x["refs"]]
+print()
+print(f"按参考帧状态分两类（见 ref_trace.py）：")
+print(f"  参考帧相同、阈值附近直接分歧 : {len(direct)} 处 —— 帧 " + "/".join(str(x["g"]) for x in direct))
+print(f"  参考帧已不同、状态传播       : {len(prop)} 处 —— 帧 " + "/".join(str(x["g"]) for x in prop))
+print()
+print("说明：不能把 9 处统一称为「阈值边缘帧」。")
+print("  · 3 处直接分歧：分歧帧与各自参考帧的比较尚未受任何前序分歧影响，两边参考帧相同，")
+print("    MAFD 分列 0.0005 两侧，间距 5.4e-06～4.0e-05；此处的翻转与两版编码量化差异有关。")
+print("  · 6 处传播：参考帧链已在更早的首次分歧帧处分叉，比较的基准帧不同，")
+print("    MAFD 量级差异可达一个数量级以上（如 522：0.000037 vs 0.000517）。")
+print("    ref_trace.py 的像素反事实显示：把对侧参考帧代入本视频后，判定即变为对侧判定，")
+print("    代入残差 1.0e-06～3.9e-05，远小于两侧的判定余量。")
+print("  · 每个区间只发生 1 次起源分歧（410 / 521 / 882），其余为该次分歧的后果。")

@@ -4,7 +4,7 @@
 > 基线提交：`faf6d9a8b11ce861a0fff1fccf745f8181649f61`
 > 版本说明：V1.0 → V1.1（授权状态/命名/口径勘误）→ **V1.2（定点修复 S10 标题、静止段表 13/14 与 34.0/27.07 矛盾、文件清单与脚本输出）→ V1.2 补正（脚本去除本机绝对路径；26.60/27.067 与 1028/1027 的差异逐段逐帧核对）**。逐条见 `批次A_整体审片报告勘误_V1.2.md` 第十四、十五节；V1.0、V1.1 原文分别另存 `_V1.0_历史版.md`、`_V1.1_历史版.md`。
 > 本轮性质：只审查与报告修订，不修改。未重渲、未改源码、未动 Phase 2 / A06 / 方案图、未进批次 B/C。
-> 结论状态：**V1.2 统计证据补正完成，等待人工复核。不构成批次 A 视觉验收通过。**
+> 结论状态：**V1.2 统计证据最终补正完成，等待人工复核；批次 A 动态视觉验收仍未完成。不构成批次 A 视觉验收通过。**
 
 ---
 
@@ -86,9 +86,16 @@
 
 **段级两个数为什么不同（已逐段核对，非取整）**：B 的 26.60 s 是逐帧标记连成 ≥24 帧后求和（798 帧）；C 的 27.067 s 是检测器 14 段端点相减（812 帧）。差 14 帧 = **14 段 × 1 个参考帧**——`freezedetect` 的 `freeze_start` 取的是「最后一个非冻结帧」的 pts，这一帧是判定基准、本身不满足 `mafd ≤ n`，所以它算进了区间起点，却不属于「冻结帧」集合。逐段核对（`boundary_check.py`）显示每段的「端点折帧 − 冻结帧」都恰好等于 1。**不是浮点取整。**
 
-**帧级 1028 与 1027 差的那 1 帧**：不是某一帧归属错，而是 9 处阈值边缘帧的净效果——整条判冻结、单镜判非冻结 5 帧（410/426/521/892/895），单镜判冻结、整条判非冻结 4 帧（417/522/882/894），净 +1。物理来源可测：整条与单镜是**各自独立编码**的 MP4（batch 292,641 bps vs shot-04 237,532 / shot-05 189,058 / shot-09 133,737），同一帧解码后 Y 平面平均绝对差 0.02–0.07 级、差异像素 3.0–7.2 万个，MAFD 因此在小数第四位偏移并跨过 0.0005；又因只有非冻结帧更新参考帧，一次翻转会带动后续参考帧漂移。**差异究竟来自编码量化还是渲染期差异，本轮未逐参数核对，标为待核实。**
+**帧级 1028 与 1027 差的那 1 帧**：不是某一帧归属错。9 处判定不一致中，**只有 3 处是同性质的阈值附近直接分歧，另 6 处是参考帧链分叉后的传播结果**（逐帧追踪见 `ref_trace.py` / `ref_trace_output.txt`）：
 
-检测器原表 14 段逐段明细见 `批次A_整体时间轴与镜头接触表_V1.2.md` §4，边界核对与像素实测的完整输出见同文 §6、`test-evidence/freeze-recheck/boundary_check_output.txt` 与 `static_ratio_recheck_output.txt`。
+| 类别 | 帧（全局 1-based） | 特征 |
+|---|---|---|
+| 直接分歧（3） | 410、521、882 | 分歧帧两侧的**参考帧相同**（401/401、518/518、876/876），两侧 MAFD 分列 0.0005 两侧，间距 5.4e-06～4.0e-05 |
+| 传播（6） | 417、426、522、892、894、895 | 分歧帧两侧的**参考帧已不同**（如 426：refB 417 / refS 410；895：refB 894 / refS 892），该帧只是被分叉的基准帧放大 |
+
+像素反事实（同一视频内部把对侧参考帧代入后重算 MAFD）：6 处传播帧的判定随即变为对侧判定，代入残差 1.0e-06～3.9e-05，远小于两侧判定余量——即这 6 处与"是否接近阈值"无关，是 3 次起源分歧的后果。3 处直接分歧则确实贴着阈值：整条 0.000465686/0.000497988/0.000502655 vs 单镜 0.000505576/0.000503418/0.000489728。同帧跨版本解码差可测：Y 平均绝对差 0.022–0.070 级（MAFD 口径约 9e-05～2.7e-04）、差异像素 3.0–7.2 万个。5 正 4 反，**净 +1**。**差异究竟来自编码量化还是渲染期差异，本轮未逐参数核对，标为待核实。**
+
+检测器原表 14 段逐段明细见 `批次A_整体时间轴与镜头接触表_V1.2.md` §4，边界核对、像素实测与参考帧追踪的完整输出见同文 §6、`test-evidence/freeze-recheck/boundary_check_output.txt`、`static_ratio_recheck_output.txt` 与 `ref_trace_output.txt`。
 
 > **V1.2 修正**：V1.1 的时间轴文档 §4 曾写"14 段，合计约 34.0 s"，表内只有 13 行并把相邻段跨空隙合并，34.03 s 是那 13 行相加的产物，**已作废**。真实值 14 段 = 27.07 s = 67.7%。34.0 s 恰与帧级 34.27 s 接近，掩盖了这个错误，因此本版在所有位置只保留三个数：34.27 s（帧级·整条）、26.60 s（段级·逐帧连段）、27.07 s（段级·日志端点）。
 
@@ -268,7 +275,7 @@
 
 ## 11. 工具与 Skill 调用记录
 
-**实际调用**：ffprobe（11 个 MP4 参数核验）、ffmpeg（抽帧/接触表/切点/裁切/定点帧解码）、Python（逐帧 MAFD 复核：`test-evidence/freeze-recheck/static_ratio_recheck.py`、`static_ratio_recheck_intervals.py`、`boundary_check.py`、`frame_diff_check.py`，输出分别存 `static_ratio_recheck_output.txt`、`boundary_check_output.txt`，均已入仓）、PowerShell（调色板对比度）、Read（9 个源码文件）。
+**实际调用**：ffprobe（11 个 MP4 参数核验）、ffmpeg（抽帧/接触表/切点/裁切/定点帧解码）、Python（逐帧 MAFD 复核：`test-evidence/freeze-recheck/static_ratio_recheck.py`、`static_ratio_recheck_intervals.py`、`boundary_check.py`、`frame_diff_check.py`、`ref_trace.py`，输出分别存 `static_ratio_recheck_output.txt`、`boundary_check_output.txt`、`ref_trace_output.txt`，均已入仓）、PowerShell（调色板对比度）、Read（9 个源码文件）。
 
 **评估后未调用**：Remotion CLI（任务书禁重渲）、OpenMotion（需本地 Studio + MCP，未接入）、byted-mediakit-video（Cloud 模式、需授权上传）、byted-mediakit-motion-graphics（依赖未装的 hyperframes）、GitHub MCP 读 MP4（连接器仅处理纯文本）。
 
@@ -289,10 +296,12 @@
 | `test-evidence/freeze-recheck/static_ratio_recheck_output.txt` | 新增（补正后重生成） | 两脚本实际运行输出（含 SHA-256） |
 | `test-evidence/freeze-recheck/boundary_check.py` | 补正新增 | 14 段边界逐段核对 + 1028/1027 逐帧定位 |
 | `test-evidence/freeze-recheck/frame_diff_check.py` | 补正新增 | 同一帧在整条/单镜两版中的解码像素实测 |
-| `test-evidence/freeze-recheck/boundary_check_output.txt` | 补正新增 | 上述两脚本运行输出 + 结论摘要 |
+| `test-evidence/freeze-recheck/boundary_check_output.txt` | 补正新增（本轮重生成） | boundary_check + frame_diff_check 运行输出 + 结论摘要 |
+| `test-evidence/freeze-recheck/ref_trace.py` | 最终补正新增 | 参考帧链重建 + 逐帧追踪 + 像素反事实 |
+| `test-evidence/freeze-recheck/ref_trace_output.txt` | 最终补正新增 | ref_trace 运行输出 |
 
 **历史版（内容一字未动，仅供追溯）**：`批次A_整体审片报告_V1.0_历史版.md`、`批次A_整体审片报告_V1.1_历史版.md`、`批次A_S01-S10逐镜头视觉诊断_V1.0_历史版.md`、`…_V1.1_历史版.md`、`批次A_整体时间轴与镜头接触表_V1.0_历史版.md`、`…_V1.1_历史版.md`、`批次A_整体审片报告勘误_V1.1_历史版.md`。
 
 **未覆盖**：连续播放（缓动、抖动、节奏观感）、暗部压缩伪影、音画、4K 输出可读性。本轮新增文件未纳入 SHA-256 清单（清单最新仍为 `SHA256_批次A结构版_V1.4.md`，57 项，避免口径混用）。
 
-**最终状态：批次 A · 整体审片报告 V1.2 统计证据补正完成，等待人工复核。不得宣布验收通过。**
+**最终状态：V1.2 统计证据最终补正完成，等待人工复核；批次 A 动态视觉验收仍未完成。不得宣布验收通过。**
