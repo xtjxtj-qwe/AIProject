@@ -66,10 +66,10 @@ export const PhotoPlaceholder: React.FC<Props> = ({ note, zoomTo = 1, duration }
           />
         ))}
         <text x={W / 2} y={boxY + boxH / 2 - 12} textAnchor="middle" fontFamily={F.sans} fontSize={30} fill={C.sub} letterSpacing={4}>
-          照片待授权
+          素材位待置入
         </text>
         <text x={W / 2} y={boxY + boxH / 2 + 28} textAnchor="middle" fontFamily={F.mono} fontSize={20} fill={C.dim} letterSpacing={3}>
-          PLACEHOLDER
+          C1 · MVC-010F
         </text>
       </g>
 

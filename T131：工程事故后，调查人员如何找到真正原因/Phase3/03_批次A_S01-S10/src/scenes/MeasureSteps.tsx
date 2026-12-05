@@ -208,10 +208,10 @@ export const ScaleBar: React.FC = () => {
           已知尺寸（比例标定用）
         </text>
         <text x={OX + 56} y={696} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          数值待定
+          数值暂不展示
         </text>
         <text x={OX + 56} y={718} fontFamily={F.sans} fontSize={10} fill={C.dim}>
-          标定对象尚未定案，此处不显示任何数值
+          标定对象已确认：节点板边缘竖向跨度
         </text>
       </g>
 

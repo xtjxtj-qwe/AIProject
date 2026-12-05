@@ -207,9 +207,10 @@ def s07_b():
         s += rule(bx - 10, yy, bx + 10, yy, SUB, 1.5)
     s += rule(x1 + 60, y0, bx, y0, DIM, 1, "4 4")
     s += rule(x1 + 60, y1, bx, y1, DIM, 1, "4 4")
-    s += f'<rect x="{bx+30}" y="{y0+50}" width="270" height="118" fill="{PANEL}" stroke="{RULE}" stroke-dasharray="5 5"/>'
-    s += note(bx + 52, y0 + 90, "标尺（数值未定）", TEXT, 18)
-    s += note(bx + 52, y0 + 122, "标定对象未定，不显示数字", DIM, 13)
+    s += f'<rect x="{bx+30}" y="{y0+40}" width="300" height="146" fill="{PANEL}" stroke="{RULE}" stroke-dasharray="5 5"/>'
+    s += note(bx + 52, y0 + 78, "标尺（数值暂不展示）", TEXT, 18)
+    s += note(bx + 52, y0 + 108, "标定对象已确认：节点板边缘竖向跨度", SUB, 12)
+    s += note(bx + 52, y0 + 134, "画面暂不展示数值", DIM, 12)
     s += f'<rect x="1196" y="380" width="604" height="240" fill="{PANEL}" stroke="{RULE}"/>'
     s += note(1222, 424, "本方案只演示“怎么用尺子”", DIM, 13)
     s += note(1222, 456, "标尺位置、端点、读数方式均可对照", TEXT, 15)
@@ -227,6 +228,7 @@ FILES = {"S01_方案A.svg": s01_a(), "S01_方案B.svg": s01_b(),
 for name, svg in FILES.items():
     (ROOT / name).write_text(svg, encoding="utf-8")
     print("wrote", name)
+
 
 
 
