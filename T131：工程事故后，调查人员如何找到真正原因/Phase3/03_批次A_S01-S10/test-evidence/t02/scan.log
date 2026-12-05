@@ -1,25 +1,202 @@
- "=================================================================="
-  "T02 字号 / 颜色令牌静态扫描 · 日志（V1.1 补正后重跑）"
-  "时间：2026-12-05"
-  "=================================================================="
-  ""
-  "[1] 生成修正分类表 v2（deco -> note ×3）"
-  (python test-evidence/t02/make_classify_v2.py 2>&1)
-  "exit=$LASTEXITCODE"
-  ""
-  "[2] 改后状态复扫（分类表 v2）"
-  "命令：python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after.json --classify test-evidence/t02/font_color_classify_v2.json"
-  (python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after.json --classify test-evidence/t02/font_color_classify_v2.json 2>&1)
-  "exit=$LASTEXITCODE"
-  ""
-  "[3] 改后状态原始扫描（不加载分类表，全部 UNCLASSIFIED，用于证明 58 节点解析稳定）"
-  (python test-evidence/t02/font_color_scan.py --out test-evidence/t02/font_color_scan_after_raw.json --classify test-evidence/t02/_nonexistent.json 2>&1 | Select-Object -First 6)
-  ""
-  "[4] 改前状态用 v2 分类表复判（源码已变更，直接对 font_color_scan_before.json 复判，判定函数复用 judge）"
-  (python test-evidence/t02/rejudge_before_v2.py --before test-evidence/t02/font_color_scan_before.json --classify test-evidence/t02/font_color_classify_v2.json --out test-evidence/t02/font_color_scan_before_v2.json 2>&1 | Select-Object -First 4)
-  ""
-  "[5] 类型检查"
-  $env:Path="C:\Program Files\nodejs;$env:Path"
-  (npx --no-install tsc --noEmit 2>&1)
-  "tsc exit=$LASTEXITCODE"
+========================================================================
+T131 · Phase 3 · 批次 A · T02 字号 / 颜色令牌静态扫描 · 完整执行日志
+适用状态：V1.1（3 个信息性节点改判 note 后的最终状态）
+分类表：font_color_classify_v2.json（V2）
+工程目录：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+日志生成时间：2026-12-05 18:17:43 +0800
+Python：3.13.18
+生成方式：由 test-evidence/t02/run_scan_logs.py 实际执行并逐条捕获
+          stdout / stderr / exit code，日志内容即本次运行返回值，非手工命令文本。
+========================================================================
 
+口径提示：
+  · 改前基线（本文件 STEP 4）按分类表 V2 复判为 28 项违规。
+  · V1.0 时点的 25 项记录保存在 scan_before.log，属 V1 分类表口径，未覆盖、未改写。
+  · 两数差额 = 3 个被 V1 误判为 deco 的信息性节点（§13.4）。
+
+========================================================================
+
+[STEP 1] 生成修正分类表 V2（deco -> note ×3）
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 make_classify_v2.py
+  cwd     : G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+  执行时间 : 2026-12-05 18:17:43 +0800
+  --- stdout ---
+nodes     : 58
+category  : {'note': 20, 'deco': 4, 'brand': 3, 'fact': 31}
+  src/components/Gusset.tsx:191: deco -> note
+  src/scenes/MeasureSteps.tsx:23: deco -> note
+  src/t01/GussetTestCard.tsx:42: deco -> note
+  --- stderr ---
+(空)
+  exit code : 0
+
+[STEP 2] 改后状态扫描（分类表 V2）
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 font_color_scan.py --out font_color_scan_after.json --classify font_color_classify_v2.json
+  cwd     : G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+  执行时间 : 2026-12-05 18:17:43 +0800
+  --- stdout ---
+text nodes        : 58
+violations        : 0
+unclassified      : 0
+C.dim refs        : 15  (其中落在文字节点行上 0)
+hex literals      : 8
+fontSize histogram: {13.0: 15, 14.0: 9, 15.0: 22, 16.0: 1, 17.0: 1, 18.0: 1, 20.0: 2, 22.0: 1, 24.0: 2, 26.0: 1, 28.0: 1, 30.0: 1, 38.0: 1}
+  --- stderr ---
+(空)
+  exit code : 0
+
+[STEP 3] 改后原始扫描（不加载分类表，全部 UNCLASSIFIED，用于证明节点解析完整）
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 font_color_scan.py --out font_color_scan_after_raw.json --classify _no_classify_file.json
+  cwd     : G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+  执行时间 : 2026-12-05 18:17:44 +0800
+  --- stdout ---
+text nodes        : 58
+violations        : 0
+unclassified      : 58
+C.dim refs        : 15  (其中落在文字节点行上 0)
+hex literals      : 8
+fontSize histogram: {13.0: 15, 14.0: 9, 15.0: 22, 16.0: 1, 17.0: 1, 18.0: 1, 20.0: 2, 22.0: 1, 24.0: 2, 26.0: 1, 28.0: 1, 30.0: 1, 38.0: 1}
+
+[未登记分类]
+  src/components/Gusset.tsx:191  14  C.sub  BBOX 680×620（含杆件伸出段，非板面轮廓）
+  src/components/Gusset.tsx:201  15  C.sub  …
+  src/components/Gusset.tsx:217  15  C.amber  …
+  src/components/Gusset.tsx:225  14  C.amber  自由边 B→C · x=760 · y=280–580
+  src/components/Minimap.tsx:41  T.note  C.sub  全桥定位
+  src/components/Minimap.tsx:55  T.note  C.sub  …
+  src/components/PhotoPlaceholder.tsx:68  30  C.sub  素材位待置入
+  src/components/PhotoPlaceholder.tsx:71  20  C.sub  C1 · MVC-010F
+  src/components/PhotoPlaceholder.tsx:77  16  C.sub  …
+  src/components/PhotoPlaceholder.tsx:85  T.minFact  C.sub  占位镜头 · 不含任何历史照片或仿制影像
+  src/components/Sheet.tsx:38  14  C.sub  …
+  src/components/Sheet.tsx:52  38  C.text  …
+  src/components/Sheet.tsx:67  18  C.sub  …
+  src/components/Sheet.tsx:92  T.minFact  C.sub  …
+  src/scenes/BridgeOverview.tsx:91  15  C.sub  1,907 ft ／ 581 m
+  src/scenes/BridgeOverview.tsx:101  T.minFact  C.sub  坍塌段 ≈ 1,000 ft
+  src/scenes/BridgeOverview.tsx:131  20  C.blue  U10
+  src/scenes/BridgeOverview.tsx:134  13  C.sub  主桁节点
+  src/scenes/EndGrid.tsx:106  15  p > 0.5 ? C.text : C.sub  …
+  src/scenes/EndGrid.tsx:109  22  p > 0.5 ? (g.key === "det" ? C.amber : C.text) : C.sub  …
+  src/scenes/EndGrid.tsx:121  T.minFact  C.sub  …
+  src/scenes/EndGrid.tsx:133  15  C.sub  合计
+  src/scenes/EndGrid.tsx:136  28  C.text  16
+  src/scenes/EndGrid.tsx:143  T.minFact  C.sub  「未见可检出位移」只表示照片上看不出来，不等于该处绝对没有变形。
+  src/scenes/MeasureSteps.tsx:23  15  C.sub  …
+  src/scenes/MeasureSteps.tsx:26  26  C.text  …
+  src/scenes/MeasureSteps.tsx:31  T.minFact  C.sub  …
+  src/scenes/MeasureSteps.tsx:66  T.minFact  C.sub  若板未弯，这条边应落在此线上
+  src/scenes/MeasureSteps.tsx:73  T.note  C.sub  零点
+  src/scenes/MeasureSteps.tsx:151  T.note  C.sub  正投影平面
+  src/scenes/MeasureSteps.tsx:207  T.minFact  C.sub  已知尺寸（比例标定用）
+  src/scenes/MeasureSteps.tsx:210  17  C.sub  数值暂不展示
+  src/scenes/MeasureSteps.tsx:213  T.minFact  C.sub  标定对象已确认：节点板边缘竖向跨度
+  src/scenes/MeasureSteps.tsx:260  15  C.amber  Δ
+  src/scenes/MeasureSteps.tsx:268  T.minFact  C.sub  弯曲幅度已放大，非真实比例
+  src/scenes/NodeLayers.tsx:40  14  C.sub  全桥
+  src/scenes/NodeLayers.tsx:64  14  C.text  上弦杆
+  src/scenes/NodeLayers.tsx:69  14  C.text  受压斜杆
+  src/scenes/NodeLayers.tsx:72  T.note  C.sub  实线加粗 = 受压侧
+  src/scenes/NodeLayers.tsx:77  14  C.text  受拉斜杆
+  src/scenes/NodeLayers.tsx:80  T.note  C.sub  虚线 = 受拉侧
+  src/scenes/NodeLayers.tsx:92  T.note  C.sub  上弦
+  src/scenes/NodeLayers.tsx:118  14  C.blue  U10 East · 内侧
+  src/scenes/NodeLayers.tsx:121  T.minFact  C.sub  内侧即西侧板
+  src/scenes/NodeLayers.tsx:124  T.minFact  C.sub  端部 = 这页要测量的那条边
+  src/scenes/NodeLayers.tsx:131  T.note  C.sub  板形区分
+  src/scenes/NodeLayers.tsx:142  13  C.blue  East 圆角
+  src/scenes/NodeLayers.tsx:153  13  C.sub  West 切角 + 斜纹
+  src/scenes/RangeResult.tsx:43  T.minFact  C.sub  弯曲幅度已放大，非真实比例
+  src/scenes/RangeResult.tsx:53  T.note  C.sub  …
+  src/scenes/RangeResult.tsx:58  T.note  C.sub  in
+  src/scenes/RangeResult.tsx:68  24  C.amber  0.69
+  src/scenes/RangeResult.tsx:71  24  C.amber  0.81
+  src/scenes/RangeResult.tsx:89  15  C.text  朝西
+  src/scenes/RangeResult.tsx:92  T.note  C.sub  towards the west
+  src/scenes/RangeResult.tsx:99  T.minFact  C.sub  这是区间，不是单值：报告给的是估计范围，不能据此指认某一个具体端点。
+  src/t01/GussetTestCard.tsx:39  14  C.sub  T01 组件测试卡 ｜ 非正式镜头
+  src/t01/GussetTestCard.tsx:42  13  C.sub  {`scale=$… · bow=$… · markers=$… · 仅用于组件
+  --- stderr ---
+(空)
+  exit code : 0
+
+[STEP 4] 改前状态用分类表 V2 复判（复用同一 judge 函数，不重新解析已变更的源码）
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 rejudge_before_v2.py --before font_color_scan_before.json --classify font_color_classify_v2.json --out font_color_scan_before_v2.json
+  cwd     : G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+  执行时间 : 2026-12-05 18:17:44 +0800
+  --- stdout ---
+before(v2 classify) text nodes : 58
+violations                     : 28  (v1 分类表口径 25)
+unclassified                   : 0
+C.dim on text nodes            : 22
+  src/components/Gusset.tsx:191  14  C.dim  note  C.dim 承载信息性文字
+  src/components/Minimap.tsx:41  12  C.dim  brand  注记字号 12 < 13
+  src/components/Minimap.tsx:55  10  C.dim  note  注记字号 10 < 13; C.dim 承载信息性文字
+  src/components/PhotoPlaceholder.tsx:71  20  C.dim  fact  C.dim 承载信息性文字
+  src/components/PhotoPlaceholder.tsx:85  13  C.dim  fact  事实/免责字号 13 < 15; C.dim 承载信息性文字
+  src/components/Sheet.tsx:92  13  C.dim  fact  事实/免责字号 13 < 15; C.dim 承载信息性文字
+  src/scenes/BridgeOverview.tsx:101  14  C.sub  fact  事实/免责字号 14 < 15
+  src/scenes/EndGrid.tsx:121  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/EndGrid.tsx:143  13  C.sub  fact  事实/免责字号 13 < 15
+  src/scenes/MeasureSteps.tsx:23  15  C.dim  note  C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:31  14  i === 0 ? C.sub : C.dim  fact  事实/免责字号 14 < 15; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:66  13  C.sub  fact  事实/免责字号 13 < 15
+  src/scenes/MeasureSteps.tsx:73  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:207  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:213  10  C.dim  fact  事实/免责字号 10 < 15; C.dim 承载信息性文字
+  src/scenes/MeasureSteps.tsx:268  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:72  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:80  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:92  13  C.dim  note  C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:121  13  C.sub  fact  事实/免责字号 13 < 15
+  src/scenes/NodeLayers.tsx:124  12  C.dim  fact  事实/免责字号 12 < 15; C.dim 承载信息性文字
+  src/scenes/NodeLayers.tsx:131  13  C.dim  note  C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:43  11  C.dim  fact  事实/免责字号 11 < 15; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:53  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:58  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:92  12  C.dim  note  注记字号 12 < 13; C.dim 承载信息性文字
+  src/scenes/RangeResult.tsx:99  13  C.sub  fact  事实/免责字号 13 < 15
+  src/t01/GussetTestCard.tsx:42  13  C.dim  note  C.dim 承载信息性文字
+  --- stderr ---
+(空)
+  exit code : 0
+
+[STEP 5] TypeScript 类型检查
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\node\npx.cmd --no-install tsc --noEmit
+  cwd     : G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+  执行时间 : 2026-12-05 18:17:44 +0800
+  --- stdout ---
+(空)
+  --- stderr ---
+(空)
+  exit code : 0
+
+[STEP 6] 重出清单 font_color_inventory.md
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 gen_inventory.py --before font_color_scan_before_v2.json --after font_color_scan_after.json --out font_color_inventory.md
+  cwd     : G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+  执行时间 : 2026-12-05 18:17:51 +0800
+  --- stdout ---
+written G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t02\font_color_inventory.md
+  --- stderr ---
+(空)
+  exit code : 0
+
+========================================================================
+退出码汇总
+  STEP 1 : 0
+  STEP 2 : 0
+  STEP 3 : 0
+  STEP 4 : 0
+  STEP 5 : 0
+  STEP 6 : 0
+  非零退出码数：0
+
+关键文件 SHA-256：
+  3feb0bac927baf40f32958c023fe5692c6709b82074e015df44d6683c38df8b2  font_color_scan_after.json
+  a0c4f0e33475aceaa37f54aeb33a908927588d0159681e0bd0b9bc5f55e1e8bc  font_color_scan_before_v2.json
+  bf7110f192c6b186edc553ce49b0504e603e0d02df904151832bfa4b34f7e711  font_color_classify_v2.json
+  09904a7fa7c0f1b43fc4dbfec9b2064b059993dfacf5fb9078f3c774a6b78605  font_color_inventory.md
+
+scan_before.log（V1 口径，未改动）：544a9398c86b82460e427fcb03c6820291f01e0707c5ad0633ec904d64bea736
+
+========================================================================
