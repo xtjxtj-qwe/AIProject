@@ -1,0 +1,9 @@
+{
+  "name": "t131-structural",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts"
+  }
+}
