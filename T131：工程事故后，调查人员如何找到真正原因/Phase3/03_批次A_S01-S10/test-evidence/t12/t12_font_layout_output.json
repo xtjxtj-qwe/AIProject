@@ -9,6 +9,8 @@
       "token": "28",
       "kind": "literal",
       "text": "`合计 $GRAND_TOTAL 个端部`",
+      "weight": 500,
+      "fill": "C.text",
       "fill_dim": false,
       "family": "sans"
     },
@@ -17,6 +19,8 @@
       "token": "16",
       "kind": "literal",
       "text": "已归类",
+      "weight": null,
+      "fill": "C.sub",
       "fill_dim": false,
       "family": "sans"
     },
@@ -25,6 +29,8 @@
       "token": "18",
       "kind": "literal",
       "text": "`$classified / $GRAND_TOTAL`",
+      "weight": 700,
+      "fill": "C.text",
       "fill_dim": false,
       "family": "mono"
     },
@@ -33,6 +39,8 @@
       "token": "T.note",
       "kind": "token",
       "text": "g.label",
+      "weight": null,
+      "fill": "C.sub",
       "fill_dim": false,
       "family": "sans"
     },
@@ -41,6 +49,8 @@
       "token": "24",
       "kind": "literal",
       "text": "g.n",
+      "weight": 700,
+      "fill": "g.key === \"det\" ? C.amber : C.text",
       "fill_dim": false,
       "family": "mono"
     },
@@ -49,6 +59,8 @@
       "token": "T.note",
       "kind": "token",
       "text": "g.note",
+      "weight": null,
+      "fill": "C.sub",
       "fill_dim": false,
       "family": "sans"
     },
@@ -57,6 +69,8 @@
       "token": "T.minFact",
       "kind": "token",
       "text": "「未见可检出位移」只表示照片上看不出来，不等于该处绝对没",
+      "weight": null,
+      "fill": "C.sub",
       "fill_dim": false,
       "family": "sans"
     },
@@ -65,6 +79,8 @@
       "token": "20",
       "kind": "literal",
       "text": "7 处检出位移；未见可检出 ≠ 无变形",
+      "weight": 500,
+      "fill": "C.text",
       "fill_dim": false,
       "family": "sans"
     }
@@ -95,9 +111,25 @@
       "pass": true
     },
     "F5-legend": {
-      "desc": "图例说明 13px、计数 24px",
-      "expect": "13 / 24",
-      "actual": "13 / 28",
+      "desc": "图例按角色分别识别：分类名 g.label 13px、计数 g.n 24px / 700",
+      "expect": "13 / 24（字重 700）",
+      "actual": "13 / 24（字重 700）",
+      "detail": {
+        "label": {
+          "size": 13,
+          "fill": "C.sub",
+          "family": "sans"
+        },
+        "count": {
+          "size": 24,
+          "weight": 700,
+          "family": "mono"
+        },
+        "note": {
+          "size": 13,
+          "fill": "C.sub"
+        }
+      },
       "pass": true
     },
     "L1-overlap": {

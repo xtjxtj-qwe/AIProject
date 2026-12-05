@@ -6,16 +6,16 @@
 
 ## 1. 文字节点
 
-| 字号 | 取值方式 | 字族 | 内容（截断） |
-|---:|---|---|---|
-| 28 | 28 | sans | `合计 $GRAND_TOTAL 个端部` |
-| 16 | 16 | sans | 已归类 |
-| 18 | 18 | mono | `$classified / $GRAND_TOTAL` |
-| 13 | T.note | sans | g.label |
-| 24 | 24 | mono | g.n |
-| 13 | T.note | sans | g.note |
-| 15 | T.minFact | sans | 「未见可检出位移」只表示照片上看不出来，不等于该处绝对没 |
-| 20 | 20 | sans | 7 处检出位移；未见可检出 ≠ 无变形 |
+| 字号 | 字重 | 取值方式 | 字族 | 填充 | 内容（截断） |
+|---:|---:|---|---|---|---|
+| 28 | 500 | 28 | sans | C.text | `合计 $GRAND_TOTAL 个端部` |
+| 16 | 默认 | 16 | sans | C.sub | 已归类 |
+| 18 | 700 | 18 | mono | C.text | `$classified / $GRAND_TOTAL` |
+| 13 | 默认 | T.note | sans | C.sub | g.label |
+| 24 | 700 | 24 | mono | g.key === "det" ? C.amber : C.text | g.n |
+| 13 | 默认 | T.note | sans | C.sub | g.note |
+| 15 | 默认 | T.minFact | sans | C.sub | 「未见可检出位移」只表示照片上看不出来，不等于该处绝对没 |
+| 20 | 500 | 20 | sans | C.text | 7 处检出位移；未见可检出 ≠ 无变形 |
 
 ## 2. 检查项
 
@@ -25,7 +25,7 @@
 | F2-no-dim | 无文字使用 C.dim | 0 | 0 | 通过 |
 | F3-conclusion | 结论条字号 ≥20px | >= 20 | 20 | 通过 |
 | F4-note | 事实注记 ≥15px（T.minFact） | >= 15 | 15 | 通过 |
-| F5-legend | 图例说明 13px、计数 24px | 13 / 24 | 13 / 28 | 通过 |
+| F5-legend | 图例按角色分别识别：分类名 g.label 13px、计数 g.n 24px / 700 | 13 / 24（字重 700） | 13 / 24（字重 700） | 通过 |
 | L1-overlap | 元素两两不相交 | 0 | 0 | 通过 |
 | L2-outside | 元素不越出安全区（PAD=96） | 0 | 0 | 通过 |
 | L3-grid-right | 网格右界 ≤ 图例左界 1180 | <= 1180 | 896 | 通过 |

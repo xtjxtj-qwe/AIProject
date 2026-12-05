@@ -10,6 +10,7 @@ T12 · S10 字号与版面检查（源码字号令牌 + 版面盒相交/越界�
 """
 
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -19,7 +20,9 @@ SRC = ROOT / "src"
 T12 = ROOT / "test-evidence" / "t12"
 
 W, H, PAD = 1920, 1080, 96
-GRID = (SRC / "scenes" / "EndGrid.tsx").read_text(encoding="utf-8")
+# 常规运行读真实源码；T12_GRID_SRC 仅供负向自检（把源码复制到临时文件后故意改坏）使用
+GRID_PATH = Path(os.environ.get("T12_GRID_SRC") or (SRC / "scenes" / "EndGrid.tsx"))
+GRID = GRID_PATH.read_text(encoding="utf-8")
 THEME = (SRC / "theme.ts").read_text(encoding="utf-8")
 MIN_FACT = int(re.search(r"minFact: (\d+)", THEME).group(1))
 NOTE = int(re.search(r"note: (\d+)", THEME).group(1))
@@ -44,11 +47,15 @@ for m in re.finditer(r"<text\b([\s\S]*?)>([\s\S]*?)</text>", GRID):
     kind = "literal" if raw.isdigit() else "token"
     size = int(raw) if raw.isdigit() else (NOTE if "T.note" in raw else MIN_FACT)
     label = re.sub(r"\s+", " ", re.sub(r"[{}<>]", "", body)).strip()[:28] or "(空)"
+    wt = re.search(r"fontWeight=\{(\d+)\}", attrs)
     nodes.append({
         "size": size,
         "token": raw,
         "kind": kind,
         "text": label,
+        "weight": int(wt.group(1)) if wt else None,
+        "fill": (re.search(r"fill=\{([^}]+)\}", attrs).group(1).strip()
+                 if re.search(r"fill=\{([^}]+)\}", attrs) else None),
         "fill_dim": "C.dim" in attrs,
         "family": "mono" if "F.mono" in attrs else "sans",
     })
@@ -59,7 +66,26 @@ dim_text = [n for n in nodes if n["fill_dim"]]
 # 事实信息最低字号：结论条、事实注记、图例标签都必须 ≥13；结论条单独要求 ≥20
 conclusion = [n for n in nodes if "检出位移；" in n["text"]]
 note_node = [n for n in nodes if "只表示照片上看不出来" in n["text"]]
-legend_labels = [n for n in nodes if n["size"] == NOTE]
+
+
+def by_body(name: str):
+    """按 <text> 正文里的表达式名精确取节点（g.label / g.n / g.note），不按字号猜"""
+    hits = [n for n in nodes if re.sub(r"\s+", "", n["text"]) == name]
+    return hits[0] if len(hits) == 1 else None
+
+
+legend_label = by_body("g.label")   # 图例分类名：13px、C.sub
+legend_count = by_body("g.n")       # 图例计数：24px、700
+legend_note = by_body("g.note")     # 图例注释：13px、C.sub
+
+f5_ok = bool(
+    legend_label and legend_count
+    and legend_label["size"] == NOTE
+    and legend_label["fill"] == "C.sub" and not legend_label["fill_dim"]
+    and legend_count["size"] == 24
+    and legend_count["weight"] == 700
+    and legend_count["family"] == "mono"
+)
 
 font_checks = {
     "F1-min-px": {"desc": "全部文字节点 ≥13px（T.note）", "expect": f">= {NOTE}",
@@ -71,9 +97,22 @@ font_checks = {
     "F4-note": {"desc": "事实注记 ≥15px（T.minFact）", "expect": f">= {MIN_FACT}",
                 "actual": note_node[0]["size"] if note_node else None,
                 "pass": bool(note_node) and note_node[0]["size"] >= MIN_FACT},
-    "F5-legend": {"desc": "图例说明 13px、计数 24px", "expect": "13 / 24",
-                  "actual": f"{NOTE} / {max(n['size'] for n in nodes)}",
-                  "pass": bool(legend_labels) and any(n["size"] == 24 for n in nodes)},
+    "F5-legend": {
+        "desc": "图例按角色分别识别：分类名 g.label 13px、计数 g.n 24px / 700",
+        "expect": "13 / 24（字重 700）",
+        "actual": f"{legend_label['size'] if legend_label else '缺失'} / "
+                  f"{legend_count['size'] if legend_count else '缺失'}"
+                  f"（字重 {legend_count['weight'] if legend_count and legend_count['weight'] else '缺失'}）",
+        "detail": {
+            "label": ({"size": legend_label["size"], "fill": legend_label["fill"],
+                       "family": legend_label["family"]} if legend_label else None),
+            "count": ({"size": legend_count["size"], "weight": legend_count["weight"],
+                       "family": legend_count["family"]} if legend_count else None),
+            "note": ({"size": legend_note["size"], "fill": legend_note["fill"]}
+                     if legend_note else None),
+        },
+        "pass": f5_ok,
+    },
 }
 
 # ---------- 2. 版面盒 ----------
@@ -133,9 +172,9 @@ md = ["# T12 · S10 字号与版面检查结果", "",
       f"- 文字节点数：{len(nodes)}（最小 {min(n['size'] for n in nodes)}px，最大 {max(n['size'] for n in nodes)}px）",
       f"- 结论：**{'全部通过' if all_pass else '存在未通过项'}**", "",
       "## 1. 文字节点", "",
-      "| 字号 | 取值方式 | 字族 | 内容（截断） |", "|---:|---|---|---|"]
+      "| 字号 | 字重 | 取值方式 | 字族 | 填充 | 内容（截断） |", "|---:|---:|---|---|---|---|"]
 for n in nodes:
-    md.append(f"| {n['size']} | {n['token']} | {n['family']} | {n['text']} |")
+    md.append(f"| {n['size']} | {n['weight'] or '默认'} | {n['token']} | {n['family']} | {n['fill'] or '—'} | {n['text']} |")
 md += ["", "## 2. 检查项", "", "| # | 检查项 | 期望 | 实测 | 结论 |", "|---|---|---|---|---|"]
 for k, v in checks.items():
     md.append(f"| {k} | {v['desc']} | {v['expect']} | {v['actual']} | {'通过' if v['pass'] else '不通过'} |")
