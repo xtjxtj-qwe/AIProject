@@ -199,7 +199,7 @@ npx tsc --noEmit
 | T01 代码 + 测试证据提交 | `86fd3a8e342dc29f762239693c1643b5aed4b94c`（22 文件，+1240 行） |
 | 本报告首版提交 | `db9316b2c53f023d04bc351a9c70126cad8865c3`（1 文件，+213 行） |
 | 首版 SHA 回填提交 | `081643a08855f1c0162e9ca9ec173d5d366a5bcc`（1 行） |
-| 本轮补正提交（V1.1） | 见 `git log` 中 `T131 Phase 3 批次A: T01 交付报告 V1.1 补正`；该提交 SHA 由紧随其后的一次回填提交写入本行 |
+| 本轮补正提交（V1.1） | `032293eeab3279deea65517e98c364c741158cb5`（1 文件，+79 / −10 行）；本行 SHA 回填为其后一次仅改本行的提交 |
 
 已 `git push origin HEAD:main` 并 `git ls-remote` 复核远端 `refs/heads/main`；补正后 `git rev-list --left-right --count origin/main...HEAD` 为 `0 0`。
 
