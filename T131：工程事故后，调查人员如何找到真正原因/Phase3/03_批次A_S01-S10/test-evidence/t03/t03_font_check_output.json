@@ -1,0 +1,52 @@
+{
+  "task": "T03 S01 font/color check",
+  "files": [
+    "src/scenes/PhotoArchive.tsx",
+    "src/Root.tsx"
+  ],
+  "thresholds": {
+    "minFact": 15,
+    "minNote": 13
+  },
+  "text_nodes": 4,
+  "problems": [],
+  "dim_refs": [],
+  "nodes": [
+    {
+      "file": "src/scenes/PhotoArchive.tsx",
+      "line": 38,
+      "fontSize": "T.minFact",
+      "fill": "C.sub",
+      "text": "…",
+      "category": "note",
+      "reason": "档案表字段名（拍摄时间/摄制单位/…），注记，15px"
+    },
+    {
+      "file": "src/scenes/PhotoArchive.tsx",
+      "line": 41,
+      "fontSize": "17",
+      "fill": "C.text",
+      "text": "…",
+      "category": "fact",
+      "reason": "档案表字段值，事实信息，17px"
+    },
+    {
+      "file": "src/scenes/PhotoArchive.tsx",
+      "line": 81,
+      "fontSize": "T.minFact",
+      "fill": "C.sub",
+      "text": "C1 档案照片 · 待置入",
+      "category": "note",
+      "reason": "素材槽单行状态说明「C1 档案照片 · 待置入」，注记，15px"
+    },
+    {
+      "file": "src/scenes/PhotoArchive.tsx",
+      "line": 92,
+      "fontSize": "T.note",
+      "fill": "C.sub",
+      "text": "MVC-010F · Figure 3",
+      "category": "note",
+      "reason": "照片编号行「MVC-010F · Figure 3」，注记，13px"
+    }
+  ]
+}

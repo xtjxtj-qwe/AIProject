@@ -1,0 +1,85 @@
+{
+  "task": "T03 S01 layout overlap check",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "padding": 96,
+  "boxes": [
+    {
+      "name": "kicker 行",
+      "x": 96,
+      "y": 60,
+      "w": 400,
+      "h": 18,
+      "from": "Sheet.tsx y=74 / 14px"
+    },
+    {
+      "name": "主标题",
+      "x": 96,
+      "y": 86,
+      "w": 900,
+      "h": 46,
+      "from": "Sheet.tsx y=124 / 38px"
+    },
+    {
+      "name": "副标题",
+      "x": 96,
+      "y": 144,
+      "w": 800,
+      "h": 24,
+      "from": "Sheet.tsx y=162 / 18px"
+    },
+    {
+      "name": "素材槽（含虚线框）",
+      "x": 296,
+      "y": 240,
+      "w": 640,
+      "h": 480,
+      "from": "PhotoArchive.tsx SLOT"
+    },
+    {
+      "name": "槽内单行说明",
+      "x": 296,
+      "y": 475.0,
+      "w": 640,
+      "h": 22,
+      "from": "槽心 15px 单行"
+    },
+    {
+      "name": "照片编号行",
+      "x": 296,
+      "y": 743,
+      "w": 200,
+      "h": 18,
+      "from": "y = 槽底 + 36 / 13px"
+    },
+    {
+      "name": "档案表（6 行）",
+      "x": 1000,
+      "y": 240,
+      "w": 620,
+      "h": 276,
+      "from": "PhotoArchive.tsx TABLE"
+    },
+    {
+      "name": "脚注分隔线",
+      "x": 96,
+      "y": 1004,
+      "w": 1728,
+      "h": 1,
+      "from": "Sheet.tsx y=1004"
+    },
+    {
+      "name": "脚注文字",
+      "x": 96,
+      "y": 1017,
+      "w": 1000,
+      "h": 20,
+      "from": "Sheet.tsx y=1032 / 15px"
+    }
+  ],
+  "pairs_checked": 36,
+  "overlaps": [],
+  "outside_safe_area": []
+}

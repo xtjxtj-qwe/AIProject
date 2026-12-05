@@ -7,6 +7,7 @@ import { RefLine, Perspective, ScaleBar, Deflection } from "./scenes/MeasureStep
 import { RangeResult } from "./scenes/RangeResult";
 import { EndGrid } from "./scenes/EndGrid";
 import { PhotoPlaceholder } from "./components/PhotoPlaceholder";
+import { PhotoArchive } from "./scenes/PhotoArchive";
 import { GussetTestCard } from "./t01/GussetTestCard";
 
 const FPS = 30;
@@ -16,9 +17,7 @@ const Shot: React.FC<{ children: React.ReactNode; frames: number }> = ({ childre
   <Sequence durationInFrames={frames}>{children}</Sequence>
 );
 
-const PhotoA: React.FC = () => (
-  <PhotoPlaceholder duration={90} note="C1 候选素材已具备，正式镜头采用方案及使用状态待确认；当前结构版暂不嵌入照片。" />
-);
+const PhotoA: React.FC = () => <PhotoArchive />;
 
 const PhotoB: React.FC = () => (
   <PhotoPlaceholder
