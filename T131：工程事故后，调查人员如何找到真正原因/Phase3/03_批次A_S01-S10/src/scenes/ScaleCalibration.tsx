@@ -22,6 +22,8 @@ export const CAM_END: Camera = { scale: 1.55, anchorScreen: { x: 860, y: 540 } }
 export const RULER_GAP = 52;
 /** 11 档刻度 / 10 等分 */
 export const TICKS = 11;
+/** 取景窗：x0 起可见，x0→fadeTo 线性淡入；与方案 V1.5 §7 的 x=560–1160 可视窗对齐 */
+export const VIEW = { x0: 560, fadeTo: 740, y0: 150, w: 700, h: 760 } as const;
 
 const anim = (f: number, a: number, b: number, from = 0, to = 1) =>
   interpolate(f, [a, b], [from, to], {
@@ -91,8 +93,21 @@ export const ScaleCalibration: React.FC = () => {
       footnote="重建 1999 年照片测量流程的解释性示意，非现场影像；标定方法为技术建议，不构成工程结论。"
       delay={-10}
     >
-      {/* 板件本体（复用 T01 GussetB0）：自由边用中性灰加粗，琥珀高亮段叠在其上 */}
-      <GussetB0 camera={cam} bow={0} members={false} edgeColor={C.sub} />
+      {/* 板件本体（复用 T01 GussetB0）：自由边用中性灰加粗，琥珀高亮段叠在其上。
+          取景窗：只让板边及其左侧一小段进入画面，向左 560→740 线性淡出，
+          避免整块 Q0 板面完整呈现（方案 V1.5 §7 的 x=560–1160 可视窗）。 */}
+      <defs>
+        <linearGradient id="s07EdgeReveal" gradientUnits="userSpaceOnUse" x1={VIEW.x0} y1={0} x2={VIEW.fadeTo} y2={0}>
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0} />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity={1} />
+        </linearGradient>
+        <mask id="s07EdgeMask" maskUnits="userSpaceOnUse" x={VIEW.x0} y={VIEW.y0} width={VIEW.w} height={VIEW.h}>
+          <rect x={VIEW.x0} y={VIEW.y0} width={VIEW.w} height={VIEW.h} fill="url(#s07EdgeReveal)" />
+        </mask>
+      </defs>
+      <g mask="url(#s07EdgeMask)">
+        <GussetB0 camera={cam} bow={0} members={false} edgeColor={C.sub} />
+      </g>
 
       {/* 竖标尺：贴板边，自上向下生长 */}
       <line x1={rulerX} y1={edgeTop.y} x2={rulerX} y2={rulerTip} stroke={C.text} strokeWidth={1.6} />

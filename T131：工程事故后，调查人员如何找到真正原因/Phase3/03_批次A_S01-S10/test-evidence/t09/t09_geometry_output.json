@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T12:09:46.003Z",
+  "generated_at": "2026-12-05T12:20:23.949Z",
   "source": "../../src/scenes/ScaleCalibration.tsx",
   "cam_start": {
     "scale": 1.1,
@@ -134,6 +134,20 @@
       "item": "P2 锚点 B0 坐标",
       "expect": "(760,430)",
       "actual": "(760,430)",
+      "ok": true
+    },
+    {
+      "id": "G15",
+      "item": "取景窗左界（板面可见起点）",
+      "expect": "560（方案 V1.5 可视窗 x=560–1160）",
+      "actual": "560 → 740 淡入",
+      "ok": true
+    },
+    {
+      "id": "G16",
+      "item": "末帧板面可见宽度（不得整板入画）",
+      "expect": "≤330px（板面全宽 552px）",
+      "actual": "300px",
       "ok": true
     },
     {

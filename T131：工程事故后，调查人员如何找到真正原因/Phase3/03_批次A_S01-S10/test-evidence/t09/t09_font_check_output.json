@@ -7,7 +7,7 @@
   "nodes": [
     {
       "n": 1,
-      "line": 121,
+      "line": 136,
       "text": "28.98 in",
       "fontSize_raw": "24",
       "fontSize": 24,
@@ -16,7 +16,7 @@
     },
     {
       "n": 2,
-      "line": 124,
+      "line": 139,
       "text": "节点板边缘竖向跨度",
       "fontSize_raw": "T.minFact",
       "fontSize": 15,
@@ -25,7 +25,7 @@
     },
     {
       "n": 3,
-      "line": 127,
+      "line": 142,
       "text": "不是弯曲量",
       "fontSize_raw": "T.minFact",
       "fontSize": 15,
@@ -34,7 +34,7 @@
     },
     {
       "n": 4,
-      "line": 130,
+      "line": 145,
       "text": "NTSB 报告第 12–13 页",
       "fontSize_raw": "T.minFact",
       "fontSize": 15,
@@ -43,7 +43,7 @@
     },
     {
       "n": 5,
-      "line": 137,
+      "line": 152,
       "text": "03 / 比例标定",
       "fontSize_raw": "20",
       "fontSize": 20,
@@ -52,7 +52,7 @@
     },
     {
       "n": 6,
-      "line": 141,
+      "line": 156,
       "text": "标尺贴住自由边，量程就是板边的竖向跨度。",
       "fontSize_raw": "T.minFact",
       "fontSize": 15,
@@ -61,7 +61,7 @@
     },
     {
       "n": 7,
-      "line": 144,
+      "line": 159,
       "text": "数值只用于像素换算，不作变形结论。",
       "fontSize_raw": "T.minFact",
       "fontSize": 15,

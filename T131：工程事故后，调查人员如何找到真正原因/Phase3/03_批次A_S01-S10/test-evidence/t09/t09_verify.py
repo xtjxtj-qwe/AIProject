@@ -286,6 +286,35 @@ def main():
         "pass": amber_val > 150 and all(v > 60 for v in sub_lines),
     }
 
+    # ---- 5b. 取景窗：板面墨迹的左边界（f70，rows 400–700，x 300–900）
+    band = f70[400:700, 300:900].astype(np.float32)
+    bg = np.array(C["bg"], dtype=np.float32)
+    col_diff = np.abs(band - bg).mean(axis=(0, 2))
+    ink_cols = np.where(col_diff > 1.0)[0]
+    plate_left_px = int(300 + ink_cols.min()) if ink_cols.size else None
+    # 淡出区是否存在真正的过渡（560–740 之间亮度递增）
+    seg = col_diff[260:440]  # x=560..740
+    window_info = {
+        "plate_ink_left_px": plate_left_px,
+        "window_x0": 560,
+        "fade_to": 740,
+        "plate_visible_width_px": None if plate_left_px is None else 860 - plate_left_px,
+        "fade_zone_monotonic_up": bool(np.corrcoef(np.arange(len(seg)), seg)[0, 1] > 0.8),
+        "col_diff_at_540": round(float(col_diff[240]), 3),
+        "col_diff_at_600": round(float(col_diff[300]), 3),
+        "col_diff_at_760": round(float(col_diff[460]), 3),
+    }
+    res["checks"]["window"] = {
+        "value": window_info,
+        "pass": bool(
+            plate_left_px is not None
+            and plate_left_px >= 545
+            and window_info["plate_visible_width_px"] <= 330
+            and window_info["col_diff_at_540"] < 0.8
+            and window_info["col_diff_at_760"] > 1.5
+        ),
+    }
+
     # ---- 6. 连续运动：MAFD + 最长静止段
     prev = None
     mafd = []
@@ -377,6 +406,16 @@ def main():
     md.append("")
     md.append(f"- `28.98 in` 琥珀像素：{amber_val}")
     md.append(f"- 三行说明 sub 像素：{sub_lines}")
+    md.append("")
+    md.append("## 5b. 取景窗（f70，rows 400–700）")
+    md.append("")
+    md.append(f"- 板面墨迹左边界：{plate_left_px} px（要求 ≥545，即窗口 x0=560 附近）")
+    md.append(f"- 板面可见宽度：{window_info['plate_visible_width_px']} px（要求 ≤330，避免整板入画）")
+    md.append(
+        f"- 淡出区列差：x=540 → {window_info['col_diff_at_540']}、x=600 → {window_info['col_diff_at_600']}、"
+        f"x=760 → {window_info['col_diff_at_760']}（要求 540 处≈0、760 处 >1.5）"
+    )
+    md.append(f"- 560–740 单调递增：{window_info['fade_zone_monotonic_up']}")
     md.append("")
     md.append("## 6. 连续运动")
     md.append("")

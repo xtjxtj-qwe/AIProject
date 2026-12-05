@@ -13,7 +13,7 @@
       132
     ],
     "plate": [
-      308.2,
+      560,
       307.5,
       860,
       772.5
@@ -43,6 +43,14 @@
       1038
     ]
   },
+  "view_window": [
+    560,
+    250,
+    1160,
+    830
+  ],
+  "plate_geom_left_before_crop": 308.2,
+  "plate_visible_width": 300,
   "pairs": [
     {
       "a": "header_kicker",
@@ -58,7 +66,7 @@
       "b": "plate",
       "overlap": false,
       "intersection": [
-        107.8,
+        -144,
         -227.5
       ]
     },
@@ -103,7 +111,7 @@
       "b": "plate",
       "overlap": false,
       "intersection": [
-        273.8,
+        22,
         -175.5
       ]
     },
@@ -175,7 +183,7 @@
       "b": "footnote",
       "overlap": false,
       "intersection": [
-        551.8,
+        300,
         -229.5
       ]
     },

@@ -39,6 +39,10 @@ const CAM_END = {
 };
 const RULER_GAP = num(/export const RULER_GAP = ([\d.]+)/);
 const TICKS = num(/export const TICKS = ([\d]+)/);
+const VIEW = {
+  x0: num(/export const VIEW = \{ x0: ([\d.]+)/),
+  fadeTo: num(/export const VIEW = \{ x0: [\d.]+, fadeTo: ([\d.]+)/),
+};
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -108,6 +112,20 @@ add(
   "(760,430)",
   `(${ANCHORS.P2.x},${ANCHORS.P2.y})`,
   ANCHORS.P2.x === 760 && ANCHORS.P2.y === 430
+);
+add(
+  "G15",
+  "取景窗左界（板面可见起点）",
+  "560（方案 V1.5 可视窗 x=560–1160）",
+  `${VIEW.x0} → ${VIEW.fadeTo} 淡入`,
+  Math.abs(VIEW.x0 - 560) <= 1 && VIEW.fadeTo > VIEW.x0 && VIEW.fadeTo < 860
+);
+add(
+  "G16",
+  "末帧板面可见宽度（不得整板入画）",
+  "≤330px（板面全宽 552px）",
+  `${r2(edgeTopEnd.x - Math.max(VIEW.x0, edgeTopEnd.x + (404 - 760) * 1.55))}px`,
+  edgeTopEnd.x - Math.max(VIEW.x0, edgeTopEnd.x + (404 - 760) * 1.55) <= 330
 );
 
 // 旧实现与旧文案清除

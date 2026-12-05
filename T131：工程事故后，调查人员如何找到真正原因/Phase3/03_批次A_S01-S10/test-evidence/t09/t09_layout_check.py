@@ -36,9 +36,12 @@ boxes = {
     "footnote": (PAD, 1002, W - PAD, 1038),
 }
 
-# 板件左界：Q0 的最左点 D(404,636) 投影
-plate_left = round(d["edge_bot_end"]["x"] + (404 - 760) * 1.55, 2)
+# 板件可见范围：Q0 最左点 D(404,636) 投影与取景窗 x0=560 取较大者
+plate_left_geom = round(d["edge_bot_end"]["x"] + (404 - 760) * 1.55, 2)
+VIEW_X0 = 560
+plate_left = max(plate_left_geom, VIEW_X0)
 boxes["plate"] = (plate_left, d["edge_top_end"]["y"], d["edge_bot_end"]["x"], d["edge_bot_end"]["y"])
+view_window = (VIEW_X0, 250, 1160, 830)
 
 names = list(boxes)
 pairs = []
@@ -62,6 +65,9 @@ for n, b in boxes.items():
 
 out = {
     "elements": {k: [round(v, 2) for v in b] for k, b in boxes.items()},
+    "view_window": list(view_window),
+    "plate_geom_left_before_crop": plate_left_geom,
+    "plate_visible_width": round(d["edge_bot_end"]["x"] - plate_left, 2),
     "pairs": pairs,
     "overlaps": overlaps,
     "outside_safe_area": outside,
@@ -78,6 +84,8 @@ for k, b in boxes.items():
     md.append(f"| {k} | ({round(b[0], 1)}, {round(b[1], 1)}, {round(b[2], 1)}, {round(b[3], 1)}) |")
 md.append("")
 md.append(f"- 元素数：{len(boxes)}；两两比对：{len(pairs)} 对")
+md.append(f"- 取景窗：x={view_window[0]}–{view_window[2]}，y={view_window[1]}–{view_window[3]}（方案 V1.5 §7）")
+md.append(f"- 板面几何左界 {plate_left_geom} → 裁切后可见左界 {plate_left}，可见宽度 {round(d['edge_bot_end']['x'] - plate_left, 2)} px（全宽 552px）")
 md.append(f"- 相交：{len(overlaps)} 对")
 md.append(f"- 越出安全区（PAD={PAD}）：{len(outside)} 个")
 md.append("")
