@@ -137,8 +137,8 @@ batch-a 的 14 段起止与日志逐段相同（0.267 / 6.633 / 12.333 / 13.867 
 | `frame_diff_check.py` | 同一帧在整条/单镜两版中的解码像素实测 | Y 均差 0.022–0.070 级（MAFD 口径 9e-05～2.7e-04），差异像素 2.98–7.21 万 |
 | `ref_trace.py` | 重建整条/单镜参考帧链 + 像素反事实 | 直接分歧 3 处（410/521/882）、传播 6 处（417/426/522/892/894/895）；代入残差 1.0e-06～3.9e-05 |
 | `static_ratio_recheck_output.txt` | 前两个脚本 stdout + 手算核对 + SHA-256 | — |
-| `boundary_check_output.txt` | boundary_check + frame_diff_check 的 stdout + 结论摘要 | SHA-256 68ac7448…f8727 |
-| `ref_trace_output.txt` | ref_trace 的 stdout（A 追踪表 / B 区间结论 / C 反事实 / D 结论） | — |
+| `boundary_check_output.txt` | boundary_check + frame_diff_check 的 stdout + 结论摘要 | SHA-256 cfa1519c…80bb5 |
+| `ref_trace_output.txt` | ref_trace 的 stdout（A 追踪表 / B 区间结论 / C 反事实 / D 结论） | SHA-256 b4cc0c26…7e06b |
 
 **口径纪律（三个数，各有所指）**
 
@@ -154,3 +154,5 @@ batch-a 的 14 段起止与日志逐段相同（0.267 / 6.633 / 12.333 / 13.867 
 每个区间只发生 1 次起源分歧；参考帧在全局帧 459（S04）与 929（S09）重新同步，S05 镜内未再同步但两侧标记一致。像素差的**具体来源（编码量化 or 渲染差异）标为待核实**。逐帧表见 `ref_trace_output.txt`。
 
 **34.0 s 已作废**：它来自一张只有 13 行、且把相邻段跨空隙合并的表格相加；14 段真值为 27.07 s。详见时间轴文档 V1.2 §4。
+
+**三份输出的校验和写法**：文件末行 `# 校验和（SHA-256 = 本行以上全部文本，换行原样）`，即对该行之前的全部字节（含换行）做 SHA-256，可直接用 `sha256sum` 对文件前缀复算。三份输出的记录值：`boundary_check_output.txt` cfa1519c…80bb5；`ref_trace_output.txt` b4cc0c26…7e06b；`static_ratio_recheck_output.txt` d87a3d9c…94e43。

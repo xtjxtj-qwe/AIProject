@@ -461,7 +461,7 @@ MAFD 的分母固定（3,110,400 样本 / 256），同帧跨版本像素差折�
 | `test-evidence/freeze-recheck/ref_trace.py` | 新增：参考帧链重建 + 逐帧追踪 + 像素反事实（只读） |
 | `test-evidence/freeze-recheck/ref_trace_output.txt` | 新增：实际运行输出（A 追踪表 / B 区间结论 / C 反事实 / D 结论） |
 | `test-evidence/freeze-recheck/boundary_check.py` | 不一致表增列 refB / refS；结论改为两类分类 |
-| `test-evidence/freeze-recheck/boundary_check_output.txt` | 重生成（SHA-256 68ac7448…f8727） |
+| `test-evidence/freeze-recheck/boundary_check_output.txt` | 重生成（SHA-256 cfa1519c…80bb5） |
 | `test-evidence/freeze-recheck/frame_diff_check.py` | 判读改为实测范围 0.022–0.070 级并限定作用范围 |
 | `report/批次A_整体审片报告_V1.2.md` | §4.1 分类表 + 反事实结论 |
 | `report/批次A_整体时间轴与镜头接触表_V1.2.md` | §4 分类表 + 重新同步点；§6 输出摘录与恒等式 2 |
