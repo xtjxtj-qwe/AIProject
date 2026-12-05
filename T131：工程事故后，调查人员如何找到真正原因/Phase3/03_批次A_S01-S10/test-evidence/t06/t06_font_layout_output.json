@@ -1,0 +1,88 @@
+{
+  "scene": "S04 / 04-node",
+  "script": "test-evidence/t06/t06_font_layout.py",
+  "all_pass": true,
+  "pass_count": 4,
+  "total": 4,
+  "checks": {
+    "F0-texts-present": {
+      "desc": "七处关键文案在成片帧上均能测到墨迹（不是只存在源码里）",
+      "expect": "全部窗口 measured ≠ None",
+      "actual": {
+        "F1-u10-east-inside": true,
+        "F2-end-label": true,
+        "F3-zone-title": true,
+        "F4-zone-note": true,
+        "F5-chord-label": true,
+        "F6-comp-label": true,
+        "F7-chord-label-l2": true,
+        "F8-comp-note-l2": true
+      },
+      "pass": true
+    },
+    "F1-fact-size": {
+      "desc": "事实性文字实测墨迹高度落在设计字号对应区间（15px → 11–18，20px → 16–24）",
+      "expect": "八处全部落在区间内",
+      "actual": {
+        "F1-u10-east-inside": {
+          "design": 20,
+          "measured_h": 19,
+          "pass": true
+        },
+        "F2-end-label": {
+          "design": 15,
+          "measured_h": 15,
+          "pass": true
+        },
+        "F3-zone-title": {
+          "design": 15,
+          "measured_h": 15,
+          "pass": true
+        },
+        "F4-zone-note": {
+          "design": 15,
+          "measured_h": 15,
+          "pass": true
+        },
+        "F5-chord-label": {
+          "design": 15,
+          "measured_h": 13,
+          "pass": true
+        },
+        "F6-comp-label": {
+          "design": 15,
+          "measured_h": 14,
+          "pass": true
+        },
+        "F7-chord-label-l2": {
+          "design": 15,
+          "measured_h": 14,
+          "pass": true
+        },
+        "F8-comp-note-l2": {
+          "design": 15,
+          "measured_h": 13,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "F2-layout-bounds": {
+      "desc": "右上说明面板内文字不越出面板右边界（1400），且整体位于页脚分隔线（y=1004）之上",
+      "expect": "note.x[1] ≤ 1400；所有窗口 y[1] < 1004",
+      "actual": {
+        "note_right": 1178,
+        "max_y": 713
+      },
+      "pass": true
+    },
+    "F3-edge-not-covered": {
+      "desc": "末帧自由边（x=720）整段仍是蓝色高亮，未被文字/面板覆盖",
+      "expect": "蓝色覆盖 y 跨度 ≥ 250px",
+      "actual": {
+        "blue_rows": 262
+      },
+      "pass": true
+    }
+  }
+}

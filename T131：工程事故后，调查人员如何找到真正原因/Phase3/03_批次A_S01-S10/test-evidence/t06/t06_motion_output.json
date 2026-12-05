@@ -1,0 +1,251 @@
+{
+  "scene": "S04 / 04-node",
+  "script": "test-evidence/t06/t06_motion.py",
+  "all_pass": true,
+  "pass_count": 8,
+  "total": 8,
+  "checks": {
+    "M1-highlight-sequential": {
+      "desc": "三条构件强调各自成段出现、结束即退出；任一帧同时强调的组数 ≤ 1（无累积残留）",
+      "expect": "max_concurrent ≤ 1；chord 段 ⊂ 28–48、comp 段 ⊂ 44–64、tens 段 ⊂ 60–76",
+      "actual": {
+        "baseline_width": {
+          "chord": 1.7,
+          "comp": 0.96,
+          "tens": 0.89
+        },
+        "on_frames": {
+          "chord": [
+            39,
+            40
+          ],
+          "comp": [
+            47,
+            56
+          ],
+          "tens": [
+            63,
+            70
+          ]
+        },
+        "max_concurrent": 1,
+        "w40": {
+          "chord": 2.13,
+          "comp": 0.93,
+          "tens": 0.87
+        },
+        "w56": {
+          "chord": 1.7,
+          "comp": 2.16,
+          "tens": 0.88
+        },
+        "w70": {
+          "chord": 1.7,
+          "comp": 0.96,
+          "tens": 1.91
+        },
+        "w78": {
+          "chord": 1.7,
+          "comp": 0.96,
+          "tens": 0.84
+        }
+      },
+      "pass": true
+    },
+    "M2-highlight-amplitude": {
+      "desc": "三组强调的线宽增幅均 ≥20%，且强调结束后回落到基线 ±12%",
+      "expect": "amp ≥ 1.20；W(78) 与基线偏差 ≤12%",
+      "actual": {
+        "amp": {
+          "chord": 1.26,
+          "comp": 2.25,
+          "tens": 2.29
+        },
+        "w78_vs_base": {
+          "chord": 1.0,
+          "comp": 1.0,
+          "tens": 0.95
+        }
+      },
+      "pass": true
+    },
+    "M3-three-levels": {
+      "desc": "全桥（左侧桥段）只在 0–44 出现；单榀桁架（下弦 y≈620–660 段）34–90；节点板自由边 78 起淡入并保持到末帧",
+      "expect": "f10 全桥在场、f50/f60 全桥消失；f60/f84 单榀在场、f110 消失；f110/f149 自由边在场、f40 不在场",
+      "actual": {
+        "L1_left_span": {
+          "f0": 0,
+          "f10": 898,
+          "f40": 0,
+          "f50": 0,
+          "f60": 0
+        },
+        "L2_bottom_chord": {
+          "f10": 0,
+          "f40": 911,
+          "f60": 995,
+          "f84": 1003,
+          "f110": 0
+        },
+        "L3_free_edge": {
+          "f10": 20,
+          "f40": 16,
+          "f60": 8,
+          "f84": 480,
+          "f110": 500,
+          "f149": 532
+        }
+      },
+      "pass": true
+    },
+    "M4-push-in": {
+      "desc": "节点板推近：自由边屏幕 x 全程不漂移；自由边长度 96 帧≈238 → 149 帧≈262（1.00→1.10）",
+      "expect": "右缘 x 恒定 720±1；自由边长 96 → 238±6，149 → 262±6",
+      "actual": {
+        "right_edge_x": {
+          "96": 720,
+          "120": 720,
+          "138": 720,
+          "149": 720
+        },
+        "left_edge_x": {
+          "96": 514,
+          "120": 502,
+          "138": 494,
+          "149": 494
+        },
+        "free_edge_y": {
+          "96": [
+            317,
+            556
+          ],
+          "120": [
+            310,
+            563
+          ],
+          "138": [
+            305,
+            568
+          ],
+          "149": [
+            305,
+            568
+          ]
+        },
+        "length": {
+          "96": 240,
+          "120": 254,
+          "138": 264,
+          "149": 264
+        }
+      },
+      "pass": true
+    },
+    "M5-edge-highlight": {
+      "desc": "自由边 126–138 帧升到 2px C.blue 并保持；蓝色只落在自由边一条竖线上（不整块板变蓝）",
+      "expect": "f138 / f149 蓝色 x 跨度 ≤8、y 跨度 ≥250；f120 蓝色显著弱于末帧",
+      "actual": {
+        "100": null,
+        "120": null,
+        "138": {
+          "x": [
+            719,
+            720
+          ],
+          "y": [
+            306,
+            567
+          ],
+          "px": 524
+        },
+        "149": {
+          "x": [
+            719,
+            720
+          ],
+          "y": [
+            306,
+            567
+          ],
+          "px": 524
+        }
+      },
+      "pass": true
+    },
+    "M6-no-gap-chord": {
+      "desc": "上弦块底边与板顶之间无暗缝（T04 同类视觉断裂不得复现）",
+      "expect": "x=600 列 y245–330 内最长连续暗段 ≤ 4px",
+      "actual": [
+        {
+          "frame": 110,
+          "longest_dark_run_px": 2
+        },
+        {
+          "frame": 138,
+          "longest_dark_run_px": 2
+        },
+        {
+          "frame": 149,
+          "longest_dark_run_px": 2
+        }
+      ],
+      "pass": true
+    },
+    "M7-no-long-still": {
+      "desc": "不得存在 1 秒（30 帧）以上无变化停留；最长静止段 ≤ 12 帧（0.4s）",
+      "expect": "最长静止段 ≤ 12 帧",
+      "actual": {
+        "still_segments": [
+          [
+            31,
+            34
+          ],
+          [
+            73,
+            78
+          ],
+          [
+            91,
+            96
+          ],
+          [
+            139,
+            149
+          ]
+        ],
+        "longest_frames": 11,
+        "max_changed_pixel_ratio": 0.012
+      },
+      "pass": true
+    },
+    "M8-handoff-s05": {
+      "desc": "S04 f149 与 S05 f000 的自由边端部屏幕坐标与板件尺度对比（比较实测像素坐标，不比较倍率；S05 未修改）",
+      "expect": "自由边上下端点 y 偏差 ≤8px；自由边长偏差 ≤2%",
+      "actual": {
+        "s04_f149": {
+          "free_edge_y": [
+            305,
+            568
+          ],
+          "free_edge_x": 720
+        },
+        "s05_f000": {
+          "free_edge_y": [
+            305,
+            568
+          ],
+          "free_edge_x_at_mid": 753,
+          "plate_x": [
+            493,
+            753
+          ]
+        },
+        "dy_endpoint_px": 0,
+        "dx_at_mid_px": 33,
+        "length_dev_px": 0,
+        "scale_dev": 0.0
+      },
+      "pass": true
+    }
+  }
+}

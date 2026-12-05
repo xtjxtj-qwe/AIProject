@@ -1,0 +1,171 @@
+{
+  "scene": "S04 / 04-node",
+  "script": "test-evidence/t06/t06_static.py",
+  "all_pass": true,
+  "pass_count": 10,
+  "total": 10,
+  "checks": {
+    "T1-composition": {
+      "desc": "04-node 仍为 150 帧；batch-a 仍为 1200 帧；十段 from/时长完全不变",
+      "expect": "timeline == 十段原表，node=150，batch=1200",
+      "actual": {
+        "timeline": [
+          [
+            0,
+            90
+          ],
+          [
+            90,
+            150
+          ],
+          [
+            240,
+            120
+          ],
+          [
+            360,
+            150
+          ],
+          [
+            510,
+            90
+          ],
+          [
+            600,
+            90
+          ],
+          [
+            690,
+            90
+          ],
+          [
+            780,
+            90
+          ],
+          [
+            870,
+            150
+          ],
+          [
+            1020,
+            180
+          ]
+        ],
+        "total": 1200,
+        "node_150": true,
+        "batch_1200": true
+      },
+      "pass": true
+    },
+    "T2-geometry": {
+      "desc": "三级几何常量：自由边屏幕 x=720、自由边中点 y=437、板高 238.2（×1.10 = 262 = S05 自由边长）、单榀 x=460 w=1000 y=400（居中）",
+      "expect": {
+        "EL": 238.2,
+        "PW": 205,
+        "AX": 720,
+        "MIDY": 437,
+        "x0": 460,
+        "w2": 1000,
+        "top2": 400
+      },
+      "actual": {
+        "EL": 238.2,
+        "PW": 205.0,
+        "AX": 720.0,
+        "MIDY": 437.0,
+        "x0": 460,
+        "w2": 1000,
+        "top2": 400
+      },
+      "pass": true
+    },
+    "T3-push": {
+      "desc": "第三级推近：78–96 帧 0.94→1.00，96–138 帧 1.00→1.10（线性），138 帧后保持 1.10",
+      "expect": "0.94 / 1.00 / 1.10 与区间 78-96 / 96-138 均命中",
+      "actual": "命中",
+      "pass": true
+    },
+    "T4-rivets": {
+      "desc": "铆钉阵列 8 列×9 行、半径 3.2px，不再沿用旧的 2.6px",
+      "expect": "length:9 / length:8 / r=3.2 / 无 r=2.6",
+      "actual": {
+        "rows9": true,
+        "cols8": true,
+        "r3_2": true,
+        "no_r2_6": true
+      },
+      "pass": true
+    },
+    "T5-highlight-schedule": {
+      "desc": "上弦杆 30–46 / 受压斜杆 46–62 / 受拉斜杆 62–74：各组在自身区间内升起并在区间末完全退出（fade × (1−fade)）",
+      "expect": "四个端点分别为 30/38/40/46、46/52/56/62、62/68/70/74，且不越出各自区间",
+      "actual": {
+        "hiChord": [
+          30,
+          38,
+          40,
+          46
+        ],
+        "hiComp": [
+          46,
+          52,
+          56,
+          62
+        ],
+        "hiTens": [
+          62,
+          68,
+          70,
+          74
+        ]
+      },
+      "pass": true
+    },
+    "T6-edge-highlight": {
+      "desc": "自由边 126–138 帧升至 2px C.blue，138–150 帧保持（末帧高亮持续可见）",
+      "expect": "edgeHi 126-138 / edgeW 1.4→2.0 / C.blue",
+      "actual": {
+        "edgeHi": true,
+        "edgeW": true,
+        "blue": true
+      },
+      "pass": true
+    },
+    "T7-copy": {
+      "desc": "分区标识统一为「东西分区标识」+ 说明句；禁用「板形区分」及 East/West 形状并置写法",
+      "expect": "9 条必现全部命中；5 条禁用 0 命中",
+      "actual": {
+        "missing": [],
+        "forbidden": []
+      },
+      "pass": true
+    },
+    "T8-typography": {
+      "desc": "事实性文字 ≥15px（T.minFact），注记 ≥13px，C.dim 不承载文字",
+      "expect": "min ≥ 13；C.dim 文字 = 0",
+      "actual": {
+        "sizes": [
+          15,
+          20
+        ],
+        "tokens": [
+          15
+        ],
+        "dim_text": []
+      },
+      "pass": true
+    },
+    "T9-motion-api": {
+      "desc": "只用 useCurrentFrame + interpolate（帧驱动），无 CSS 动画/定时器",
+      "expect": "0 命中",
+      "actual": "0 命中",
+      "pass": true
+    },
+    "T10-frozen-files": {
+      "desc": "Root / theme / 依赖 / T01 几何 / S01–S03·S05–S10 源码逐字节未改（17 份）",
+      "expect": "17 份文件哈希与 T06 开工基线一致",
+      "actual": "一致",
+      "pass": true
+    }
+  }
+}
