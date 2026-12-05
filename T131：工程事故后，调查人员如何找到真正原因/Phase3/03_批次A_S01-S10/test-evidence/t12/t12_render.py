@@ -19,7 +19,7 @@ OUT = ROOT / "test-evidence" / "t12"
 REMOTION = ROOT / "node_modules" / ".bin" / "remotion.cmd"
 BAR = "=" * 72
 
-STILLS = (0, 30, 60, 104, 126, 179)
+STILLS = (0, 30, 56, 60, 64, 68, 76, 80, 88, 92, 100, 103, 104, 110, 116, 121, 126, 179)
 
 
 def run(title: str, args, log):
@@ -54,6 +54,7 @@ def main() -> int:
         f"生成时间：{stamp}",
         "渲染对象：Composition `10-grid`（1920×1080 / 30 fps / 180 帧）",
         "说明：由 test-evidence/t12/t12_render.py 实际调用 remotion CLI 并捕获输出与退出码。",
+        "第二轮补正：关键静帧 6 张 + 中间帧证据 12 张（高亮 56/64/68/76/80/88/92/100/103、累计 104/110/116/121）。",
         BAR,
         "",
     ]

@@ -1,14 +1,16 @@
 # T12 · S10 字号与版面检查结果
 
 - 令牌：`T.minFact=15`、`T.note=13`
-- 文字节点数：6（最小 13px，最大 28px）
+- 文字节点数：8（最小 13px，最大 28px）
 - 结论：**全部通过**
 
 ## 1. 文字节点
 
 | 字号 | 取值方式 | 字族 | 内容（截断） |
 |---:|---|---|---|
-| 28 | 28 | sans | `合计 $total 个端部` |
+| 28 | 28 | sans | `合计 $GRAND_TOTAL 个端部` |
+| 16 | 16 | sans | 已归类 |
+| 18 | 18 | mono | `$classified / $GRAND_TOTAL` |
 | 13 | T.note | sans | g.label |
 | 24 | 24 | mono | g.n |
 | 13 | T.note | sans | g.note |

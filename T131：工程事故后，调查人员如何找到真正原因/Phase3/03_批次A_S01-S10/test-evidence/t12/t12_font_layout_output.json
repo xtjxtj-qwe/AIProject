@@ -8,9 +8,25 @@
       "size": 28,
       "token": "28",
       "kind": "literal",
-      "text": "`合计 $total 个端部`",
+      "text": "`合计 $GRAND_TOTAL 个端部`",
       "fill_dim": false,
       "family": "sans"
+    },
+    {
+      "size": 16,
+      "token": "16",
+      "kind": "literal",
+      "text": "已归类",
+      "fill_dim": false,
+      "family": "sans"
+    },
+    {
+      "size": 18,
+      "token": "18",
+      "kind": "literal",
+      "text": "`$classified / $GRAND_TOTAL`",
+      "fill_dim": false,
+      "family": "mono"
     },
     {
       "size": 13,

@@ -24,22 +24,25 @@ const GAP = 20;
 const X0 = 420;
 const Y0 = 300;
 
-/** 节奏参数（方案 V1.5 §10 · 任务单 §五） */
+/** 节奏参数（方案 V1.5 §10 · 任务单 §五 / 第二轮补正 §三） */
 const CELL_STEP = 3.5;
 const CELL_RAMP = 8;
+/** 四组依次高亮：每组 12 帧窗口，前 8 帧起、后 4 帧落，任意时刻只有一组处于强调态 */
 const HI_START = 56;
 const HI_STEP = 12;
-const HI_RAMP = 10;
-const HI_SETTLE = 104;
-const HI_SETTLE_END = 112;
-const TOTAL_START = 104;
-const TOTAL_DIM = 112;
+const HI_RISE = 8;
+const HI_FALL = 4;
+const TOTAL_LABEL_IN = 100;
+const TOTAL_LABEL_FULL = 106;
 const BAR_START = 126;
 const BAR_END = 134;
 
-/** 累计计数：只显示 0 → 7 → 12 → 14 → 16 五个离散值，避免出现错误中间总数 */
+/** 固定总数：全程恒定，不参与动画 */
+const GRAND_TOTAL = 16;
+
+/** 动态累计（已归类）：只显示 0 → 7 → 12 → 14 → 16 五个离散值，禁止出现"合计 7 个端部"这类中间总数 */
 const CUM: [number, number][] = [
-  [TOTAL_START, 0],
+  [104, 0],
   [110, 7],
   [116, 12],
   [121, 14],
@@ -63,18 +66,21 @@ export const EndGrid: React.FC = () => {
 
   const cellStart = (i: number) => i * CELL_STEP;
 
-  /** 每组高亮：先起势后回落，回落起点统一为 104，避免末段还停在选择态 */
+  /** 每组高亮：12 帧窗口内 8 帧起、4 帧线性回落；窗口之间不重叠，结束后回普通态 */
   const hi = (gi: number) => {
     const s = HI_START + gi * HI_STEP;
-    const rise = anim(frame, s, s + HI_RAMP);
-    const settle = anim(frame, HI_SETTLE, HI_SETTLE_END);
-    return rise * (1 - settle);
+    const rise = anim(frame, s, s + HI_RISE);
+    const fall = interpolate(frame, [s + HI_RISE, s + HI_STEP], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+    return rise * (1 - fall);
   };
 
-  const totalIn = anim(frame, TOTAL_START, TOTAL_DIM);
+  const classIn = anim(frame, TOTAL_LABEL_IN, TOTAL_LABEL_FULL);
   const barIn = anim(frame, BAR_START, BAR_END);
   const legendIn = anim(frame, 4, 18);
-  const total = cumulative(frame);
+  const classified = cumulative(frame);
 
   let idx = 0;
   const cells = GROUPS.flatMap((g, gi) =>
@@ -91,19 +97,34 @@ export const EndGrid: React.FC = () => {
       footnote="统计口径来自照片检查记录：7 可检出 / 5 未见可检出 / 2 无法判定 / 2 无影像，合计 16。"
       delay={-10}
     >
-      {/* 合计：标题右侧同一视觉轴，右端对齐 x=1824 */}
-      <g opacity={totalIn}>
+      {/* 固定总数：全程恒定，与下方动态累计分开表达 */}
+      <text
+        x={1824}
+        y={124}
+        textAnchor="end"
+        fontFamily={F.sans}
+        fontSize={28}
+        fontWeight={500}
+        fill={C.text}
+        letterSpacing={0.5}
+      >
+        {`合计 ${GRAND_TOTAL} 个端部`}
+      </text>
+
+      {/* 动态累计：标签与数值都和「合计」分开，避免中间帧读成中间总数 */}
+      <g opacity={classIn}>
+        <text x={LX} y={270} fontFamily={F.sans} fontSize={16} fill={C.sub}>
+          已归类
+        </text>
         <text
-          x={1824}
-          y={124}
-          textAnchor="end"
-          fontFamily={F.sans}
-          fontSize={28}
-          fontWeight={500}
+          x={LX + 62}
+          y={270}
+          fontFamily={F.mono}
+          fontSize={18}
+          fontWeight={700}
           fill={C.text}
-          letterSpacing={0.5}
         >
-          {`合计 ${total} 个端部`}
+          {`${classified} / ${GRAND_TOTAL}`}
         </text>
       </g>
 

@@ -34,7 +34,12 @@ C = {
 TOL = 12
 
 CELL, GAP, X0, Y0 = 104, 20, 420, 300
-EXPECT = ["det"] * 7 + ["none"] * 5 + ["unk"] * 2 + ["nop"] * 2
+ROW_Y = [340, 436, 532, 628]
+LABEL_X = 1216
+EXPECT_WITH_GUARD = ["det"] * 7 + ["none"] * 5 + ["unk"] * 2 + ["nop"] * 2
+HI_SAMPLES = {56: None, 64: 0, 68: None, 76: 1, 80: None, 88: 2, 92: None, 100: 3, 103: 3}
+CUM_FRAMES = {104: "0", 110: "7", 116: "12", 121: "14", 126: "16"}
+HI_EMPH = 0.8  # 图例该行亮度相对基线的增量阈值（实测强调态 +1.5~+3.1，普通态 0.0）
 
 
 def frame_paths():
@@ -103,7 +108,7 @@ def main():
         "value": {"kinds": kinds, "counts": counts,
                   "geom": f"CELL={CELL} GAP={GAP} X0={X0} Y0={Y0}",
                   "top_edge_coverage": covs, "hatch_px": hatches},
-        "pass": bool(kinds == EXPECT and counts == {"det": 7, "none": 5, "unk": 2, "nop": 2}),
+        "pass": bool(kinds == EXPECT_WITH_GUARD and counts == {"det": 7, "none": 5, "unk": 2, "nop": 2}),
     }
 
     # ---- 2. 网格几何：首格左上角与格宽（用 det 格琥珀条量高、用描边量宽）
@@ -127,25 +132,69 @@ def main():
         "pass": bool(timeline["f00"] <= 2 and 4 <= timeline["f30"] <= 12 and timeline["f60"] == 16),
     }
 
-    # ---- 3b. 抽样帧 f90：16 格已满、合计未出、结论条未出
+    # ---- 3b. 抽样帧 f90：16 格已满、合计（固定）在位、已归类和结论条尚未出现
     f90 = load(paths[90])
     n90 = seen(f90)
     blue90 = int(mask(f90[900:970, 94:102], C["blue"], tol=30).sum())
-    tot90 = int(mask(f90[100:140, 1180:1830], C["text"], tol=40).sum())
+    tot90 = int(mask(f90[96:140, 1150:1830], C["text"], tol=40).sum())
+    cls90 = int(mask(f90[240:290, 1180:1420], C["text"], tol=40).sum())
     res["checks"]["sample90"] = {
-        "value": {"cells": n90, "blue_px": blue90, "total_px": tot90},
-        "pass": bool(n90 == 16 and blue90 == 0 and tot90 == 0),
+        "value": {"cells": n90, "blue_px": blue90, "total_px": tot90, "classified_px": cls90},
+        "pass": bool(n90 == 16 and blue90 == 0 and tot90 > 400 and cls90 == 0),
     }
 
-    # ---- 4. 合计计数（页眉右侧）：0–104 不可见，126 之后为「合计 16 个端部」
-    def total_px(img):
-        box = img[100:140, 1180:1830]
-        return int(mask(box, C["text"], tol=40).sum())
+    # ---- 4. 固定总数：全程恒为「合计 16 个端部」，任何帧都不随累计变化
+    def total_bbox(img):
+        box = img[96:140, 1150:1830]
+        ink = (np.abs(box - np.array(C["bg"], dtype=np.int16)).max(axis=2) > 6)
+        cols = np.where(ink.any(axis=0))[0]
+        if not cols.size:
+            return None
+        return (int(1150 + cols.min()), int(1150 + cols.max()))
 
-    tvals = {"f00": total_px(f0), "f104": total_px(f104), "f126": total_px(f126), "f179": total_px(f179)}
+    tb = {f"f{k:03d}": total_bbox(load(paths[k])) for k in (0, 56, 104, 126, 179)}
+    widths = [None if b is None else b[1] - b[0] for b in tb.values()]
     res["checks"]["total"] = {
-        "value": tvals,
-        "pass": bool(tvals["f00"] == 0 and tvals["f104"] < 60 and tvals["f179"] > 400),
+        "value": {"bbox": tb, "widths": widths},
+        "pass": bool(all(w is not None and abs(w - widths[0]) <= 1 for w in widths) and widths[0] > 150),
+    }
+
+    # ---- 4b. 动态累计「已归类 X / 16」：字符数 + 值 + 与固定总数分离
+    def digits_runs(img):
+        box = img[240:290, 1235:1420]
+        ink = (np.abs(box - np.array(C["bg"], dtype=np.int16)).max(axis=2) > 6).any(axis=0)
+        out, s = [], None
+        for i, v in enumerate(ink):
+            if v and s is None:
+                s = i
+            elif not v and s is not None:
+                out.append((s + 1235, i - 1 + 1235)); s = None
+        if s is not None:
+            out.append((s + 1235, len(ink) - 1 + 1235))
+        return out
+
+    cum_info, crops = {}, {}
+    for f, want in CUM_FRAMES.items():
+        img = load(paths[f])
+        runs = digits_runs(img)
+        first_w = (runs[0][1] - runs[0][0] + 1) if runs else 0
+        cum_info[str(f)] = {"want": want, "runs": runs, "first_w": first_w, "wide": first_w > 14}
+        if len(runs) >= 4:
+            sx0, sx1 = runs[-2][0], runs[-1][1]
+            crops[str(f)] = {"lead": img[240:290, runs[0][0]:runs[0][1] + 1],
+                             "tail": img[240:290, sx0:sx1 + 1]}
+    zero_vs_seven = not np.array_equal(crops["104"]["lead"], crops["110"]["lead"])
+    twelve_vs_fourteen = not np.array_equal(crops["116"]["lead"], crops["121"]["lead"])
+    sixteen_same = np.array_equal(crops["116"]["tail"], crops["126"]["tail"])
+    runs_ok = all(len(v["runs"]) == 4 for v in cum_info.values())
+    res["checks"]["classified"] = {
+        "value": {"frames": cum_info, "run_count_4": runs_ok,
+                  "zero_vs_seven": zero_vs_seven,
+                  "twelve_vs_fourteen": twelve_vs_fourteen,
+                  "tail_16_same_116_126": sixteen_same},
+        "pass": bool(runs_ok
+                     and all(v["wide"] == (len(v["want"]) == 2) for v in cum_info.values())
+                     and zero_vs_seven and twelve_vs_fourteen and sixteen_same),
     }
 
     # ---- 5. 结论条：126 帧前不出现，179 帧蓝条 + 文本在位
@@ -165,6 +214,61 @@ def main():
     res["checks"]["note"] = {
         "value": {"f179_sub_px": note_px},
         "pass": bool(note_px > 300),
+    }
+
+    # ---- 6b. 四组高亮：逐帧测图例行亮度增量，验证"任一时段只有一组强调、结束后必回落"
+    def row_luma(img, gi):
+        y = ROW_Y[gi]
+        return float(img[y - 18:y + 6, LABEL_X:LABEL_X + 200].astype(np.float32).mean())
+
+    base = [row_luma(load(paths[104]), gi) for gi in range(4)]
+    emph = []          # 每帧：各组的强调程度（超出基线的亮度增量）
+    emph_group = []    # 每帧被强调的组（None = 无）
+    multi = []         # 出现多组同时强调的帧
+    for k in range(n):
+        img = load(paths[k])
+        d = [round(row_luma(img, gi) - base[gi], 3) for gi in range(4)]
+        emph.append(d)
+        hot = [gi for gi in range(4) if d[gi] > HI_EMPH]
+        if len(hot) > 1:
+            multi.append(k)
+        emph_group.append(hot[0] if len(hot) == 1 else None)
+
+    samples = {}
+    for f, want in HI_SAMPLES.items():
+        samples[f"{f:03d}"] = {"frame": f, "expect": want, "deltas": emph[f],
+                              "hot": [gi for gi in range(4) if emph[f][gi] > HI_EMPH],
+                              "argmax": int(np.argmax(emph[f])), "max_delta": round(max(emph[f]), 3)}
+
+    # 每一组的强调窗口必须落在自己的 12 帧区间内且回落
+    windows = {}
+    for gi in range(4):
+        s = 56 + gi * 12
+        inside = [k for k in range(s, s + 12) if emph[k][gi] > HI_EMPH]
+        after = [k for k in range(s + 12, 180) if emph[k][gi] > HI_EMPH]
+        windows[str(gi)] = {"window": [s, s + 11], "emph_frames": [min(inside), max(inside)] if inside else None,
+                            "emph_count": len(inside), "leak_after_window": after}
+
+    # 任意时刻最多一组强调；每组只在自己窗口内强调；窗口之间不重叠（相邻组交接帧不双亮）
+    # 采样帧期望：56/68/80/92 为交接帧（不应有强调）；64/76/88/100 为各组峰值；103 为第 4 组回落尾段
+    def sample_hit(f):
+        s = samples[f"{f:03d}"]
+        if s["hot"]:
+            return s["hot"][0]
+        return None
+
+    ok = (not multi) and all(v["emph_count"] >= 6 and not v["leak_after_window"] for v in windows.values())
+    for f, want in HI_SAMPLES.items():
+        got = sample_hit(f)
+        if f == 103:
+            # 尾段允许"已在回落"或"已归零"，但不得是其他组
+            ok = ok and (got is None or got == 3)
+        else:
+            ok = ok and got == want
+    res["checks"]["highlight"] = {
+        "value": {"samples": samples, "windows": windows, "multi_group_frames": multi,
+                  "baseline_luma": [round(b, 3) for b in base]},
+        "pass": bool(ok),
     }
 
     # ---- 7. 连续运动：MAFD + 最长静止段
@@ -220,10 +324,20 @@ def main():
           f"- 格高（琥珀条）{bar_h}px、格宽 {CELL}px、间距 {GAP}px（要求 104/104/20）", "",
           "## 3. 逐格出现节奏", "",
           f"- f00 已出现 {timeline['f00']} 格（要求 ≤2）；f30 {timeline['f30']} 格（要求 4–12）；f60 {timeline['f60']} 格（要求 16）",
-          f"- 抽样帧 f90：已出现 {n90} 格、结论条蓝像素 {blue90}、合计亮像素 {tot90}（要求 16 / 0 / 0）", "",
-          "## 4. 合计计数", "",
-          f"- 页眉右侧亮像素：f00 {tvals['f00']}、f104 {tvals['f104']}、f126 {tvals['f126']}、f179 {tvals['f179']}",
-          "- 判定：104 帧前不出现；126 帧后「合计 16 个端部」在位", "",
+          f"- 抽样帧 f90：已出现 {n90} 格、结论条蓝像素 {blue90}、合计亮像素 {tot90}、已归类像素 {cls90}（要求 16 / 0 / >400 / 0）", "",
+          "## 4. 固定总数（不参与动画）", "",
+          f"- 「合计 16 个端部」墨迹包围盒：{tb}；宽度 {widths}（各帧一致，说明数不随累计变化）", "",
+          "## 4b. 动态累计「已归类 X / 16」", "",
+          *[f"- f{k}：{v['want']} / 16，字形段 {v['runs']}，首位宽 {v['first_w']}px（2 位数字 ≈20px）"
+            for k, v in cum_info.items()],
+          f"- 0 与 7 字形不同：{zero_vs_seven}；12 与 14 首位不同：{twelve_vs_fourteen}；「/ 16」在 116 与 126 完全一致：{sixteen_same}", "",
+          "## 4c. 四组依次高亮（逐帧实测）", "",
+          f"- 基线亮度（f104，四组）：{ch['highlight']['value']['baseline_luma']}",
+          f"- 多组同时强调的帧：{ch['highlight']['value']['multi_group_frames'] or '无'}",
+          *[f"- 组 {k}：窗口 {v['window'][0]}–{v['window'][1]}，实测强调帧 {v['emph_frames']}（{v['emph_count']} 帧），窗口外残留 {v['leak_after_window'] or '无'}"
+            for k, v in ch['highlight']['value']['windows'].items()],
+          *[f"- 采样 f{s['frame']}：四组增量 {s['deltas']}，强调组 {s['hot']}（期望 {s['expect']}）"
+            for s in ch['highlight']['value']['samples'].values()], "",
           "## 5. 结论条", "",
           f"- f126（蓝像素, 文本像素）= {b126}；f179 = {b179}", "",
           "## 6. 事实注记", "",

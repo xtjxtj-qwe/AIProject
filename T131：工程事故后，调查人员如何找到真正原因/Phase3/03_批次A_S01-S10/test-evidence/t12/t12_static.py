@@ -82,12 +82,29 @@ add("S5-note", "事实注记保留且 ≥15px（T.minFact）",
     ["T.minFact", "15"], ["T.minFact" in GRID, re.search(r"minFact: (\d+)", THEME).group(1)],
     note_fs is not None and re.search(r"minFact: 15", THEME) is not None)
 
-# S6 合计
-tot = re.search(r'x=\{1824\}\s*y=\{124\}\s*textAnchor="end"[\s\S]{0,160}?fontSize=\{28\}', GRID)
-add("S6-total", "合计：28px，y=124，右端对齐 x=1824",
-    ["28px", "y=124", "x=1824", "textAnchor=end"],
-    [bool(tot), "y={124}" in GRID or "y={124}" in GRID, "x={1824}" in GRID, 'textAnchor="end"' in GRID],
-    tot is not None and "x={1824}" in GRID and "y={124}" in GRID)
+# S6 合计（固定总数，不参与动画）
+tot = re.search(r'x=\{1824\}\s*y=\{124\}\s*textAnchor="end"[\s\S]{0,200}?fontSize=\{28\}', GRID)
+static_total = "`合计 ${GRAND_TOTAL} 个端部`" in GRID and "GRAND_TOTAL = 16" in GRID
+add("S6-total", "合计：28px、y=124、右端 1824，文本恒为「合计 16 个端部」",
+    ["28px", "y=124", "x=1824", "静态 16"],
+    [bool(tot), "y={124}" in GRID, "x={1824}" in GRID, static_total],
+    tot is not None and static_total)
+
+# S6b 动态累计（已归类 X / 16）
+cum = re.search(r"const CUM: \[number, number\]\[\] = \[([\s\S]*?)\];", GRID)
+cum_pairs = re.findall(r"\[(\d+), (\d+)\]", cum.group(1)) if cum else []
+label = "已归类" in GRID and "`${classified} / ${GRAND_TOTAL}`" in GRID
+add("S6b-classified", "动态累计标注为「已归类 X / 16」，与合计分离",
+    [[("104", "0"), ("110", "7"), ("116", "12"), ("121", "14"), ("126", "16")], True],
+    [cum_pairs, label],
+    cum_pairs == [("104", "0"), ("110", "7"), ("116", "12"), ("121", "14"), ("126", "16")] and label)
+
+# S6c 高亮窗口：12 帧一组，前 8 起后 4 落
+hi_rise, hi_fall, hi_step = num("HI_RISE"), num("HI_FALL"), num("HI_STEP")
+add("S6c-highlight", "高亮窗口 12 帧 = 8 帧起 + 4 帧落，窗口不重叠",
+    ["HI_RISE=8", "HI_FALL=4", "HI_STEP=12", "无跨组累积"],
+    [hi_rise, hi_fall, hi_step, "1 - settle" not in GRID],
+    (hi_rise, hi_fall, hi_step) == (8, 4, 12) and "1 - settle" not in GRID)
 
 # S7 图例
 lx, blk, cntx = num("LX"), num("BLOCK"), num("COUNT_X")
