@@ -98,7 +98,7 @@ export const BridgeOverview: React.FC = () => {
       title="问题不在整座桥，而在一个节点"
       subtitle="坍塌段约 1,000 英尺，U10 是其中一处主桁节点"
       footnote="桥长与坍塌段长度取自事故调查记录；本图为结构示意，杆件数与间距不按真实比例绘制。"
-      delay={0}
+      delay={-10}
     >
       <g transform={`translate(${pan} 0)`}>
         {/* 河面：4 条，C.sub，0.30 */}

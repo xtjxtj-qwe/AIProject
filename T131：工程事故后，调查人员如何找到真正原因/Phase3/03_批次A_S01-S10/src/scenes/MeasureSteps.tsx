@@ -126,7 +126,7 @@ export const RefLine: React.FC = () => {
       kicker="测量方法 ｜ MEASUREMENT METHOD"
       title="先立一条线，再谈偏了多少"
       footnote="板件与参考线均为项目自绘的解释性示意，非现场影像；参考线为便于辨认横向错开绘制，不是 NTSB 原始标记。"
-      delay={0}
+      delay={-10}
     >
       {/* 受压斜杆、下弦段：画在板之前，板会盖住内侧，只露出板外一段 */}
       <g transform={xf}>
@@ -286,8 +286,11 @@ export const Perspective: React.FC = () => {
   const gIn = anim(frame, 14, 36); // 网格自左上铺开
   const tag = anim(frame, 0, 8);
 
-  // 相机承接 S05 末帧：1.04×、锚点 P2@(1060,580)，本镜全程不再移动
-  const cam: Camera = { scale: 1.04, anchorB0: P2, anchorScreen: ANC };
+  // 相机承接 S05 末帧：1.04×、锚点 P2@(1060,580)。
+  // T13 补：60–90 帧按连续性设计 §2.1 继续推到 1.10×，末帧正好交 S07 的起手 1.10×；
+  // 锚点不动（P2 落在自由边上），所以推近只放大、不发生横向漂移。
+  const s06Push = animCam(frame, 60, 90);
+  const cam: Camera = { scale: 1.04 + (1.1 - 1.04) * s06Push, anchorB0: P2, anchorScreen: ANC };
   const xf = cameraTransform(cam);
 
   // 板件四角（B0 A/B/C/D → 局部）：校正的终点就是这四个角
@@ -322,7 +325,7 @@ export const Perspective: React.FC = () => {
       kicker="测量方法 ｜ MEASUREMENT METHOD"
       title="照片是斜着拍的，先把边扶正"
       footnote="板件与网格、校正框均为项目自绘的解释性示意，非现场影像；网格不是照片自带标记。"
-      delay={0}
+      delay={-10}
     >
       {/* 受压斜杆、下弦段：与 S05 同一套 B0 几何，画在板之前，板会盖住内侧 */}
       <g transform={xf}>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition, Sequence } from "remotion";
+import { AbsoluteFill, Composition, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { H, W } from "./theme";
 import { BridgeOverview } from "./scenes/BridgeOverview";
 import { NodeLayers } from "./scenes/NodeLayers";
@@ -22,17 +22,45 @@ const PhotoA: React.FC = () => <PhotoArchive />;
 
 const PhotoB: React.FC = () => <PhotoStructure />;
 
+/**
+ * T13：整条时间线里的交叉淡出包装。
+ *
+ * 连续性设计 V1.2 §5 规定 S02→S03 是"全片唯一允许的 6 帧交叉淡出"，
+ * 用来完成"板端 → 整桥"的尺度跃迁；而 Root 里十段 Sequence 原本首尾相接、无重叠，
+ * 成片时间线上实际是硬切。这里只给这一处加 6 帧重叠：
+ *   S02 的 Sequence 延长 6 帧（150→156），末 6 帧保持最后一帧画面淡出；
+ *   S03 仍从 240 起手，前 6 帧淡入。
+ * 其余八处仍是 0 帧硬接，总长仍为 1200 帧，不改任何单镜 Composition。
+ */
+const CrossFade: React.FC<{ mode: "in" | "out"; frames: number; children: React.ReactNode }> = ({
+  mode,
+  frames,
+  children,
+}) => {
+  const frame = useCurrentFrame();
+  const at = mode === "in" ? [0, frames] : [frames, frames * 2];
+  const opacity = interpolate(frame, at, mode === "in" ? [0, 1] : [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
+};
+
 /** 批次 A 结构版整条时间线（1200 帧） */
 const BatchA: React.FC = () => (
   <>
     <Sequence from={0} durationInFrames={90}>
       <PhotoA />
     </Sequence>
-    <Sequence from={90} durationInFrames={150}>
-      <PhotoB />
+    <Sequence from={90} durationInFrames={156}>
+      <CrossFade mode="out" frames={150}>
+        <PhotoB />
+      </CrossFade>
     </Sequence>
     <Sequence from={240} durationInFrames={120}>
-      <BridgeOverview />
+      <CrossFade mode="in" frames={6}>
+        <BridgeOverview />
+      </CrossFade>
     </Sequence>
     <Sequence from={360} durationInFrames={150}>
       <NodeLayers />

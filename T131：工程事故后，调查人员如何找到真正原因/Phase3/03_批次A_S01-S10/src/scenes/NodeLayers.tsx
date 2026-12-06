@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { Truss } from "../components/Truss";
+import { Minimap } from "../components/Minimap";
 import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetB0, GussetEnd } from "../components/Gusset";
 import { b0ToLocal, type Camera, cameraTransform, FREE_EDGE, projectB0 } from "../components/gusset-b0";
 import { C, EASE, F, T } from "../theme";
@@ -66,6 +67,18 @@ const fade = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
 
 /**
+ * T13：S03→S04 的 minimap 承接（连续性设计 §3「minimap 保留 0–20 帧后淡出」）。
+ *
+ * S03 的缩略图常量（BX=100、BW=1760、坍塌段按 1,000/1,907 换算）在这里按同一公式重算，
+ * 不另立一套数值；框选进度在 S03 末帧已满，故本镜直接取 1。
+ */
+const MM_BX = 100;
+const MM_BW = 1760;
+const MM_CRASH_X0 = MM_BX + MM_BW - (MM_BW * 1000) / 1907;
+const MM_CENTER = ((MM_CRASH_X0 + MM_BX + MM_BW) / 2 - MM_BX) / MM_BW;
+const MM_SPAN = (MM_BW * 1000) / 1907 / MM_BW;
+
+/**
  * T06-CORR-02：图层透明度专用缓动（只给 l1 / l2 / l3 的交叉替换段用）。
  *
  * 全局 `EASE`（0.16, 1, 0.3, 1）是"快速起步"曲线：t=0.083 就到 0.43、t=0.2 就到 0.75。
@@ -87,13 +100,16 @@ export const NodeLayers: React.FC = () => {
   const frame = useCurrentFrame();
 
   // ---------- 三级图层 ----------
-  // 入/出场里只有两处交叉替换段用 `fadeOp`（T06-CORR-02）：34–44 / 34–46 与 78–90。
-  // 开场 0–6、L2 退场 118–136 保持原曲线，其余镜头观感不受影响。
-  const l1 = fade(frame, 0, 6) * (1 - fadeOp(frame, 34, 44));
+  // T13：L1（全桥）在切点必须是「已存在」的——S03 末帧整桥满屏，此处若再从 0 淡入，
+  // 切点后会有 6 帧空画面（实测 S03 末帧→S04 首帧 3.3% 像素差、首帧几乎全黑）。
+  // 故 L1 起始透明度恒为 1，只保留 34–44 帧的退场。
+  const l1 = 1 - fadeOp(frame, 34, 44);
   const l2 = fadeOp(frame, 34, 46) * (1 - fade(frame, 118, 136));
   const l3 = fadeOp(frame, 78, 90);
   const lPanel = fade(frame, 124, 138); // 138–149 共 12 帧完全静止，供 S05 硬切承接
   const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
+  // T13：S03 的 minimap 在本镜前 20 帧原样保留（12–20 帧淡出），不重复出现第二张
+  const mmFade = 1 - fade(frame, 12, 20);
 
   // ---------- 第二级：构件逐个高亮（升起 / 退出，结束即恢复普通状态） ----------
   const hiChord = fade(frame, 30, 38) * (1 - fade(frame, 40, 46));
@@ -144,20 +160,21 @@ export const NodeLayers: React.FC = () => {
       kicker="结构定位 ｜ STRUCTURE"
       title="从这个节点往里看，是一块板"
       footnote="内侧/外侧为构件方位，东西为结构分区；本页为解释性重绘，不含现场影像。"
-      delay={0}
+      delay={-10}
     >
       {/* ================= 第一级：全桥（与 S03 末帧同一取景） ================= */}
       <g opacity={l1}>
-        <Truss x={-50} y={306} w={1760} h={164} panels={14} strokeWidth={1.6} opacity={0.85} />
-        {/* U10 框：屏幕位置与尺寸承自 S03 末帧（中心 955.71, 383.5；132×173） */}
+        {/* 描边 1.5 / 不透明度 1：与 S03 的 `Truss` 同参，切点处桁架不忽明忽暗 */}
+        <Truss x={-50} y={306} w={1760} h={164} panels={14} strokeWidth={1.5} opacity={1} />
+        {/* U10 框：屏幕位置与尺寸承自 S03 末帧（中心 955.71, 384；132×172；1.6px） */}
         <rect
           x={NODE_X - 66}
-          y={297}
+          y={298}
           width={132}
-          height={173}
+          height={172}
           fill="none"
           stroke={C.blue}
-          strokeWidth={1.4}
+          strokeWidth={1.6}
           strokeDasharray="5 4"
           strokeDashoffset={-36 * uDash}
         />
@@ -165,6 +182,20 @@ export const NodeLayers: React.FC = () => {
           全桥
         </text>
       </g>
+
+      {/* T13：S03 的 minimap 原样承接，12–20 帧淡出（只此一张，不另画第二张缩略图） */}
+      <Minimap
+        x={1440}
+        y={690}
+        w={384}
+        h={150}
+        center={MM_CENTER}
+        span={MM_SPAN}
+        progress={1}
+        opacity={mmFade}
+        label="U10 所在区段"
+        size="large"
+      />
 
       {/* ================= 第二级：单榀（U10 节点落在 955.71） =================
           推进期与 L3 同步平移：节点锚点始终钉在板上端点，杆件与板的相对关系不散 */}

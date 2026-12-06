@@ -1,0 +1,146 @@
+[
+ {
+  "cut": "S01末→S02首（素材槽）",
+  "A": "t03/frames/element-89.png",
+  "B": "t13/frames_S02/element-000.png",
+  "diff": {
+   "mean": 2.496,
+   "px_gt8": 52611,
+   "pct_gt8": 2.54
+  },
+  "A_slot": {
+   "bbox": [
+    81,
+    138,
+    940,
+    764
+   ],
+   "w": 860,
+   "h": 627
+  },
+  "B_slot": {
+   "bbox": [
+    97,
+    146,
+    939,
+    724
+   ],
+   "w": 843,
+   "h": 579
+  }
+ },
+ {
+  "cut": "S02末→S03首（单镜对比，叠化在 batch）",
+  "A": "t13/frames_S02/element-149.png",
+  "B": "t13/part_S03_f000-013/element-00.png",
+  "diff": {
+   "mean": 3.407,
+   "px_gt8": 75360,
+   "pct_gt8": 3.63
+  }
+ },
+ {
+  "cut": "S03末→S04首",
+  "A": "t05/frames/element-119.png",
+  "B": "t13/frames_S04/element-000.png",
+  "diff": {
+   "mean": 1.609,
+   "px_gt8": 43286,
+   "pct_gt8": 2.09
+  },
+  "A_plate": {
+   "free_x": 889,
+   "run": [
+    298,
+    470
+   ],
+   "run_len": 173,
+   "scale_by_300": 0.5767
+  },
+  "B_plate": null
+ },
+ {
+  "cut": "S04末→S05首",
+  "A": "t13/frames_S04/element-149.png",
+  "B": "t13/part_S05_f000-013/element-00.png",
+  "diff": {
+   "mean": 1.763,
+   "px_gt8": 30255,
+   "pct_gt8": 1.46
+  },
+  "A_plate": {
+   "free_x": 1059,
+   "run": [
+    429,
+    729
+   ],
+   "run_len": 301,
+   "scale_by_300": 1.0033
+  },
+  "B_plate": {
+   "free_x": 1059,
+   "run": [
+    429,
+    729
+   ],
+   "run_len": 301,
+   "scale_by_300": 1.0033
+  }
+ },
+ {
+  "cut": "S05末→S06首",
+  "A": "t07/final/frames/element-89.png",
+  "B": "t13/frames_S06/element-00.png",
+  "diff": {
+   "mean": 1.629,
+   "px_gt8": 30373,
+   "pct_gt8": 1.46
+  },
+  "A_plate": {
+   "free_x": 1058,
+   "run": [
+    424,
+    732
+   ],
+   "run_len": 309,
+   "scale_by_300": 1.03
+  },
+  "B_plate": {
+   "free_x": 1058,
+   "run": [
+    424,
+    736
+   ],
+   "run_len": 313,
+   "scale_by_300": 1.0433
+  }
+ },
+ {
+  "cut": "S06末→S07首",
+  "A": "t13/frames_S06/element-89.png",
+  "B": "t13/part_S07_f000-013/element-00.png",
+  "diff": {
+   "mean": 1.89,
+   "px_gt8": 44041,
+   "pct_gt8": 2.12
+  },
+  "A_plate": {
+   "free_x": 1058,
+   "run": [
+    418,
+    741
+   ],
+   "run_len": 324,
+   "scale_by_300": 1.08
+  },
+  "B_plate": {
+   "free_x": 1059,
+   "run": [
+    415,
+    745
+   ],
+   "run_len": 331,
+   "scale_by_300": 1.1033
+  }
+ }
+]

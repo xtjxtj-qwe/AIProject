@@ -1,0 +1,17 @@
+17:01:20-17:01:52	render-S02-sequence	exit=0	32.0s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 02-photo-b test-evidence/t13/frames_S02 --sequence --image-format=png --frames=0-149
+17:01:52-17:02:23	render-S02-mp4	exit=0	31.0s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 02-photo-b test-evidence/t13/preview_S02_150f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+17:02:23-17:02:53	render-S04-sequence	exit=0	29.4s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 04-node test-evidence/t13/frames_S04 --sequence --image-format=png --frames=0-149
+17:02:53-17:03:24	render-S04-mp4	exit=0	31.6s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 04-node test-evidence/t13/preview_S04_150f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+17:03:24-17:03:48	render-S06-sequence	exit=0	23.6s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 06-perspective test-evidence/t13/frames_S06 --sequence --image-format=png --frames=0-89
+17:03:48-17:04:12	render-S06-mp4	exit=0	23.9s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 06-perspective test-evidence/t13/preview_S06_90f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+17:04:12-17:04:29	render-S03-part	exit=0	16.8s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 03-bridge test-evidence/t13/part_S03_f000-013 --sequence --image-format=png --frames=0-13
+17:04:29-17:04:45	render-S05-part	exit=0	16.7s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 05-refline test-evidence/t13/part_S05_f000-013 --sequence --image-format=png --frames=0-13
+17:04:45-17:05:02	render-S07-part	exit=0	16.6s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 07-scale test-evidence/t13/part_S07_f000-013 --sequence --image-format=png --frames=0-13
+17:05:02-17:05:20	render-batch-part	exit=0	18.4s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts batch-a test-evidence/t13/part_batchA_f225-260 --sequence --image-format=png --frames=225-260
+
+=== 第二轮：撤掉 S06 参考线残影、S07 校正矩形残影的试配后，对受影响镜头重渲 ===
+（本轮由 PowerShell 逐条执行，未记录钟点；以下为实际命令与退出码，输出以 Remotion 末行为准）
+render 06-perspective test-evidence/t13/frames_S06 --sequence --frames=0-89      exit=0  (Rendered 90/90)
+render 06-perspective test-evidence/t13/preview_S06_90f.mp4 --codec=h264 ...      exit=0  (Encoded 90/90)
+render 07-scale test-evidence/t13/part_S07_f000-013 --sequence --frames=0-13      exit=0  (Rendered 14/14)
+说明：S02 / S04 / S03 / S05 / batch-a 两个轮次的源码相同，第一轮产物仍然有效；最终提交的 S06、S07 帧来自第二轮。
