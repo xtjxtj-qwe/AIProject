@@ -218,7 +218,7 @@ export const RefLine: React.FC = () => {
       {/* 两线间距的显式标注：横向错开是画法，不是实测偏移。
           用屏幕坐标画、固定 y=600（避开三行说明与注记的横向带），文字不随 1.00→1.04 缩放；
           标注文字放在尺寸线下方（基线 626，字形 615–626，与短竖线抗锯齿底端 609 留 6px），
-          不压在线上；与三行说明同步淡入。 */}
+          不压在线上；与左侧注记同步淡入（原右侧三行说明已在批次 2A 删除）。 */}
       <g opacity={rows}>
         <line x1={edgeScreenX} y1={600} x2={refScreenX} y2={600} stroke={C.sub} strokeWidth={1} />
         <line x1={edgeScreenX} y1={594} x2={edgeScreenX} y2={606} stroke={C.sub} strokeWidth={1} />
@@ -261,19 +261,6 @@ export const RefLine: React.FC = () => {
       >
         虚线是基准的替身，画在板外约 46px，只为两条线都看得见。
       </text>
-
-      {/* 右侧三行说明：17px C.sub，行距 34 */}
-      <g opacity={rows}>
-        <text x={1420} y={470} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          虚线标的是自由边“未弯时”的位置。
-        </text>
-        <text x={1420} y={504} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          它与自由边本该是同一条，横移只是画法。
-        </text>
-        <text x={1420} y={538} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          两条线的间距不代表任何实测偏移。
-        </text>
-      </g>
     </Sheet>
   );
 };
