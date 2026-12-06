@@ -130,19 +130,19 @@ export const ScaleCalibration: React.FC = () => {
       {/* 跨度高亮：只覆盖自由边 y=280–580 这一段，2.5px 琥珀 */}
       <line x1={edgeTop.x} y1={highTop} x2={edgeTop.x} y2={highBot} stroke={C.amber} strokeWidth={2.5} strokeLinecap="butt" />
 
-      {/* 数值：24px 琥珀，与三项说明同屏 */}
+      {/* 数值：24px 琥珀，与三项说明同屏。整块移至板面右侧空白区（x=1080），引导线同步延至 1072 */}
       <g opacity={textIn}>
-        <line x1={rulerX + 20} y1={midY} x2={950} y2={midY} stroke={C.rule} strokeWidth={0.75} />
-        <text x={958} y={528} fontFamily={F.sans} fontSize={24} fontWeight={500} fill={C.amber}>
+        <line x1={rulerX + 20} y1={midY} x2={1072} y2={midY} stroke={C.rule} strokeWidth={0.75} />
+        <text x={1080} y={528} fontFamily={F.sans} fontSize={24} fontWeight={500} fill={C.amber}>
           28.98 in
         </text>
-        <text x={958} y={556} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+        <text x={1080} y={556} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           节点板边缘竖向跨度
         </text>
-        <text x={958} y={580} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+        <text x={1080} y={580} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           不是弯曲量
         </text>
-        <text x={958} y={604} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+        <text x={1080} y={604} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           NTSB 报告第 12–13 页
         </text>
       </g>
