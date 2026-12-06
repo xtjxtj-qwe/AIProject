@@ -1,0 +1,6 @@
+id,名称,类型,来源页,发布机构,原始创作者,时间,原始分辨率,许可,可商业使用,可修改裁切,状态,适用镜头,备注
+R-01,USGS 2004 城市正射影像（I-35W 桥段）,静态影像,https://commons.wikimedia.org/wiki/File:I35WBridgeMinneapolisSatellite2004.jpg,U.S. Geological Survey,USGS EDC Urban Area Orthography,2004-04,2048×2048,公有领域（PD-USGov）,是,是,已确认可用,S01 主画面 / S02 左下缩略,0.3 m/px；俯视看不见桥面下桁架
+R-02,NTSB 官方事故重建动画,NTSB 官方重建动画,https://commons.wikimedia.org/wiki/File:I-35W_Bridge_Collapse_Structure_and_Components_and_Initial_Failure.webm,National Transportation Safety Board,NTSBgov,2013-11-27,1280×720（webm 18.7 MB）,公有领域（PD-USGov）,是,是（建议保留 NTSB 角标）,已确认可用,S01 备选 / S02 备选,3D 语言与 2D 线稿冲突；建议只用静帧
+R-03,2006 年 I-35W 桥下仰视照片,坍塌前真实照片,https://commons.wikimedia.org/wiki/File:I-35W_Bridge_-_April,_2006.jpg,英文维基百科（作者上传）,用户 Hiway71,2006-04,375×500（竖向）,公有领域（PD-user-w）,是,是,已确认可用,S01 退路（需改叙事对象）,竖向小图；填横槽需 1.7× 放大，超 2.0× 上限风险
+R-04,2007 坍塌现场照片,坍塌后真实照片,https://commons.wikimedia.org/wiki/File:I-35W_bridge_collapse_TLR1.jpg,英文维基百科（作者上传）,用户 Tomruen,2007-08-01,2288×1712,公有领域（PD-user-en）,是,是,已确认可用（不适配本段）,不适用（批次 B/C 备用）,坍塌后时点与 S01/S02 不符
+R-05,2007 坍塌现场照片（Tony Webster）,坍塌后真实照片,https://commons.wikimedia.org/wiki/File:I-35W_Bridge_Collapse_(15809556842).jpg,Flickr → Wikimedia Commons,Tony Webster,2007-08-01 18:57,2377×1316,CC BY 2.0,是（需署名+许可声明）,是（需标注改动）,已确认可用（附署名条件；不适配本段）,不适用（批次 B/C 备用）,署名义务会带入片尾字幕
