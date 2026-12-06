@@ -96,8 +96,8 @@ export const BridgeOverview: React.FC = () => {
     <Sheet
       kicker="结构定位 ｜ STRUCTURE"
       title="问题不在整座桥，而在一个节点"
-      subtitle="坍塌段约 1,000 英尺，U10 是其中一处主桁节点"
-      footnote="桥长与坍塌段长度取自事故调查记录；本图为结构示意，杆件数与间距不按真实比例绘制。"
+      subtitle="坍塌段约 1,000 ft，U10 是其中一处主桁节点"
+      footnote="桥长与坍塌段长度取自事故调查记录；本图为结构示意，杆件数与间距不按真实比例绘制，节点在桥上的横向位置亦为示意，不代表真实桩号或精确位置。"
       delay={-10}
     >
       <g transform={`translate(${pan} 0)`}>

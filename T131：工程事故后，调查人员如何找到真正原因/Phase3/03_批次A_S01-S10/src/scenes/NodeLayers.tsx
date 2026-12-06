@@ -330,7 +330,7 @@ export const NodeLayers: React.FC = () => {
             东西分区标识
           </text>
           <text x={812} y={516} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
-            East 圆角 / West 切角：视觉分区标识，不代表结构差异
+            本页为东侧（内侧）板
           </text>
         </g>
       </g>

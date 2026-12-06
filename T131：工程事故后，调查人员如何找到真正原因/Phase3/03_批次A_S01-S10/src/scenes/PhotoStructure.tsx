@@ -148,8 +148,8 @@ export const PhotoStructure: React.FC = () => {
         delay={-10}
         kicker="结构示意 ｜ SCHEMATIC"
         title="从一张档案影像，到一个可测量的边"
-        subtitle="先看清结构，再谈这条边偏了多少"
-        footnote="本画面为项目自绘结构示意：线条、铆钉与杆件均不是照片像素；左下为同一张 USGS 2004 正射影像缩略，圆点为项目示意标注，不是影像识别结果，也不代表具体节点。"
+        subtitle="先看清这块板，再谈这条边偏了多少"
+        footnote="本画面为项目自绘结构示意：线条与铆钉均不是照片像素；左下为同一张 USGS 2004 正射影像缩略，圆点为项目示意标注，不是影像识别结果，也不代表具体节点。"
       >
         {/* 主画面：项目自绘板端（复用 T01 GussetB0，markers 关闭） */}
         <g opacity={plateIn}>

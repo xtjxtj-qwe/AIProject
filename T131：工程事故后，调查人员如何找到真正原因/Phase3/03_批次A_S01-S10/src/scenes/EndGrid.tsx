@@ -97,19 +97,7 @@ export const EndGrid: React.FC = () => {
       footnote="统计口径来自照片检查记录：7 可检出 / 5 未见可检出 / 2 无法判定 / 2 无影像，合计 16。"
       delay={-10}
     >
-      {/* 固定总数：全程恒定，与下方动态累计分开表达 */}
-      <text
-        x={1824}
-        y={124}
-        textAnchor="end"
-        fontFamily={F.sans}
-        fontSize={28}
-        fontWeight={500}
-        fill={C.text}
-        letterSpacing={0.5}
-      >
-        {`合计 ${GRAND_TOTAL} 个端部`}
-      </text>
+      {/* 总数只在标题与脚注出现一次；页眉不再重复「合计 16 个端部」 */}
 
       {/* 动态累计：标签与数值都和「合计」分开，避免中间帧读成中间总数 */}
       <g opacity={classIn}>
