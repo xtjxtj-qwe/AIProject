@@ -381,23 +381,54 @@ def rivet_ink(a, cx, cy, half=5):
     return int((a[cy - half:cy + half, cx - half:cx + half].mean(axis=2) > (BGL + 40)).sum())
 
 
+def fit_radius(a, cx, cy, half=6, thr=40):
+    """对单个铆钉的墨迹像素做最小二乘圆拟合（Kasa），返回拟合半径（像素）。
+    铆钉是 fill=none、strokeWidth=1 的圆环，拟合半径均值 ≈ 设计半径×当前缩放。"""
+    m = a[cy - half:cy + half + 1, cx - half:cx + half + 1].mean(axis=2) > (BGL + thr)
+    ys, xs = np.where(m)
+    if len(xs) < 6:
+        return None
+    x = xs.astype(np.float64)
+    y = ys.astype(np.float64)
+    A = np.c_[2 * x, 2 * y, np.ones(len(x))]
+    b = x * x + y * y
+    sol = np.linalg.lstsq(A, b, rcond=None)[0]
+    r2 = sol[2] + sol[0] ** 2 + sol[1] ** 2
+    return float(np.sqrt(r2)) if r2 > 0 else None
+
+
 ink100 = np.median([rivet_ink(a100, x, rows100[2]) for x in cols100])
 ink149 = np.median([rivet_ink(a149, x, rows149[2]) for x in cols149])
+
+fit100 = [r for r in (fit_radius(a100, x, rows100[4]) for x in cols100) if r is not None]
+fit149 = [r for r in (fit_radius(a149, x, rows149[4]) for x in cols149) if r is not None]
+r100 = round(float(np.median(fit100)), 3) if fit100 else None
+r149 = round(float(np.median(fit149)), 3) if fit149 else None
+# 设计值：rivetR × 当前缩放（3.2×s(f100) 与 2.6×s(f149)）
+exp_r100 = round(3.2 * cam(100)[1], 3)
+exp_r149 = round(2.6 * cam(149)[1], 3)
 checks["M10-rivets"] = {
-    "desc": "铆钉阵列在镜头内由 8 列×9 行（r=3.2）过渡到 4 列×9 行（r=2.6，与 S05 相同）：列数、行数、列间距、单钉墨迹量逐项实测",
-    "expect": "f100 列数=8、行数=9、列距≈22.8px；f149 列数=4、行数=9、列距≈40px；f100 单钉墨迹 > f149（半径更大）",
+    "desc": "铆钉阵列在镜头内由 8 列×9 行（r=3.2）过渡到 4 列×9 行（r=2.6，与 S05 相同）：列数、行数、列间距逐项实测；半径用最小二乘圆拟合（不是用墨迹数量间接推断），并与 rivetR×当前缩放 的设计值对照",
+    "expect": "f100 列数=8、行数=9、列距≈22.8px；f149 列数=4、行数=9、列距≈40px；拟合半径与设计的偏差 ≤0.5px，且 f100 > f149；单钉墨迹量同向",
     "actual": {"f100": {"cols": cols100, "rows": rows100,
                         "col_pitch": round(np.median(np.diff(cols100)), 1) if len(cols100) > 1 else None,
                         "row_pitch": round(np.median(np.diff(rows100)), 1) if len(rows100) > 1 else None,
-                        "rivet_ink_median": ink100},
+                        "rivet_ink_median": ink100,
+                        "fit_radius_px": r100, "design_radius_px": exp_r100,
+                        "fit_per_rivet": [round(v, 2) for v in fit100]},
                "f149": {"cols": cols149, "rows": rows149,
                         "col_pitch": round(np.median(np.diff(cols149)), 1) if len(cols149) > 1 else None,
                         "row_pitch": round(np.median(np.diff(rows149)), 1) if len(rows149) > 1 else None,
-                        "rivet_ink_median": ink149}},
+                        "rivet_ink_median": ink149,
+                        "fit_radius_px": r149, "design_radius_px": exp_r149,
+                        "fit_per_rivet": [round(v, 2) for v in fit149]}},
     "pass": (len(cols100) == 8 and len(rows100) == 9
              and len(cols149) == 4 and len(rows149) == 9
              and 20 <= np.median(np.diff(cols100)) <= 26
              and 36 <= np.median(np.diff(cols149)) <= 44
+             and r100 is not None and r149 is not None
+             and abs(r100 - exp_r100) <= 0.5 and abs(r149 - exp_r149) <= 0.5
+             and r100 > r149
              and ink100 > ink149),
 }
 
@@ -420,32 +451,59 @@ checks["M11-comp-leg"] = {
     "pass": all(state[f]["corner"] >= 3 and state[f]["mid"] >= 3 for f in (84, 96, 110)) and state[149]["mid"] == 0,
 }
 
-# ---------- M12. L2→L3 锚点连续 ----------
+# ---------- M12. L2→L3 锚点连续（纵向 + 横向） ----------
 def l2_chord_y(a, x, expect):
     col = a[int(expect) - 8:int(expect) + 8, x].mean(axis=1)
     ys = np.where(col > BGL + 70)[0]
     return int(int(expect) - 8 + ys.min()) if len(ys) else None
 
 
+def l2_chord_left_x(a, f):
+    """L2 上弦杆左端点的屏幕 x：该点在源码中为 x0-8，位移后 = Px-508，
+    是 L2 自身横向位置的独立像素证据（Truss 组件不画竖杆，故不用竖杆测）"""
+    _, s, px, pytop = cam(f)
+    expect = px - 508
+    band = a[int(pytop) - 1:int(pytop) + 2, int(expect) - 14:int(expect) + 14].mean(axis=2)
+    cols = band.mean(axis=0)
+    xs = np.where(cols > BGL + 55)[0]
+    return int(int(expect) - 14 + xs.min()) if len(xs) else None
+
+
+def free_edge_top_x(a, f):
+    """自由边上端点（板右上角）的屏幕 x：在该点行内找最右的连续亮像素（弧从这里起）"""
+    _, s, px, pytop = cam(f)
+    row = a[int(pytop) + 2, int(px) - 10:int(px) + 24].mean(axis=1) > (BGL + 70)
+    xs = np.where(row)[0]
+    return int(int(px) - 10 + xs.min()) if len(xs) else None
+
+
 anch = {}
-for f in (96, 110, 126):
+for f in (96, 110, 114):  # L2 从 118 帧起淡出，横向锚点测到 114 帧为止
     _, s, px, pytop = cam(f)
     left = px - (EDGE_X - 74) * s
     a = F(f)
     meas_plate = plate_top(a, pytop, int(px - 40 * s))
     meas_l2 = l2_chord_y(a, int(left) - 40, pytop)
+    vx = l2_chord_left_x(a, f)
+    ex = free_edge_top_x(a, f)
     anch[f] = {"design_anchor": [round(px, 1), round(pytop, 1)],
                "plate_top": meas_plate, "l2_chord_top": meas_l2,
+               "l2_chord_left_x": vx, "l2_chord_left_design": round(px - 508, 1),
+               "edge_top_x": ex,
                "d_plate": None if meas_plate is None else meas_plate - round(pytop),
                "d_l2": None if meas_l2 is None else meas_l2 - round(pytop),
-               "plate_minus_l2": None if (meas_plate is None or meas_l2 is None) else meas_plate - meas_l2}
+               "plate_minus_l2": None if (meas_plate is None or meas_l2 is None) else meas_plate - meas_l2,
+               "d_chord_left_x": None if vx is None else round(vx - (px - 508), 1),
+               "d_edge_x": None if ex is None else round(ex - px, 1)}
 checks["M12-anchor-continuity"] = {
-    "desc": "推进过程中 L2 桁架与 L3 板件同步：板的上缘跟随相机锚点 y，板左侧 40px 处的 L2 上弦可见边与板上缘保持恒定相对位置（L2 上弦杆自身有杆件厚度与描边偏移，故比较三帧的相对关系是否恒定，而不是要求两者绝对相等；差一旦随帧增长即为漂移）",
-    "expect": "各帧 |板上缘 − 锚点 y| ≤ 4；三帧 |板上缘 − L2 上弦| 极差 ≤ 1px（无累积漂移）",
+    "desc": "推进过程中 L2 桁架与 L3 板件的锚点连续，纵向与横向各测一遍。纵向：板上缘跟随相机锚点 y，且板左侧 40px 处的 L2 上弦可见边与板上缘保持恒定相对位置（L2 上弦杆有杆件厚度，比较相对关系是否恒定而非绝对相等）。横向：在板上端点行测自由边起点的像素 x（应 = Px），在 L2 上弦行测上弦杆左端点的像素 x（应 = Px−508），两者分别独立验证 L2 与 L3 的横向位置",
+    "expect": "各帧 |板上缘 − 锚点 y| ≤ 4、|板上缘 − L2 上弦| 三帧极差 ≤ 1px；|自由边端点 x − Px| ≤ 3px、|L2 上弦左端 x − (Px−508)| ≤ 3px",
     "actual": anch,
     "pass": all(v["d_plate"] is not None and abs(v["d_plate"]) <= 4 for v in anch.values())
             and (max(v["plate_minus_l2"] for v in anch.values())
-                 - min(v["plate_minus_l2"] for v in anch.values())) <= 1,
+                 - min(v["plate_minus_l2"] for v in anch.values())) <= 1
+            and all(v["d_chord_left_x"] is not None and abs(v["d_chord_left_x"]) <= 3 for v in anch.values())
+            and all(v["d_edge_x"] is not None and abs(v["d_edge_x"]) <= 3 for v in anch.values()),
 }
 
 # ---------- M13. 推近方向单调 ----------
@@ -492,4 +550,5 @@ for k, v in checks.items():
 
 print(json.dumps({k: v["pass"] for k, v in checks.items()}, ensure_ascii=False))
 print("all_pass:", out["all_pass"])
+
 
