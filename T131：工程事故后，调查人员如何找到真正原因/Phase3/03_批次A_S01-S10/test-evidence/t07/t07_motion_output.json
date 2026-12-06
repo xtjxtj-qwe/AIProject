@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "M1-plate-full": true,
+    "M2-free-edge-vertical": true,
+    "M3-ref-gap-const": true,
+    "M4-refline-grow": true,
+    "M5-camera-zoom": true,
+    "M6-p2-anchor": true,
+    "M7-rivets-8x9": true,
+    "M8-cap-14px": true,
+    "M9-zero-dot": true,
+    "M10-text-timing": true,
+    "M11-line-gap-34": true,
+    "M12-s04-s05-align": false,
+    "M15-s05-s06-handoff": false,
+    "M13-tail-static": true,
+    "M14-no-crop": true
+  },
+  "detail": {
+    "M1-plate-full": "f000 自由边竖段 y=(np.int64(431), np.int64(729))（设计 430–730）；Q0 高 300",
+    "M2-free-edge-vertical": "f000/f040/f089 上下两行 x 差 = [np.float64(0.0), np.float64(0.0), np.float64(0.0)]（全片自由边保持竖直）",
+    "M3-ref-gap-const": "(帧, 实测间距, 设计 46·s) = [(40, np.float64(45.5), 46.0), (89, np.float64(47.5), 47.84)]；f000 参考线尚未生长（6 帧起），不参与",
+    "M4-refline-grow": "f006=None（应几乎为 0）、f020 长度=580、f040 长度=623（设计 620）",
+    "M5-camera-zoom": "上弦块左端 x: f000=600, f089=581；自由边到左端跨度 459.5→478.5，比值 1.0413（设计 1.04）",
+    "M6-p2-anchor": "P2 屏幕 x = [(0, np.float64(1059.5)), (40, np.float64(1059.5)), (52, np.float64(1059.5)), (89, np.float64(1059.5))]（设计恒 1060）",
+    "M7-rivets-8x9": "列=8（设计 8）、行=9（设计 9）；f000 单钉拟合半径=3.274（设计 3.2）、f089=3.411",
+    "M8-cap-14px": "顶端短横 y=340，x 1101–1114，宽 13px（设计 14）",
+    "M9-zero-dot": "P3(1060,730) 处环拟合半径=4.46（设计 4）",
+    "M10-text-timing": "三行块像素 f020=0 → f058=2953；金句 f020=0 → f058=1612（设计 30–58 帧淡入）",
+    "M11-line-gap-34": "三行带=[(np.int64(456), np.int64(470)), (np.int64(490), np.int64(504)), (np.int64(524), np.int64(538))]；行距=34/34（设计 34）",
+    "M12-s04-s05-align": "S04 末帧自由边 x(320/437/550)={320: np.float64(726.0), 437: np.float64(751.5), 550: np.float64(727.5)}；S05 首帧 x(445/580/715)={445: np.float64(1059.5), 580: np.float64(1059.5), 715: np.float64(1059.5)}；横向偏差 上=333.5 中=308.0 下=332.0px（方案 §5 要求 ≤8px）；端点对比 720 → 1060 = +340px",
+    "M15-s05-s06-handoff": "S06 首帧板件填充像素=549，S05 末帧=200998；S06 现有版本只画 Q1 蓝梯形与网格，没有板件本体、没有参考线残影，也没有承接 1.04×。按任务单只读取不改，此项属 T08 处理",
+    "M13-tail-static": "f88→f89 maxdiff=1，差异像素=0",
+    "M14-no-crop": "Q0 四角屏幕范围 x 704–1060、y 430–786，全部落在 PAD=96 安全区内"
+  },
+  "all_pass": false
+}

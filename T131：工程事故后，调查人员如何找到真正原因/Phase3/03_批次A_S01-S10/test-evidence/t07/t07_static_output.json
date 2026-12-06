@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "T1-timeline": true,
+    "T2-use-gussetb0": true,
+    "T3-camera": true,
+    "T4-refline-geom": true,
+    "T5-cap": true,
+    "T6-zero-dot": true,
+    "T7-rivets-8x9": true,
+    "T8-copy": true,
+    "T9-font-size": true,
+    "T10-motion-api": true,
+    "T11-frozen-files": true,
+    "T12-schedule": true,
+    "T13-safe-area": true,
+    "T14-no-dim-text": true
+  },
+  "detail": {
+    "T1-timeline": "05-refline=90f, batch-a=1200f, batch 位置 510 帧起",
+    "T2-use-gussetb0": "RefLine 引用 GussetB0；GussetEnd 只保留给 S08（Deflection）",
+    "T3-camera": "锚点 P2@(1060,580)，1.00→1.04，52–90 帧",
+    "T4-refline-geom": "间距 46px、y=200–820、虚线 6/4",
+    "T5-cap": "短横 x±7 = 14px，箭头 8px 高 1px 描边",
+    "T6-zero-dot": "自由边下端 P3 处 4px 空心圆",
+    "T7-rivets-8x9": "列=8 行=9 r=3.2",
+    "T8-copy": "缺失行=[] 金句=True 标题=True 禁用词=[]",
+    "T9-font-size": "三行 17px、金句 18px",
+    "T10-motion-api": "帧驱动；无 transition/animation/setTimeout/rAF",
+    "T11-frozen-files": "17 份逐字节一致",
+    "T12-schedule": "6–40 生长、30–52 引线、52–90 推近",
+    "T13-safe-area": "三行最右约 1420+374=1794 < 1824（PAD 96）",
+    "T14-no-dim-text": "RefLine 内无 C.dim 承载文字"
+  },
+  "all_pass": true
+}

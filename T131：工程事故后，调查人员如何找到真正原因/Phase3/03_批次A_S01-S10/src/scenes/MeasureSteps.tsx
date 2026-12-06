@@ -1,7 +1,8 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
-import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetEnd } from "../components/Gusset";
+import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetB0, GussetEnd } from "../components/Gusset";
+import { b0ToLocal, type Camera, cameraTransform, FREE_EDGE, projectB0 } from "../components/gusset-b0";
 import { C, EASE, F, T } from "../theme";
 
 const OX = 420;
@@ -35,56 +36,199 @@ const Side: React.FC<{
   </g>
 );
 
-/** 步骤一：建立参考线 */
+/* ------------------------------------------------------------------ *
+ * S05 · 整板与参考线（T07 重写）
+ *
+ * 本镜改用 T01 的 `GussetB0`（B0 坐标系、Q0 四边形板面），不再用 `GussetEnd`
+ * 的 226×262 局部板。相机口径取《连续性设计 V1.2》§2.1 的
+ * `C(1.00; P2@(1060,580)) → C(1.04; P2@(1060,580))`。
+ *
+ * B0 → 屏幕（scale 1、锚点 P2@1060,580）：屏幕 = B0 + (300,150)。
+ * 参考线与板件同处一个 <g transform>，B0 间距 46px 全程恒定。
+ * ------------------------------------------------------------------ */
+
+/** P2 = 自由边中点（B0 760,430） */
+const P2 = { x: FREE_EDGE.x, y: (FREE_EDGE.y0 + FREE_EDGE.y1) / 2 };
+/** 相机锚点屏幕位置：全链基准，S06/S07 共用 */
+const ANC = { x: 1060, y: 580 };
+const CAM_S0 = 1.0;
+const CAM_S1 = 1.04;
+
+/** 参考线与自由边的 B0 间距（任务单 §3.3：46px，误差 ≤1px） */
+const REF_GAP = 46;
+const REF_X = FREE_EDGE.x + REF_GAP; // 806
+const REF_TOP = 200;
+const REF_BOT = 820;
+const REF_LEN = REF_BOT - REF_TOP; // 620
+
+/** 8×9 铆钉（B0）：列距 32、行距 32，全部落在 Q0 内、离自由边 ≥56px */
+const RV_COLS = [480, 512, 544, 576, 608, 640, 672, 704];
+const RV_ROWS = [320, 352, 384, 416, 448, 480, 512, 544, 576];
+const RV_R = 3.2;
+
+/** B0 → 局部（外层 <g transform> 用 cameraTransform，作用在局部坐标上） */
+const L = (x: number, y: number) => b0ToLocal({ x, y });
+
+/** 步骤一：整板与参考线 */
 export const RefLine: React.FC = () => {
   const frame = useCurrentFrame();
-  const grow = anim(frame, 6, 20);
-  const tag = anim(frame, 0, 8);
 
-  const len = 520 * grow;
-  const bottom = 720;
-  const x = OX + EDGE_X;
+  // 相机：52–90 帧 1.00 → 1.04，锚点 P2 固定 (1060,580)
+  const camT = anim(frame, 52, 90);
+  const cam: Camera = {
+    scale: CAM_S0 + (CAM_S1 - CAM_S0) * camT,
+    anchorB0: P2,
+    anchorScreen: ANC,
+  };
+  const xf = cameraTransform(cam);
+
+  // 参考线自下向上生长：6–40 帧 0 → 620px
+  const grow = anim(frame, 6, 40);
+  const grown = REF_LEN * grow;
+  const capIn = anim(frame, 38, 44);
+  const dotIn = anim(frame, 8, 16);
+
+  // 引线与文字：30–52 帧
+  const lead = anim(frame, 30, 52);
+  const tag = anim(frame, 34, 52);
+  const rows = anim(frame, 36, 58);
+
+  // 参考线中点的屏幕坐标（随相机一起走，用于引线起点）
+  const refMid = projectB0({ x: REF_X, y: (REF_TOP + REF_BOT) / 2 }, cam);
+
+  const ref = L(REF_X, REF_TOP);
+  const refBotLocal = L(REF_X, REF_BOT);
+  const p3 = L(FREE_EDGE.x, FREE_EDGE.y1);
 
   return (
     <Sheet
       kicker="测量方法 ｜ MEASUREMENT METHOD"
-      title="先定一条直线，作为测量的零点"
-      footnote="重建 1999 年照片测量流程的解释性示意，非现场影像。"
+      title="先立一条线，再谈偏了多少"
+      footnote="板件与参考线均为项目自绘的解释性示意，非现场影像；参考线不是 NTSB 原始标记。"
       delay={0}
     >
-      {/* 参考线画在构件之下，避免视觉上穿过杆件 */}
-      <line x1={x} y1={bottom} x2={x} y2={bottom - len} stroke={C.text} strokeWidth={1.4} strokeDasharray="9 6" />
-      <circle cx={x} cy={bottom} r={3.4} fill={C.bg} stroke={C.text} strokeWidth={1.2} opacity={grow} />
-
-      <g transform={`translate(${OX} ${OY})`}>
-        <GussetEnd bow={BOW} />
+      {/* 受压斜杆、下弦段：画在板之前，板会盖住内侧，只露出板外一段 */}
+      <g transform={xf}>
+        {/* 受压斜杆：自板上缘 A 附近向左下（与 S04 同一方向） */}
+        <polygon
+          points="105,122 135,154 -135,406 -165,374"
+          fill={C.panel}
+          stroke={C.sub}
+          strokeWidth={1.4}
+        />
+        {/* 下弦段：自 P4 向左横过板下，只露出板外一段；不越过参考线 */}
+        <polygon
+          points="398,470 402,510 -98,560 -102,520"
+          fill={C.panel}
+          stroke={C.sub}
+          strokeWidth={1.4}
+        />
       </g>
 
-      {/* 说明引线 */}
-      <g opacity={grow}>
-        <line x1={x} y1={OY + 60} x2={x + 74} y2={OY + 60} stroke={C.rule} strokeWidth={0.8} />
-        <text x={x + 84} y={OY + 65} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
-          若板未弯，这条边应落在此线上
-        </text>
+      {/* 整板：Q0 四边形板面；杆件与铆钉由本镜自绘，几何仍取 B0 */}
+      <GussetB0 camera={cam} bow={0} rivets={false} members={false} edgeColor={C.text} />
+
+      <g transform={xf}>
+        {/* 上弦段：沿板顶 A→B 的一条杆件带 */}
+        <polygon
+          points="0,40 460,32 460,130 120,138 0,146"
+          fill={C.panel}
+          stroke={C.sub}
+          strokeWidth={1.4}
+        />
+        <line x1={0} y1={90} x2={460} y2={82} stroke={C.rule} strokeWidth={0.8} />
+        {/* 8×9 铆钉阵列（B0 等距，落在 Q0 内） */}
+        {RV_COLS.map((cx, ci) =>
+          RV_ROWS.map((cy, ri) => {
+            const p = L(cx, cy);
+            return (
+              <circle
+                key={`rv-${ci}-${ri}`}
+                cx={p.x}
+                cy={p.y}
+                r={RV_R}
+                fill="none"
+                stroke={C.dim}
+                strokeWidth={1}
+                opacity={0.9}
+              />
+            );
+          })
+        )}
+
+        {/* 参考线：白色 1px 虚线（6/4），自 y=820 向上生长到 y=200 */}
+        <defs>
+          <clipPath id="t07-grow" clipPathUnits="userSpaceOnUse">
+            <rect
+              x={ref.x - 18}
+              y={refBotLocal.y - grown}
+              width={36}
+              height={Math.max(grown, 0.001)}
+            />
+          </clipPath>
+        </defs>
+        <line
+          x1={ref.x}
+          y1={ref.y}
+          x2={ref.x}
+          y2={refBotLocal.y}
+          stroke={C.text}
+          strokeWidth={1}
+          strokeDasharray="6 4"
+          clipPath="url(#t07-grow)"
+        />
+
+        {/* 顶端 14px 短横 + 1px「基准方向」小箭头 */}
+        <g opacity={capIn}>
+          <line x1={ref.x - 7} y1={ref.y} x2={ref.x + 7} y2={ref.y} stroke={C.text} strokeWidth={1} />
+          <line x1={ref.x} y1={ref.y} x2={ref.x} y2={ref.y - 8} stroke={C.text} strokeWidth={1} />
+          <path
+            d={`M ${ref.x - 4} ${ref.y - 4} L ${ref.x} ${ref.y - 8} L ${ref.x + 4} ${ref.y - 4}`}
+            fill="none"
+            stroke={C.text}
+            strokeWidth={1}
+          />
+        </g>
+
+        {/* 自由边下端 P3：4px 空心圆，零点锚 */}
+        <circle cx={p3.x} cy={p3.y} r={4} fill={C.bg} stroke={C.text} strokeWidth={1} opacity={dotIn} />
       </g>
 
-      {/* 标出零点 */}
-      <g opacity={grow}>
-        <text x={x - 18} y={bottom + 28} textAnchor="end" fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
-          零点
-        </text>
-      </g>
-
-      <Side
-        step="01"
-        name="建立参考线"
-        lines={[
-          "照片里的位移，必须先有一个“应该在哪”的位置。",
-          "报告的做法是沿未弯曲时的板边位置画一条直线，",
-          "此后所有偏移都以这条线为零点来量。",
-        ]}
-        opacity={tag}
+      {/* 引线：从参考线中点向右 120px（屏幕坐标，不随缩放放大） */}
+      <line
+        x1={refMid.x}
+        y1={refMid.y}
+        x2={refMid.x + 120 * lead}
+        y2={refMid.y}
+        stroke={C.rule}
+        strokeWidth={0.9}
       />
+      <circle cx={refMid.x} cy={refMid.y} r={2.4} fill={C.text} opacity={lead} />
+
+      {/* 引线注记（18px C.text） */}
+      <text
+        x={refMid.x + 132}
+        y={refMid.y + 6}
+        fontFamily={F.sans}
+        fontSize={18}
+        fill={C.text}
+        opacity={tag}
+      >
+        若板未弯，这条边应落在此线上。
+      </text>
+
+      {/* 右侧三行说明：17px C.sub，行距 34 */}
+      <g opacity={rows}>
+        <text x={1420} y={470} fontFamily={F.sans} fontSize={17} fill={C.sub}>
+          这条虚线是项目自绘的“未弯基准”。
+        </text>
+        <text x={1420} y={504} fontFamily={F.sans} fontSize={17} fill={C.sub}>
+          板若没有弯曲，自由边应落在这条线上。
+        </text>
+        <text x={1420} y={538} fontFamily={F.sans} fontSize={17} fill={C.sub}>
+          参考线与端点都由项目标注，不是原始照片自带。
+        </text>
+      </g>
     </Sheet>
   );
 };

@@ -1,0 +1,121 @@
+{
+  "steps": [
+    {
+      "step": "still-f000",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f000.png --frame=0",
+      "exit": 0,
+      "seconds": 14.8,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f000.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f006",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f006.png --frame=6",
+      "exit": 0,
+      "seconds": 14.1,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f006.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f010",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f010.png --frame=10",
+      "exit": 0,
+      "seconds": 18.3,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f010.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f020",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f020.png --frame=20",
+      "exit": 0,
+      "seconds": 14.8,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f020.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f030",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f030.png --frame=30",
+      "exit": 0,
+      "seconds": 14.9,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f030.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f040",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f040.png --frame=40",
+      "exit": 0,
+      "seconds": 15.3,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f040.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f052",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f052.png --frame=52",
+      "exit": 0,
+      "seconds": 15.1,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f052.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f058",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f058.png --frame=58",
+      "exit": 0,
+      "seconds": 15.2,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f058.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f070",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f070.png --frame=70",
+      "exit": 0,
+      "seconds": 15.2,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f070.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f080",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f080.png --frame=80",
+      "exit": 0,
+      "seconds": 15.3,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f080.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-f089",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd still src/index.ts 05-refline test-evidence/t07/stills/f089.png --frame=89",
+      "exit": 0,
+      "seconds": 15.6,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/stills/f089.png\u001b[39m"
+      ]
+    },
+    {
+      "step": "render-sequence",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 05-refline test-evidence/t07/frames --sequence --image-format=png --frames=0-89",
+      "exit": 0,
+      "seconds": 26.3,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/frames\u001b[39m"
+      ]
+    },
+    {
+      "step": "render-mp4",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 05-refline test-evidence/t07/preview_S05_90f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+      "exit": 0,
+      "seconds": 29.1,
+      "tail": [
+        "\u001b[34m○                    test-evidence/t07/preview_S05_90f.mp4\u001b[39m \u001b[90m255.1 kB\u001b[39m"
+      ]
+    }
+  ]
+}
