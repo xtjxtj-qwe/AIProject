@@ -1,0 +1,1175 @@
+{
+ "NTSB_39": {
+  "pdf": "NTSB_39_PreCollapse_Images_U10_L11.pdf",
+  "pages": 21,
+  "rows": [
+   {
+    "page": 1,
+    "xref": 121,
+    "box": [
+     483,
+     65,
+     555,
+     137
+    ],
+    "caption": ""
+   },
+   {
+    "page": 2,
+    "xref": 3,
+    "box": [
+     101,
+     57,
+     533,
+     348
+    ],
+    "caption": "Overviews (East side of the Bridge), Source MNDOT Inspection 2003, D89426-R1-8.jpg"
+   },
+   {
+    "page": 2,
+    "xref": 4,
+    "box": [
+     101,
+     410,
+     533,
+     701
+    ],
+    "caption": "Overviews (West side of the Bridge), Source MNDOT Inspection 2003, D89426-R1-9.jpg"
+   },
+   {
+    "page": 3,
+    "xref": 7,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "Overviews (West side of the Bridge) , Source Individual, IMG_1500.JPG"
+   },
+   {
+    "page": 3,
+    "xref": 8,
+    "box": [
+     101,
+     410,
+     529,
+     732
+    ],
+    "caption": "Overviews (East side of the Bridge) , Source University of Minnesota, 10.jpg"
+   },
+   {
+    "page": 4,
+    "xref": 11,
+    "box": [
+     101,
+     57,
+     533,
+     345
+    ],
+    "caption": "Overviews (West side of the Bridge), Source University of Minnesota, i35wmiss01.jpg"
+   },
+   {
+    "page": 4,
+    "xref": 12,
+    "box": [
+     101,
+     410,
+     531,
+     732
+    ],
+    "caption": "Overviews (West side of the Bridge) , Source Individual, 2007_0730Riverboat0064.jpg"
+   },
+   {
+    "page": 5,
+    "xref": 15,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "Overviews (West side of the Bridge), Source Individual, 2007_0730Riverboat0065.jpg"
+   },
+   {
+    "page": 5,
+    "xref": 16,
+    "box": [
+     101,
+     410,
+     531,
+     732
+    ],
+    "caption": "Overviews (West side of the Bridge) , Source Individual, 2007_0730Riverboat0067.jpg"
+   },
+   {
+    "page": 6,
+    "xref": 19,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "Overviews (East side of the Bridge), Source Individual, DSC07299.JPG"
+   },
+   {
+    "page": 6,
+    "xref": 20,
+    "box": [
+     101,
+     410,
+     533,
+     731
+    ],
+    "caption": "Overviews (East side of the Bridge) , Source Individual, CIMG8723.jpg"
+   },
+   {
+    "page": 7,
+    "xref": 23,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "Overviews , Source URS (June 2003), DSK1209S.JPG"
+   },
+   {
+    "page": 7,
+    "xref": 24,
+    "box": [
+     101,
+     410,
+     529,
+     732
+    ],
+    "caption": "Overviews (from below of the bridge showing lateral and sway braces), Source University of Minnesota, 8.jpg"
+   },
+   {
+    "page": 8,
+    "xref": 27,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "Overviews (from below of the bridge showing lateral and sway braces), Source Individual, DSC07297.JPG"
+   },
+   {
+    "page": 8,
+    "xref": 28,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "L11East , Source University of Minnesota (June 1999), MVC-019F.JPG"
+   },
+   {
+    "page": 9,
+    "xref": 32,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "L11West , Source URS (June 2003), DSK1113S.JPG"
+   },
+   {
+    "page": 9,
+    "xref": 33,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "L11West , Source University of Minnesota (June 1999), MVC-014F.JPG"
+   },
+   {
+    "page": 10,
+    "xref": 37,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "L11'East , Source University of Minnesota (June 1999), MVC-005F.JPG"
+   },
+   {
+    "page": 10,
+    "xref": 38,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10East , Source University of Minnesota (August 1999), MVC-030F.JPG"
+   },
+   {
+    "page": 11,
+    "xref": 42,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10East , Source University of Minnesota (August 1999), MVC-011F.JPG"
+   },
+   {
+    "page": 11,
+    "xref": 43,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10East , Source University of Minnesota (August 1999), MVC-006F.JPG"
+   },
+   {
+    "page": 12,
+    "xref": 47,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10East , Source URS (June 2003), DSK9-26S.JPG"
+   },
+   {
+    "page": 12,
+    "xref": 48,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10East , Source University of Minnesota (August 1999), MVC-010F.JPG"
+   },
+   {
+    "page": 13,
+    "xref": 52,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10East , Source URS (June 2003), DSK9-29S.JPG"
+   },
+   {
+    "page": 13,
+    "xref": 53,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10East , Source URS (June 2003), DSK9-25S.JPG"
+   },
+   {
+    "page": 14,
+    "xref": 57,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10East , Source University of Minnesota (August 1999), MVC-019F.JPG"
+   },
+   {
+    "page": 14,
+    "xref": 58,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10West , Source University of Minnesota (June 1999), MVC-009F.JPG"
+   },
+   {
+    "page": 15,
+    "xref": 62,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10West , Source URS (June 2003), DSK4-32S.JPG"
+   },
+   {
+    "page": 15,
+    "xref": 63,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10West , Source URS (June 2003), DSK5-02S.JPG"
+   },
+   {
+    "page": 16,
+    "xref": 68,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10West , Source URS (June 2003), DSK5-03S.JPG"
+   },
+   {
+    "page": 16,
+    "xref": 67,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10West , Source URS (June 2003), DSK5-04S.JPG"
+   },
+   {
+    "page": 17,
+    "xref": 72,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10West , Source URS (June 2003), DSK5-01S.JPG"
+   },
+   {
+    "page": 17,
+    "xref": 73,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10'East , Source URS (June 2003), DSK9-02S.JPG"
+   },
+   {
+    "page": 18,
+    "xref": 77,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10'East , Source URS (June 2003), DSK9-03S.JPG"
+   },
+   {
+    "page": 18,
+    "xref": 78,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-08S.JPG"
+   },
+   {
+    "page": 19,
+    "xref": 82,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-09S.JPG"
+   },
+   {
+    "page": 19,
+    "xref": 83,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-06S.JPG"
+   },
+   {
+    "page": 20,
+    "xref": 87,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-07S.JPG"
+   },
+   {
+    "page": 20,
+    "xref": 88,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-04S.JPG"
+   },
+   {
+    "page": 21,
+    "xref": 92,
+    "box": [
+     101,
+     57,
+     518,
+     370
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-05S.JPG"
+   },
+   {
+    "page": 21,
+    "xref": 93,
+    "box": [
+     101,
+     410,
+     530,
+     732
+    ],
+    "caption": "U10'West , Source URS (June 2003), DSK4-10S.JPG"
+   }
+  ]
+ },
+ "NTSB_38": {
+  "pdf": "NTSB_38_GussetPlate_PhotoMeasurements.pdf",
+  "pages": 38,
+  "rows": [
+   {
+    "page": 2,
+    "xref": 4,
+    "box": [
+     51,
+     111,
+     561,
+     494
+    ],
+    "caption": "enter the nodes. Figure 1 is a photograph taken in August 1999 which shows the inner, or west-"
+   },
+   {
+    "page": 3,
+    "xref": 8,
+    "box": [
+     51,
+     50,
+     561,
+     433
+    ],
+    "caption": "Figure 2 - Edge Reference Line"
+   },
+   {
+    "page": 4,
+    "xref": 137,
+    "box": [
+     86,
+     370,
+     295,
+     526
+    ],
+    "caption": "2 The photograph in Figure 3 was taken by University of Minnesota staff in August 1999, as part of a project in which strain gauges were applied to the U10-U9 and U10-L9 truss members on both the east and west trusses (the gauges were protected by tape and are visible in Figures 3-7). The photographs in Figures 4 through 9 were taken by URS, an engineering firm, in June 2003 as part of a fatigue evaluation that was conducted under contract to the Minnesota Department of Transportation."
+   },
+   {
+    "page": 4,
+    "xref": 12,
+    "box": [
+     319,
+     370,
+     527,
+     526
+    ],
+    "caption": "Figure 3 (Image MVC-010F.JPG) Figure 4 (image DSK9-29S.jpg)"
+   },
+   {
+    "page": 5,
+    "xref": 16,
+    "box": [
+     86,
+     50,
+     294,
+     206
+    ],
+    "caption": "Figure 5 (image DSK5-02S.JPG) Figure 6 (image DSK5-03S.JPG)"
+   },
+   {
+    "page": 5,
+    "xref": 17,
+    "box": [
+     86,
+     266,
+     302,
+     428
+    ],
+    "caption": "Figure 7(image DSK5-04S.JPG)"
+   },
+   {
+    "page": 5,
+    "xref": 19,
+    "box": [
+     86,
+     492,
+     302,
+     654
+    ],
+    "caption": "Figure 8 (image DSK9-02S.JPG) Figure 9 (image DSK4-04S.jpg)"
+   },
+   {
+    "page": 5,
+    "xref": 18,
+    "box": [
+     318,
+     48,
+     526,
+     204
+    ],
+    "caption": ""
+   },
+   {
+    "page": 5,
+    "xref": 20,
+    "box": [
+     328,
+     492,
+     544,
+     654
+    ],
+    "caption": ""
+   },
+   {
+    "page": 7,
+    "xref": 27,
+    "box": [
+     51,
+     50,
+     562,
+     333
+    ],
+    "caption": "Figure 10 – Reference Lines"
+   },
+   {
+    "page": 9,
+    "xref": 34,
+    "box": [
+     50,
+     177,
+     562,
+     459
+    ],
+    "caption": "photograph to the convergence location, referred to as a “vanishing point” (VP). See Figure 11."
+   },
+   {
+    "page": 10,
+    "xref": 38,
+    "box": [
+     50,
+     50,
+     561,
+     333
+    ],
+    "caption": "In Figure 12, three additional lateral references were added by constructing lines from the"
+   },
+   {
+    "page": 11,
+    "xref": 42,
+    "box": [
+     50,
+     50,
+     561,
+     333
+    ],
+    "caption": "Figure 13 - Enlarged View of Bowed Gusset Plate End"
+   },
+   {
+    "page": 12,
+    "xref": 46,
+    "box": [
+     50,
+     211,
+     561,
+     477
+    ],
+    "caption": "Figure 14 - Scale Object"
+   },
+   {
+    "page": 14,
+    "xref": 53,
+    "box": [
+     50,
+     211,
+     561,
+     582
+    ],
+    "caption": "seen in Figure 15."
+   },
+   {
+    "page": 15,
+    "xref": 57,
+    "box": [
+     168,
+     110,
+     448,
+     270
+    ],
+    "caption": "6 Here, the ‘target’ is a point along the span of the gusset plate edge, midway between the bottom of the upper chord side plate, and the lower corner of the gusset plate edge. The target and the camera location define the line of sight from the camera, to the area of interest. See Figure 17."
+   },
+   {
+    "page": 15,
+    "xref": 137,
+    "box": [
+     310,
+     386,
+     577,
+     586
+    ],
+    "caption": "Figure 16 - Camera location"
+   },
+   {
+    "page": 19,
+    "xref": 70,
+    "box": [
+     50,
+     50,
+     561,
+     316
+    ],
+    "caption": "Figure 19 – Dimensional Ratio Method"
+   },
+   {
+    "page": 20,
+    "xref": 74,
+    "box": [
+     50,
+     50,
+     561,
+     316
+    ],
+    "caption": "Figure 20 - Measurements to Vanishing Point"
+   }
+  ]
+ },
+ "NTSB_40290162": {
+  "pdf": "NTSB_40290162_Photos_of_I35W_Bridge.pdf",
+  "pages": 26,
+  "rows": [
+   {
+    "page": 1,
+    "xref": 150,
+    "box": [
+     483,
+     65,
+     555,
+     137
+    ],
+    "caption": "NATIONAL TRANSPORTATION SAFETY BOARD Office of Research and Engineering"
+   },
+   {
+    "page": 2,
+    "xref": 3,
+    "box": [
+     71,
+     61,
+     539,
+     376
+    ],
+    "caption": "A view of the west side of the deck truss portion of the bridge, looking northeast."
+   },
+   {
+    "page": 2,
+    "xref": 4,
+    "box": [
+     71,
+     413,
+     539,
+     729
+    ],
+    "caption": "A view of the east side of the deck truss portion of the bridge, looking northwest."
+   },
+   {
+    "page": 3,
+    "xref": 7,
+    "box": [
+     103,
+     61,
+     535,
+     384
+    ],
+    "caption": "Overhead view to the northeast on the day of the accident."
+   },
+   {
+    "page": 3,
+    "xref": 8,
+    "box": [
+     100,
+     412,
+     532,
+     736
+    ],
+    "caption": "Overhead view to the east on the day of the accident."
+   },
+   {
+    "page": 4,
+    "xref": 11,
+    "box": [
+     103,
+     60,
+     535,
+     384
+    ],
+    "caption": "Looking east at the center span of the deck truss from a boat in the lock on July 31, 2007."
+   },
+   {
+    "page": 4,
+    "xref": 12,
+    "box": [
+     102,
+     412,
+     534,
+     735
+    ],
+    "caption": "Looking northwest at node U10 East of the deck truss."
+   },
+   {
+    "page": 5,
+    "xref": 15,
+    "box": [
+     101,
+     60,
+     532,
+     384
+    ],
+    "caption": "Node U10 West, viewed looking northwest from inside the structure."
+   },
+   {
+    "page": 5,
+    "xref": 16,
+    "box": [
+     102,
+     416,
+     533,
+     740
+    ],
+    "caption": "Node U10 East, viewed looking northeast from inside the structure."
+   },
+   {
+    "page": 6,
+    "xref": 19,
+    "box": [
+     77,
+     60,
+     546,
+     373
+    ],
+    "caption": "Post collapse view of the bridge and surrounding area, viewed looking west."
+   },
+   {
+    "page": 6,
+    "xref": 20,
+    "box": [
+     77,
+     410,
+     548,
+     724
+    ],
+    "caption": "Post collapse view of the bridge and surrounding area, viewed looking east."
+   },
+   {
+    "page": 7,
+    "xref": 24,
+    "box": [
+     73,
+     64,
+     541,
+     376
+    ],
+    "caption": "Post collapse, viewed looking east and slightly south."
+   },
+   {
+    "page": 7,
+    "xref": 23,
+    "box": [
+     73,
+     408,
+     541,
+     720
+    ],
+    "caption": "Post collapse, viewed looking west."
+   },
+   {
+    "page": 8,
+    "xref": 27,
+    "box": [
+     72,
+     62,
+     541,
+     372
+    ],
+    "caption": "North portion of the collapsed bridge, viewed looking north and east."
+   },
+   {
+    "page": 8,
+    "xref": 28,
+    "box": [
+     72,
+     401,
+     541,
+     712
+    ],
+    "caption": "Damaged portion of the deck truss at pier 7, on the north side of the river, viewed looking north."
+   },
+   {
+    "page": 9,
+    "xref": 31,
+    "box": [
+     72,
+     60,
+     540,
+     371
+    ],
+    "caption": "Collapsed portion of the deck truss over the river, viewed looking east and south."
+   },
+   {
+    "page": 9,
+    "xref": 32,
+    "box": [
+     72,
+     407,
+     540,
+     717
+    ],
+    "caption": "Collapsed portion of the deck truss over the river, viewed looking west and south."
+   },
+   {
+    "page": 10,
+    "xref": 35,
+    "box": [
+     71,
+     64,
+     540,
+     375
+    ],
+    "caption": "Deck truss structure on the south bank of the river, viewed looking south."
+   },
+   {
+    "page": 10,
+    "xref": 36,
+    "box": [
+     71,
+     409,
+     540,
+     720
+    ],
+    "caption": "South portion of the center span, viewed looking south."
+   },
+   {
+    "page": 11,
+    "xref": 39,
+    "box": [
+     60,
+     68,
+     570,
+     674
+    ],
+    "caption": "South approach spans and south portion of the deck truss, viewed looking south."
+   },
+   {
+    "page": 12,
+    "xref": 42,
+    "box": [
+     63,
+     128,
+     567,
+     506
+    ],
+    "caption": "Looking south at the U10 West node. The south ends of upper chord member U10/U11W and diagonal U10/L11W are sticking nearly vertically out of the water with diagonal L9/U10W seen diagonally across floor truss 9 in the background."
+   },
+   {
+    "page": 13,
+    "xref": 45,
+    "box": [
+     91,
+     61,
+     523,
+     370
+    ],
+    "caption": "A piece of node U10 West, showing upper chord member U10/U11W, diagonal U10/L11W and a portion of vertical U10/L10W on a barge after removal from the water."
+   },
+   {
+    "page": 13,
+    "xref": 46,
+    "box": [
+     92,
+     410,
+     524,
+     734
+    ],
+    "caption": "A piece of node U10 West, showing upper chord member U10/U11W, diagonal U10/L11W and a portion of vertical U10/L10W on a barge after removal from the water."
+   },
+   {
+    "page": 14,
+    "xref": 49,
+    "box": [
+     91,
+     58,
+     523,
+     382
+    ],
+    "caption": "Node U10 West, showing U9/U10W, L9/U10W, U10/U11W, U10/L11W and a portion of U10/L10W."
+   },
+   {
+    "page": 14,
+    "xref": 50,
+    "box": [
+     91,
+     413,
+     523,
+     737
+    ],
+    "caption": "Node U10 West, showing L9/U10W in foreground and U9/U10W in background."
+   },
+   {
+    "page": 15,
+    "xref": 53,
+    "box": [
+     91,
+     61,
+     523,
+     385
+    ],
+    "caption": "Node U10 West, showing L9/U10W, U9/U10W, and a portion of U10/L10W."
+   },
+   {
+    "page": 15,
+    "xref": 54,
+    "box": [
+     91,
+     401,
+     523,
+     725
+    ],
+    "caption": "Node U10 West, showing the portion of the east gusset plate on U9/U10W."
+   },
+   {
+    "page": 16,
+    "xref": 57,
+    "box": [
+     56,
+     120,
+     560,
+     498
+    ],
+    "caption": "Looking south at the U10 East node. U10/U11E and U10/L11E are sticking out of the water with L9/U10E seen diagonally across the guide wall in the background."
+   },
+   {
+    "page": 17,
+    "xref": 60,
+    "box": [
+     90,
+     58,
+     522,
+     382
+    ],
+    "caption": "Node U10 East, showing L9/U10E, U9/U10E, U10/U11E, U10/L11E and U10/L10E after recovery."
+   },
+   {
+    "page": 17,
+    "xref": 61,
+    "box": [
+     90,
+     409,
+     522,
+     733
+    ],
+    "caption": "Node U10 East, showing L9/U10E, U9/U10E, U10/U11E, U10/L11E and U10/L10E after recovery."
+   },
+   {
+    "page": 18,
+    "xref": 64,
+    "box": [
+     90,
+     61,
+     522,
+     348
+    ],
+    "caption": "Looking south at node U10' West, showing U10'/U11'W, U10'/L11'W, L10'/U10'W and FT10'."
+   },
+   {
+    "page": 18,
+    "xref": 65,
+    "box": [
+     90,
+     395,
+     522,
+     719
+    ],
+    "caption": "Looking southeast at node U10' West, showing U10'/U11'W, U10'/L11'W, L10'/U10'W and FT10'."
+   },
+   {
+    "page": 19,
+    "xref": 68,
+    "box": [
+     87,
+     61,
+     554,
+     372
+    ],
+    "caption": "The end of U9'/U10'W, showing the fractured west gusset plate."
+   },
+   {
+    "page": 19,
+    "xref": 69,
+    "box": [
+     87,
+     412,
+     555,
+     724
+    ],
+    "caption": "The end of U9'/U10'W, showing the fractured west gusset plate."
+   },
+   {
+    "page": 20,
+    "xref": 72,
+    "box": [
+     93,
+     61,
+     525,
+     385
+    ],
+    "caption": "Node L11 West, with one side plate at the end of L11/U12W at center; other members to right."
+   },
+   {
+    "page": 20,
+    "xref": 73,
+    "box": [
+     95,
+     414,
+     527,
+     738
+    ],
+    "caption": "Node L11 West, with the other curved side plate at the end of L11/U12W."
+   },
+   {
+    "page": 21,
+    "xref": 76,
+    "box": [
+     79,
+     67,
+     547,
+     336
+    ],
+    "caption": "Node L11 East, looking along L11/U12E. Node L11 West in the background."
+   },
+   {
+    "page": 21,
+    "xref": 77,
+    "box": [
+     79,
+     389,
+     547,
+     741
+    ],
+    "caption": "Node L11 East, end of L11/U12E and part of U11/L11E."
+   },
+   {
+    "page": 22,
+    "xref": 80,
+    "box": [
+     80,
+     58,
+     547,
+     409
+    ],
+    "caption": "Node L11 West, showing corrosion adjacent to the fracture in the west gusset plate."
+   },
+   {
+    "page": 22,
+    "xref": 81,
+    "box": [
+     81,
+     425,
+     549,
+     730
+    ],
+    "caption": "Line of corrosion"
+   },
+   {
+    "page": 23,
+    "xref": 84,
+    "box": [
+     29,
+     154,
+     576,
+     458
+    ],
+    "caption": "Bohemian Flats layout of the members of the center span of the deck truss. Floor trusses are on right, and main truss members are on the left. Looking west (geographically)."
+   },
+   {
+    "page": 24,
+    "xref": 87,
+    "box": [
+     65,
+     99,
+     569,
+     326
+    ],
+    "caption": "Bohemian Flats Layout showing the floor trusses, with the east ends of the floor trusses closer to the top of the photograph."
+   },
+   {
+    "page": 24,
+    "xref": 88,
+    "box": [
+     64,
+     423,
+     568,
+     662
+    ],
+    "caption": "Bohemian Flats Layout showing the main trusses, with the south ends of the pieces closer to the top of the photograph."
+   },
+   {
+    "page": 25,
+    "xref": 91,
+    "box": [
+     47,
+     133,
+     579,
+     511
+    ],
+    "caption": "SOUTH"
+   },
+   {
+    "page": 26,
+    "xref": 94,
+    "box": [
+     44,
+     157,
+     575,
+     449
+    ],
+    "caption": "Bohemian Flats Layout, main truss nodes U10 and L11. The south ends of the members are to the lower left corner of the photograph."
+   }
+  ]
+ }
+}
