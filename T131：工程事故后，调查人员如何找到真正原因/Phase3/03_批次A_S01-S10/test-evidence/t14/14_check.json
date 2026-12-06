@@ -1,0 +1,86 @@
+{
+  "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\preview\\batchA_final_1200f_40s.mp4",
+  "bytes": 3428079,
+  "top_boxes": [
+    [
+      "ftyp",
+      32
+    ],
+    [
+      "moov",
+      15353
+    ],
+    [
+      "free",
+      8
+    ],
+    [
+      "mdat",
+      3412686
+    ]
+  ],
+  "mvhd": {
+    "version": 0,
+    "timescale": 1000,
+    "duration": 40000,
+    "seconds": 40.0
+  },
+  "trak_count": 1,
+  "video": {
+    "index": 0,
+    "handler": "vide",
+    "codec": "avc1",
+    "width": 1920.0,
+    "height": 1080.0,
+    "media_timescale": 90000,
+    "stts_samples": 1200,
+    "stsz_samples": 1200,
+    "stts_delta_ticks": 3000,
+    "stts_deltas(sample)": [
+      3000
+    ],
+    "fps_by_stts": 30.0,
+    "track_seconds": 40.0
+  },
+  "checks": {
+    "mp4_readable": true,
+    "resolution_1920x1080": true,
+    "fps_30": true,
+    "frames_1200": true,
+    "duration_40s": true,
+    "no_audio_track": true
+  },
+  "all_pass": true,
+  "storyboard": {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\test-evidence\\t14\\t14_storyboard.png",
+    "frames": [
+      0,
+      89,
+      100,
+      239,
+      240,
+      243,
+      246,
+      250,
+      359,
+      360,
+      509,
+      510,
+      599,
+      600,
+      689,
+      690,
+      779,
+      780,
+      869,
+      870,
+      1019,
+      1020,
+      1199
+    ],
+    "size": [
+      1472,
+      1578
+    ]
+  }
+}

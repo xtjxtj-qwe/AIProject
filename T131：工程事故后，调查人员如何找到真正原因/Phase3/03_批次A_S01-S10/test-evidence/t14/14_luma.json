@@ -1,0 +1,22 @@
+{
+  "frames": 1200,
+  "size": "480x270 (scale 0.25)",
+  "luma_min": {
+    "frame": 0,
+    "value": 16.904
+  },
+  "luma_max": {
+    "frame": 1082,
+    "value": 20.63
+  },
+  "luma_mean": 19.148,
+  "black_frames": [],
+  "white_frames": [],
+  "jumps_over_6": [],
+  "checks": {
+    "no_black_frame": true,
+    "no_white_flash": true,
+    "no_luma_jump_over_6": true
+  },
+  "all_pass": true
+}

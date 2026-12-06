@@ -1,0 +1,336 @@
+{
+  "task": "T14",
+  "composition": "batch-a",
+  "frames": 1200,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\preview\\batchA_final_1200f_40s.mp4",
+  "keyframes": [
+    0,
+    89,
+    100,
+    239,
+    240,
+    243,
+    246,
+    250,
+    359,
+    360,
+    509,
+    510,
+    599,
+    600,
+    689,
+    690,
+    779,
+    780,
+    869,
+    870,
+    1019,
+    1020,
+    1199
+  ],
+  "run_start": "2026-12-06 17:53:04",
+  "run_end": "2026-12-06 18:03:04",
+  "all_exit_zero": true,
+  "steps": [
+    {
+      "step": "tsc-noEmit",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\tsc.cmd --noEmit",
+      "exit": 0,
+      "seconds": 3.6,
+      "start": "17:53:04",
+      "end": "17:53:08",
+      "tail": []
+    },
+    {
+      "step": "final-render-1200f",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a preview/batchA_final_1200f_40s.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+      "exit": 0,
+      "seconds": 136.3,
+      "start": "17:53:08",
+      "end": "17:55:24",
+      "tail": [
+        "Encoded 1200/1200",
+        "\u001b[34m+                    preview/batchA_final_1200f_40s.mp4\u001b[39m \u001b[90m3.4 MB\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-0",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=0-0",
+      "exit": 0,
+      "seconds": 18.3,
+      "start": "17:55:24",
+      "end": "17:55:42",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-89",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=89-89",
+      "exit": 0,
+      "seconds": 16.4,
+      "start": "17:55:42",
+      "end": "17:55:59",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-100",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=100-100",
+      "exit": 0,
+      "seconds": 17.4,
+      "start": "17:55:59",
+      "end": "17:56:16",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-239",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=239-239",
+      "exit": 0,
+      "seconds": 16.7,
+      "start": "17:56:16",
+      "end": "17:56:33",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-240",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=240-240",
+      "exit": 0,
+      "seconds": 16.2,
+      "start": "17:56:33",
+      "end": "17:56:49",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-243",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=243-243",
+      "exit": 0,
+      "seconds": 18.7,
+      "start": "17:56:49",
+      "end": "17:57:08",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-246",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=246-246",
+      "exit": 0,
+      "seconds": 19.6,
+      "start": "17:57:08",
+      "end": "17:57:27",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-250",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=250-250",
+      "exit": 0,
+      "seconds": 20.8,
+      "start": "17:57:27",
+      "end": "17:57:48",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-359",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=359-359",
+      "exit": 0,
+      "seconds": 25.9,
+      "start": "17:57:48",
+      "end": "17:58:14",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-360",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=360-360",
+      "exit": 0,
+      "seconds": 21.2,
+      "start": "17:58:14",
+      "end": "17:58:35",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-509",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=509-509",
+      "exit": 0,
+      "seconds": 24.6,
+      "start": "17:58:35",
+      "end": "17:59:00",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-510",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=510-510",
+      "exit": 0,
+      "seconds": 19.1,
+      "start": "17:59:00",
+      "end": "17:59:19",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-599",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=599-599",
+      "exit": 0,
+      "seconds": 17.8,
+      "start": "17:59:19",
+      "end": "17:59:37",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-600",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=600-600",
+      "exit": 0,
+      "seconds": 18.3,
+      "start": "17:59:37",
+      "end": "17:59:55",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-689",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=689-689",
+      "exit": 0,
+      "seconds": 19.1,
+      "start": "17:59:55",
+      "end": "18:00:14",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-690",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=690-690",
+      "exit": 0,
+      "seconds": 22.4,
+      "start": "18:00:14",
+      "end": "18:00:37",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-779",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=779-779",
+      "exit": 0,
+      "seconds": 20.9,
+      "start": "18:00:37",
+      "end": "18:00:57",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-780",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=780-780",
+      "exit": 0,
+      "seconds": 20.7,
+      "start": "18:00:57",
+      "end": "18:01:18",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-869",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=869-869",
+      "exit": 0,
+      "seconds": 21.6,
+      "start": "18:01:18",
+      "end": "18:01:40",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-870",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=870-870",
+      "exit": 0,
+      "seconds": 21.9,
+      "start": "18:01:40",
+      "end": "18:02:02",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-1019",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=1019-1019",
+      "exit": 0,
+      "seconds": 20.8,
+      "start": "18:02:02",
+      "end": "18:02:22",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-1020",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=1020-1020",
+      "exit": 0,
+      "seconds": 20.1,
+      "start": "18:02:22",
+      "end": "18:02:42",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    },
+    {
+      "step": "still-1199",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t14/keyframes --sequence --image-format=png --frames=1199-1199",
+      "exit": 0,
+      "seconds": 21.4,
+      "start": "18:02:42",
+      "end": "18:03:04",
+      "tail": [
+        "Rendered 1/1",
+        "\u001b[34m○                    test-evidence/t14/keyframes\u001b[39m"
+      ]
+    }
+  ]
+}
