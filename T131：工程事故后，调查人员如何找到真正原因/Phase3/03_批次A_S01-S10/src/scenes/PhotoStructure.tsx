@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, EASE, F, H, PAD, T, W } from "../theme";
 import { Sheet } from "../components/Sheet";
 import { GussetB0 } from "../components/Gusset";
@@ -14,13 +14,14 @@ import {
 /**
  * S02 ｜ 结构解释镜头（150 帧 / 5 s）
  *
- * 叙事：从一张历史照片，转向一个可以被分析和测量的工程结构。
+ * 叙事：从一张档案影像，转向一个可以被分析和测量的工程结构。
  * 画面里只有三样东西：
- *   1) 左下 320×240 的候选影像槽（空槽、待授权，不放任何照片像素）；
+ *   1) 左下 320×240 的 USGS 2004 正射影像缩略（与 S01 同一张，公有领域）；
  *   2) 主画面 = T01 已验收的 GussetB0 项目自绘板端（markers=false）；
- *   3) 右侧三类来源说明，明确区分"候选照片槽 / 项目自绘结构 / 非照片像素"。
+ *   3) 右侧三类来源说明，明确区分"USGS 影像 / 项目自绘结构 / 非照片像素"。
  *
  * 本镜头不出现任何测量数值，也不把自由边参考线说成已测得的变形。
+ * 缩略图上的蓝点是项目示意标注，不是影像识别结果，也不代表具体节点。
  */
 
 /**
@@ -59,10 +60,16 @@ const cameraAt = (scale: number): Camera => ({
 
 /** 右侧三类来源说明 */
 const SOURCES: ReadonlyArray<string> = [
-  "候选照片：左下素材槽",
+  "左下：USGS 正射影像（公有领域）",
   "本画面：项目自绘结构示意",
   "线条与铆钉不代表照片像素",
 ];
+
+/** 左下缩略：直接复用 S01 的同一张 640×480 文件，由渲染器缩到槽位（切点处像素完全同源） */
+const AERIAL_SAME = staticFile("t16/usgs_2004_bridge_640x480.jpg");
+
+/** 缩略图上示意圆点的相对位置（0–1），与 S01 取同一位置 */
+const MARK = { x: 0.616, y: 0.563 } as const;
 
 export const PhotoStructure: React.FC = () => {
   const frame = useCurrentFrame();
@@ -121,6 +128,13 @@ export const PhotoStructure: React.FC = () => {
     easing: EASE,
   });
 
+  // 影像内文字标注：槽位由 654 缩到 320 的过程中淡出（0–16 帧），圆点与影像保留
+  const annoOut = interpolate(frame, [0, 16], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE,
+  });
+
   // 素材槽第 0 帧与 S01 末态完全一致（无淡入，避免切换时闪断）；只有上方标记随后淡入
   const slotLabelIn = interpolate(frame, [0, 10], [0, 1], {
     extrapolateLeft: "clamp",
@@ -133,9 +147,9 @@ export const PhotoStructure: React.FC = () => {
       <Sheet
         delay={-10}
         kicker="结构示意 ｜ SCHEMATIC"
-        title="从一张照片，到一个可测量的边"
+        title="从一张档案影像，到一个可测量的边"
         subtitle="先看清结构，再谈这条边偏了多少"
-        footnote="本画面为项目自绘结构示意：线条、铆钉与杆件均不是照片像素，也不含任何测量数值。"
+        footnote="本画面为项目自绘结构示意：线条、铆钉与杆件均不是照片像素；左下为同一张 USGS 2004 正射影像缩略，圆点为项目示意标注，不是影像识别结果，也不代表具体节点。"
       >
         {/* 主画面：项目自绘板端（复用 T01 GussetB0，markers 关闭） */}
         <g opacity={plateIn}>
@@ -156,28 +170,37 @@ export const PhotoStructure: React.FC = () => {
           opacity={edgeP}
         />
 
-        {/* 左下候选影像槽（空槽，待授权） */}
+        {/**
+         * 左下 USGS 影像槽。
+         * 第 0 帧与 S01 末帧逐元素一致：图 + 示意圆点 + 比例尺 + 影像内说明条，
+         * 全部按 640×480 局部坐标绘制，再整体缩放到当前槽位，切点处不产生位移或缩放跳变。
+         * 槽位缩到 320×240 的过程中（0–16 帧），文字类标注淡出——320 宽放不下，
+         * 圆点保留，避免在缩略图上出现挤压的文字。
+         */}
         <g>
-          <rect
-            x={slot.x}
-            y={slot.y}
-            width={slot.w}
-            height={slot.h}
-            fill={C.panel}
-            stroke={C.rule}
-            strokeWidth={1}
-            strokeDasharray="8 6"
-          />
-          <text
-            x={slot.x + slot.w / 2}
-            y={slot.y + slot.h / 2 + 5}
-            textAnchor="middle"
-            fontFamily={F.sans}
-            fontSize={T.minFact}
-            fill={C.sub}
-          >
-            待授权 · 不嵌入照片
-          </text>
+          <g transform={`translate(${slot.x} ${slot.y}) scale(${slot.w / 640})`}>
+            <image href={AERIAL_SAME} x={0} y={0} width={640} height={480} preserveAspectRatio="xMidYMid slice" />
+            <rect x={0} y={0} width={640} height={480} fill="none" stroke={C.rule} strokeWidth={1} />
+            {/* 项目示意圆点：纯标注，不是影像识别结果 */}
+            <circle cx={640 * MARK.x} cy={480 * MARK.y} r={7} fill="none" stroke={C.blue} strokeWidth={3} />
+
+            <g opacity={annoOut}>
+              <line x1={520} y1={382} x2={620} y2={382} stroke={C.text} strokeWidth={3} />
+              <line x1={520} y1={376} x2={520} y2={388} stroke={C.text} strokeWidth={2} />
+              <line x1={620} y1={376} x2={620} y2={388} stroke={C.text} strokeWidth={2} />
+              <text x={520} y={368} fontFamily={F.sans} fontSize={13} fill={C.text}>
+                约 30 m
+              </text>
+              <rect x={0} y={404} width={640} height={76} fill="rgba(8,10,14,0.80)" />
+              <text x={12} y={434} fontFamily={F.sans} fontSize={13} fill={C.text}>
+                USGS 0.3 m/px ｜ 无法识别单块节点板
+              </text>
+              <text x={12} y={456} fontFamily={F.sans} fontSize={13} fill={C.sub}>
+                圆点为项目示意标注，非影像识别结果
+              </text>
+            </g>
+          </g>
+
           <text
             x={slot.x}
             y={slot.y - 14}
@@ -186,7 +209,7 @@ export const PhotoStructure: React.FC = () => {
             fill={C.sub}
             opacity={slotLabelIn}
           >
-            C1 候选影像槽 · 0.5× · 待授权
+            USGS 正射影像 · 2004 · 公有领域
           </text>
         </g>
 

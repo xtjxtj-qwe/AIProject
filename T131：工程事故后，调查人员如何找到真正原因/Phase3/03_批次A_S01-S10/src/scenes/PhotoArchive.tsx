@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, EASE, F, H, T, W } from "../theme";
 import { Sheet } from "../components/Sheet";
 
@@ -12,14 +12,31 @@ const TABLE = { x: 1000, w: 620, rowH: 46, top: 240 } as const;
 /** 推镜：只给呼吸感，不制造假细节 */
 const PUSH = { from: 20, to: 78, start: 1.0, end: 1.022, ox: 760, oy: 540 } as const;
 
-/** 档案表内容：全部取自 NTSB #38 Figure 3 与《S01_S02_原始照片定位报告》 */
+/**
+ * 素材：USGS 2004 城市正射影像（R-01）
+ * 由 2048×2048 原图按原生像素 1:1 裁 640×480（无放大、无重采样），压暗已烘焙进文件。
+ * 原始件与裁切件的 SHA256 记录见 report/素材使用记录_T16.2.md。
+ */
+const AERIAL = staticFile("t16/usgs_2004_bridge_640x480.jpg");
+
+/** 示意圆点在槽内的相对位置（0–1），不是影像识别出的节点位置 */
+const MARK = { x: 0.616, y: 0.563 } as const;
+
+/** 比例尺：影像 0.3 m/px → 30 m 恰好 100 原生像素 */
+const RULER = { len: 100, label: "约 30 m" } as const;
+
+/**
+ * 档案表内容：影像为 USGS 2004 正射影像（R-01，公有领域）。
+ * 对象一律写「主跨区域（非节点识别）」——0.3 m/px 的俯视影像看不到桥面下桁架，
+ * 不能、也不得暗示由影像识别出 U10 East 节点。
+ */
 export const FIELDS: ReadonlyArray<readonly [string, string]> = [
-  ["拍摄时间", "1999-08"],
-  ["摄制单位", "University of Minnesota"],
-  ["对象", "U10 East 节点（东桁架）"],
-  ["来源", "NTSB HWY07MH024 报告内嵌影像"],
-  ["内嵌图像尺寸", "640 × 480 px"],
-  ["当前画面状态", "仅保留素材槽，照片待授权置入"],
+  ["影像时间", "2004-04"],
+  ["摄制单位", "U.S. Geological Survey"],
+  ["对象", "I-35W 主跨区域（非节点识别）"],
+  ["来源", "USGS 城市正射影像（公有领域）"],
+  ["原始分辨率", "2048 × 2048 px（本槽原生裁 640×480）"],
+  ["标注说明", "圆点为项目示意，非影像识别"],
 ];
 
 /** 单行档案：12px 上移 + 淡入，行间 2 帧 */
@@ -46,7 +63,10 @@ const Row: React.FC<{ index: number; label: string; value: string }> = ({ index,
   );
 };
 
-/** 素材槽：虚线框 + 四角 8px 标记（0–14 帧后淡出）+ 单行待置入说明 */
+/**
+ * 素材槽：USGS 正射影像 + 三个项目标注（示意圆点 / 比例尺 / 说明条）
+ * 0–12 帧整体淡入；标注与影像同属一个坐标组，随 S01 的推镜一起缩放。
+ */
 const Slot: React.FC = () => {
   const frame = useCurrentFrame();
 
@@ -55,51 +75,57 @@ const Slot: React.FC = () => {
     extrapolateRight: "clamp",
     easing: EASE,
   });
-  const cornerIn = interpolate(frame, [0, 6], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE,
-  });
-  const cornerOut = interpolate(frame, [10, 14], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE,
-  });
 
   const { x, y, w, h } = SLOT;
-  const corners: ReadonlyArray<readonly [number, number, number, number]> = [
-    [x, y, 1, 1],
-    [x + w, y, -1, 1],
-    [x, y + h, 1, -1],
-    [x + w, y + h, -1, -1],
-  ];
+  const barH = 76;
+  const dotR = 7;
+  const rulerX = x + w - 20 - RULER.len;
+  const rulerY = y + h - barH - 22;
 
   return (
-    <>
-      <g opacity={slotIn}>
-        <rect x={x} y={y} width={w} height={h} fill={C.panel} stroke={C.rule} strokeWidth={1} strokeDasharray="8 6" />
-        <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
-          C1 档案照片 · 待置入
-        </text>
-      </g>
+    <g opacity={slotIn}>
+      <image href={AERIAL} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
+      <rect x={x} y={y} width={w} height={h} fill="none" stroke={C.rule} strokeWidth={1} />
 
-      <g opacity={cornerIn * cornerOut}>
-        {corners.map(([cx, cy, sx, sy], i) => (
-          <path key={i} d={`M ${cx + sx * 8} ${cy} L ${cx} ${cy} L ${cx} ${cy + sy * 8}`} fill="none" stroke={C.sub} strokeWidth={1} />
-        ))}
-      </g>
+      {/* 项目示意圆点：纯标注，不是影像识别结果 */}
+      <circle cx={x + w * MARK.x} cy={y + h * MARK.y} r={dotR} fill="none" stroke={C.blue} strokeWidth={3} />
 
-      <text x={x} y={y + h + 36} fontFamily={F.sans} fontSize={T.note} fill={C.sub} opacity={slotIn}>
-        MVC-010F · Figure 3
+      {/* 比例尺：100 px = 30 m（0.3 m/px） */}
+      <line x1={rulerX} y1={rulerY} x2={rulerX + RULER.len} y2={rulerY} stroke={C.text} strokeWidth={3} />
+      <line x1={rulerX} y1={rulerY - 6} x2={rulerX} y2={rulerY + 6} stroke={C.text} strokeWidth={2} />
+      <line
+        x1={rulerX + RULER.len}
+        y1={rulerY - 6}
+        x2={rulerX + RULER.len}
+        y2={rulerY + 6}
+        stroke={C.text}
+        strokeWidth={2}
+      />
+      <text x={rulerX} y={rulerY - 14} fontFamily={F.sans} fontSize={T.note} fill={C.text}>
+        {RULER.label}
       </text>
-    </>
+
+      {/* 影像内说明条 */}
+      <rect x={x} y={y + h - barH} width={w} height={barH} fill="rgba(8,10,14,0.80)" />
+      <text x={x + 12} y={y + h - barH + 30} fontFamily={F.sans} fontSize={T.note} fill={C.text}>
+        USGS 0.3 m/px ｜ 无法识别单块节点板
+      </text>
+      <text x={x + 12} y={y + h - barH + 52} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
+        圆点为项目示意标注，非影像识别结果
+      </text>
+
+      <text x={x} y={y + h + 36} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
+        USGS 正射影像（裁切）｜ 圆点与比例尺为项目示意
+      </text>
+    </g>
   );
 };
 
 /**
  * S01 ｜ 档案卡镜头（90 帧）
- * 左侧 640×480 素材槽（不嵌照片），右侧六行档案表，底部来源说明；
- * 0–12 槽与细框淡入、8–22 六行逐行落位、20–78 极缓推、78–90 定格。
+ * 左侧 640×480 USGS 2004 正射影像槽（主跨区域定位，非节点识别），右侧六行影像信息，底部来源说明；
+ * 0–12 槽与影像淡入、8–22 六行逐行落位、20–78 极缓推、78–90 定格。
+ * SLOT / TABLE / PUSH 与 T13 锁定值一致，未改。
  */
 export const PhotoArchive: React.FC = () => {
   const frame = useCurrentFrame();
@@ -122,9 +148,9 @@ export const PhotoArchive: React.FC = () => {
       >
         <Sheet
           kicker="档案影像 ｜ ARCHIVE"
-          title="1999 年现场照片 · 档案信息卡"
-          subtitle="候选影像尺寸 640 × 480 px（NTSB PDF 内嵌 JPEG）"
-          footnote="当前仅显示档案信息与素材占位框，照片尚未置入；画面文字与表格为项目整理。"
+          title="主跨定位档案 · 影像信息卡"
+          subtitle="USGS 0.3 m 正射影像（2004-04）· 主跨区域与项目示意标注"
+          footnote="影像：U.S. Geological Survey（联邦机构作品，公有领域）；圆点、比例尺与文字均为项目示意标注，不是影像识别结果，也不指认任何具体节点。"
         >
           <Slot />
           {FIELDS.map(([label, value], i) => (

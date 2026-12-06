@@ -233,18 +233,18 @@ def s02():
 
 def candidates_sheet():
     items = [
-        ("C-01", "usgs_2004_aerial_1920.jpg", "USGS 2004 正射影像", "公有领域", "可商用", (110, 200, 140)),
-        ("C-02", "ntsb_anim_poster.jpg", "NTSB 官方重建动画静帧", "公有领域", "可商用", (110, 200, 140)),
-        ("C-03", "webster_2007_ccby2_1920.jpg", "2007 坍塌现场（Tony Webster）", "CC BY 2.0", "可商用·需署名", (225, 185, 90)),
-        ("C-04", "tomruen_2007_pd_1920.jpg", "2007 坍塌现场（Tomruen）", "PD（待核模板）", "待确认", (225, 185, 90)),
-        ("C-05", "I-35W_Bridge_-_April__2006.jpg", "2006 桥下仰视（作者未署名）", "PD（待核模板）", "待确认", (225, 185, 90)),
+        ("R-01", "usgs_2004_aerial_1920.jpg", "USGS 2004 正射影像", "PD-USGov", "已入片（S01/S02，T16.2）", (110, 200, 140)),
+        ("R-02", "ntsb_anim_poster.jpg", "NTSB 官方重建动画静帧", "PD-USGov", "推荐·未入片", (225, 185, 90)),
+        ("R-05", "webster_2007_ccby2_1920.jpg", "2007 坍塌现场（Tony Webster）", "CC BY 2.0 需署名", "后续批次备用", (225, 185, 90)),
+        ("R-04", "tomruen_2007_pd_1920.jpg", "2007 坍塌现场（Tomruen）", "PD-user-en（释权已核实）", "后续批次备用", (225, 185, 90)),
+        ("R-03", "I-35W_Bridge_-_April__2006.jpg", "2006 桥下仰视（Hiway71）", "PD-user-w（释权已核实）", "备用", (225, 185, 90)),
     ]
 
     cols, cw, ch, lab = 3, 600, 400, 108
     rows = (len(items) + cols - 1) // cols
     sheet_im = Image.new("RGB", (cw * cols, (ch + lab) * rows + 60), (13, 14, 18))
     d = ImageDraw.Draw(sheet_im)
-    d.text((16, 14), "T16.1 · 新素材候选（绿=许可明确可商用 / 黄=需署名或待核模板）", font=f(20), fill=(230, 220, 190))
+    d.text((16, 14), "T16.1 候选 · 状态按 V1.1 两层口径（绿=已入片 / 黄=许可已核实、未入片）", font=f(20), fill=(230, 220, 190))
     for i, (cid, fn, name, lic, use, color) in enumerate(items):
         cx, cy = (i % cols) * cw, (i // cols) * (ch + lab) + 60
         p = RAW / fn
@@ -254,7 +254,7 @@ def candidates_sheet():
             sheet_im.paste(im, (cx + 6 + (cw - 12 - im.size[0]) // 2, cy + 6 + (ch - 12 - im.size[1]) // 2))
         d.rectangle([cx, cy, cx + cw - 1, cy + ch], outline=color, width=2)
         d.text((cx + 8, cy + ch + 6), f"{cid}  {name}", font=f(17), fill=(235, 235, 235))
-        d.text((cx + 8, cy + ch + 32), f"许可：{lic}   ｜   用途：{use}", font=f(15), fill=color)
+        d.text((cx + 8, cy + ch + 32), f"许可核实：{lic}   ｜   入片：{use}", font=f(15), fill=color)
         d.text((cx + 8, cy + ch + 58), f"{fn}", font=f(13), fill=(150, 155, 165))
         d.text((cx + 8, cy + ch + 78), "来源：Wikimedia Commons（见 新素材来源及许可记录.md）", font=f(13), fill=(120, 126, 136))
     return sheet_im
