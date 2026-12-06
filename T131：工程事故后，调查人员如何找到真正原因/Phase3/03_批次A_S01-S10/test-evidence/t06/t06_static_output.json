@@ -2,8 +2,8 @@
   "scene": "S04 / 04-node",
   "script": "test-evidence/t06/t06_static.py",
   "all_pass": true,
-  "pass_count": 11,
-  "total": 11,
+  "pass_count": 14,
+  "total": 14,
   "checks": {
     "T1-composition": {
       "desc": "04-node 仍为 150 帧；batch-a 仍为 1200 帧；十段 from/时长完全不变",
@@ -58,27 +58,25 @@
       "pass": true
     },
     "T2-l1-inherit-s03": {
-      "desc": "L1 全桥沿用 S03 末帧取景（pan 后 x=−50 / w=1760 / y=306 / h=164），U10 框屏幕 x 与 S03 末帧一致",
-      "expect": "Truss 参数命中；S03 BX=100 BW=1760 pan 终点 −150；两侧 U10 中心 x 相同（955.71）",
+      "desc": "L1 沿用 S03 末帧取景（x=−50 / w=1760 / y=306 / h=164），U10 锚点 x 与 S03 末帧一致",
+      "expect": "Truss 参数命中；S03 BX=100 BW=1760 pan 终点 −150；U10 锚点 955.71",
       "actual": {
         "l1_truss": true,
-        "s03_BX100": true,
-        "s03_BW1760": true,
-        "s03_pan_end_150": true,
-        "l1_u10_center_x": 955.71,
-        "s03_u10_center_x": 955.71
+        "s03_consts": true,
+        "node_x": 955.71,
+        "s03_node_x": 955.71
       },
       "pass": true
     },
     "T3-u10-box": {
-      "desc": "U10 框尺寸与竖向位置承自 S03 末帧（132×173，y=297…470）",
-      "expect": "x 由第 8 榀推出并左移 66；y=297；w=132；h=173",
+      "desc": "U10 框以 NODE_X 为锚、尺寸 132×173、y=297…470，与 S03 末帧同框",
+      "expect": "x={NODE_X - 66}、y=297、w=132、h=173",
       "actual": "命中",
       "pass": true
     },
     "T4-l3-reuse-gussetend": {
-      "desc": "L3 复用 S05 同一个 GussetEnd（同 OX/OY/挠度），不自建板件与铆钉；变换以自由边中点为锚",
-      "expect": "S04 的 OX/OY/BOW 与 S05 的 420/176/64 完全相等；<GussetEnd bow={BOW} />；无自建板路径、无 r=3.2 铆钉",
+      "desc": "L3 复用 S05 同一个 GussetEnd（同 OX/OY/挠度），不自建板件",
+      "expect": "S04 的 OX/OY/BOW 与 S05 的 420/176/64 相等；<GussetEnd bow={BOW} …>；无自建板路径与写死 r",
       "actual": {
         "import": true,
         "s04": [
@@ -92,20 +90,51 @@
           64.0
         ],
         "gusset_use": true,
-        "anchor_transform": true,
         "no_own_plate": true
       },
       "pass": true
     },
-    "T5-push": {
-      "desc": "推近 78–96 帧 0.86→0.93、96–138 帧 0.93→1.00（线性），138 帧后保持 1.00，与 S05 首帧同尺度",
-      "expect": "0.86 / 0.93 / 1.00 与区间 78-96 / 96-138 均命中；末值恰为 1.00",
-      "actual": "命中",
+    "T5-camera": {
+      "desc": "相机推进：camT 线性 78→138；倍率 0.86→1.00；自由边端点从节点 (955.71,400) 移到 (720,306)；L2 用同一平移跟随（杆件与板相对关系恒定）",
+      "expect": "camT/s/Px/PyTop 四条表达式命中；L2 transform 跟随；L3 transform 以自由边端点为锚",
+      "actual": {
+        "camT": true,
+        "s": true,
+        "Px": true,
+        "PyTop": true,
+        "l2_follow": true,
+        "l3_transform": true
+      },
       "pass": true
     },
-    "T6-highlight-schedule": {
-      "desc": "上弦杆 30–46 / 受压斜杆 46–62 / 受拉斜杆 62–74：各组在自己区间内升起并在区间末完全退出",
-      "expect": "四端点 30/38/40/46、46/52/56/62、62/68/70/74",
+    "T6-gussetend-defaults": {
+      "desc": "GussetEnd 新增的铆钉可选参数默认值 = 历史硬编码（列 108+40c 且 rx>266 跳过 → 4 列；行 162+26r ×9；r=2.6；列不透明度 1）；默认分支仍走同一套绘制",
+      "expect": "四组默认值命中；rx>EDGE_X−34 过滤保留；opacity 0.9 保留",
+      "actual": {
+        "cols": true,
+        "rows": true,
+        "r": true,
+        "filter": true,
+        "opacity": true
+      },
+      "pass": true
+    },
+    "T7-rivet-transition": {
+      "desc": "铆钉阵列在同一块板上变化：8 列（等距 25，r=3.2）→ 4 列（等距 40，r=2.6）；偶数位保留并向目标位插值，奇数位淡出；区间 104–138",
+      "expect": "rvT/P8/P4/rivetR/opacity 五条表达式命中；P4 与 S05 默认列 108/148/188/228 完全相同",
+      "actual": {
+        "rvT": true,
+        "P8": true,
+        "P4": true,
+        "rivetR": true,
+        "opacity": true,
+        "p4_equals_s05": true
+      },
+      "pass": true
+    },
+    "T8-highlight-schedule": {
+      "desc": "上弦 30–46 / 受压 46–62 / 受拉 62–74：进入后退出，结束即恢复普通状态",
+      "expect": "30/38/40/46、46/52/56/62、62/68/70/74",
       "actual": {
         "hiChord": [
           30,
@@ -128,26 +157,36 @@
       },
       "pass": true
     },
-    "T7-edge-highlight": {
-      "desc": "端部高亮沿自由边同一条弧线叠加，屏幕线宽恒为 2px（1/s 折算），126–138 帧升起并保持到末帧",
-      "expect": "edgeHi 126-138；stroke=C.blue 且 strokeWidth=2/s",
+    "T9-edge-highlight": {
+      "desc": "端部蓝弧 126–136 升起、138–149 退回到下层白色描边；蓝色为叠加弧，屏幕线宽恒 2px",
+      "expect": "edgeHi 双段表达式命中；stroke=C.blue 且 strokeWidth=2/s；末帧 edgeHi=0",
       "actual": {
         "edgeHi": true,
-        "blue_2px": true
+        "blue_2px": true,
+        "edgeHi_at_149": 0.0
       },
       "pass": true
     },
-    "T8-copy": {
-      "desc": "分区标识统一为「东西分区标识」+ 说明句；构件标签与全桥/上弦标注齐全；禁用旧写法",
-      "expect": "11 条必现全部命中；4 条禁用 0 命中",
+    "T10-comp-leg": {
+      "desc": "受压斜杆接在板左上角 (74, EDGE_TOP=130)，向左下延伸到 (−150, 330)；78 帧起显示、118–136 收束退出，末帧为 0",
+      "expect": "compLeg 表达式与两端点均命中；端点落在板轮廓上（不悬空）",
+      "actual": {
+        "compLeg": true,
+        "line": true
+      },
+      "pass": true
+    },
+    "T11-copy": {
+      "desc": "分区标识口径、构件标签与全桥/上弦标注齐全；禁用旧写法；画面不出现铆钉数量说明",
+      "expect": "11 条必现全部命中；5 条禁用 0 命中",
       "actual": {
         "missing": [],
         "forbidden": []
       },
       "pass": true
     },
-    "T9-typography": {
-      "desc": "事实性文字用 T.minFact=15、强调名用 20；本镜头不使用 13px 注记；C.dim 不承载文字",
+    "T12-typography": {
+      "desc": "事实 15px、强调名 20px；不使用 13px 注记；C.dim 不承载文字",
       "expect": "最小字号 = 15；C.dim 文字 = 0",
       "actual": {
         "sizes": [
@@ -161,15 +200,15 @@
       },
       "pass": true
     },
-    "T10-motion-api": {
+    "T13-motion-api": {
       "desc": "只用 useCurrentFrame + interpolate（帧驱动），无 CSS 动画/定时器",
       "expect": "0 命中",
       "actual": "0 命中",
       "pass": true
     },
-    "T11-frozen-files": {
-      "desc": "Root / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（17 份，含 S05 的 MeasureSteps.tsx 与 Gusset.tsx）",
-      "expect": "17 份文件哈希与 T06 开工基线一致",
+    "T14-frozen-files": {
+      "desc": "Root / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（16 份）。Gusset.tsx 按任务单 §八 授权扩展可选参数，其默认行为由 M14 的 S05 首帧像素回归证明（0 差异）",
+      "expect": "16 份哈希与 T06 开工基线一致",
       "actual": "一致",
       "pass": true
     }

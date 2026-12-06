@@ -6,29 +6,34 @@ import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetEnd } from "../components/Gusset";
 import { C, EASE, F, T } from "../theme";
 
 /**
- * S04 三级递进：全桥 → 单榀 → U10 East 节点板（T06 二轮补正）。
+ * S04 三级递进：全桥 → 单榀 → U10 East 节点板（T06 第三轮补正）。
  *
- * 两条跨镜交接是硬约束，本文件为它们服务：
+ * 三个跨镜/跨层约束，本文件为它们服务：
  *
- * 1) S03→S04（全桥层）：L1 直接沿用 S03 末帧的取景常量（pan 后的 x=−50、w=1760、y=306、h=164），
- *    因此第 8 榀即 U10 落在屏幕 x=955.71，与 S03 末帧的 U10 框同一屏幕位置；
- *    框的尺寸也取 S03 的 132×173（step×1.05 × 竖向 173）。
+ * 1) S03→S04（全桥层）：L1 沿用 S03 末帧取景常量（pan 后 x=−50、w=1760、y=306、h=164），
+ *    第 8 榀 U10 落在屏幕 x=955.71，与 S03 末帧 U10 框同一屏幕位置与尺寸。
  *
- * 2) S04→S05（节点板层）：L3 直接复用 S05 所用的 <GussetEnd bow={64}/>，
- *    放在与 S05 完全相同的 (420,176)，推近 0.86→0.93→1.00 以自由边中点 (720,437) 为锚。
- *    末帧 s=1.00 时 L3 与 S05 首帧是同一个组件、同一位置、同一参数 —— 板宽、铆钉阵列、
- *    自由边弧线全部天然重合，不靠"各画一块板再对齐端点"。
+ * 2) L2→L3（镜头内）：L2 单榀的 U10 上弦节点被显式放在 (955.71, 400)。
+ *    L3 的自由边上端点在该节点处开始（78 帧，倍率 0.86），由同一组变换推进到
+ *    S05 的位置（720, 306，倍率 1.00）。推进是帧驱动的相机变换（translate+scale），
+ *    板与杆件在同一组内，相对关系恒定；不靠"两个图层各自静止再交叉淡化"。
  *
- * 说明：推近区间的绝对值由 0.94/1.00/1.10 等比缩为 0.86/0.93/1.00，
- * 视觉幅度不变，但末帧倍率必须回到 1.00，否则与 S05 首帧（无缩放）必然差 10%。
+ * 3) S04→S05（节点板层）：末帧 L3 与 S05 首帧完全同构 ——
+ *    translate(720,306) scale(1) translate(-300,-130) ≡ translate(420,176)，同一个 <GussetEnd>。
+ *    铆钉阵列在同一块板上由 8 列×9 行（r=3.2）过渡到 4 列×9 行（r=2.6），末帧与 S05 逐点一致。
  */
 
-const OX = 420; // 与 S05 MeasureSteps.RefLine 相同
+const OX = 420; // S05 MeasureSteps.RefLine 的放置
 const OY = 176;
 const BOW = 64; // 与 S05 相同的挠度
-const AX = OX + EDGE_X; // 720：自由边屏幕 x
+const AX = OX + EDGE_X; // 720：末帧自由边屏幕 x
 const EDGE_MID = (EDGE_TOP + EDGE_BOT) / 2; // 261（局部）
-const MIDY = OY + EDGE_MID; // 437：自由边中点屏幕 y
+const MIDY = OY + EDGE_MID; // 437：末帧自由边中点屏幕 y
+const AY_TOP = OY + EDGE_TOP; // 306：末帧自由边上端点屏幕 y
+
+/** U10 上弦节点的屏幕坐标（L1 第 8 榀框中心 = L2 上弦节点 = L3 起点锚） */
+const NODE_X = -50 + (8 / 14) * 1760; // 955.71
+const NODE_Y = 400; // L2 上弦 y
 
 const fade = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
@@ -41,8 +46,10 @@ export const NodeLayers: React.FC = () => {
 
   // ---------- 三级图层 ----------
   const l1 = fade(frame, 0, 6) * (1 - fade(frame, 34, 44));
-  const l2 = fade(frame, 34, 46) * (1 - fade(frame, 86, 98));
+  const l2 = fade(frame, 34, 46) * (1 - fade(frame, 118, 136));
   const l3 = fade(frame, 78, 90);
+  // 说明面板与上弦标注在推进完成后出现，避免推进期与移动中的板件重叠
+  const lPanel = fade(frame, 132, 147);
   const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
 
   // ---------- 第二级：构件逐个高亮（升起 / 退出，结束即恢复普通状态） ----------
@@ -52,24 +59,44 @@ export const NodeLayers: React.FC = () => {
   const l2Stroke = 1.2;
   const chordW = 1.6 + 0.9 * hiChord;
 
-  // ---------- 第三级：推近（末帧必须回到 1.00，与 S05 首帧同尺度） ----------
-  const s = frame <= 96 ? 0.86 + 0.07 * fade(frame, 78, 96) : 0.93 + 0.07 * lin(frame, 96, 138);
-  const edgeHi = fade(frame, 126, 138);
+  // ---------- 第三级：相机推进（帧驱动的 translate + scale） ----------
+  // camT 0→1：78 帧锚在 L2 的 U10 上弦节点，138 帧落到 S05 的位置
+  const camT = lin(frame, 78, 138);
+  const s = 0.86 + 0.14 * camT; // 倍率 0.86 → 1.00（末帧与 S05 同尺度）
+  const Px = NODE_X + (AX - NODE_X) * camT; // 自由边端点屏幕 x：955.71 → 720
+  const PyTop = NODE_Y + (AY_TOP - NODE_Y) * camT; // 自由边上端点屏幕 y：400 → 306
+
+  // ---------- 第三级：铆钉阵列过渡（同一块板，8 列 × 9 行 → 4 列 × 9 行） ----------
+  const rvT = lin(frame, 104, 138);
+  const P8 = [88, 113, 138, 163, 188, 213, 238, 263]; // 8 列（等距 25）
+  const P4 = [108, 148, 188, 228]; // 4 列（等距 40，与 S05 的默认列完全相同）
+  const rivetCols = P8.map((v, i) => {
+    const keep = i % 2 === 0;
+    const target = keep ? P4[i / 2] : v;
+    return v + (target - v) * rvT;
+  });
+  const rivetColOpacity = P8.map((_, i) => (i % 2 === 0 ? 1 : 1 - rvT));
+  const rivetR = 3.2 - 0.6 * rvT; // 3.2 → 2.6（与 S05 相同）
+
+  // ---------- 第三级：受压斜杆接入与收束 ----------
+  // 端点落在板左上角 (74, 130)，不悬空；方向承 L2（自节点向左下）
+  const compLeg = fade(frame, 78, 84) * (1 - fade(frame, 118, 136));
+
+  // ---------- 第三级：端部高亮（蓝 → 白，避免切点突跳） ----------
+  const edgeHi = fade(frame, 126, 136) * (1 - fade(frame, 138, 149));
 
   // ---------- 第二级几何 ----------
-  const x0 = 460;
   const w2 = 1000;
-  const top2 = 400;
+  const x0 = NODE_X - 2 * (w2 / 4); // 455.71：节点恰在 955.71
+  const top2 = NODE_Y;
   const h2 = 220 + 40 * fade(frame, 36, 86);
   const bot2 = top2 + h2;
-  const nodeX = x0 + 2 * (w2 / 4); // 960
+  const nodeX = NODE_X;
 
-  // ---------- 第三级派生（全部由 s 推出，不对任何坐标写死复用） ----------
-  const edgeTopY = MIDY + (EDGE_TOP - EDGE_MID) * s;
-  const edgeBotY = MIDY + (EDGE_BOT - EDGE_MID) * s;
-  const plateLeftX = AX + (74 - EDGE_X) * s;
-  const chordLeftX = AX + (0 - EDGE_X) * s;
-  const chordTopY = MIDY + (44 - EDGE_MID) * s;
+  // ---------- 第三级派生（由相机推出，不对任何坐标写死复用） ----------
+  const chordLeftX = Px + (0 - EDGE_X) * s; // 上弦块左端
+  const chordTopY = PyTop + (44 - EDGE_TOP) * s; // 上弦块上沿
+  const edgeBotY = PyTop + (EDGE_BOT - EDGE_TOP) * s; // 自由边下端点
 
   return (
     <Sheet
@@ -83,7 +110,7 @@ export const NodeLayers: React.FC = () => {
         <Truss x={-50} y={306} w={1760} h={164} panels={14} strokeWidth={1.6} opacity={0.85} />
         {/* U10 框：屏幕位置与尺寸承自 S03 末帧（中心 955.71, 383.5；132×173） */}
         <rect
-          x={-50 + (8 / 14) * 1760 - 66}
+          x={NODE_X - 66}
           y={297}
           width={132}
           height={173}
@@ -98,8 +125,9 @@ export const NodeLayers: React.FC = () => {
         </text>
       </g>
 
-      {/* ================= 第二级：单榀（节点落在 960，与 U10 的 955.7 相差 4.3px） ================= */}
-      <g opacity={l2}>
+      {/* ================= 第二级：单榀（U10 节点落在 955.71） =================
+          推进期与 L3 同步平移：节点锚点始终钉在板上端点，杆件与板的相对关系不散 */}
+      <g opacity={l2} transform={`translate(${Px - NODE_X} ${PyTop - NODE_Y})`}>
         <Truss x={x0} y={top2} w={w2} h={h2} panels={4} strokeWidth={l2Stroke} />
 
         {/* 上弦杆：基线 1.6px，30–46 帧加粗到 2.5px */}
@@ -149,11 +177,23 @@ export const NodeLayers: React.FC = () => {
         </g>
       </g>
 
-      {/* ================= 第三级：U10 East 节点板（复用 S05 的同一组件） ================= */}
+      {/* ================= 第三级：U10 East 节点板（同一组相机变换） ================= */}
       <g opacity={l3}>
-        <g transform={`translate(${AX} ${MIDY}) scale(${s}) translate(${-EDGE_X} ${-EDGE_MID})`}>
-          <GussetEnd bow={BOW} />
-          {/* 端部高亮：沿同一条弧线叠加，线宽按 1/s 折算，屏幕上恒为 2px */}
+        <g transform={`translate(${Px} ${PyTop}) scale(${s}) translate(${-EDGE_X} ${-EDGE_TOP})`}>
+          <GussetEnd bow={BOW} rivetCols={rivetCols} rivetR={rivetR} rivetColOpacity={rivetColOpacity} />
+
+          {/* 受压斜杆接入：端点落在板左上角 (74,130)，118–136 帧收束退出 */}
+          <line
+            x1={74}
+            y1={EDGE_TOP}
+            x2={-150}
+            y2={330}
+            stroke={C.sub}
+            strokeWidth={1.8}
+            opacity={compLeg}
+          />
+
+          {/* 端部高亮：沿同一条弧线叠加，屏幕线宽恒为 2px；138–149 帧退回白色（露出下层 C.text 边） */}
           <path
             d={`M ${EDGE_X} ${EDGE_TOP} Q ${EDGE_X + BOW} ${EDGE_MID} ${EDGE_X} ${EDGE_BOT}`}
             fill="none"
@@ -163,20 +203,20 @@ export const NodeLayers: React.FC = () => {
           />
         </g>
 
-        {/* 自由边竖向参考线（未弯位置），端点随缩放走 */}
+        {/* 自由边竖向参考线（未弯位置），端点随相机走 */}
         <line
-          x1={AX}
-          y1={edgeTopY - 30}
-          x2={AX}
+          x1={Px}
+          y1={PyTop - 30}
+          x2={Px}
           y2={edgeBotY + 30}
           stroke={C.sub}
           strokeWidth={0.8}
           strokeDasharray="7 5"
-          opacity={0.5}
+          opacity={0.5 * l3}
         />
 
-        {/* 上弦标注：跟随板件缩放后的上弦块左上角 */}
-        <g>
+        {/* 上弦标注：跟随板件左上角 */}
+        <g opacity={lPanel}>
           <line x1={chordLeftX} y1={chordTopY + 18 * s} x2={chordLeftX - 22} y2={chordTopY + 6} stroke={C.rule} strokeWidth={0.8} />
           <text
             x={chordLeftX - 26}
@@ -190,8 +230,8 @@ export const NodeLayers: React.FC = () => {
           </text>
         </g>
 
-        {/* 右侧说明面板 */}
-        <g>
+        {/* 右侧说明面板（推进完成后淡入） */}
+        <g opacity={lPanel}>
           <rect x={780} y={300} width={620} height={274} fill={C.panel} stroke={C.rule} strokeWidth={0.75} opacity={0.9} />
 
           <text x={812} y={338} fontFamily={F.mono} fontSize={T.minFact} fill={C.blue} letterSpacing={1.4}>
@@ -218,3 +258,7 @@ export const NodeLayers: React.FC = () => {
     </Sheet>
   );
 };
+
+
+
+

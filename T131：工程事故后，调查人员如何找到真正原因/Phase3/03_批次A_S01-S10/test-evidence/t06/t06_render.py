@@ -22,7 +22,7 @@ FRAMES.mkdir(parents=True, exist_ok=True)
 
 REMOTION = ROOT / "node_modules" / ".bin" / "remotion.cmd"
 COMP = "04-node"
-KEYS = [0, 30, 46, 62, 74, 86, 96, 120, 138, 149]
+KEYS = [0, 30, 46, 62, 74, 84, 90, 96, 100, 110, 120, 126, 130, 138, 144, 149]
 
 log = []
 

@@ -31,6 +31,17 @@ type Props = {
   rivets?: boolean;
   /** 自由边描边颜色 */
   edgeColor?: string;
+  /**
+   * 铆钉列／行的局部坐标与半径（T06 第三轮新增的可选参数）。
+   * 默认值与历史硬编码完全等价：列 108+40c（c<5，且 rx>EDGE_X−34 仍被跳过 → 实际 4 列）、
+   * 行 162+26r（r<9）、半径 2.6、每列不透明度 1。
+   * 传入时逐列生效，用于在同一块板上表达"铆钉阵列的变化"而不复制第二块板。
+   */
+  rivetCols?: number[];
+  rivetRows?: number[];
+  rivetR?: number;
+  /** 与 rivetCols 等长；缺省视为全 1 */
+  rivetColOpacity?: number[];
 };
 
 export const GussetEnd: React.FC<Props> = ({
@@ -38,6 +49,10 @@ export const GussetEnd: React.FC<Props> = ({
   opacity = 1,
   rivets = true,
   edgeColor = C.text,
+  rivetCols = [108, 148, 188, 228, 268],
+  rivetRows = [162, 188, 214, 240, 266, 292, 318, 344, 370],
+  rivetR = 2.6,
+  rivetColOpacity,
 }) => {
   const midY = (EDGE_TOP + EDGE_BOT) / 2;
 
@@ -45,16 +60,25 @@ export const GussetEnd: React.FC<Props> = ({
 
   const dots: React.ReactNode[] = [];
   if (rivets) {
-    for (let r = 0; r < 9; r++) {
-      for (let c = 0; c < 5; c++) {
-        const rx = 108 + c * 40;
-        const ry = 162 + r * 26;
-        if (rx > EDGE_X - 34) continue;
+    rivetCols.forEach((rx, c) => {
+      if (rx > EDGE_X - 34) return;
+      const colOp = rivetColOpacity ? (rivetColOpacity[c] ?? 1) : 1;
+      if (colOp <= 0.001) return;
+      rivetRows.forEach((ry, r) => {
         dots.push(
-          <circle key={`r${r}-${c}`} cx={rx} cy={ry} r={2.6} fill="none" stroke={C.dim} strokeWidth={1} opacity={0.9} />
+          <circle
+            key={`r${r}-${c}`}
+            cx={rx}
+            cy={ry}
+            r={rivetR}
+            fill="none"
+            stroke={C.dim}
+            strokeWidth={1}
+            opacity={0.9 * colOp}
+          />
         );
-      }
-    }
+      });
+    });
   }
 
   return (
