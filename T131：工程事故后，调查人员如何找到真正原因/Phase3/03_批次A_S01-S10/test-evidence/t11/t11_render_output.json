@@ -1,0 +1,31 @@
+{
+  "task": "T11",
+  "comp": "09-range",
+  "frames_rendered": 150,
+  "run_start": "2026-12-06 16:34:40",
+  "run_end": "2026-12-06 16:35:45",
+  "steps": [
+    {
+      "step": "render-sequence",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 09-range test-evidence/t11/frames --sequence --image-format=png --frames=0-149",
+      "exit": 0,
+      "seconds": 33.3,
+      "start": "16:34:40",
+      "end": "16:35:14",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t11/frames\u001b[39m"
+      ]
+    },
+    {
+      "step": "render-mp4",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 09-range test-evidence/t11/preview_S09_150f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+      "exit": 0,
+      "seconds": 30.9,
+      "start": "16:35:14",
+      "end": "16:35:45",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t11/preview_S09_150f.mp4\u001b[39m \u001b[90m162.9 kB\u001b[39m"
+      ]
+    }
+  ]
+}
