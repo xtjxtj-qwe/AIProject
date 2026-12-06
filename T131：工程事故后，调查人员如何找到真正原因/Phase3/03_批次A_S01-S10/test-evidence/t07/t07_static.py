@@ -42,8 +42,11 @@ check("T2-use-gussetb0", "<GussetB0" in REF and "<GussetEnd" not in REF,
       "RefLine 引用 GussetB0；GussetEnd 只保留给 S08（Deflection）")
 
 # T3 相机常量与时间窗
+# 2026-12-06 最终验收补正：推近改走 animCam(frame, 52, 90)，区间与端值不变；
+# 判据由死文本改为"函数名为 anim/animCam、区间仍为 52–90"，其余四个常量照旧。
+CAM_WIN = re.search(r"anim(?:Cam)?\(frame, 52, 90\)", REF) is not None
 check("T3-camera",
-      "1060" in REF and "580" in REF and "CAM_S0 = 1.0" in REF and "CAM_S1 = 1.04" in REF and "anim(frame, 52, 90)" in REF,
+      "1060" in REF and "580" in REF and "CAM_S0 = 1.0" in REF and "CAM_S1 = 1.04" in REF and CAM_WIN,
       "锚点 P2@(1060,580)，1.00→1.04，52–90 帧")
 
 # T4 参考线几何
@@ -114,9 +117,9 @@ for f, want in FROZEN.items():
         bad.append(f"{f}: {got[:12]}≠{want[:12]}")
 check("T11-frozen-files", not bad, f"{len(FROZEN)} 份逐字节一致" if not bad else "；".join(bad))
 
-# T12 动画时间表常量
+# T12 动画时间表常量（推近项同上，判据接受 anim/animCam 两种函数名，区间不变）
 check("T12-schedule",
-      "anim(frame, 6, 40)" in REF and "anim(frame, 30, 52)" in REF and "anim(frame, 52, 90)" in REF and "620" in REF,
+      "anim(frame, 6, 40)" in REF and "anim(frame, 30, 52)" in REF and CAM_WIN and "620" in REF,
       "6–40 生长、30–52 引线、52–90 推近")
 
 # T13 安全区：文字右边界

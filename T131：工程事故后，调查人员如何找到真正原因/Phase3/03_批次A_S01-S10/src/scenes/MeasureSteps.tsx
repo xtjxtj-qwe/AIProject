@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetB0, GussetEnd } from "../components/Gusset";
 import { b0ToLocal, type Camera, cameraTransform, FREE_EDGE, projectB0 } from "../components/gusset-b0";
@@ -12,6 +12,21 @@ const midY = OY + (EDGE_TOP + EDGE_BOT) / 2;
 
 const anim = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
+
+/**
+ * 相机推近专用缓动（T07 最终验收补正）。
+ *
+ * 推近原来直接套 `EASE`（0.16, 1, 0.3, 1）：t=0.05 就到 0.30、t=0.08 到 0.42，
+ * 于是 52 帧起步的第一帧走掉 4% 行程的 16%、前三帧走掉 42%，实测相邻帧灰度差
+ * 从 0.005 一帧跳到 0.729（其后整个推近每帧只有 0.24–0.5）。观感是"猛地一动，
+ * 再越走越慢"，不像缓推。
+ *
+ * 只给 camT 换这条两端收零的曲线，生长、文字、端点圆仍用原 `anim`，
+ * 起止帧不变（52 帧 1.00×、90 帧 1.04×），S06 承接的末态不受影响。
+ */
+const EASE_CAM = Easing.bezier(0.4, 0, 0.25, 1);
+const animCam = (f: number, a: number, b: number) =>
+  interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_CAM });
 
 /** 右侧解释块：统一的四步版式 */
 const Side: React.FC<{
@@ -73,8 +88,8 @@ const L = (x: number, y: number) => b0ToLocal({ x, y });
 export const RefLine: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // 相机：52–90 帧 1.00 → 1.04，锚点 P2 固定 (1060,580)
-  const camT = anim(frame, 52, 90);
+  // 相机：52–90 帧 1.00 → 1.04，锚点 P2 固定 (1060,580)；用 animCam 缓起缓收（见文件头注释）
+  const camT = animCam(frame, 52, 90);
   const cam: Camera = {
     scale: CAM_S0 + (CAM_S1 - CAM_S0) * camT,
     anchorB0: P2,
