@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, EASE, F, H, T, W } from "../theme";
 import { Sheet } from "../components/Sheet";
 
@@ -8,6 +8,10 @@ export const SLOT = { x: 296, y: 240, w: 640, h: 480 } as const;
 
 /** 档案表几何 */
 const TABLE = { x: 1000, w: 620, rowH: 46, top: 240 } as const;
+
+/** 开场淡入专用缓动：复用项目既有的 EASE_OP 曲线（与 NodeLayers.tsx:92 同一支 0.4,0,0.25,1），
+ *  两端收得平缓，避免 0–12 帧淡入的首帧跳变 */
+const EASE_IN = Easing.bezier(0.4, 0, 0.25, 1);
 
 /** 推镜：只给呼吸感，不制造假细节 */
 const PUSH = { from: 20, to: 78, start: 1.0, end: 1.022, ox: 760, oy: 540 } as const;
@@ -46,7 +50,7 @@ const Row: React.FC<{ index: number; label: string; value: string }> = ({ index,
   const p = interpolate(frame, [start, start + 4], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: EASE,
+    easing: EASE_IN,
   });
   const y = TABLE.top + index * TABLE.rowH;
 
@@ -73,7 +77,7 @@ const Slot: React.FC = () => {
   const slotIn = interpolate(frame, [0, 12], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: EASE,
+    easing: EASE_IN,
   });
 
   const { x, y, w, h } = SLOT;
