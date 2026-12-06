@@ -325,13 +325,6 @@ export const NodeLayers: React.FC = () => {
             端部 = 这页要测量的那条边
           </text>
           <line x1={Px - 294} y1={424} x2={778} y2={424} stroke={C.sub} strokeWidth={1} />
-
-          <text x={812} y={486} fontFamily={F.sans} fontSize={T.minFact} fill={C.text} letterSpacing={1.2}>
-            东西分区标识
-          </text>
-          <text x={812} y={516} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
-            本页为东侧（内侧）板
-          </text>
         </g>
       </g>
     </Sheet>
