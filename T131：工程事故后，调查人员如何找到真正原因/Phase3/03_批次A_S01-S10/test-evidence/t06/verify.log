@@ -1,17 +1,2 @@
-# T06 验证日志（命令 / 退出码 / 结果）
-## 2026-12-06 00:56:04 tsc --noEmit
-exit=0
-## python t06_static.py
-exit=0
-{"T1-composition": true, "T2-geometry": true, "T3-push": true, "T4-rivets": true, "T5-highlight-schedule": true, "T6-edge-highlight": true, "T7-copy": true, "T8-typography": true, "T9-motion-api": true, "T10-frozen-files": true}
-all_pass: True
-## python t06_motion.py
-exit=0
-{"M1-highlight-sequential": true, "M2-highlight-amplitude": true, "M3-three-levels": true, "M4-push-in": true, "M5-edge-highlight": true, "M6-no-gap-chord": true, "M7-no-long-still": true, "M8-handoff-s05": true}
-all_pass: True
-## python t06_font_layout.py
-exit=0
-{"F0-texts-present": true, "F1-fact-size": true, "F2-layout-bounds": true, "F3-edge-not-covered": true}
-all_pass: True
-## render.log（12 步渲染）
-[{"step": "still-f000", "exit": 0, "seconds": 21.8}, {"step": "still-f030", "exit": 0, "seconds": 18.3}, {"step": "still-f046", "exit": 0, "seconds": 16.5}, {"step": "still-f062", "exit": 0, "seconds": 13.8}, {"step": "still-f074", "exit": 0, "seconds": 13.4}, {"step": "still-f086", "exit": 0, "seconds": 13.4}, {"step": "still-f096", "exit": 0, "seconds": 13.6}, {"step": "still-f120", "exit": 0, "seconds": 13.6}, {"step": "still-f138", "exit": 0, "seconds": 13.7}, {"step": "still-f149", "exit": 0, "seconds": 13.5}, {"step": "render-sequence", "exit": 0, "seconds": 29.0}, {"step": "render-mp4", "exit": 0, "seconds": 29.8}]
+tsc --noEmit exit=0 at 2026-12-06T10:05:21
+no diagnostics

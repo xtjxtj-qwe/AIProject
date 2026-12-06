@@ -2,24 +2,33 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { Truss } from "../components/Truss";
+import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetEnd } from "../components/Gusset";
 import { C, EASE, F, T } from "../theme";
 
 /**
- * S04 三级递进：全桥 → 单榀 → U10 East 节点板（T06）。
+ * S04 三级递进：全桥 → 单榀 → U10 East 节点板（T06 二轮补正）。
  *
- * 坐标关系（重要）：
- *   第三级节点板画在**本镜头自己的局部坐标系**里（自由边在 x=0、板顶 y=0、板高 238.2），
- *   外层用 `translate(720, 437 − 119.1·s) scale(s)` 放置，s: 0.94 → 1.00 → 1.10。
- *   s=1.10 时自由边落在屏幕 x=720、y 306–568，与 S05（RefLine，OX=420 / OY=176 / EDGE_X=300、
- *   EDGE_TOP=130 / EDGE_BOT=392 → 自由边 x=720、y 306–568）在同一位置，用于 S04→S05 交接。
- *   局部坐标不是 T01 的 B0 坐标，两者没有共用基准，不得混用。
+ * 两条跨镜交接是硬约束，本文件为它们服务：
+ *
+ * 1) S03→S04（全桥层）：L1 直接沿用 S03 末帧的取景常量（pan 后的 x=−50、w=1760、y=306、h=164），
+ *    因此第 8 榀即 U10 落在屏幕 x=955.71，与 S03 末帧的 U10 框同一屏幕位置；
+ *    框的尺寸也取 S03 的 132×173（step×1.05 × 竖向 173）。
+ *
+ * 2) S04→S05（节点板层）：L3 直接复用 S05 所用的 <GussetEnd bow={64}/>，
+ *    放在与 S05 完全相同的 (420,176)，推近 0.86→0.93→1.00 以自由边中点 (720,437) 为锚。
+ *    末帧 s=1.00 时 L3 与 S05 首帧是同一个组件、同一位置、同一参数 —— 板宽、铆钉阵列、
+ *    自由边弧线全部天然重合，不靠"各画一块板再对齐端点"。
+ *
+ * 说明：推近区间的绝对值由 0.94/1.00/1.10 等比缩为 0.86/0.93/1.00，
+ * 视觉幅度不变，但末帧倍率必须回到 1.00，否则与 S05 首帧（无缩放）必然差 10%。
  */
 
-/** 第三级节点板局部尺寸（自由边 = x 0，板顶 = y 0） */
-const EL = 238.2; // 自由边长度：EL × 1.10 = 262 = S05 自由边长
-const PW = 205; // 板宽
-const AX = 720; // 自由边屏幕 x（= S05 首帧 EDGE_X + OX）
-const MIDY = 437; // 自由边中点屏幕 y（= S05 首帧 (306+568)/2）
+const OX = 420; // 与 S05 MeasureSteps.RefLine 相同
+const OY = 176;
+const BOW = 64; // 与 S05 相同的挠度
+const AX = OX + EDGE_X; // 720：自由边屏幕 x
+const EDGE_MID = (EDGE_TOP + EDGE_BOT) / 2; // 261（局部）
+const MIDY = OY + EDGE_MID; // 437：自由边中点屏幕 y
 
 const fade = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
@@ -32,24 +41,20 @@ export const NodeLayers: React.FC = () => {
 
   // ---------- 三级图层 ----------
   const l1 = fade(frame, 0, 6) * (1 - fade(frame, 34, 44));
-  const ubox = lin(frame, 6, 30); // U10 框从大范围收拢到精确榀（匀速，避免尾段静止）
   const l2 = fade(frame, 34, 46) * (1 - fade(frame, 86, 98));
   const l3 = fade(frame, 78, 90);
+  const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
 
-  // ---------- 第二级：构件逐个高亮（升起 8 帧 / 退出 6 帧，结束即恢复普通状态） ----------
-  const hiChord = fade(frame, 30, 38) * (1 - fade(frame, 40, 46)); // 上弦杆 30–46
-  const hiComp = fade(frame, 46, 52) * (1 - fade(frame, 56, 62)); // 受压斜杆 46–62
-  const hiTens = fade(frame, 62, 68) * (1 - fade(frame, 70, 74)); // 受拉斜杆 62–74
-  const l2Stroke = 1.2; // Truss 基础线宽（上弦 1.56px），自画上弦从 1.6px 加粗到 2.5px 才看得出强调
+  // ---------- 第二级：构件逐个高亮（升起 / 退出，结束即恢复普通状态） ----------
+  const hiChord = fade(frame, 30, 38) * (1 - fade(frame, 40, 46));
+  const hiComp = fade(frame, 46, 52) * (1 - fade(frame, 56, 62));
+  const hiTens = fade(frame, 62, 68) * (1 - fade(frame, 70, 74));
+  const l2Stroke = 1.2;
   const chordW = 1.6 + 0.9 * hiChord;
 
-  // ---------- 第三级：推近与端部高亮 ----------
-  const s = frame <= 96 ? 0.94 + 0.06 * fade(frame, 78, 96) : 1 + 0.1 * lin(frame, 96, 138);
+  // ---------- 第三级：推近（末帧必须回到 1.00，与 S05 首帧同尺度） ----------
+  const s = frame <= 96 ? 0.86 + 0.07 * fade(frame, 78, 96) : 0.93 + 0.07 * lin(frame, 96, 138);
   const edgeHi = fade(frame, 126, 138);
-  const edgeW = 1.4 + 0.6 * edgeHi; // 1.4 → 2.0px
-
-  /** 第三级局部坐标 → 屏幕坐标 */
-  const P = (x: number, y: number): [number, number] => [AX + x * s, MIDY + (y - EL / 2) * s];
 
   // ---------- 第二级几何 ----------
   const x0 = 460;
@@ -57,11 +62,14 @@ export const NodeLayers: React.FC = () => {
   const top2 = 400;
   const h2 = 220 + 40 * fade(frame, 36, 86);
   const bot2 = top2 + h2;
-  const nodeX = x0 + 2 * (w2 / 4); // 860：4 榀中的第 2 个竖杆节点
+  const nodeX = x0 + 2 * (w2 / 4); // 960
 
-  // ---------- 第三级派生 ----------
-  const [edgeTopY] = P(0, 0).slice(1);
-  const [, edgeBotY] = P(0, EL);
+  // ---------- 第三级派生（全部由 s 推出，不对任何坐标写死复用） ----------
+  const edgeTopY = MIDY + (EDGE_TOP - EDGE_MID) * s;
+  const edgeBotY = MIDY + (EDGE_BOT - EDGE_MID) * s;
+  const plateLeftX = AX + (74 - EDGE_X) * s;
+  const chordLeftX = AX + (0 - EDGE_X) * s;
+  const chordTopY = MIDY + (44 - EDGE_MID) * s;
 
   return (
     <Sheet
@@ -70,26 +78,27 @@ export const NodeLayers: React.FC = () => {
       footnote="内侧/外侧为构件方位，东西为结构分区；本页为解释性重绘，不含现场影像。"
       delay={0}
     >
-      {/* ================= 第一级：全桥 ================= */}
+      {/* ================= 第一级：全桥（与 S03 末帧同一取景） ================= */}
       <g opacity={l1}>
-        <Truss x={280} y={430} w={1360} h={96} panels={14} strokeWidth={1.4} opacity={0.85} />
-        {/* U10 框：与 S03 相同的相对位置（桁架第 8 榀）；6–30 帧由大框收拢到精确框 */}
+        <Truss x={-50} y={306} w={1760} h={164} panels={14} strokeWidth={1.6} opacity={0.85} />
+        {/* U10 框：屏幕位置与尺寸承自 S03 末帧（中心 955.71, 383.5；132×173） */}
         <rect
-          x={280 + (8 / 14) * 1360 - (240 - 137 * ubox) / 2}
-          y={478 - (200 - 88 * ubox) / 2}
-          width={240 - 137 * ubox}
-          height={200 - 88 * ubox}
+          x={-50 + (8 / 14) * 1760 - 66}
+          y={297}
+          width={132}
+          height={173}
           fill="none"
           stroke={C.blue}
           strokeWidth={1.4}
           strokeDasharray="5 4"
+          strokeDashoffset={-36 * uDash}
         />
-        <text x={280} y={412} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+        <text x={100} y={286} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           全桥
         </text>
       </g>
 
-      {/* ================= 第二级：单榀 ================= */}
+      {/* ================= 第二级：单榀（节点落在 960，与 U10 的 955.7 相差 4.3px） ================= */}
       <g opacity={l2}>
         <Truss x={x0} y={top2} w={w2} h={h2} panels={4} strokeWidth={l2Stroke} />
 
@@ -140,77 +149,38 @@ export const NodeLayers: React.FC = () => {
         </g>
       </g>
 
-      {/* ================= 第三级：U10 East 节点板 ================= */}
+      {/* ================= 第三级：U10 East 节点板（复用 S05 的同一组件） ================= */}
       <g opacity={l3}>
-        <g transform={`translate(${AX} ${MIDY - (EL / 2) * s}) scale(${s})`}>
-          {/* 受压斜杆接入：等宽条带，端部伸进板内被板遮住，不留空隙 */}
-          <g transform="translate(-120 190) rotate(140)">
-            <rect x={0} y={-17} width={232} height={34} fill={C.panel} stroke={C.sub} strokeWidth={1.4} />
-            <line x1={8} y1={0} x2={224} y2={0} stroke={C.rule} strokeWidth={0.8} />
-          </g>
-
-          {/* 上弦接入：横置块，底边压入板顶，右端收到自由边内侧 3px（不遮住端部线） */}
-          <rect x={-272} y={-42} width={269} height={48} fill={C.panel} stroke={C.sub} strokeWidth={1.4} />
-          <line x1={-272} y1={-20} x2={-8} y2={-20} stroke={C.rule} strokeWidth={0.8} />
-
-          {/* 节点板本体 */}
-          <path d={`M 0 0 L ${-PW} 0 L ${-PW} ${EL} L 0 ${EL} Z`} fill={C.panel} stroke={C.sub} strokeWidth={1.4} />
-
-          {/* 铆钉阵列 8×9，r=3.2（示意，不代表真实孔位） */}
-          {Array.from({ length: 9 }).map((_, r) =>
-            Array.from({ length: 8 }).map((__, c) => (
-              <circle
-                key={`rv${r}-${c}`}
-                cx={-185 + c * 21.7}
-                cy={26 + r * 22.8}
-                r={3.2}
-                fill="none"
-                stroke={C.dim}
-                strokeWidth={1}
-              />
-            ))
-          )}
-
-          {/* 自由边：中性描边打底 + 蓝色端部高亮（只强调这一条边） */}
-          <line x1={0} y1={0} x2={0} y2={EL} stroke={C.text} strokeWidth={1.4} />
+        <g transform={`translate(${AX} ${MIDY}) scale(${s}) translate(${-EDGE_X} ${-EDGE_MID})`}>
+          <GussetEnd bow={BOW} />
+          {/* 端部高亮：沿同一条弧线叠加，线宽按 1/s 折算，屏幕上恒为 2px */}
+          <path
+            d={`M ${EDGE_X} ${EDGE_TOP} Q ${EDGE_X + BOW} ${EDGE_MID} ${EDGE_X} ${EDGE_BOT}`}
+            fill="none"
+            stroke={C.blue}
+            strokeWidth={2 / s}
+            opacity={edgeHi}
+          />
         </g>
 
-        {/* 自由边（屏幕坐标，避免随缩放变粗）：138 帧起 2px C.blue */}
+        {/* 自由边竖向参考线（未弯位置），端点随缩放走 */}
         <line
           x1={AX}
-          y1={edgeTopY}
+          y1={edgeTopY - 30}
           x2={AX}
-          y2={edgeBotY}
-          stroke={C.blue}
-          strokeWidth={edgeW}
-          opacity={Math.min(1, edgeHi + 0.15)}
-        />
-
-        {/* 自由边竖向参考线（未弯位置） */}
-        <line
-          x1={AX}
-          y1={edgeTopY - 34}
-          x2={AX}
-          y2={edgeBotY + 34}
+          y2={edgeBotY + 30}
           stroke={C.sub}
           strokeWidth={0.8}
           strokeDasharray="7 5"
           opacity={0.5}
         />
 
-        {/* 上弦 / 受压斜杆 标注（跟随板件缩放） */}
+        {/* 上弦标注：跟随板件缩放后的上弦块左上角 */}
         <g>
-          <line
-            x1={P(-272, -42)[0]}
-            y1={P(-272, -42)[1]}
-            x2={P(-272, -42)[0] - 26}
-            y2={P(-272, -42)[1] - 14}
-            stroke={C.rule}
-            strokeWidth={0.8}
-          />
+          <line x1={chordLeftX} y1={chordTopY + 18 * s} x2={chordLeftX - 22} y2={chordTopY + 6} stroke={C.rule} strokeWidth={0.8} />
           <text
-            x={P(-272, -42)[0] - 30}
-            y={P(-272, -42)[1] - 20}
+            x={chordLeftX - 26}
+            y={chordTopY + 2}
             textAnchor="end"
             fontFamily={F.sans}
             fontSize={T.minFact}
@@ -218,28 +188,9 @@ export const NodeLayers: React.FC = () => {
           >
             上弦
           </text>
-
-          <line
-            x1={P(-309, 318)[0]}
-            y1={P(-309, 318)[1]}
-            x2={P(-309, 318)[0] - 30}
-            y2={P(-309, 318)[1] + 16}
-            stroke={C.rule}
-            strokeWidth={0.8}
-          />
-          <text
-            x={P(-309, 318)[0] - 34}
-            y={P(-309, 318)[1] + 34}
-            textAnchor="end"
-            fontFamily={F.sans}
-            fontSize={T.minFact}
-            fill={C.sub}
-          >
-            受压斜杆
-          </text>
         </g>
 
-        {/* 右侧说明面板：与板件等高，避免右侧大面积空置 */}
+        {/* 右侧说明面板 */}
         <g>
           <rect x={780} y={300} width={620} height={274} fill={C.panel} stroke={C.rule} strokeWidth={0.75} opacity={0.9} />
 

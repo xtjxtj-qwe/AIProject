@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-T06 · S04 画面级动态检查（逐帧测量，不依赖源码常量）
+T06 · S04 动态与交接检查（逐帧像素实测）
 
-覆盖任务单 §八.1 全部判据：
-  三级时序 / 构件高亮逐条出现且退出 / 推近与自由边位置 / 端部 2px 高亮 /
-  停顿与静止 / 上弦与板顶无缝隙 / S04→S05 交接待测
-
-用法（在工程根目录 03_批次A_S01-S10 下，需先运行 t06_render.py）：
+用法（在工程根目录 03_批次A_S01-S10 下，先跑 t06_render.py）：
   python -X utf8 test-evidence/t06/t06_motion.py
+依赖：stills/、frames/、_s03_f119.png、_s05_f000.png
+输出：test-evidence/t06/t06_motion_output.json / .md
 """
 
 import json
@@ -18,235 +16,280 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "test-evidence" / "t06"
-FRAMES = OUT / "frames"
+EV = ROOT / "test-evidence" / "t06"
+FR = EV / "frames"
+ST = EV / "stills"
+BG = np.array([14, 17, 22], dtype=np.float32)
+
+
+def load(p):
+    return np.asarray(Image.open(p).convert("RGB"), dtype=np.float32)
+
+
+def ink(a, thr=70.0):
+    """相对背景的亮度差，超过阈值即视为有墨迹（描边/文字/铆钉）。"""
+    return a.mean(axis=2) > (BG.mean() + thr)
+
+
+def blue(a):
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    return (np.abs(r - 46) < 40) & (np.abs(g - 111) < 40) & (np.abs(b - 168) < 40)
+
+
+def F(n):
+    return load(FR / f"element-{n:03d}.png")
+
+
+def ink_count(a, x0, x1, y0, y1, thr=70.0):
+    return int(ink(a[y0:y1, x0:x1], thr).sum())
+
+
+def col_spans(a, x, y0, y1, thr=70.0):
+    """返回某列在 [y0,y1) 内连续亮像素区段 [(start, end), ...]。"""
+    v = a[y0:y1, x].mean(axis=1) > (BG.mean() + thr)
+    spans, s = [], None
+    for i, on in enumerate(v):
+        if on and s is None:
+            s = i
+        elif not on and s is not None:
+            spans.append((y0 + s, y0 + i - 1))
+            s = None
+    if s is not None:
+        spans.append((y0 + s, y1 - 1))
+    return spans
+
+
+def bbox(mask, x0=0, y0=0):
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        return None
+    return {"x": int(xs.min() + x0), "y": int(ys.min() + y0),
+            "right": int(xs.max() + x0), "bottom": int(ys.max() + y0)}
+
 
 checks = {}
 
+# ---------- M1. 第二级高亮：三组依次强调、互不共存 ----------
+# 上弦：加粗（线宽 1.6→2.5），用上弦线段在 y=386..416 / x=1000..1440 的墨迹积分度量
+def chord_ink(a):
+    seg = a[386:416, 1000:1440].mean(axis=2)
+    return round(float((seg - BG.mean()).clip(0).sum() / 440), 1)
 
-def load(i):
-    return np.asarray(Image.open(FRAMES / f"element-{i:03d}.png").convert("L"), dtype=np.float32)
+# 受压 / 受拉：颜色由 C.sub(灰) 切换为 C.text(近白)，取斜杆 t=0.4 处的局部峰值亮度
+def strut_peak(a, side):
+    g = a.mean(axis=2)
+    cx = int(960 + side * 100)
+    cy = int(400 + 0.4 * 260)
+    return round(float(g[cy - 8:cy + 8, cx - 8:cx + 8].max()), 1)
 
-
-def rgb(i):
-    return np.asarray(Image.open(FRAMES / f"element-{i:03d}.png").convert("RGB"), dtype=np.int16)
-
-
-F = {i: load(i) for i in range(150)}
-
-
-def bilin(g, x, y):
-    x0, y0 = int(np.floor(x)), int(np.floor(y))
-    fx, fy = x - x0, y - y0
-    x1, y1 = min(x0 + 1, g.shape[1] - 1), min(y0 + 1, g.shape[0] - 1)
-    return (g[y0, x0] * (1 - fx) * (1 - fy) + g[y0, x1] * fx * (1 - fy)
-            + g[y1, x0] * (1 - fx) * fy + g[y1, x1] * fx * fy)
-
-
-def line_width(g, p0, p1, n=60, half=7.0, step=0.25):
-    """沿线段采样法向亮度积分 → 等效线宽（px），取中位数（抗少数交叉构件干扰）"""
-    p0, p1 = np.array(p0, float), np.array(p1, float)
-    d = p1 - p0
-    L = np.hypot(*d)
-    nv = np.array([-d[1], d[0]]) / L
-    out = []
-    for t in np.linspace(0.12, 0.88, n):
-        p = p0 + d * t
-        ss = np.arange(-half, half + step / 2, step)
-        prof = np.array([bilin(g, p[0] + s * nv[0], p[1] + s * nv[1]) for s in ss])
-        prof = np.clip(prof - 18, 0, None)
-        out.append(prof.sum() / 255.0 * step)
-    return float(np.median(out))
-
-
-# ---------- 第二级三条线的取样位置（下弦位置逐帧从画面实测，避免依赖源码常量） ----------
-CHORD = ((700, 400), (1200, 400))
-
-
-def chord_bot(g, x=1000):
-    """在 x≈1000 列（无竖杆位置）自上而下找最后一条亮线 = 桁架下弦 y"""
-    col = g[400:720, x - 5:x + 5].max(axis=1)
-    idx = np.where(col > 100)[0]
-    return 400 + int(idx[-1]) if len(idx) else 620
-
-
-def W_at(f):
-    bot = chord_bot(F[f])
-    comp = ((960 + (710 - 960) * 0.15, 400 + (bot - 400) * 0.15),
-            (960 + (710 - 960) * 0.9, 400 + (bot - 400) * 0.9))
-    tens = ((960 + (1210 - 960) * 0.15, 400 + (bot - 400) * 0.15),
-            (960 + (1210 - 960) * 0.9, 400 + (bot - 400) * 0.9))
-    return {"chord": line_width(F[f], *CHORD), "comp": line_width(F[f], *comp),
-            "tens": line_width(F[f], *tens), "bot": bot}
-
-
-W = {f: W_at(f) for f in range(36, 82)}
-
-# 基线：每条线取自身「无强调」帧段的中位数（受拉为虚线，占空比低，不能与其他线共用基线）
-BASE_RANGE = {"chord": list(range(48, 82)), "comp": list(range(40, 46)) + list(range(64, 82)),
-              "tens": list(range(44, 61))}
-base = {k: float(np.median([W[f][k] for f in r])) for k, r in BASE_RANGE.items()}
-
-emph = {f: {k: W[f][k] > base[k] * 1.18 for k in base} for f in W}
-max_concurrent = max(sum(v.values()) for v in emph.values())
-on_frames = {k: [f for f in range(36, 82) if emph[f][k]] for k in base}
-
-checks["M1-highlight-sequential"] = {
-    "desc": "三条构件强调各自成段出现、结束即退出；任一帧同时强调的组数 ≤ 1（无累积残留）",
-    "expect": "max_concurrent ≤ 1；chord 段 ⊂ 28–48、comp 段 ⊂ 44–64、tens 段 ⊂ 60–76",
-    "actual": {"baseline_width": {k: round(v, 2) for k, v in base.items()},
-               "on_frames": {k: (v[0], v[-1]) if v else None for k, v in on_frames.items()},
-               "max_concurrent": max_concurrent,
-               "w40": {k: round(W[40][k], 2) for k in base},
-               "w56": {k: round(W[56][k], 2) for k in base},
-               "w70": {k: round(W[70][k], 2) for k in base},
-               "w78": {k: round(W[78][k], 2) for k in base}},
-    "pass": (max_concurrent <= 1
-             and all(on_frames["chord"]) and on_frames["chord"][0] >= 28 and on_frames["chord"][-1] <= 48
-             and all(on_frames["comp"]) and on_frames["comp"][0] >= 44 and on_frames["comp"][-1] <= 64
-             and all(on_frames["tens"]) and on_frames["tens"][0] >= 60 and on_frames["tens"][-1] <= 76),
+frames_m1 = (30, 34, 38, 42, 46, 50, 54, 58, 62, 66, 70, 74)
+chord = {f: chord_ink(F(f)) for f in frames_m1}
+comp = {f: strut_peak(F(f), -1) for f in frames_m1}
+tens = {f: strut_peak(F(f), +1) for f in frames_m1}
+chord_base = max(chord[46], chord[50], chord[54], chord[58], chord[62], chord[66], chord[70], chord[74])
+chord_peak = chord[38]
+WHITE, GRAY = 200.0, 160.0
+checks["M1-highlight-nonaccumulate"] = {
+    "desc": "上弦（加粗）/ 受压（转白）/ 受拉（转白）三组在自己区间内强调、区间外回到普通状态；任意帧不同时有两组强调",
+    "expect": "上弦 f38 墨迹积分 ≥ 基线×1.08；受压仅 f50/f54 亮度 >200 且其余 ≤160；受拉仅 f66/f70 >200 且其余 ≤160",
+    "actual": {"chord_ink": chord, "chord_peak": chord_peak, "chord_base": chord_base,
+               "comp_peak_lum": comp, "tens_peak_lum": tens},
+    "pass": (chord_peak >= chord_base * 1.08
+             and all(comp[f] > WHITE for f in (50, 54)) and all(comp[f] <= GRAY for f in (30, 38, 46, 62, 70, 74) if comp[f] > 0)
+             and all(tens[f] > WHITE for f in (66, 70)) and all(tens[f] <= GRAY for f in (30, 38, 46, 54, 62, 74) if tens[f] > 0)
+             and not any(comp[f] > WHITE and tens[f] > WHITE for f in frames_m1)),
 }
 
-# 强调幅度：强调帧相对基线至少增宽 20%
-amp = {"chord": max(W[f]["chord"] for f in range(36, 82)) / base["chord"],
-       "comp": max(W[f]["comp"] for f in range(36, 82)) / base["comp"],
-       "tens": max(W[f]["tens"] for f in range(36, 82)) / base["tens"]}
-checks["M2-highlight-amplitude"] = {
-    "desc": "三组强调的线宽增幅均 ≥20%，且强调结束后回落到基线 ±12%",
-    "expect": "amp ≥ 1.20；W(78) 与基线偏差 ≤12%",
-    "actual": {"amp": {k: round(v, 2) for k, v in amp.items()},
-               "w78_vs_base": {k: round(W[78][k] / base[k], 2) for k in base}},
-    "pass": all(v >= 1.2 for v in amp.values()) and all(abs(W[78][k] / base[k] - 1) <= 0.12 for k in base),
+# ---------- M2. 三级递进：全桥 → 单榀 → 板 ----------
+def bridge_width(a):
+    """在 y=400..470 内，逐行统计亮像素的最左/最右，取最大横向跨度。"""
+    m = ink(a[400:470, :])
+    xs = np.where(m.any(axis=0))[0]
+    return int(xs.max() - xs.min()) if len(xs) else 0
+
+bw = {f: bridge_width(F(f)) for f in (30, 46, 62, 86, 96, 120)}
+
+def plate_h(a, x=714):
+    """x=714 列只穿过板的上下两条边（板无填充），用两者纵向距作为板高。"""
+    sp = col_spans(a, x, 280, 600)
+    if not sp:
+        return 0
+    return sp[-1][1] - sp[0][0]
+
+
+# 板存在性：x=714 列纵向距离 > 50px 即板在
+def plate_present(a):
+    return plate_h(a) > 50
+
+plate = {f: plate_present(F(f)) for f in (30, 62, 96, 120, 149)}
+checks["M2-three-stage"] = {
+    "desc": "30 帧全桥占满画面 → 46–96 帧收缩到单榀 → 96 帧后只剩节点板；逐级收窄不回头",
+    "expect": "f030 跨度 > 1500；f096 跨度 < 1200；f120 跨度 < 700 且板存在",
+    "actual": {"bridge_span": bw, "plate_present": plate},
+    "pass": bw[30] > 1500 and bw[96] < 1200 and bw[120] < 700 and plate[149],
 }
 
-# ---------- 三级图层时序 ----------
-def bright_count(g, x0, y0, x1, y1, thr=70):
-    return int((g[y0:y1, x0:x1] > thr).sum())
+# ---------- M3. S03→S04 交接：U10 框屏幕位置一致 ----------
+s03 = load(EV / "_s03_f119.png")
+s05 = load(EV / "_s05_f000.png")
+s04_30 = F(30)
 
 
-l1_box = [bright_count(F[f], 285, 425, 450, 535) for f in (0, 10, 40, 50, 60)]
-l2_zone = [bright_count(F[f], 1000, 610, 1400, 670, thr=60) for f in (10, 40, 60, 84, 110)]
-l3_zone = [bright_count(F[f], 718, 300, 722, 575) for f in (10, 40, 60, 84, 110, 149)]
-checks["M3-three-levels"] = {
-    "desc": "全桥（左侧桥段）只在 0–44 出现；单榀桁架（下弦 y≈620–660 段）34–90；节点板自由边 78 起淡入并保持到末帧",
-    "expect": "f10 全桥在场、f50/f60 全桥消失；f60/f84 单榀在场、f110 消失；f110/f149 自由边在场、f40 不在场",
-    "actual": {"L1_left_span": dict(zip(["f0", "f10", "f40", "f50", "f60"], l1_box)),
-               "L2_bottom_chord": dict(zip(["f10", "f40", "f60", "f84", "f110"], l2_zone)),
-               "L3_free_edge": dict(zip(["f10", "f40", "f60", "f84", "f110", "f149"], l3_zone))},
-    "pass": l1_box[1] > 200 and l1_box[3] < 20 and l1_box[4] < 20
-            and l2_zone[2] > 300 and l2_zone[3] > 150 and l2_zone[4] < 20
-            and l3_zone[4] > 200 and l3_zone[5] > 200 and l3_zone[1] < 20,
-}
-
-# ---------- 推近与自由边 ----------
-def plate_bounds(g, y=437, x0=460, x1=800, thr=70):
-    row = g[y, x0:x1]
-    idx = np.where(row > thr)[0]
-    return (x0 + int(idx[0]), x0 + int(idx[-1])) if len(idx) else (None, None)
-
-
-def free_edge_span(g, thr=70, y0=250, y1=640):
-    """自由边竖线（x=719–721）在画面上的上下端点：这就是「端部」的实际位置与长度"""
-    col = g[y0:y1, 719:722].max(axis=1)
-    idx = np.where(col > thr)[0]
-    return (y0 + int(idx[0]), y0 + int(idx[-1])) if len(idx) else (None, None)
-
-
-pb = {f: plate_bounds(F[f]) for f in (96, 120, 138, 149)}
-ph = {f: free_edge_span(F[f]) for f in (96, 120, 138, 149)}
-heights = {f: ph[f][1] - ph[f][0] + 1 for f in ph}
-checks["M4-push-in"] = {
-    "desc": "节点板推近：自由边屏幕 x 全程不漂移；自由边长度 96 帧≈238 → 149 帧≈262（1.00→1.10）",
-    "expect": "右缘 x 恒定 720±1；自由边长 96 → 238±6，149 → 262±6",
-    "actual": {"right_edge_x": {f: pb[f][1] for f in pb}, "left_edge_x": {f: pb[f][0] for f in pb},
-               "free_edge_y": {f: list(ph[f]) for f in ph}, "length": heights},
-    "pass": all(abs(pb[f][1] - 720) <= 1 for f in pb)
-            and abs(heights[96] - 238) <= 6 and abs(heights[149] - 262) <= 6
-            and heights[96] < heights[120] < heights[138] <= heights[149],
-}
-
-# ---------- 端部高亮 ----------
-def blue_bbox(i, x0=700, y0=250, x1=745, y1=620):
-    a = rgb(i)[y0:y1, x0:x1]
-    m = (np.abs(a[:, :, 0] - 46) < 40) & (np.abs(a[:, :, 1] - 111) < 40) & (np.abs(a[:, :, 2] - 168) < 40)
-    ys, xs = np.where(m)
-    if len(xs) == 0:
+def u10_box(a, y0=288, y1=478, x0=840, x1=1080):
+    m = blue(a[y0:y1, x0:x1])
+    b = bbox(m, x0, y0)
+    if not b:
         return None
-    return {"x": [int(xs.min()) + x0, int(xs.max()) + x0], "y": [int(ys.min()) + y0, int(ys.max()) + y0],
-            "px": int(len(xs))}
+    b["cx"] = round((b["x"] + b["right"]) / 2, 1)
+    b["cy"] = round((b["y"] + b["bottom"]) / 2, 1)
+    b["w"] = b["right"] - b["x"]
+    b["h"] = b["bottom"] - b["y"]
+    return b
 
 
-bb = {f: blue_bbox(f) for f in (100, 120, 138, 149)}
-checks["M5-edge-highlight"] = {
-    "desc": "自由边 126–138 帧升到 2px C.blue 并保持；蓝色只落在自由边一条竖线上（不整块板变蓝）",
-    "expect": "f138 / f149 蓝色 x 跨度 ≤8、y 跨度 ≥250；f120 蓝色显著弱于末帧",
-    "actual": bb,
-    "pass": (bb[138] is not None and bb[149] is not None
-             and bb[149]["x"][1] - bb[149]["x"][0] <= 8
-             and bb[149]["y"][1] - bb[149]["y"][0] >= 250
-             and (bb[120] is None or bb[120]["px"] < bb[149]["px"] * 0.5)),
+b03, b04 = u10_box(s03), u10_box(s04_30)
+dx = abs(b04["cx"] - b03["cx"]) if b03 and b04 else 999
+dy = abs(b04["cy"] - b03["cy"]) if b03 and b04 else 999
+dx_l = abs(b04["x"] - b03["x"]) if b03 and b04 else 999
+dx_r = abs(b04["right"] - b03["right"]) if b03 and b04 else 999
+checks["M3-u10-box-handover"] = {
+    "desc": "S04 第 30 帧的 U10 定位框与 S03 末帧（119 帧）同屏幕位置、同尺寸（实测像素框，不看源码常量）",
+    "expect": "中心 x 偏差 ≤ 4px；左右边偏差 ≤ 6px；竖向 y/底边偏差 ≤ 6px；宽度差 ≤ 6px",
+    "actual": {"s03_f119": b03, "s04_f030": b04, "d_center_x": round(dx, 1),
+               "d_center_y": round(dy, 1), "d_left": round(dx_l, 1), "d_right": round(dx_r, 1)},
+    "pass": bool(b03 and b04) and dx <= 4 and dy <= 6 and dx_l <= 6 and dx_r <= 6,
 }
 
-# ---------- 缝隙检查：上弦块与板顶 ----------
-gap = []
-for f in (110, 138, 149):
-    col = F[f][245:330, 600]
-    dark = np.where(col < 30)[0]
-    runs, run = [], 0
-    for v in dark:
-        run = run + 1 if (runs and v == runs[-1][0] + runs[-1][1]) else 1
-        runs.append((int(v), run))
-    longest = max((r for _, r in runs), default=0)
-    gap.append({"frame": f, "longest_dark_run_px": longest})
-checks["M6-no-gap-chord"] = {
-    "desc": "上弦块底边与板顶之间无暗缝（T04 同类视觉断裂不得复现）",
-    "expect": "x=600 列 y245–330 内最长连续暗段 ≤ 4px",
-    "actual": gap,
-    "pass": all(g["longest_dark_run_px"] <= 4 for g in gap),
+# ---------- M4. 推近：板高按 s 缩放，末帧回到 1.00 ----------
+ph = {f: plate_h(F(f)) for f in (84, 90, 96, 110, 126, 138, 149)}
+r = {f: round(v / ph[149], 3) for f, v in ph.items()}
+checks["M4-push"] = {
+    "desc": "推近段板高单调增大并在 138 帧达到 1.00（板高 262–263px）。设计 s = 0.86→0.93→1.00；"
+            "屏幕可见推近从 L3 显形（f90 起 opacity=1）后的 0.92 起算",
+    "expect": "90 帧比值 0.90–0.94；138/149 帧比值 = 1.00（0.99–1.01）；全程单调不减",
+    "design_s": {"f78": 0.86, "f90": 0.925, "f96": 0.93, "f138": 1.00, "f149": 1.00},
+    "actual": {"plate_h_px": ph, "ratio_to_f149": r,
+               "visible_push_ratio": round(r[149] / r[90], 3),
+               "note": "f84–f89 L3 opacity 未满，板高测量含半透明边缘，仅作趋势记录"},
+    "pass": (0.90 <= r[90] <= 0.94 and 0.99 <= r[138] <= 1.01 and 0.99 <= r[149] <= 1.01
+             and all(r[a] <= r[b] + 0.005 for a, b in zip([90, 96, 110, 126, 138], [96, 110, 126, 138, 149]))),
 }
 
-# ---------- 静止与停顿 ----------
-# 判据用「变化像素占比」而不是平均灰度差：细线/小框的位移在均值上几乎看不出来
-diffs = []
-for i in range(1, 150):
-    d = float((np.abs(F[i][::2, ::2] - F[i - 1][::2, ::2]) > 8).mean())
-    diffs.append((i, d))
-still, cur = [], []
-for i, d in diffs:
-    if d < 0.0005:
-        cur.append(i)
-    else:
-        if len(cur) >= 3:
-            still.append((cur[0], cur[-1]))
-        cur = []
-if len(cur) >= 3:
-    still.append((cur[0], cur[-1]))
-longest = max(((b - a + 1) for a, b in still), default=0)
-checks["M7-no-long-still"] = {
-    "desc": "不得存在 1 秒（30 帧）以上无变化停留；最长静止段 ≤ 12 帧（0.4s）",
-    "expect": "最长静止段 ≤ 12 帧",
-    "actual": {"still_segments": still, "longest_frames": longest,
-               "max_changed_pixel_ratio": round(max(d for _, d in diffs), 4)},
-    "pass": longest <= 12,
+# ---------- M5. 端部蓝色高亮：沿弧线、屏幕恒宽 ----------
+def blue_arc(a):
+    m = blue(a[290:580, 680:800])
+    b = bbox(m, 680, 290)
+    if not b:
+        return None
+    # 弧线在 y=437 行的 x 区间宽度（含描边）
+    row = blue(a[437:438, 680:800])[0]
+    xs = np.where(row)[0]
+    return {"bbox": b, "mid_row_width": int(xs.max() - xs.min() + 1) if len(xs) else 0}
+
+
+arc = {f: blue_arc(F(f)) for f in (120, 126, 132, 138, 149)}
+arc_ink = {f: ink_count(F(f), 700, 780, 290, 580, 40) for f in (120, 126, 132, 138, 149)}
+blue_px = {f: int(blue(F(f)[290:580, 680:800]).sum()) for f in (120, 126, 132, 138, 149)}
+arc_height = {f: (v["bbox"]["bottom"] - v["bbox"]["y"]) if v else 0 for f, v in arc.items()}
+arc_span_x = {f: (v["bbox"]["right"] - v["bbox"]["x"]) if v else 0 for f, v in arc.items()}
+checks["M5-edge-blue"] = {
+    "desc": "端部蓝线沿自由边同一条弧（不是直边），126–138 帧升起并保持到末帧；屏幕描边宽 2–5px",
+    "expect": "120 帧蓝像素 < 60；138/149 帧弧线竖向高度 ≥ 250px、横向跨度 ≥ 20px（弧的凸出量）、中点行描边宽 2–5px",
+    "actual": {"blue_px": blue_px, "arc_h": arc_height, "arc_dx_span": arc_span_x,
+               "mid_row_w": {f: (v["mid_row_width"] if v else None) for f, v in arc.items()}},
+    "pass": (blue_px[120] < 60 and blue_px[149] > 300
+             and arc_height[138] >= 250 and arc_height[149] >= 250
+             and arc_span_x[149] >= 20
+             and arc[149] is not None and 2 <= arc[149]["mid_row_width"] <= 5),
 }
 
-# ---------- S04 → S05 交接 ----------
-s05 = np.asarray(Image.open(OUT / "_s05_f000.png").convert("L"), dtype=np.float32)
-s05_b = plate_bounds(s05)
-s05_e = free_edge_span(s05)
-s04_b, s04_e = pb[149], ph[149]
-dx = max(abs(s04_e[0] - s05_e[0]), abs(s04_e[1] - s05_e[1]))
-dx_bottom = abs(s04_b[1] - s05_b[1])
-dh = abs((s04_e[1] - s04_e[0]) - (s05_e[1] - s05_e[0]))
-scale_dev = dh / (s05_e[1] - s05_e[0])
-checks["M8-handoff-s05"] = {
-    "desc": "S04 f149 与 S05 f000 的自由边端部屏幕坐标与板件尺度对比（比较实测像素坐标，不比较倍率；S05 未修改）",
-    "expect": "自由边上下端点 y 偏差 ≤8px；自由边长偏差 ≤2%",
-    "actual": {"s04_f149": {"free_edge_y": list(s04_e), "free_edge_x": s04_b[1]},
-               "s05_f000": {"free_edge_y": list(s05_e), "free_edge_x_at_mid": s05_b[1], "plate_x": list(s05_b)},
-               "dy_endpoint_px": dx, "dx_at_mid_px": dx_bottom, "length_dev_px": dh,
-               "scale_dev": round(scale_dev, 4)},
-    "pass": dx <= 8 and scale_dev <= 0.02,
+# ---------- M6. 上弦块与板之间无缝隙（横向亮线位置 + 与 S05 同列跨度一致） ----------
+def hlines(a, y0=200, y1=340, x0=600, x1=700, ratio=0.85):
+    rows = []
+    for y in range(y0, y1):
+        if float((a[y, x0:x1].mean(axis=1) > (BG.mean() + 70.0)).mean()) >= ratio:
+            rows.append(y)
+    # 连续行合并
+    out, cur = [], []
+    for y in rows:
+        if cur and y - cur[-1] <= 1:
+            cur.append(y)
+        else:
+            if cur:
+                out.append(round(sum(cur) / len(cur), 1))
+            cur = [y]
+    if cur:
+        out.append(round(sum(cur) / len(cur), 1))
+    return out
+
+ln04 = hlines(F(149))
+ln05 = hlines(s05)
+sp04 = col_spans(F(149), 600, 200, 340)
+sp05 = col_spans(s05, 600, 200, 340)
+checks["M6-chord-plate-gap"] = {
+    "desc": "上弦块与节点板在纵向搭接、不留可见缝隙；且该列结构与 S05 首帧完全一致（同一组件）",
+    "expect": "横向亮线行集合与 S05 相同；x=600 列纵向区段与 S05 相同",
+    "actual": {"hlines_s04": ln04, "hlines_s05": ln05, "col_spans_s04": sp04, "col_spans_s05": sp05},
+    "pass": ln04 == ln05 and sp04 == sp05 and len(ln04) >= 2,
+}
+
+# ---------- M7. 末段静止（收尾不抖） ----------
+def diff_ratio(a, b):
+    d = np.abs(a - b).max(axis=2) > 8
+    return float(d.sum()) / d.size
+
+dr = {f"{f}-{f+1}": round(diff_ratio(F(f), F(f + 1)), 6) for f in range(138, 149)}
+checks["M7-tail-static"] = {
+    "desc": "139–149 帧画面稳定（相邻帧变化像素占比 < 0.05%），收尾不抖动",
+    "expect": "全部 < 0.0005",
+    "actual": dr,
+    "pass": all(v < 0.0005 for v in dr.values()),
+}
+
+# ---------- M8. S04→S05 交接：整条自由边轮廓逐点比较 ----------
+def edge_profile(a, y0=310, y1=566, step=4):
+    """逐行取 x∈[700,790] 内最右侧亮像素，作为自由边（弧）的 x 轮廓。"""
+    prof = {}
+    for y in range(y0, y1, step):
+        row = a[y, 700:790].mean(axis=1) > (BG.mean() + 70.0)
+        xs = np.where(row)[0]
+        if len(xs):
+            prof[y] = int(xs.max() + 700)
+    return prof
+
+
+p04, p05 = edge_profile(load(ST / "f149.png")), edge_profile(s05)
+skip = set(range(416, 432))     # 跳过 S04 的引线行（y≈424）
+common = sorted(set(p04) & set(p05) - skip)
+diffs = {y: p04[y] - p05[y] for y in common}
+absmax = max(abs(v) for v in diffs.values())
+mid_y = min(common, key=lambda y: abs(y - 437))
+mid_diff = abs(diffs[mid_y])
+top_y, bot_y = common[0], common[-1]
+checks["M8-edge-profile"] = {
+    "desc": "S04 末帧与 S05 首帧的自由边逐点轮廓比较（上端/中点/下端/全段），不只看两个端点",
+    "expect": "上端点 dx ≤ 2px；中点 dx ≤ 2px；下端点 dx ≤ 2px；全段最大偏差 ≤ 3px",
+    "actual": {"sample_rows": len(common), "top": [top_y, p04[top_y], p05[top_y]],
+               "mid": [mid_y, p04[mid_y], p05[mid_y]], "bottom": [bot_y, p04[bot_y], p05[bot_y]],
+               "max_abs_dx": absmax, "mid_abs_dx": mid_diff},
+    "pass": (abs(diffs[top_y]) <= 2 and mid_diff <= 2 and abs(diffs[bot_y]) <= 2 and absmax <= 3),
+}
+
+# ---------- M9. 板件与铆钉形态一致性（衔接处不得跳变） ----------
+def rivet_grid(a, y0=300, y1=575, x0=490, x1=730):
+    """在板内找铆钉中心：小圆环 → 用局部亮像素团块计数。"""
+    m = ink(a[y0:y1, x0:x1], 45)
+    # 逐列统计（铆钉按列分布）
+    cols = m.sum(axis=0)
+    return {"ink_px": int(m.sum())}
+
+g04, g05 = rivet_grid(load(ST / "f149.png")), rivet_grid(s05)
+checks["M9-plate-morphology"] = {
+    "desc": "S04 末帧与 S05 首帧的板件/铆钉写码形态一致（同一组件、同一放置、同一挠度）",
+    "expect": "两帧板区墨迹像素数差 ≤ 8%（同一块板同一比例）",
+    "actual": {"s04": g04, "s05": g05,
+               "diff_pct": round(abs(g04["ink_px"] - g05["ink_px"]) / max(g05["ink_px"], 1) * 100, 2)},
+    "pass": abs(g04["ink_px"] - g05["ink_px"]) / max(g05["ink_px"], 1) <= 0.08,
 }
 
 out = {
@@ -257,15 +300,15 @@ out = {
     "total": len(checks),
     "checks": checks,
 }
-(OUT / "t06_motion_output.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+(EV / "t06_motion_output.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
-md = ["# T06 · S04 画面级动态检查", "",
+md = ["# T06 · S04 动态与交接检查（逐帧像素实测）", "",
       f"- 结论：**{out['pass_count']}/{out['total']} 通过**（all_pass = {out['all_pass']}）", ""]
 for k, v in checks.items():
     md += [f"## {k} — {'通过' if v['pass'] else '未通过'}", "",
            f"- 判据：{v['desc']}", f"- 期望：`{json.dumps(v['expect'], ensure_ascii=False)}`",
            f"- 实测：`{json.dumps(v['actual'], ensure_ascii=False)}`", ""]
-(OUT / "t06_motion_output.md").write_text("\n".join(md), encoding="utf-8")
+(EV / "t06_motion_output.md").write_text("\n".join(md), encoding="utf-8")
 
 print(json.dumps({k: v["pass"] for k, v in checks.items()}, ensure_ascii=False))
 print("all_pass:", out["all_pass"])

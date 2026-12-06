@@ -2,8 +2,8 @@
   "scene": "S04 / 04-node",
   "script": "test-evidence/t06/t06_static.py",
   "all_pass": true,
-  "pass_count": 10,
-  "total": 10,
+  "pass_count": 11,
+  "total": 11,
   "checks": {
     "T1-composition": {
       "desc": "04-node 仍为 150 帧；batch-a 仍为 1200 帧；十段 from/时长完全不变",
@@ -57,48 +57,55 @@
       },
       "pass": true
     },
-    "T2-geometry": {
-      "desc": "三级几何常量：自由边屏幕 x=720、自由边中点 y=437、板高 238.2（×1.10 = 262 = S05 自由边长）、单榀 x=460 w=1000 y=400（居中）",
-      "expect": {
-        "EL": 238.2,
-        "PW": 205,
-        "AX": 720,
-        "MIDY": 437,
-        "x0": 460,
-        "w2": 1000,
-        "top2": 400
-      },
+    "T2-l1-inherit-s03": {
+      "desc": "L1 全桥沿用 S03 末帧取景（pan 后 x=−50 / w=1760 / y=306 / h=164），U10 框屏幕 x 与 S03 末帧一致",
+      "expect": "Truss 参数命中；S03 BX=100 BW=1760 pan 终点 −150；两侧 U10 中心 x 相同（955.71）",
       "actual": {
-        "EL": 238.2,
-        "PW": 205.0,
-        "AX": 720.0,
-        "MIDY": 437.0,
-        "x0": 460,
-        "w2": 1000,
-        "top2": 400
+        "l1_truss": true,
+        "s03_BX100": true,
+        "s03_BW1760": true,
+        "s03_pan_end_150": true,
+        "l1_u10_center_x": 955.71,
+        "s03_u10_center_x": 955.71
       },
       "pass": true
     },
-    "T3-push": {
-      "desc": "第三级推近：78–96 帧 0.94→1.00，96–138 帧 1.00→1.10（线性），138 帧后保持 1.10",
-      "expect": "0.94 / 1.00 / 1.10 与区间 78-96 / 96-138 均命中",
+    "T3-u10-box": {
+      "desc": "U10 框尺寸与竖向位置承自 S03 末帧（132×173，y=297…470）",
+      "expect": "x 由第 8 榀推出并左移 66；y=297；w=132；h=173",
       "actual": "命中",
       "pass": true
     },
-    "T4-rivets": {
-      "desc": "铆钉阵列 8 列×9 行、半径 3.2px，不再沿用旧的 2.6px",
-      "expect": "length:9 / length:8 / r=3.2 / 无 r=2.6",
+    "T4-l3-reuse-gussetend": {
+      "desc": "L3 复用 S05 同一个 GussetEnd（同 OX/OY/挠度），不自建板件与铆钉；变换以自由边中点为锚",
+      "expect": "S04 的 OX/OY/BOW 与 S05 的 420/176/64 完全相等；<GussetEnd bow={BOW} />；无自建板路径、无 r=3.2 铆钉",
       "actual": {
-        "rows9": true,
-        "cols8": true,
-        "r3_2": true,
-        "no_r2_6": true
+        "import": true,
+        "s04": [
+          420.0,
+          176.0,
+          64.0
+        ],
+        "s05": [
+          420.0,
+          176.0,
+          64.0
+        ],
+        "gusset_use": true,
+        "anchor_transform": true,
+        "no_own_plate": true
       },
       "pass": true
     },
-    "T5-highlight-schedule": {
-      "desc": "上弦杆 30–46 / 受压斜杆 46–62 / 受拉斜杆 62–74：各组在自身区间内升起并在区间末完全退出（fade × (1−fade)）",
-      "expect": "四个端点分别为 30/38/40/46、46/52/56/62、62/68/70/74，且不越出各自区间",
+    "T5-push": {
+      "desc": "推近 78–96 帧 0.86→0.93、96–138 帧 0.93→1.00（线性），138 帧后保持 1.00，与 S05 首帧同尺度",
+      "expect": "0.86 / 0.93 / 1.00 与区间 78-96 / 96-138 均命中；末值恰为 1.00",
+      "actual": "命中",
+      "pass": true
+    },
+    "T6-highlight-schedule": {
+      "desc": "上弦杆 30–46 / 受压斜杆 46–62 / 受拉斜杆 62–74：各组在自己区间内升起并在区间末完全退出",
+      "expect": "四端点 30/38/40/46、46/52/56/62、62/68/70/74",
       "actual": {
         "hiChord": [
           30,
@@ -121,28 +128,27 @@
       },
       "pass": true
     },
-    "T6-edge-highlight": {
-      "desc": "自由边 126–138 帧升至 2px C.blue，138–150 帧保持（末帧高亮持续可见）",
-      "expect": "edgeHi 126-138 / edgeW 1.4→2.0 / C.blue",
+    "T7-edge-highlight": {
+      "desc": "端部高亮沿自由边同一条弧线叠加，屏幕线宽恒为 2px（1/s 折算），126–138 帧升起并保持到末帧",
+      "expect": "edgeHi 126-138；stroke=C.blue 且 strokeWidth=2/s",
       "actual": {
         "edgeHi": true,
-        "edgeW": true,
-        "blue": true
+        "blue_2px": true
       },
       "pass": true
     },
-    "T7-copy": {
-      "desc": "分区标识统一为「东西分区标识」+ 说明句；禁用「板形区分」及 East/West 形状并置写法",
-      "expect": "9 条必现全部命中；5 条禁用 0 命中",
+    "T8-copy": {
+      "desc": "分区标识统一为「东西分区标识」+ 说明句；构件标签与全桥/上弦标注齐全；禁用旧写法",
+      "expect": "11 条必现全部命中；4 条禁用 0 命中",
       "actual": {
         "missing": [],
         "forbidden": []
       },
       "pass": true
     },
-    "T8-typography": {
-      "desc": "事实性文字 ≥15px（T.minFact），注记 ≥13px，C.dim 不承载文字",
-      "expect": "min ≥ 13；C.dim 文字 = 0",
+    "T9-typography": {
+      "desc": "事实性文字用 T.minFact=15、强调名用 20；本镜头不使用 13px 注记；C.dim 不承载文字",
+      "expect": "最小字号 = 15；C.dim 文字 = 0",
       "actual": {
         "sizes": [
           15,
@@ -155,14 +161,14 @@
       },
       "pass": true
     },
-    "T9-motion-api": {
+    "T10-motion-api": {
       "desc": "只用 useCurrentFrame + interpolate（帧驱动），无 CSS 动画/定时器",
       "expect": "0 命中",
       "actual": "0 命中",
       "pass": true
     },
-    "T10-frozen-files": {
-      "desc": "Root / theme / 依赖 / T01 几何 / S01–S03·S05–S10 源码逐字节未改（17 份）",
+    "T11-frozen-files": {
+      "desc": "Root / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（17 份，含 S05 的 MeasureSteps.tsx 与 Gusset.tsx）",
       "expect": "17 份文件哈希与 T06 开工基线一致",
       "actual": "一致",
       "pass": true

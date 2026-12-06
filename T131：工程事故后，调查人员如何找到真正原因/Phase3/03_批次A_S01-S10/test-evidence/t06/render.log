@@ -1,1 +1,40 @@
-[{"step": "still-f000", "exit": 0, "seconds": 21.8}, {"step": "still-f030", "exit": 0, "seconds": 18.3}, {"step": "still-f046", "exit": 0, "seconds": 16.5}, {"step": "still-f062", "exit": 0, "seconds": 13.8}, {"step": "still-f074", "exit": 0, "seconds": 13.4}, {"step": "still-f086", "exit": 0, "seconds": 13.4}, {"step": "still-f096", "exit": 0, "seconds": 13.6}, {"step": "still-f120", "exit": 0, "seconds": 13.6}, {"step": "still-f138", "exit": 0, "seconds": 13.7}, {"step": "still-f149", "exit": 0, "seconds": 13.5}, {"step": "render-sequence", "exit": 0, "seconds": 29.0}, {"step": "render-mp4", "exit": 0, "seconds": 29.8}]
+# T06 / S04 渲染与检查日志（第二轮补正）
+
+- 记录时间：2026-12-06 10:05:46（UTC+8）
+- 工程环境：Remotion 4.0.548 / Node v22.23.2 / Windows + PowerShell 7
+- 渲染范围：仅 04-node（S04）150 帧；未渲染 batch-a，未渲染其他镜头
+
+## 1. 命令与退出码
+
+| # | 命令 | exit |
+|---|------|------|
+| 1 | python -X utf8 test-evidence/t06/t06_static.py | 0（11/11 通过） |
+| 2 | emotion still src/index.ts 04-node test-evidence/t06/stills/f000.png --frame=0 | 0 |
+| 3 | 同上 --frame=30 | 0 |
+| 4 | 同上 --frame=46 | 0 |
+| 5 | 同上 --frame=62 | 0 |
+| 6 | 同上 --frame=74 | 0 |
+| 7 | 同上 --frame=86 | 0 |
+| 8 | 同上 --frame=96 | 0 |
+| 9 | 同上 --frame=120 | 0 |
+| 10 | 同上 --frame=138 | 0 |
+| 11 | 同上 --frame=149 | 0 |
+| 12 | emotion render src/index.ts 04-node ... --sequence --image-format=png --frames=0-149 | 0 |
+| 13 | emotion render src/index.ts 04-node test-evidence/t06/preview_S04_150f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p | 0 |
+| 14 | emotion still src/index.ts 03-bridge test-evidence/t06/_s03_f119.png --frame=119（交接参照，S03 只读不渲整段） | 0 |
+| 15 | emotion still src/index.ts 05-refline test-evidence/t06/_s05_f000.png --frame=0（交接参照，S05 只读不渲整段） | 0 |
+| 16 | 	sc --noEmit | 0（见 verify.log） |
+| 17 | python -X utf8 test-evidence/t06/t06_motion.py | 0（9/9 通过） |
+| 18 | python -X utf8 test-evidence/t06/t06_font_layout.py | 0（4/4 通过） |
+
+## 2. 各步骤耗时（秒）
+
+[{"step": "still-f000", "exit": 0, "seconds": 13.9}, {"step": "still-f030", "exit": 0, "seconds": 13.3}, {"step": "still-f046", "exit": 0, "seconds": 13.6}, {"step": "still-f062", "exit": 0, "seconds": 13.7}, {"step": "still-f074", "exit": 0, "seconds": 15.7}, {"step": "still-f086", "exit": 0, "seconds": 16.2}, {"step": "still-f096", "exit": 0, "seconds": 16.5}, {"step": "still-f120", "exit": 0, "seconds": 15.4}, {"step": "still-f138", "exit": 0, "seconds": 15.5}, {"step": "still-f149", "exit": 0, "seconds": 16.0}, {"step": "render-sequence", "exit": 0, "seconds": 30.5}, {"step": "render-mp4", "exit": 0, "seconds": 31.5}]
+
+
+## 3. 产物
+
+- 序列帧：	est-evidence/t06/frames/element-000.png … element-149.png（150 张）
+- 关键静帧：	est-evidence/t06/stills/f000 f030 f046 f062 f074 f086 f096 f120 f138 f149.png（10 张）
+- 交接参照帧：_s03_f119.png、_s05_f000.png
+- 预览片：preview_S04_150f.mp4（365214 B）
