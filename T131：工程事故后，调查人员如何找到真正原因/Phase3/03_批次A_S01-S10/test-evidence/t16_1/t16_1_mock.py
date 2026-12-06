@@ -95,7 +95,7 @@ def annotate_aerial(img, scale_note=True):
     d = ImageDraw.Draw(layer)
     w, h = img.size
     blue, white = C["blue"] + (255,), C["text"] + (255,)
-    # 节点示意点（U10 East 大致位置：主跨南端）
+    # 项目示意点（落在主跨水域段，不代表影像识别出的节点）
     cx, cy = int(w * 0.52), int(h * 0.56)
     r = max(6, int(w / 90))
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=blue, width=3)
@@ -105,8 +105,8 @@ def annotate_aerial(img, scale_note=True):
     # 底部说明条
     bh = int(h * 0.16)
     d.rectangle([0, h - bh, w, h], fill=(8, 10, 14, 205))
-    d.text((12, h - bh + 8), "USGS 0.3 m/px ｜ 单块节点板不可分辨", font=f(max(11, int(w / 46))), fill=white)
-    d.text((12, h - bh + 8 + int(h * 0.055)), "圆点仅示意 U10 East 所在主跨，非测量", font=f(max(11, int(w / 46))), fill=C["sub"] + (255,))
+    d.text((12, h - bh + 8), "USGS 0.3 m/px ｜ 无法识别单块节点板", font=f(max(11, int(w / 46))), fill=white)
+    d.text((12, h - bh + 8 + int(h * 0.055)), "圆点为项目示意标注，非影像识别结果", font=f(max(11, int(w / 46))), fill=C["sub"] + (255,))
     # 比例尺
     if scale_note:
         sx, sy = w - int(w * 0.36), h - bh - 26
@@ -125,23 +125,23 @@ def s01(option):
         sheet(
             d,
             "档案影像 ｜ ARCHIVE",
-            "节点定位档案 · 影像信息卡",
-            "USGS 0.3 m 正射影像（2004-04）· 结构位置为项目叠加标注",
-            "影像：U.S. Geological Survey（联邦机构作品，公有领域）；圆点位置、比例尺与文字为项目标注，不指认具体端点。",
+            "主跨定位档案 · 影像信息卡",
+            "USGS 0.3 m 正射影像（2004-04）· 主跨区域与项目示意标注",
+            "影像：U.S. Geological Survey（联邦机构作品，公有领域）；圆点、比例尺与文字均为项目示意标注，不是影像识别结果，也不指认任何具体节点。",
         )
         slot = (296, 240, 296 + 640, 240 + 480)
         crop = Image.new("RGB", (640, 480), C["panel"])
         crop.paste(annotate_aerial(aerial_crop((640, 480))), (0, 0))
         im.paste(crop, (296, 240))
         d.rectangle(slot, outline=C["rule"], width=1)
-        d.text((296, 240 + 480 + 20), "USGS 正射影像（裁切）｜ 圆点与比例尺为项目标注", font=f(13), fill=C["sub"])
+        d.text((296, 240 + 480 + 20), "USGS 正射影像（裁切）｜ 圆点与比例尺为项目示意", font=f(13), fill=C["sub"])
         rows = [
             ("影像时间", "2004-04"),
             ("摄制单位", "U.S. Geological Survey"),
-            ("对象", "U10 East 节点（东桁架）"),
+            ("对象", "I-35W 主跨区域（非节点识别）"),
             ("来源", "USGS 城市正射影像（公有领域）"),
             ("原始分辨率", "2048 × 2048 px（本槽裁 640×480）"),
-            ("使用条件", "联邦机构作品，商业使用无需授权"),
+            ("标注说明", "圆点为项目示意，非影像识别"),
         ]
         title_note = "方案 A"
     else:
@@ -195,7 +195,7 @@ def s02():
         "结构示意 ｜ SCHEMATIC",
         "从一张档案影像，到一个可测量的边",
         "先看清结构，再谈这条边偏了多少",
-        "本画面板件为项目自绘结构示意（T01 B0 几何），线条与铆钉不代表照片像素；左下为 USGS 正射影像缩略，非节点板照片。",
+        "本画面板件为项目自绘结构示意（T01 B0 几何），线条与铆钉不代表照片像素；左下为 USGS 正射影像缩略（圆点为项目示意标注，非影像识别）。",
     )
     # 板件 Q0（B0 坐标）→ 屏幕：(ax + (x−760)·s, ay + (y−430)·s)
     ax, ay, s = 1150.0, 535.0, 1.1 * 1.12
