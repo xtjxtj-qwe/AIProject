@@ -70,17 +70,21 @@ nr = len(rows.group(1).split(",")) if rows else 0
 check("T7-rivets-8x9", nc == 8 and nr == 9 and "RV_R = 3.2" in REF, f"列={nc} 行={nr} r=3.2")
 
 # T8 文案：三行 + 金句 + 标题；禁用词
+# 2026-12-06 审核补正：原金句「若板未弯，这条边应落在此线上。」与画面 46px 外置间距
+# 互相矛盾（等于把 46px 读成偏移），改为“基准＝自由边当前竖直位置、虚线是横移替身”，
+# 并新增两线间距的显式标注。判据改为校验新文案 + 错位标注必须存在。
 lines = [
-    "这条虚线是项目自绘的“未弯基准”。",
-    "板若没有弯曲，自由边应落在这条线上。",
-    "参考线与端点都由项目标注，不是原始照片自带。",
+    "虚线标的是自由边“未弯时”的位置。",
+    "它与自由边本该是同一条，横移只是画法。",
+    "两条线的间距不代表任何实测偏移。",
 ]
 banned = ["28.98 in", "0.69–0.81 in", "0.5 in", "½ in", "验收通过"]
-ok8 = all(x in REF for x in lines) and "若板未弯，这条边应落在此线上。" in REF and "先立一条线，再谈偏了多少" in SRC
+ok8 = all(x in REF for x in lines) and "这块板此刻未弯，自由边就是基准。" in REF
+ok8 = ok8 and "横向错位仅为示意，非实际距离" in REF and "先立一条线，再谈偏了多少" in SRC
 NOCOMMENT = re.sub(r"/\*[\s\S]*?\*/", "", SRC)
 NOCOMMENT = re.sub(r"//.*", "", NOCOMMENT)
 ok8 = ok8 and not any(b in NOCOMMENT for b in banned)
-check("T8-copy", ok8, "缺失行=%s 金句=%s 标题=%s 禁用词=%s" % ([x[:6] for x in lines if x not in REF], "若板未弯，这条边应落在此线上。" in REF, "先立一条线，再谈偏了多少" in SRC, [b for b in banned if b in NOCOMMENT]))
+check("T8-copy", ok8, "缺失行=%s 金句=%s 错位标注=%s 标题=%s 禁用词=%s" % ([x[:6] for x in lines if x not in REF], "这块板此刻未弯，自由边就是基准。" in REF, "横向错位仅为示意，非实际距离" in REF, "先立一条线，再谈偏了多少" in SRC, [b for b in banned if b in NOCOMMENT]))
 
 # T9 字号
 check("T9-font-size", "fontSize={17}" in REF and "fontSize={18}" in REF, "三行 17px、金句 18px")

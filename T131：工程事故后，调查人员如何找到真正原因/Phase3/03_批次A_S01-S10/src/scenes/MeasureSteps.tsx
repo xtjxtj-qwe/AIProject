@@ -111,6 +111,17 @@ export const RefLine: React.FC = () => {
   // 参考线中点的屏幕坐标（随相机一起走，用于引线起点）
   const refMid = projectB0({ x: REF_X, y: (REF_TOP + REF_BOT) / 2 }, cam);
 
+  // 自由边与参考线在屏幕上的 x：P2 落在自由边上，左侧恒为锚点 1060，右侧随 1.00→1.04 微移
+  const edgeScreenX = projectB0({ x: FREE_EDGE.x, y: 0 }, cam).x;
+  const refScreenX = projectB0({ x: REF_X, y: 0 }, cam).x;
+
+  // 引线注记的落点：固定在推近结束时的位置（取整），不跟着引线漂。
+  // 推近只有 2px，文字若跟着走，逐帧抗锯齿会抖成"字在游"；固定后说明层全程是死静的。
+  const camEnd: Camera = { scale: CAM_S1, anchorB0: P2, anchorScreen: ANC };
+  const refMidEnd = projectB0({ x: REF_X, y: (REF_TOP + REF_BOT) / 2 }, camEnd);
+  const tagX = Math.round(refMidEnd.x) + 132;
+  const tagY = Math.round(refMidEnd.y);
+
   const ref = L(REF_X, REF_TOP);
   const refBotLocal = L(REF_X, REF_BOT);
   const p3 = L(FREE_EDGE.x, FREE_EDGE.y1);
@@ -119,7 +130,7 @@ export const RefLine: React.FC = () => {
     <Sheet
       kicker="测量方法 ｜ MEASUREMENT METHOD"
       title="先立一条线，再谈偏了多少"
-      footnote="板件与参考线均为项目自绘的解释性示意，非现场影像；参考线不是 NTSB 原始标记。"
+      footnote="板件与参考线均为项目自绘的解释性示意，非现场影像；参考线为便于辨认横向错开绘制，不是 NTSB 原始标记。"
       delay={0}
     >
       {/* 受压斜杆、下弦段：画在板之前，板会盖住内侧，只露出板外一段 */}
@@ -209,6 +220,18 @@ export const RefLine: React.FC = () => {
         <circle cx={p3.x} cy={p3.y} r={4} fill={C.bg} stroke={C.text} strokeWidth={1} opacity={dotIn} />
       </g>
 
+      {/* 两线间距的显式标注：横向错开是画法，不是实测偏移。
+          用屏幕坐标画、固定 y=600（避开三行说明与注记的横向带），文字不随 1.00→1.04 缩放；
+          与三行说明同步淡入。 */}
+      <g opacity={rows}>
+        <line x1={edgeScreenX} y1={600} x2={refScreenX} y2={600} stroke={C.sub} strokeWidth={1} />
+        <line x1={edgeScreenX} y1={594} x2={edgeScreenX} y2={606} stroke={C.sub} strokeWidth={1} />
+        <line x1={refScreenX} y1={594} x2={refScreenX} y2={606} stroke={C.sub} strokeWidth={1} />
+        <text x={refScreenX + 12} y={604} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
+          横向错位仅为示意，非实际距离
+        </text>
+      </g>
+
       {/* 引线：从参考线中点向右 120px（屏幕坐标，不随缩放放大） */}
       <line
         x1={refMid.x}
@@ -220,28 +243,39 @@ export const RefLine: React.FC = () => {
       />
       <circle cx={refMid.x} cy={refMid.y} r={2.4} fill={C.text} opacity={lead} />
 
-      {/* 引线注记（18px C.text） */}
+      {/* 引线注记（18px C.text）：说清这根线代表什么，不再暗示两线应当合拢 */}
       <text
-        x={refMid.x + 132}
-        y={refMid.y + 6}
+        x={tagX}
+        y={tagY + 6}
         fontFamily={F.sans}
         fontSize={18}
         fill={C.text}
         opacity={tag}
       >
-        若板未弯，这条边应落在此线上。
+        这块板此刻未弯，自由边就是基准。
+      </text>
+      {/* 补充行（13px C.sub）：把“横移只为看清”讲明白，防止把 46px 读成偏移 */}
+      <text
+        x={tagX}
+        y={tagY + 34}
+        fontFamily={F.sans}
+        fontSize={T.note}
+        fill={C.sub}
+        opacity={tag}
+      >
+        虚线是基准的替身，画在板外约 46px，只为两条线都看得见。
       </text>
 
       {/* 右侧三行说明：17px C.sub，行距 34 */}
       <g opacity={rows}>
         <text x={1420} y={470} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          这条虚线是项目自绘的“未弯基准”。
+          虚线标的是自由边“未弯时”的位置。
         </text>
         <text x={1420} y={504} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          板若没有弯曲，自由边应落在这条线上。
+          它与自由边本该是同一条，横移只是画法。
         </text>
         <text x={1420} y={538} fontFamily={F.sans} fontSize={17} fill={C.sub}>
-          参考线与端点都由项目标注，不是原始照片自带。
+          两条线的间距不代表任何实测偏移。
         </text>
       </g>
     </Sheet>
