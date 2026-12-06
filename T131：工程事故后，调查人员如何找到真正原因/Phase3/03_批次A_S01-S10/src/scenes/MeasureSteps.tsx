@@ -1,14 +1,9 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
-import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetB0, GussetEnd } from "../components/Gusset";
+import { GussetB0 } from "../components/Gusset";
 import { b0ToLocal, type Camera, cameraTransform, FREE_EDGE, projectB0 } from "../components/gusset-b0";
 import { C, EASE, F, T } from "../theme";
-
-const OX = 420;
-const OY = 176;
-const BOW = 64;
-const midY = OY + (EDGE_TOP + EDGE_BOT) / 2;
 
 const anim = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
@@ -419,59 +414,211 @@ export const Perspective: React.FC = () => {
  * 旧的竖向标尺 + 340×104 数值卡片 + 占位数值文案整体删除，
  * 不在本文件保留任何旧文案或死代码，避免与已确认的 D-02（正式展示 28.98 in）冲突。 */
 
-/** 步骤四：端部最大偏移 */
+/* ------------------------------------------------------------------ *
+ * S08 · 端部最大偏移（T10 重写：整板 → 端部特写）
+ *
+ * 与 S07 同一块板、同一坐标系：f0 直接沿用 S07 末帧的 `1.55× / P2@(860,540)`，
+ * 0–10 帧内把倍率推到 1.90×、同时把锚点从 P2 连续移到 P3（两点同在自由边上，
+ * 所以板边 x 始终等于锚点 x，边缘不会出现横向漂移），10–56 帧定格，
+ * 56–90 帧再推到 1.94× 交给 S09。
+ *
+ * 数值取自《逐镜头视觉方案 V1.5》§8：基准面 x=1054（y 340–740）、板端 x=1150、
+ * Δ=96px、箭头 y=540、免责 y=860。96px 是为了看清而做的视觉放大，
+ * 不是实测弯曲量，画面里不出现任何以英寸表示的弯曲值。
+ * ------------------------------------------------------------------ */
+
+/** 承接 S07 末帧：1.55×、P2@(860,540) */
+const S08_S0 = 1.55;
+const S08_AN0 = { x: 860, y: 540 };
+/** 定格段：1.90×、P3@(1150,540) */
+const S08_S1 = 1.9;
+const S08_AN1 = { x: 1150, y: 540 };
+/** 末帧交 S09：1.94×（同一 P3 锚点） */
+const S08_S2 = 1.94;
+const S08_P2 = { x: FREE_EDGE.x, y: (FREE_EDGE.y0 + FREE_EDGE.y1) / 2 };
+const S08_P3 = { x: FREE_EDGE.x, y: FREE_EDGE.y1 };
+
+/** 未弯基准面：竖虚线 x=1054、y 340–740；与板端相距 96px */
+const BASE_X = 1054;
+const BASE_Y0 = 340;
+const BASE_LEN = 400;
+/** Δ 箭头：y=540，长 96px（视觉放大） */
+const DELTA_Y = 540;
+const DELTA_LEN = 96;
+/** 取景窗：沿用 S07 同一条左侧淡出（560→740），切点不跳、页眉不被板边穿过 */
+const S08_VIEW = { x0: 560, fadeTo: 740, x1: 380, fadeTo1: 520 } as const;
+
 export const Deflection: React.FC = () => {
   const frame = useCurrentFrame();
-  const grow = anim(frame, 6, 18);
-  const spot = anim(frame, 18, 22);
-  const tag = anim(frame, 0, 8);
 
-  const baseX = OX + EDGE_X;
-  const tipX = baseX + BOW;
-  const arrowX = baseX + (tipX - baseX) * grow;
+  // 相机：0–10 推近并移锚；10–56 定格；56–90 极缓推
+  const tIn = animCam(frame, 0, 10);
+  const tPush = animCam(frame, 56, 90);
+  const cam: Camera = {
+    scale: S08_S0 + (S08_S1 - S08_S0) * tIn + (S08_S2 - S08_S1) * tPush,
+    anchorScreen: { x: S08_AN0.x + (S08_AN1.x - S08_AN0.x) * tIn, y: S08_AN0.y },
+    anchorB0: { x: S08_P2.x, y: S08_P2.y + (S08_P3.y - S08_P2.y) * tIn },
+  };
+
+  // 自由边两端：S07 末帧那条 2.5px 琥珀跨度高亮在推近头 10 帧内淡出
+  const edgeTop = projectB0({ x: FREE_EDGE.x, y: FREE_EDGE.y0 }, cam);
+  const edgeBot = projectB0({ x: FREE_EDGE.x, y: FREE_EDGE.y1 }, cam);
+  const handoff = 1 - tIn;
+  const p3s = projectB0(S08_P3, cam);
+
+  // 取景窗：f0 与 S07 完全一致，随推近向左开到 500→660，端部露出更宽但不露出板左边
+  const fadeX0 = S08_VIEW.x0 + (S08_VIEW.x1 - S08_VIEW.x0) * tIn;
+  const fadeX1 = S08_VIEW.fadeTo + (S08_VIEW.fadeTo1 - S08_VIEW.fadeTo) * tIn;
+
+  const baseGrow = anim(frame, 6, 24); // 基准面落下 0→400px
+  const arrowGrow = anim(frame, 16, 34); // Δ 箭头生长 0→96px
+  const spot = anim(frame, 16, 30); // 端点高亮
+  const pulse = interpolate(frame, [34, 40], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  }); // 端点脉冲一次
+  const sideIn = anim(frame, 24, 40); // 右侧说明
+  const noteIn = anim(frame, 40, 56); // 箭头注 + 免责
+
+  const tipX = BASE_X + DELTA_LEN * arrowGrow;
 
   return (
     <Sheet
       kicker="测量方法 ｜ MEASUREMENT METHOD"
-      title="只量端部那个最远的点"
-      footnote="重建 1999 年照片测量流程的解释性示意，非现场影像。"
-      delay={0}
+      title="端部偏了多少，看这一个点"
+      footnote="板端、基准面与 Δ 均为项目自绘的视觉说明，不是 NTSB 原始照片自带标记；Δ 的像素长度不代表任何实测弯曲量。"
+      delay={-10}
     >
-      {/* 基准面 */}
-      <line x1={baseX} y1={midY - 150} x2={baseX} y2={midY + 150} stroke={C.sub} strokeWidth={1} strokeDasharray="7 5" />
+      {/* 左侧淡出：f0 与 S07 完全同一条渐变；随推近向左开到 500→660 */}
+      <defs>
+        <linearGradient
+          id="s08EdgeReveal"
+          gradientUnits="userSpaceOnUse"
+          x1={fadeX0}
+          y1={0}
+          x2={fadeX1}
+          y2={0}
+        >
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0} />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity={1} />
+        </linearGradient>
+        <mask
+          id="s08PlateMask"
+          maskUnits="userSpaceOnUse"
+          x={0}
+          y={0}
+          width={1920}
+          height={1080}
+        >
+          <rect x={0} y={0} width={1920} height={1080} fill="url(#s08EdgeReveal)" />
+        </mask>
+      </defs>
 
-      <g transform={`translate(${OX} ${OY})`}>
-        <GussetEnd bow={BOW} />
+      {/* 板件：与 S07 同一个 GussetB0、同一相机、同一灰色边（不重画）。
+          两层遮罩叠加：左缘淡出（f0 与 S07 完全一致）+ 页眉带淡出（板顶越出画框后
+          不压标题）。f0 时板顶在 y=307，页眉遮罩整体落在空处，切点不受影响 */}
+      <defs>
+        <linearGradient id="s08TopFade" gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={240}>
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity={0} />
+          <stop offset="0.62" stopColor="#FFFFFF" stopOpacity={0} />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity={1} />
+        </linearGradient>
+        <mask id="s08TopMask" maskUnits="userSpaceOnUse" x={0} y={0} width={1920} height={1080}>
+          <rect x={0} y={0} width={1920} height={1080} fill="url(#s08TopFade)" />
+        </mask>
+      </defs>
+      <g mask="url(#s08TopMask)">
+        <g mask="url(#s08PlateMask)">
+          <GussetB0 camera={cam} bow={0} members={false} edgeColor={C.sub} />
+        </g>
       </g>
 
-      {/* 偏移箭头：垂直于基准面 */}
-      <line x1={baseX} y1={midY} x2={arrowX} y2={midY} stroke={C.amber} strokeWidth={2} />
-      <path d={`M ${arrowX - 8} ${midY - 4.5} L ${arrowX} ${midY} L ${arrowX - 8} ${midY + 4.5}`} fill="none" stroke={C.amber} strokeWidth={2} />
-      <text x={baseX + 12} y={midY - 20} fontFamily={F.mono} fontSize={15} fill={C.amber}>
-        Δ
-      </text>
+      {/* S07 交接：跨度高亮淡出，端部点接管琥珀语义 */}
+      <line
+        x1={edgeTop.x}
+        y1={edgeTop.y}
+        x2={edgeBot.x}
+        y2={edgeBot.y}
+        stroke={C.amber}
+        strokeWidth={2.5}
+        strokeLinecap="butt"
+        opacity={handoff}
+      />
 
-      {/* 端点高亮 */}
-      <circle cx={tipX} cy={midY} r={5 + 10 * spot} fill="none" stroke={C.amber} strokeWidth={1.4} opacity={spot * 0.8} />
-      <circle cx={tipX} cy={midY} r={3} fill={C.amber} opacity={spot} />
+      {/* 未弯基准面 */}
+      <line
+        x1={BASE_X}
+        y1={BASE_Y0}
+        x2={BASE_X}
+        y2={BASE_Y0 + BASE_LEN * baseGrow}
+        stroke={C.sub}
+        strokeWidth={1}
+        strokeDasharray="4 4"
+      />
 
-      <text x={OX + 40} y={OY + EDGE_BOT + 44} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub} opacity={tag}>
+      {/* Δ 箭头：自基准面向右，指向板端 */}
+      <line
+        x1={BASE_X}
+        y1={DELTA_Y}
+        x2={Math.max(BASE_X, tipX - 10)}
+        y2={DELTA_Y}
+        stroke={C.amber}
+        strokeWidth={2.5}
+        opacity={arrowGrow > 0 ? 1 : 0}
+      />
+      {arrowGrow > 0.02 ? (
+        <path
+          d={`M ${tipX} ${DELTA_Y} L ${tipX - 11} ${DELTA_Y - 5.5} L ${tipX - 11} ${DELTA_Y + 5.5} Z`}
+          fill={C.amber}
+        />
+      ) : null}
+
+      {/* 端点高亮：与板端 P3 重合（逐帧由相机投影求得，偏差 0） */}
+      <circle cx={p3s.x} cy={p3s.y} r={12} fill="none" stroke={C.amber} strokeWidth={1.5} opacity={0.5 * spot} />
+      <circle cx={p3s.x} cy={p3s.y} r={4} fill={C.amber} opacity={spot} />
+      <circle
+        cx={p3s.x}
+        cy={p3s.y}
+        r={12 + 14 * pulse}
+        fill="none"
+        stroke={C.amber}
+        strokeWidth={1.5}
+        opacity={pulse > 0 ? 0.85 * (1 - pulse) : 0}
+      />
+
+      {/* 箭头注：端部最大偏移 Δ（正文 15px，Δ 22px），置于箭头下方 */}
+      <g opacity={noteIn}>
+        <text x={1062} y={578} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+          端部最大偏移
+        </text>
+        <text x={1156} y={578} fontFamily={F.mono} fontSize={22} fill={C.amber}>
+          Δ
+        </text>
+      </g>
+
+      {/* 免责：板下方居中 */}
+      <text
+        x={945}
+        y={860}
+        textAnchor="middle"
+        fontFamily={F.sans}
+        fontSize={T.minFact}
+        fill={C.sub}
+        opacity={noteIn}
+      >
         弯曲幅度已放大，非真实比例
       </text>
 
-      <Side
-        step="04"
-        name="端部最大偏移"
-        lines={[
-          "只取端部偏离基准线最远的那一点，不外推整块板。",
-          "箭头垂直于基准面；沿板边斜着画出来的长度没有意义。",
-          "单张照片只能给范围，给不出确切值。",
-        ]}
-        opacity={tag}
-      />
+      {/* 右侧说明 */}
+      <g opacity={sideIn}>
+        <text x={1470} y={330} fontFamily={F.sans} fontSize={20} fontWeight={500} fill={C.text} letterSpacing={0.5}>
+          04 / 端部最大偏移
+        </text>
+        <line x1={1470} y1={348} x2={1824} y2={348} stroke={C.rule} strokeWidth={0.75} />
+        <text x={1470} y={382} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+          放大只为让位移可见，不代表实际比例。
+        </text>
+      </g>
     </Sheet>
   );
 };
-
-
-

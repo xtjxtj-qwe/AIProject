@@ -1,0 +1,31 @@
+{
+  "task": "T10",
+  "comp": "08-deflection",
+  "frames_rendered": 90,
+  "run_start": "2026-12-06 16:14:25",
+  "run_end": "2026-12-06 16:15:14",
+  "steps": [
+    {
+      "step": "render-sequence",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 08-deflection test-evidence/t10/frames --sequence --image-format=png --frames=0-89",
+      "exit": 0,
+      "seconds": 25.0,
+      "start": "16:14:25",
+      "end": "16:14:50",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t10/frames\u001b[39m"
+      ]
+    },
+    {
+      "step": "render-mp4",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 08-deflection test-evidence/t10/preview_S08_90f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+      "exit": 0,
+      "seconds": 24.4,
+      "start": "16:14:50",
+      "end": "16:15:14",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t10/preview_S08_90f.mp4\u001b[39m \u001b[90m156.8 kB\u001b[39m"
+      ]
+    }
+  ]
+}
