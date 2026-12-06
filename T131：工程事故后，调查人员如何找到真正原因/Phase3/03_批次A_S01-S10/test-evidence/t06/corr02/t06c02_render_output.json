@@ -1,0 +1,32 @@
+{
+  "task": "T06-CORR-02",
+  "comp": "04-node",
+  "frames_expected": 150,
+  "frames_rendered": 150,
+  "run_start": "2026-12-06 13:33:20",
+  "run_end": "2026-12-06 13:34:37",
+  "steps": [
+    {
+      "step": "render-sequence",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 04-node test-evidence/t06/corr02/frames --sequence --image-format=png --frames=0-149",
+      "exit": 0,
+      "seconds": 39.0,
+      "start": "13:33:20",
+      "end": "13:33:59",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t06/corr02/frames\u001b[39m"
+      ]
+    },
+    {
+      "step": "render-mp4",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 04-node test-evidence/t06/corr02/preview_S04_150f_c02.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+      "exit": 0,
+      "seconds": 38.2,
+      "start": "13:33:59",
+      "end": "13:34:37",
+      "tail": [
+        "\u001b[34m+                    test-evidence/t06/corr02/preview_S04_150f_c02.mp4\u001b[39m \u001b[90m636.8 kB\u001b[39m"
+      ]
+    }
+  ]
+}

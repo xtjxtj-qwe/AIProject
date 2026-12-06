@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { Sheet } from "../components/Sheet";
 import { Truss } from "../components/Truss";
 import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetB0, GussetEnd } from "../components/Gusset";
@@ -65,6 +65,21 @@ const CHORD_TOP = poly([L(300, 190), L(760, 182), L(760, 280), L(420, 288), L(30
 const fade = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
 
+/**
+ * T06-CORR-02：图层透明度专用缓动（只给 l1 / l2 / l3 的交叉替换段用）。
+ *
+ * 全局 `EASE`（0.16, 1, 0.3, 1）是"快速起步"曲线：t=0.083 就到 0.43、t=0.2 就到 0.75。
+ * 用在位移上没问题（前面 20% 时间走掉 75% 行程，观感是"利落"）；但用作长静默之后的
+ * 透明度淡入，会让第一帧就吃掉四成行程 —— 审片在 f034→f035、f078→f079 看到的
+ * "静止→突变"就是这么来的。
+ *
+ * 这里另起一条两端都收零的曲线（0.40, 0, 0.25, 1）：首帧增量 1.7%（12 帧段）、
+ * 峰值增量 19.9% 出现在第 4 帧。不动全局令牌，也不影响位移、推近、挠度、蓝边、面板。
+ */
+const EASE_OP = Easing.bezier(0.4, 0, 0.25, 1);
+const fadeOp = (f: number, a: number, b: number) =>
+  interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OP });
+
 const lin = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
@@ -72,9 +87,11 @@ export const NodeLayers: React.FC = () => {
   const frame = useCurrentFrame();
 
   // ---------- 三级图层 ----------
-  const l1 = fade(frame, 0, 6) * (1 - fade(frame, 34, 44));
-  const l2 = fade(frame, 34, 46) * (1 - fade(frame, 118, 136));
-  const l3 = fade(frame, 78, 90);
+  // 入/出场里只有两处交叉替换段用 `fadeOp`（T06-CORR-02）：34–44 / 34–46 与 78–90。
+  // 开场 0–6、L2 退场 118–136 保持原曲线，其余镜头观感不受影响。
+  const l1 = fade(frame, 0, 6) * (1 - fadeOp(frame, 34, 44));
+  const l2 = fadeOp(frame, 34, 46) * (1 - fade(frame, 118, 136));
+  const l3 = fadeOp(frame, 78, 90);
   const lPanel = fade(frame, 124, 138); // 138–149 共 12 帧完全静止，供 S05 硬切承接
   const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
 

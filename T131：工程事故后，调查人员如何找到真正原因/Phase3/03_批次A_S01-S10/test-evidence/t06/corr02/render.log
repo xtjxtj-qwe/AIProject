@@ -1,0 +1,3 @@
+13:33:20-13:33:59	render-sequence	exit=0	39.0s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 04-node test-evidence/t06/corr02/frames --sequence --image-format=png --frames=0-149
+13:33:59-13:34:37	render-mp4	exit=0	38.2s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 04-node test-evidence/t06/corr02/preview_S04_150f_c02.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+frame_png=150

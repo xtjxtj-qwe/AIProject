@@ -1,0 +1,7 @@
+cmd: python -X utf8 test-evidence/t06/t06_static.py   (T06_STATIC_OUT=test-evidence/t06/corr02)
+start: 2026-12-06 13:42:08
+end:   2026-12-06 13:42:08
+exit:  0
+---- stdout ----
+{"T1-composition": true, "T2-l1-inherit-s03": true, "T3-u10-box": true, "T4-l3-reuse-b0": true, "T5-camera": true, "T6-gussetend-defaults": true, "T7-rivets-same-as-s05": true, "T8-highlight-schedule": true, "T9-edge-highlight": true, "T10-comp-leg": true, "T11-copy": true, "T12-typography": true, "T13-motion-api": true, "T14-frozen-files": true}
+all_pass: True

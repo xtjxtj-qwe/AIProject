@@ -1,0 +1,12 @@
+verify_start=2026-12-06 13:35:22
+before=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\corr\frames
+after=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\corr02\frames
+frames=150
+changed_frames=30 (35..109)
+ad_f035 before=0.679 after=0.031
+ad_f079 before=0.662 after=0.465
+z1_peak before=0.679 after=0.464
+z2_peak before=0.791 after=0.779
+tail_identical=True f149_vs_before_px=0
+f149_vs_s05f000_gt8=26524px bbox=[96, 61, 1700, 1034]
+all_pass=True
