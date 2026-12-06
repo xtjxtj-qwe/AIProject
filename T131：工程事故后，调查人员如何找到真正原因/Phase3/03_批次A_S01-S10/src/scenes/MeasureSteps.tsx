@@ -283,68 +283,123 @@ export const RefLine: React.FC = () => {
   );
 };
 
-/** 步骤二：透视校正 */
+/** 步骤二：透视校正（T08 重写：板件与 S05 末帧同框同位置，网格与四角标定叠在板面上） */
 export const Perspective: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = anim(frame, 6, 24);
+  const qIn = anim(frame, 2, 10); // 校正四边形、四角标定淡入
+  const t = anim(frame, 8, 26); // 照片斜视 → 正投影，终点与板边重合
+  const gIn = anim(frame, 14, 36); // 网格自左上铺开
   const tag = anim(frame, 0, 8);
 
-  const TL = [420, 300];
-  const TR = [880, 276];
-  const BR = [920, 664];
-  const BL = [380, 684];
+  // 相机承接 S05 末帧：1.04×、锚点 P2@(1060,580)，本镜全程不再移动
+  const cam: Camera = { scale: 1.04, anchorB0: P2, anchorScreen: ANC };
+  const xf = cameraTransform(cam);
 
+  // 板件四角（B0 A/B/C/D → 局部）：校正的终点就是这四个角
+  const qa = L(420, 288);
+  const qb = L(760, 280);
+  const qc = L(760, 580);
+  const qd = L(404, 636);
+  // 起始四边形＝照片斜视：左侧近、右侧远（右缘被压缩），顶边随之向右下沉
+  const pa = { x: 116, y: 142 };
+  const pb = { x: 470, y: 182 };
+  const pc = { x: 470, y: 410 };
+  const pd = { x: 100, y: 498 };
   const lerp = (a: number, b: number) => a + (b - a) * t;
+  const ca = { x: lerp(pa.x, qa.x), y: lerp(pa.y, qa.y) };
+  const cb = { x: lerp(pb.x, qb.x), y: lerp(pb.y, qb.y) };
+  const cc = { x: lerp(pc.x, qc.x), y: lerp(pc.y, qc.y) };
+  const cd = { x: lerp(pd.x, qd.x), y: lerp(pd.y, qd.y) };
 
-  const corners = [
-    [lerp(TL[0], 420), lerp(TL[1], 300)],
-    [lerp(TR[0], 880), lerp(TR[1], 300)],
-    [lerp(BR[0], 880), lerp(BR[1], 684)],
-    [lerp(BL[0], 420), lerp(BL[1], 684)],
-  ];
+  // 四边形内部任一点（双线性插值）：网格随四边形一起展平，不是另画一套矩形
+  const at = (u: number, v: number) => ({
+    x: (1 - u) * (1 - v) * ca.x + u * (1 - v) * cb.x + u * v * cc.x + (1 - u) * v * cd.x,
+    y: (1 - u) * (1 - v) * ca.y + u * (1 - v) * cb.y + u * v * cc.y + (1 - u) * v * cd.y,
+  });
+  const seg = (p: { x: number; y: number }, q: { x: number; y: number }) =>
+    `M ${p.x.toFixed(2)} ${p.y.toFixed(2)} L ${q.x.toFixed(2)} ${q.y.toFixed(2)}`;
+  const gridV = [0.25, 0.5, 0.75].map((u) => seg(at(u, 0), at(u, gIn)));
+  const gridH = [0.25, 0.5, 0.75].map((v) => seg(at(0, v), at(gIn, v)));
+  const quad = [ca, cb, cc, cd].map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
 
   return (
     <Sheet
       kicker="测量方法 ｜ MEASUREMENT METHOD"
       title="照片是斜着拍的，先把边扶正"
-      footnote="重建 1999 年照片测量流程的解释性示意，非现场影像。"
+      footnote="板件与网格、校正框均为项目自绘的解释性示意，非现场影像；网格不是照片自带标记。"
       delay={0}
     >
-      {/* 原始梯形（淡） */}
-      <polygon
-        points={`${TL} ${TR} ${BR} ${BL}`}
-        fill="none"
-        stroke={C.dim}
-        strokeWidth={1}
-        strokeDasharray="6 5"
-        opacity={0.9 - t * 0.4}
-      />
-
-      {/* 网格随形变 */}
-      <g opacity={0.45}>
-        {[0.25, 0.5, 0.75].map((k) => {
-          const yA = corners[0][1] + (corners[3][1] - corners[0][1]) * k;
-          const yB = corners[1][1] + (corners[2][1] - corners[1][1]) * k;
-          return <line key={`h${k}`} x1={corners[0][0]} y1={yA} x2={corners[1][0]} y2={yB} stroke={C.dim} strokeWidth={0.8} />;
-        })}
-        {[0.25, 0.5, 0.75].map((k) => {
-          const xA = corners[0][0] + (corners[1][0] - corners[0][0]) * k;
-          const xB = corners[3][0] + (corners[2][0] - corners[3][0]) * k;
-          return <line key={`v${k}`} x1={xA} y1={corners[0][1]} x2={xB} y2={corners[3][1]} stroke={C.dim} strokeWidth={0.8} />;
-        })}
+      {/* 受压斜杆、下弦段：与 S05 同一套 B0 几何，画在板之前，板会盖住内侧 */}
+      <g transform={xf}>
+        <polygon
+          points="105,122 135,154 -135,406 -165,374"
+          fill={C.panel}
+          stroke={C.sub}
+          strokeWidth={1.4}
+        />
+        <polygon
+          points="398,470 402,510 -98,560 -102,520"
+          fill={C.panel}
+          stroke={C.sub}
+          strokeWidth={1.4}
+        />
       </g>
 
-      {/* 当前四边形 + 控制点 */}
-      <polygon points={corners.map((c) => c.join(",")).join(" ")} fill="none" stroke={C.blue} strokeWidth={1.6} />
-      {corners.map((c, i) => (
-        <circle key={i} cx={c[0]} cy={c[1]} r={4.5} fill={C.bg} stroke={C.blue} strokeWidth={1.4} />
-      ))}
+      {/* 整板：与 S05 末帧同源——同一 B0、同一 1.04×、同一 P2 锚点，不重画另一套几何 */}
+      <GussetB0 camera={cam} bow={0} rivets={false} members={false} edgeColor={C.text} />
 
-      {/* 目标正投影矩形 */}
-      <rect x={420} y={300} width={460} height={384} fill="none" stroke={C.text} strokeWidth={1} strokeDasharray="5 5" opacity={t} />
-      <text x={420} y={288} fontFamily={F.sans} fontSize={T.note} fill={C.sub} opacity={t}>
-        正投影平面
-      </text>
+      {/* 板面网格：裁在 Q0 板面内，画在板之上、杆件与铆钉之下，不压轮廓与阵列 */}
+      <defs>
+        <clipPath id="t08-plate-grid" clipPathUnits="userSpaceOnUse">
+          <polygon points={[qa, qb, qc, qd].map((p) => `${p.x},${p.y}`).join(" ")} />
+        </clipPath>
+      </defs>
+      <g transform={xf} clipPath="url(#t08-plate-grid)">
+        <path d={gridV.join(" ")} fill="none" stroke={C.dim} strokeWidth={1} opacity={0.6} />
+        <path d={gridH.join(" ")} fill="none" stroke={C.dim} strokeWidth={1} opacity={0.6} />
+      </g>
+
+      <g transform={xf}>
+        {/* 上弦段与 8×9 铆钉：坐标与 S05 完全一致 */}
+        <polygon points="0,40 460,32 460,130 120,138 0,146" fill={C.panel} stroke={C.sub} strokeWidth={1.4} />
+        <line x1={0} y1={90} x2={460} y2={82} stroke={C.rule} strokeWidth={0.8} />
+        {RV_COLS.map((cx, ci) =>
+          RV_ROWS.map((cy, ri) => {
+            const p = L(cx, cy);
+            return (
+              <circle
+                key={`rv-${ci}-${ri}`}
+                cx={p.x}
+                cy={p.y}
+                r={RV_R}
+                fill={C.panel}
+                stroke={C.dim}
+                strokeWidth={1}
+                opacity={0.9}
+              />
+            );
+          })
+        )}
+
+
+        {/* 校正四边形 + 四角标定：起点是照片斜视，终点落在板角上 */}
+        <g opacity={qIn}>
+          {/* 锁定后压到 0.55，让底下 3px 的白色自由边透出来，不把板边替换成校正框 */}
+          <polygon points={quad} fill="none" stroke={C.blue} strokeWidth={1.6} strokeOpacity={1 - 0.45 * t} />
+          {[ca, cb, cc, cd].map((p, i) => (
+            <rect
+              key={i}
+              x={p.x - 3}
+              y={p.y - 3}
+              width={6}
+              height={6}
+              fill={C.bg}
+              stroke={C.blue}
+              strokeWidth={1.2}
+            />
+          ))}
+        </g>
+      </g>
 
       <Side
         step="02"

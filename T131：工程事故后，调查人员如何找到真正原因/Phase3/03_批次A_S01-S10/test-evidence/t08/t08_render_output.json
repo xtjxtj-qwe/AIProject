@@ -1,0 +1,31 @@
+{
+  "task": "T08",
+  "comp": "06-perspective",
+  "frames_rendered": 90,
+  "run_start": "2026-12-06 15:50:06",
+  "run_end": "2026-12-06 15:50:55",
+  "steps": [
+    {
+      "step": "render-sequence",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 06-perspective test-evidence/t08/frames --sequence --image-format=png --frames=0-89",
+      "exit": 0,
+      "seconds": 26.1,
+      "start": "15:50:06",
+      "end": "15:50:32",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t08/frames\u001b[39m"
+      ]
+    },
+    {
+      "step": "render-mp4",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 06-perspective test-evidence/t08/preview_S06_90f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+      "exit": 0,
+      "seconds": 23.1,
+      "start": "15:50:32",
+      "end": "15:50:55",
+      "tail": [
+        "\u001b[34m○                    test-evidence/t08/preview_S06_90f.mp4\u001b[39m \u001b[90m139.4 kB\u001b[39m"
+      ]
+    }
+  ]
+}

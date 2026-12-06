@@ -1,0 +1,3 @@
+15:50:06-15:50:32	render-sequence	exit=0	26.1s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 06-perspective test-evidence/t08/frames --sequence --image-format=png --frames=0-89
+15:50:32-15:50:55	render-mp4	exit=0	23.1s	G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules\.bin\remotion.cmd render src/index.ts 06-perspective test-evidence/t08/preview_S06_90f.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+frame_png=90
