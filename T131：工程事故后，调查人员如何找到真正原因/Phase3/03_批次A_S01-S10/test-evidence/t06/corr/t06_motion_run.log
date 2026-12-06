@@ -1,3 +1,0 @@
-T06-CORR-01 第二轮回归 · 运行时间 2026-12-06 12:39:03 · 代码基线 a267bc1(V1.0)+b46a7b4 · 脚本版本 = 本轮 _corr 版
-{"M1-highlight-nonaccumulate": true, "M2-three-stage": true, "M3-u10-box-edges": true, "M4-push-keyframes": false, "M5-edge-blue-to-white": false, "M6-chord-plate-gap": false, "M7-tail-static": true, "M8-edge-profile": false, "M9-plate-morphology": false, "M10-rivets": false, "M11-comp-leg": false, "M12-anchor-continuity": false, "M13-push-monotonic": true, "M14-gusset-default-regression": true}
-all_pass: False

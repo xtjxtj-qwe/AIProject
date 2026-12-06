@@ -1,0 +1,110 @@
+T06-CORR-01 回归运行日志（单次执行：三套测试 + 逐项快照 + 一致性自检）
+生成方式：python -X utf8 test-evidence/t06/_run_regression.py（包装脚本 subprocess 依次执行，日志一次写成）
+开始时间：2026-12-06 12:53:42
+代码基线 HEAD：0eb6fdf527b1f9b8047a5d75fdea34ca69baabf8（origin/main...HEAD = 0	0）
+Python：3.13.18
+工作目录：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10
+环境变量：T06_STATIC_OUT=test-evidence/t06/corr  T06_EV=test-evidence/t06/corr
+
+受测源码基线（本轮未修改，逐文件 SHA-256）：
+  src/scenes/NodeLayers.tsx          42A2BCBAF68E921FCA4B546CEEC7389F28ECD0DE014CEAFAECC5438C041EBCA1
+  src/scenes/MeasureSteps.tsx        BF21E576BCD00E8EEE18E1175F4EEC764E85478C8389467C57F2F5BAB3B4B272
+  src/components/Gusset.tsx          906AA906A57C91BC7713E4554AE3E4305E485D0A2B75502B6A82EA850107C528
+  src/components/gusset-b0.ts        A47294E841E66260E998DCA0D563E6823AB3276C04EB1E345567BB3CE0BEF0AF
+  src/Root.tsx                       7F1762891C00E1DD6F2CBD62E1124B2E997375FF4313060D8A5C73D6138A7F24
+
+==============================================================================
+脚本：t06_static.py
+脚本 SHA-256：93FD488F76C9B4F404E3ED2734D183E3D4F0C53338001BC7B45DF9129D1F4803
+命令：C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\t06_static.py
+起止：12:53:43 → 12:53:43（0.8 s）
+退出码：0
+JSON：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\corr\t06_static_output_corr.json
+JSON 生成时间（mtime）：2026-12-06 12:53:43  大小：7361 B  SHA-256：DC895B47D67B584C9A518A5894C668AD6B1548469B3CF44F62A536B33FF8A49E
+MD：t06_static_output_corr.md  存在=True  mtime=12:53:43
+
+逐项快照（直接取自上面这份 JSON，日志与 JSON 同源）：
+  T1-composition               PASS
+  T2-l1-inherit-s03            PASS
+  T3-u10-box                   PASS
+  T4-l3-reuse-b0               PASS
+  T5-camera                    PASS
+  T6-gussetend-defaults        PASS
+  T7-rivets-same-as-s05        PASS
+  T8-highlight-schedule        PASS
+  T9-edge-highlight            PASS
+  T10-comp-leg                 PASS
+  T11-copy                     PASS
+  T12-typography               PASS
+  T13-motion-api               PASS
+  T14-frozen-files             PASS
+
+JSON 汇总：pass_count=14  total=14  all_pass=True
+
+标准输出（尾 2 行）：
+  {"T1-composition": true, "T2-l1-inherit-s03": true, "T3-u10-box": true, "T4-l3-reuse-b0": true, "T5-camera": true, "T6-gussetend-defaults": true, "T7-rivets-same-as-s05": true, "T8-highlight-schedule": true, "T9-edge-highlight": true, "T10-comp-leg": true, "T11-copy": true, "T12-typography": true, "T13-motion-api": true, "T14-frozen-files": true}
+  all_pass: True
+
+==============================================================================
+脚本：t06_motion.py
+脚本 SHA-256：23DA5F8A738304365115B9104099A7F24DDA0D8723942780F3BD5FF580B16511
+命令：C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\t06_motion.py
+起止：12:53:44 → 12:54:06（22.7 s）
+退出码：0
+JSON：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\corr\t06_motion_output_corr.json
+JSON 生成时间（mtime）：2026-12-06 12:54:06  大小：15022 B  SHA-256：46B609B84A603C134115F0F0D789367BF6F6CD7D80143BD09D137747FA9A5129
+MD：t06_motion_output_corr.md  存在=True  mtime=12:54:06
+
+逐项快照（直接取自上面这份 JSON，日志与 JSON 同源）：
+  M1-highlight-nonaccumulate   PASS
+  M2-three-stage               PASS
+  M3-u10-box-edges             PASS
+  M4-push-keyframes            PASS
+  M5-edge-blue-to-white        PASS
+  M6-chord-plate-gap           PASS
+  M7-tail-static               PASS
+  M8-edge-profile              PASS
+  M9-plate-morphology          PASS
+  M10-rivets                   PASS
+  M11-comp-leg                 PASS
+  M12-anchor-continuity        PASS
+  M13-push-monotonic           PASS
+  M14-gusset-default-regression PASS
+
+JSON 汇总：pass_count=14  total=14  all_pass=True
+
+标准输出（尾 2 行）：
+  {"M1-highlight-nonaccumulate": true, "M2-three-stage": true, "M3-u10-box-edges": true, "M4-push-keyframes": true, "M5-edge-blue-to-white": true, "M6-chord-plate-gap": true, "M7-tail-static": true, "M8-edge-profile": true, "M9-plate-morphology": true, "M10-rivets": true, "M11-comp-leg": true, "M12-anchor-continuity": true, "M13-push-monotonic": true, "M14-gusset-default-regression": true}
+  all_pass: True
+
+==============================================================================
+脚本：t06_font_layout.py
+脚本 SHA-256：0960DD8CF3D253543FA84E9743FB4769242AC4CEBFBC2A32754A14BED20E2709
+命令：C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\python.exe -X utf8 G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\t06_font_layout.py
+起止：12:54:06 → 12:54:13（6.7 s）
+退出码：0
+JSON：G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\test-evidence\t06\corr\t06_font_layout_output_corr.json
+JSON 生成时间（mtime）：2026-12-06 12:54:13  大小：9379 B  SHA-256：55621CE31DDC33881F232FF18F16A6ADA071DA0B1A1716F6EBCEA27EFF7414CF
+MD：t06_font_layout_output_corr.md  存在=True  mtime=12:54:13
+
+逐项快照（直接取自上面这份 JSON，日志与 JSON 同源）：
+  F1-text-height               PASS
+  F2-min-font                  PASS
+  F3-safe-area                 PASS
+  F4-panel-vs-plate            PASS
+
+JSON 汇总：pass_count=4  total=4  all_pass=True
+
+标准输出（尾 2 行）：
+  {"F1-text-height": true, "F2-min-font": true, "F3-safe-area": true, "F4-panel-vs-plate": true}
+  all_pass: True
+
+==============================================================================
+总表
+  t06_static.py          exit=0  OK
+  t06_motion.py          exit=0  OK
+  t06_font_layout.py     exit=0  OK
+
+一致性自检：通过（日志逐项与各自 JSON 逐项一致；退出码与 all_pass 一致；JSON 均为本次运行新生成）
+结束时间：2026-12-06 12:54:13
+本日志 SHA-256 以落盘后文件为准（自指会改变内容，故不写在日志内）

@@ -228,6 +228,34 @@ checks["M4-push-keyframes"] = {
 # ---------- M5. 端部高亮：蓝 → 白过渡 ----------
 # 变更说明（T06-CORR-01）：末帧自由边改为 B0 的直线段（x=1060、y=430–730），挠度 bow→0；
 # 蓝边时间表由 126–136 起 / 138–149 退，改为 122–132 起 / 132–138 退，保证末 12 帧完全静止。
+# 变更说明（第三轮补正）：原判据给 f126 设绝对像素区间「50–400」（expect 文字）而代码写 460，
+# 两处数字都没有任务单依据，且隐含「f126 应明显少于满值」的假设——与源码 fade 使用
+# Easing.bezier(0.16,1,0.3,1) 冲突：该曲线在 t=0.4 时已到 0.90，f126 本就接近满蓝。
+# 现改为：用同一条 bezier 复算 edgeHi 理论值，并对像素数改用「相对 f132 满值的容差区间」，
+# 另加 y 跨度覆盖判据。下限由 50 提到 0.75×满值（收紧），上限为容差而非设计目标。
+EASE_P = (0.16, 1.0, 0.3, 1.0)  # = Easing.bezier(0.16, 1, 0.3, 1)
+
+
+def _bez(t, p=EASE_P):
+    x1, y1, x2, y2 = p
+    def bx(s): return 3 * (1 - s) ** 2 * s * x1 + 3 * (1 - s) * s * s * x2 + s ** 3
+    def by(s): return 3 * (1 - s) ** 2 * s * y1 + 3 * (1 - s) * s * s * y2 + s ** 3
+    lo, hi = 0.0, 1.0
+    for _ in range(64):
+        mid = (lo + hi) / 2
+        if bx(mid) < t:
+            lo = mid
+        else:
+            hi = mid
+    return by((lo + hi) / 2)
+
+
+def edge_alpha(f):
+    def fade(a, b):
+        return _bez(min(max((f - a) / (b - a), 0.0), 1.0))
+    return fade(122, 132) * (1 - fade(132, 138))
+
+
 def arc_blue(f):
     _, s, px, pytop = cam(f)
     x0, x1 = int(px) - 14, int(px) + 14
@@ -250,14 +278,20 @@ def arc_lum(f):
 FRAMES5 = (120, 126, 132, 138, 144, 149)
 blue_state = {f: arc_blue(f) for f in FRAMES5}
 lum_state = {f: arc_lum(f) for f in FRAMES5}
+FULL5 = blue_state[132]["px"] or 1
 checks["M5-edge-blue-to-white"] = {
-    "desc": "端部蓝边 122–132 沿 B0 自由边升起、132–138 退回白色描边：蓝像素先升后归零；末 12 帧（138–149）无蓝、自由边仍是白色描边",
-    "expect": "f120 蓝像素 < 20；f126 在 50–400；f132 ≥ 250；f138/f144/f149 均 ≤ 20；f149 自由边中点亮度 ≥ 200",
+    "desc": "端部蓝边 122–132 沿 B0 自由边升起、132–138 退回白色描边；判据用同一条 EASE 复算的 edgeHi 理论值作参照，像素数按相对满值容差判定",
+    "expect": "edgeHi(120)=0 → 蓝=0；edgeHi(126)=0.94（EASE 复算）→ f126 蓝 ∈ [0.75, 1.25]×f132；f132 蓝 ≥ 250 且 y 跨度 ≥ 0.9×300×缩放；f138/144/149 蓝=0；f149 中点亮度 ≥ 200",
     "actual": {"blue_px": {f: blue_state[f]["px"] for f in blue_state},
                "blue_y_span": {f: blue_state[f]["y_span"] for f in blue_state},
-               "edge_mid_lum": lum_state},
-    "pass": (blue_state[120]["px"] < 20 and 50 <= blue_state[126]["px"] <= 460
+               "edge_mid_lum": lum_state,
+               "edge_alpha_theory": {f: round(edge_alpha(f), 3) for f in FRAMES5},
+               "full_blue_ref": FULL5,
+               "xt132_span_need": round(0.9 * 300 * cam(132)[1], 1)},
+    "pass": (blue_state[120]["px"] < 20
+             and 0.75 * FULL5 <= blue_state[126]["px"] <= 1.25 * FULL5
              and blue_state[132]["px"] >= 250
+             and blue_state[132]["y_span"] >= 0.9 * 300 * cam(132)[1]
              and blue_state[138]["px"] <= 20 and blue_state[144]["px"] <= 20
              and blue_state[149]["px"] <= 20 and lum_state[149] >= 200),
 }
