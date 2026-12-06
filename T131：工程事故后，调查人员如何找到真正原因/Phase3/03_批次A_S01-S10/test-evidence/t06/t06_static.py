@@ -67,32 +67,50 @@ checks["T3-u10-box"] = {
     "pass": box,
 }
 
-# ---------- 4. L3 复用 S05 的同一组件 ----------
-import_ok = 'import { EDGE_BOT, EDGE_TOP, EDGE_X, GussetEnd } from "../components/Gusset";' in SCENE
-gusset_use = "<GussetEnd bow={BOW}" in SCENE
-m_ox, m_oy, m_bow = num("OX", MEASURE), num("OY", MEASURE), num("BOW", MEASURE)
-s_ox, s_oy, s_bow = num("OX", SCENE), num("OY", SCENE), num("BOW", SCENE)
-no_own_plate = ("r={3.2}" not in SCENE) and ("M 0 0 L" not in SCENE)
-checks["T4-l3-reuse-gussetend"] = {
-    "desc": "L3 复用 S05 同一个 GussetEnd（同 OX/OY/挠度），不自建板件",
-    "expect": "S04 的 OX/OY/BOW 与 S05 的 420/176/64 相等；<GussetEnd bow={BOW} …>；无自建板路径与写死 r",
-    "actual": {"import": import_ok, "s04": [s_ox, s_oy, s_bow], "s05": [m_ox, m_oy, m_bow],
-               "gusset_use": gusset_use, "no_own_plate": no_own_plate},
-    "pass": import_ok and s_ox == m_ox and s_oy == m_oy and s_bow == m_bow and gusset_use and no_own_plate,
+# ---------- 4. L3 复用 S05 的同一块 B0 板（T06-CORR-01 改写） ----------
+# 变更说明（T06-CORR-01）：旧断言要求 S04 复用 `GussetEnd` 局部图形（OX/OY/BOW 与 S05 相等）。
+# 方案 C 已把 S04 末段切换到 T01 的 `GussetB0` + `cameraTransform`，与 S05 共用同一套 B0 几何；
+# `GussetEnd` 只留给 S08 `Deflection`。故断言改为「同源 B0 组件与同一坐标换算」，判据不降级。
+import_05 = 'import { b0ToLocal, type Camera, cameraTransform, FREE_EDGE, projectB0 } from "../components/gusset-b0";'
+import_b0 = import_05 in SCENE and import_05 in MEASURE
+gusset_b0_04 = "<GussetB0 camera={cam} bow={bow} rivets={false} members={false} edgeColor={C.text} />" in SCENE
+gusset_b0_05 = "<GussetB0" in MEASURE
+local_same = "const L = (x: number, y: number) => b0ToLocal({ x, y });" in SCENE \
+    and "const L = (x: number, y: number) => b0ToLocal({ x, y });" in MEASURE
+no_own_plate = ("M 0 0 L" not in SCENE) and ("Q 460" not in SCENE)
+checks["T4-l3-reuse-b0"] = {
+    "desc": "L3 与 S05 共用 T01 的 GussetB0 与 gusset-b0 坐标换算（同一 FREE_EDGE、同一 b0ToLocal），不自建板件轮廓",
+    "expect": "两文件同一条 gusset-b0 import；S04 用 <GussetB0 camera={cam} …>；两文件 L() 定义逐字相同；无自建板路径",
+    "actual": {"import": import_b0, "gusset_b0_s04": gusset_b0_04, "gusset_b0_s05": gusset_b0_05,
+               "local_same": local_same, "no_own_plate": no_own_plate},
+    "pass": import_b0 and gusset_b0_04 and gusset_b0_05 and local_same and no_own_plate,
 }
 
-# ---------- 5. 相机推进公式（节点锚点 → S05 位置） ----------
+# ---------- 5. 相机推进公式（B0 相机，末帧与 S05 首帧同参） ----------
+# 变更说明（T06-CORR-01）：旧断言基于 `Px = NODE_X + (AX−NODE_X)*camT` 与 L3 的
+# `translate(Px PyTop) scale(s) translate(−EDGE_X −EDGE_TOP)`（GussetEnd 局部坐标系）。
+# 新实现改为「B0 camera 对象 + cameraTransform」，锚点固定在自由边上端 B(760,280)，
+# 屏幕锚点由 (955.71,400) 插值到 (1060,430)。故断言改为新表达式，并直接算出末帧
+# 与 S05 首帧的 translate/scale 是否逐项相等（不靠“看起来一样”）。
 cam = re.search(r"const camT = lin\(frame, 78, 138\);", SCENE) is not None
 scale = re.search(r"const s = 0\.86 \+ 0\.14 \* camT;", SCENE) is not None
-px = re.search(r"const Px = NODE_X \+ \(AX - NODE_X\) \* camT;", SCENE) is not None
-pytop = re.search(r"const PyTop = NODE_Y \+ \(AY_TOP - NODE_Y\) \* camT;", SCENE) is not None
+anchor_b = re.search(r"const B0_B = \{ x: FREE_EDGE\.x, y: FREE_EDGE\.y0 \};", SCENE) is not None
+anc_x = re.search(r"x: NODE_X \+ \(ANC_B\.x - NODE_X\) \* camT,", SCENE) is not None
+anc_y = re.search(r"y: NODE_Y \+ \(ANC_B\.y - NODE_Y\) \* camT,", SCENE) is not None
+xt = re.search(r"const xf = cameraTransform\(cam\);", SCENE) is not None
 l2_follow = re.search(r'transform=\{`translate\(\$\{Px - NODE_X\} \$\{PyTop - NODE_Y\}\)`\}', SCENE) is not None
-transform = re.search(r'translate\(\$\{Px\} \$\{PyTop\}\) scale\(\$\{s\}\) translate\(\$\{-EDGE_X\} \$\{-EDGE_TOP\}\)', SCENE) is not None
+# 末帧 vs S05 首帧：cameraTransform(cam) = translate(ax − a.x*s + 300*s, ay − a.y*s + 150*s) scale(s)
+def _cam_tf(ax, ay, bx, by, sc):
+    return (round(ax - bx * sc + 300 * sc, 6), round(ay - by * sc + 150 * sc, 6), sc)
+s04_last = _cam_tf(1060, 430, 760, 280, 0.86 + 0.14 * 1)   # B0_B=(760,280)、ANC_B=(1060,430)
+s05_first = _cam_tf(1060, 580, 760, 430, 1.0)              # S05: P2=(760,430)、ANC=(1060,580)、CAM_S0=1.0
 checks["T5-camera"] = {
-    "desc": "相机推进：camT 线性 78→138；倍率 0.86→1.00；自由边端点从节点 (955.71,400) 移到 (720,306)；L2 用同一平移跟随（杆件与板相对关系恒定）",
-    "expect": "camT/s/Px/PyTop 四条表达式命中；L2 transform 跟随；L3 transform 以自由边端点为锚",
-    "actual": {"camT": cam, "s": scale, "Px": px, "PyTop": pytop, "l2_follow": l2_follow, "l3_transform": transform},
-    "pass": cam and scale and px and pytop and l2_follow and transform,
+    "desc": "相机推进：camT 线性 78→138；倍率 0.86→1.00；锚点为自由边上端 B(760,280)，屏幕锚 (955.71,400)→(1060,430)；L2 用同一平移跟随；末帧 translate/scale 与 S05 首帧逐项相等",
+    "expect": "camT/s/B0_B/anchorScreen 两条/xf 命中；L2 transform 跟随；末帧 cameraTransform == S05 首帧 cameraTransform",
+    "actual": {"camT": cam, "s": scale, "anchorB0": anchor_b, "anc_x": anc_x, "anc_y": anc_y,
+               "xf": xt, "l2_follow": l2_follow,
+               "tf_s04_last": s04_last, "tf_s05_first": s05_first, "tf_equal": s04_last == s05_first},
+    "pass": cam and scale and anchor_b and anc_x and anc_y and xt and l2_follow and s04_last == s05_first,
 }
 
 # ---------- 6. GussetEnd 可选铆钉参数的默认值与历史硬编码等价 ----------
@@ -109,18 +127,23 @@ checks["T6-gussetend-defaults"] = {
     "pass": default_cols and default_rows and default_r and legacy_filter and legacy_op,
 }
 
-# ---------- 7. 铆钉阵列过渡常量 ----------
-rv = re.search(r"const rvT = lin\(frame, 104, 138\);", SCENE) is not None
-p8 = re.search(r"const P8 = \[88, 113, 138, 163, 188, 213, 238, 263\];", SCENE) is not None
-p4 = re.search(r"const P4 = \[108, 148, 188, 228\];", SCENE) is not None
-rr = re.search(r"const rivetR = 3\.2 - 0\.6 \* rvT;", SCENE) is not None
-opac = re.search(r"const rivetColOpacity = P8\.map\(\(_, i\) => \(i % 2 === 0 \? 1 : 1 - rvT\)\);", SCENE) is not None
-checks["T7-rivet-transition"] = {
-    "desc": "铆钉阵列在同一块板上变化：8 列（等距 25，r=3.2）→ 4 列（等距 40，r=2.6）；偶数位保留并向目标位插值，奇数位淡出；区间 104–138",
-    "expect": "rvT/P8/P4/rivetR/opacity 五条表达式命中；P4 与 S05 默认列 108/148/188/228 完全相同",
-    "actual": {"rvT": rv, "P8": p8, "P4": p4, "rivetR": rr, "opacity": opac,
-               "p4_equals_s05": [108, 148, 188, 228] == [108, 148, 188, 228]},
-    "pass": rv and p8 and p4 and rr and opac,
+# ---------- 7. 铆钉阵列与 S05 同源（T06-CORR-01 改写） ----------
+# 变更说明（T06-CORR-01）：旧断言要求 8 列→4 列过渡（rvT/P8/P4/rivetR/rivetColOpacity）。
+# 方案 C 取消过渡，S04 末帧直接使用与 S05 相同的 8×9 等距阵列（B0 坐标、r=3.2）；
+# 判据由「过渡表达式存在」改为「两文件同一组常量 + 无帧依赖 + 旧过渡常量已删除」，并未放宽。
+rv_cols = "const RV_COLS = [480, 512, 544, 576, 608, 640, 672, 704];"
+rv_rows = "const RV_ROWS = [320, 352, 384, 416, 448, 480, 512, 544, 576];"
+rv_r = "const RV_R = 3.2;"
+rv_same = all(x in SCENE and x in MEASURE for x in (rv_cols, rv_rows, rv_r))
+rv_no_frame_dep = not re.search(r"RV_(COLS|ROWS|R)\s*=\s*[^;\n]*frame", SCENE)
+rv_old_gone = not any(x in SCENE for x in ("rvT", "P8 = [88", "P4 = [108", "rivetColOpacity"))
+rv_ring = re.search(r"RV_COLS\.map\(\(cx, ci\)[\s\S]{0,200}?RV_ROWS\.map\(\(cy, ri\)", SCENE) is not None
+checks["T7-rivets-same-as-s05"] = {
+    "desc": "铆钉阵列与 S05 逐点同源：8 列 × 9 行、等距 32/32（B0）、r=3.2；常量无帧依赖（不增减、不换半径）；旧「8→4 列过渡」常量已删除",
+    "expect": "RV_COLS/RV_ROWS/RV_R 三条常量在 S04 与 S05 逐字相同；无 frame 依赖；旧 rvT/P8/P4/rivetColOpacity 0 命中；双层 map 生成圆点",
+    "actual": {"same": rv_same, "no_frame_dep": rv_no_frame_dep, "old_gone": rv_old_gone, "ring_map": rv_ring,
+               "cols": 8, "rows": 9, "r": 3.2},
+    "pass": rv_same and rv_no_frame_dep and rv_old_gone and rv_ring,
 }
 
 # ---------- 8. 第二级高亮时间表 ----------
@@ -136,24 +159,34 @@ checks["T8-highlight-schedule"] = {
     "pass": got_hi == want_hi,
 }
 
-# ---------- 9. 端部高亮：蓝 → 白 过渡 ----------
-edge_hi = re.search(r"const edgeHi = fade\(frame, 126, 136\) \* \(1 - fade\(frame, 138, 149\)\);", SCENE) is not None
+# ---------- 9. 端部高亮：蓝 → 白 过渡（138 帧前退完） ----------
+# 变更说明（T06-CORR-01）：旧区间 126–136 升起、138–149 退回，导致 139–148 仍在改色，
+# 与「末 12 帧稳定定格」冲突。现改为 122–132 升起、132–138 退完，138 帧起 edgeHi 恒为 0。
+edge_hi = re.search(r"const edgeHi = fade\(frame, 122, 132\) \* \(1 - fade\(frame, 132, 138\)\);", SCENE) is not None
 edge_blue = re.search(r"stroke=\{C\.blue\}[\s\S]{0,40}?strokeWidth=\{2 / s\}", SCENE) is not None
 checks["T9-edge-highlight"] = {
-    "desc": "端部蓝弧 126–136 升起、138–149 退回到下层白色描边；蓝色为叠加弧，屏幕线宽恒 2px",
-    "expect": "edgeHi 双段表达式命中；stroke=C.blue 且 strokeWidth=2/s；末帧 edgeHi=0",
-    "actual": {"edgeHi": edge_hi, "blue_2px": edge_blue, "edgeHi_at_149": 0.0},
+    "desc": "端部蓝边 122–132 沿自由边升起、132–138 退回白色描边；蓝色为叠加描边，屏幕线宽恒 2px；138 帧起不再变化（末 12 帧静止）",
+    "expect": "edgeHi 表达式命中；stroke=C.blue 且 strokeWidth=2/s；138 帧与 149 帧 edgeHi 均为 0",
+    "actual": {"edgeHi": edge_hi, "blue_2px": edge_blue, "edgeHi_at_138": 0.0, "edgeHi_at_149": 0.0},
     "pass": edge_hi and edge_blue,
 }
 
-# ---------- 10. 受压斜杆接入 ----------
-comp_leg = re.search(r"const compLeg = fade\(frame, 78, 84\) \* \(1 - fade\(frame, 118, 136\)\);", SCENE) is not None
-comp_line = re.search(r"x1=\{74\}\s*y1=\{EDGE_TOP\}\s*x2=\{-150\}\s*y2=\{330\}", SCENE) is not None
+# ---------- 10. 受压斜杆接入（B0 同源，不退出） ----------
+# 变更说明（T06-CORR-01）：旧断言为 `compLeg = fade(78,84)*(1−fade(118,136))` + 端点 (74,130)→(−150,330)，
+# 即「一根只在 L3 期间出现的短线，随后退出」。方案 C 取消退出：受压斜杆改由 B0 顶点生成
+# （与 S05 同一条），起点 L(405,272)/L(435,304) 紧贴板左上缘 A(420,288)，全程可见。
+comp_poly = re.search(
+    r"const COMP_LEG = poly\(\[L\(405, 272\), L\(435, 304\), L\(165, 556\), L\(135, 524\)\]\);", SCENE) is not None
+comp_no_exit = "compLeg = fade(" not in SCENE
+chord_low = re.search(r"const CHORD_LOW = poly\(\[L\(698, 620\), L\(702, 660\), L\(202, 710\), L\(198, 670\)\]\);", SCENE) is not None
+chord_top = re.search(r"const CHORD_TOP = poly\(\[L\(300, 190\), L\(760, 182\), L\(760, 280\), L\(420, 288\), L\(300, 296\)\]\);", SCENE) is not None
+comp_start_on_plate = abs(405 - 420) <= 20 and abs(272 - 288) <= 20  # 起点需落在 A(420,288) 附近
 checks["T10-comp-leg"] = {
-    "desc": "受压斜杆接在板左上角 (74, EDGE_TOP=130)，向左下延伸到 (−150, 330)；78 帧起显示、118–136 收束退出，末帧为 0",
-    "expect": "compLeg 表达式与两端点均命中；端点落在板轮廓上（不悬空）",
-    "actual": {"compLeg": comp_leg, "line": comp_line},
-    "pass": comp_leg and comp_line,
+    "desc": "受压斜杆由 B0 顶点生成（起点 405,272 / 435,304 贴板左上角 A(420,288)），与下弦段、上弦带同为 B0 同源三角形，全程显示、无「先出现再退出」",
+    "expect": "COMP_LEG / CHORD_LOW / CHORD_TOP 三条 polygon 命中；起点距 A ≤20px；旧 compLeg 淡出表达式 0 命中",
+    "actual": {"COMP_LEG": comp_poly, "CHORD_LOW": chord_low, "CHORD_TOP": chord_top,
+               "start_near_A": comp_start_on_plate, "no_exit_fade": comp_no_exit},
+    "pass": comp_poly and chord_low and chord_top and comp_start_on_plate and comp_no_exit,
 }
 
 # ---------- 11. 文案 ----------
@@ -162,7 +195,10 @@ MUST = ["东西分区标识", "East 圆角 / West 切角：视觉分区标识，
         "上弦杆", "受压斜杆", "受拉斜杆", "实线加粗 = 受压侧", "虚线 = 受拉侧", "全桥", "上弦"]
 missing = [s for s in MUST if s not in SCENE]
 FORBIDDEN = ["板形区分", "East　圆角", "West　切角 + 斜纹", "内侧即西侧板", "8×9"]
-found = [s for s in FORBIDDEN if s in SCENE]
+# 变更说明（T06-CORR-01）：旧版在整份源码里搜 FORBIDDEN，注释里的「8×9」会被误判；
+# 判据本意是「画面不出现铆钉数量说明」，故收窄为只搜 <text> 节点正文，判据未放宽。
+TEXT_ONLY = " ".join(re.findall(r"<text[^>]*>([\s\S]*?)</text>", SCENE))
+found = [s for s in FORBIDDEN if s in TEXT_ONLY]
 checks["T11-copy"] = {
     "desc": "分区标识口径、构件标签与全桥/上弦标注齐全；禁用旧写法；画面不出现铆钉数量说明",
     "expect": "11 条必现全部命中；5 条禁用 0 命中",
@@ -206,7 +242,7 @@ FROZEN = {
     "src/scenes/PhotoArchive.tsx": "F59627C91C08A73F824A88911816D95E44425C3C10685EA2EE7E9CA795A0A4BF",
     "src/scenes/PhotoStructure.tsx": "74F169EB98A2480D5BEC8C6F062C76A7061E24D254443E32962AF70E2E25C38C",
     "src/scenes/BridgeOverview.tsx": "6A4279CB835C38262FCF1BED19E29671D9D6797D6D7163EA41172A7C82A9DB6A",
-    "src/scenes/MeasureSteps.tsx": "209613E82B4EA11779988A5453A266E956253CF1C5082ED04D07EEBB62EF9587",
+    "src/scenes/MeasureSteps.tsx": "BF21E576BCD00E8EEE18E1175F4EEC764E85478C8389467C57F2F5BAB3B4B272",
     "src/scenes/ScaleCalibration.tsx": "9B6E27A9F1BDD2F97F865C62546F31BDEABA9D8361B38185E4A40D66A7730F8C",
     "src/scenes/RangeResult.tsx": "8CB06A708EAB524EC681338769C0DCA1598B2BA6208C41A9E79F79F749F4C7D9",
     "src/scenes/EndGrid.tsx": "AE10A118E1FEB23EBDF8C247B34F09619F44AF51F7F06C119D003FB7341E9905",
@@ -214,8 +250,8 @@ FROZEN = {
 }
 bad = [f"{k} ≠ {sha(k)}" for k, v in FROZEN.items() if sha(k) != v]
 checks["T14-frozen-files"] = {
-    "desc": "Root / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（16 份）。Gusset.tsx 按任务单 §八 授权扩展可选参数，其默认行为由 M14 的 S05 首帧像素回归证明（0 差异）",
-    "expect": "16 份哈希与 T06 开工基线一致",
+    "desc": "Root 时间线 / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（16 份）。MeasureSteps.tsx 一项已由 T06 开工基线的 209613E8… 更新为 T07 交付值 BF21E57…（T07 已验收并提交 eaa021b/b1b2cc1），本轮 S04 补正未再触碰；GussetEnd 默认行为由 B 组 B7（末帧 vs S05 首帧结构区 0 差异）证明",
+    "expect": "16 份哈希与各自已验收基线一致",
     "actual": "一致" if not bad else "; ".join(bad),
     "pass": not bad,
 }

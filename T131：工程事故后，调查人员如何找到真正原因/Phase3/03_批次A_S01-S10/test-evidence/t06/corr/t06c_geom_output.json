@@ -1,0 +1,35 @@
+{
+  "all_pass": true,
+  "results": {
+    "A1-free-edge": true,
+    "A2-free-edge-straight": true,
+    "A3-q0-corners": true,
+    "A4-plate-size": true,
+    "A5-rivets": true,
+    "A6-comp-leg-anchor": true,
+    "A7-no-blue-tail": true,
+    "B1-free-edge-align": true,
+    "B2-corner-align": true,
+    "B3-p2-anchor": true,
+    "B4-rivet-grid-align": true,
+    "B5-outline-align": true,
+    "B6-zoom-ratio": true,
+    "B7-structure-diff": true
+  },
+  "detail": {
+    "A1-free-edge": "y=440 自由边 x=1059.5；y=720 x=1059.5（B0 760 + 300 = 1060）",
+    "A2-free-edge-straight": "y=450/580/710 自由边 x=[1059.5, 1059.5, 1059.5]，极差 0.0px（要求 ≤1，S05 首帧为直线）",
+    "A3-q0-corners": "板左缘 y=500 x=716（设计 717.1）、y=740 x=705（706.1）；x=760 上缘 y=436（437）、下缘 y=777（777.2）；Q0=(420,288)(760,280)(760,580)(404,636)+300/150",
+    "A4-plate-size": "y=500 处板宽（左缘到自由边）=343.5px（Q0 该高度设计 342.9）、自由边高=298px（设计 300）",
+    "A5-rivets": "列=8（设计 8）、行=9（设计 9）、单钉拟合半径=3.274（设计 3.2）",
+    "A6-comp-leg-anchor": "受压斜杆 polygon 起点 B0(405,272)，距 Q0 的 A(420,288) Δx=15 Δy=16（≤16/17，斜杆接在板左上角，不悬空）",
+    "A7-no-blue-tail": "末帧板区蓝色像素=0（要求 ≤30；与 S05 首帧同为白色描边）",
+    "B1-free-edge-align": "自由边 (S04末帧, S05首帧) = {'edge_y450': (1059.5, 1059.5), 'edge_y580': (1059.5, 1059.5), 'edge_y710': (1059.5, 1059.5)}；最大偏差 0.0px（要求 ≤8）",
+    "B2-corner-align": "板面角点 (S04末帧, S05首帧) = {'A_left@y500': (716, 716), 'D_left@y740': (705, 705), 'B_top@x1040': (430, 430), 'C_bot@x1040': (733, 733)}；最大偏差 0px（要求 ≤8）",
+    "B3-p2-anchor": "P2 屏幕 x：S04末帧=1059.5、S05首帧=1059.5，偏差 0.0px（要求 ≤2）",
+    "B4-rivet-grid-align": "列中心 S04=[14, 46, 78, 110, 142, 174, 206, 238] / S05=[14, 46, 78, 110, 142, 174, 206, 238]；行中心 S04=[14, 46, 78, 110, 142, 174, 206, 238, 270] / S05=[14, 46, 78, 110, 142, 174, 206, 238, 270]（要求完全一致）",
+    "B5-outline-align": "板面边界 S04={'left': 716, 'top': 436, 'bottom': 777, 'right': 1059.5} / S05={'left': 716, 'top': 436, 'bottom': 777, 'right': 1059.5}；差 {'left': 0, 'top': 0, 'bottom': 0, 'right': 0.0}（要求 ≤8）",
+    "B6-zoom-ratio": "上弦带左端到自由边跨度：S04末帧=460.5、S05首帧=460.5；比值=1.0（要求 1.000±0.005）",
+    "B7-structure-diff": "板件区 (x380–1072, y430–800) 亮度差 >8 的像素=0（信息层不在该区；要求 ≤300）"
+  }
+}
