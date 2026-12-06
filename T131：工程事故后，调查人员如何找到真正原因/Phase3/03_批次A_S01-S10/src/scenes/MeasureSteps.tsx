@@ -589,12 +589,12 @@ export const Deflection: React.FC = () => {
         opacity={pulse > 0 ? 0.85 * (1 - pulse) : 0}
       />
 
-      {/* 箭头注：端部最大偏移 Δ（正文 15px，Δ 22px），置于箭头下方 */}
+      {/* 箭头注：端部最大偏移 Δ（正文 15px，Δ 22px），置于箭头下方 24px 处，避开板下缘斜线 */}
       <g opacity={noteIn}>
-        <text x={1062} y={578} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+        <text x={1062} y={602} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
           端部最大偏移
         </text>
-        <text x={1156} y={578} fontFamily={F.mono} fontSize={22} fill={C.amber}>
+        <text x={1156} y={602} fontFamily={F.mono} fontSize={22} fill={C.amber}>
           Δ
         </text>
       </g>

@@ -182,12 +182,12 @@ export const RangeResult: React.FC = () => {
         <circle cx={p3.x} cy={p3.y} r={5} fill="none" stroke={C.amber} strokeWidth={1.4} />
       </g>
 
-      {/* 方向：朝西，压在 0.81 数字上方 */}
+      {/* 方向：朝西。英文说明移到 0.81 数字左侧（右对齐到 x=1260），避免与刻度、数字相贴 */}
       <g opacity={noteT}>
-        <text x={xHi} y={AY - 122} textAnchor="middle" fontFamily={F.sans} fontSize={15} fill={C.text}>
+        <text x={1260} y={AY - 122} textAnchor="end" fontFamily={F.sans} fontSize={15} fill={C.text}>
           朝西
         </text>
-        <text x={xHi} y={AY - 102} textAnchor="middle" fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
+        <text x={1260} y={AY - 102} textAnchor="end" fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
           towards the west
         </text>
       </g>
