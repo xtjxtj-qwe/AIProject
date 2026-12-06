@@ -105,8 +105,9 @@ export const NodeLayers: React.FC = () => {
   // 故 L1 起始透明度恒为 1，只保留 34–44 帧的退场。
   // T18 批次3C：交叉窗口由 34–44 / 34–46 收紧为 34–42 / 38–46，
   // 让 L1 上弦（y=306）与 L2 上弦（y=400）不再同时以可见亮度并存（原 f37–40 四线）。
+  // T18 批次3D：L2 淡入起点 38 → 36（结束 46 不变），补掉 f38–f40 的两层合计空档（0.16 → 0.38）。
   const l1 = 1 - fadeOp(frame, 34, 42);
-  const l2 = fadeOp(frame, 38, 46) * (1 - fade(frame, 118, 136));
+  const l2 = fadeOp(frame, 36, 46) * (1 - fade(frame, 118, 136));
   const l3 = fadeOp(frame, 78, 90);
   const lPanel = fade(frame, 124, 138); // 138–149 共 12 帧完全静止，供 S05 硬切承接
   const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
