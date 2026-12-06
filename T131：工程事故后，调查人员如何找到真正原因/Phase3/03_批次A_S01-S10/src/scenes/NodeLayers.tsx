@@ -103,8 +103,10 @@ export const NodeLayers: React.FC = () => {
   // T13：L1（全桥）在切点必须是「已存在」的——S03 末帧整桥满屏，此处若再从 0 淡入，
   // 切点后会有 6 帧空画面（实测 S03 末帧→S04 首帧 3.3% 像素差、首帧几乎全黑）。
   // 故 L1 起始透明度恒为 1，只保留 34–44 帧的退场。
-  const l1 = 1 - fadeOp(frame, 34, 44);
-  const l2 = fadeOp(frame, 34, 46) * (1 - fade(frame, 118, 136));
+  // T18 批次3C：交叉窗口由 34–44 / 34–46 收紧为 34–42 / 38–46，
+  // 让 L1 上弦（y=306）与 L2 上弦（y=400）不再同时以可见亮度并存（原 f37–40 四线）。
+  const l1 = 1 - fadeOp(frame, 34, 42);
+  const l2 = fadeOp(frame, 38, 46) * (1 - fade(frame, 118, 136));
   const l3 = fadeOp(frame, 78, 90);
   const lPanel = fade(frame, 124, 138); // 138–149 共 12 帧完全静止，供 S05 硬切承接
   const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
