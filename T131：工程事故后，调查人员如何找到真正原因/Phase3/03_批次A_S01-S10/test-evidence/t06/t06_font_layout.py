@@ -9,13 +9,16 @@ T06 · S04 字号与版面检查（在成片帧上量每一处文字的实测字
 """
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-EV = ROOT / "test-evidence" / "t06"
+# T06-CORR-01：证据目录可用 T06_EV 指定（默认 t06/）；落到 corr/ 时文件名加 _corr
+EV = ROOT / os.environ.get("T06_EV", "test-evidence/t06")
+SUF = "_corr"  # 恒定加后缀：任何情况下都不覆盖 T06 V1.x 的历史输出文件
 ST = EV / "stills"
 BG = np.array([14, 17, 22], dtype=np.float32)
 BGL = float(BG.mean())
@@ -91,12 +94,14 @@ SPECS = [
     (50, "实线加粗 = 受压侧", 15, 689, 620, 860, 0.72, 1),
     (70, "受拉斜杆（L2 标注）", 15, 677, 1040, 1160, 0.72),
     (70, "虚线 = 受拉侧", 15, 705, 1040, 1200, 0.72, 1),
-    (149, "U10（面板 mono）", 15, 338, 808, 890, 0.62),
-    (149, "U10 East · 内侧（即西侧板）", 20, 372, 808, 1240, 0.72),
-    (149, "端部 = 这页要测量的那条边", 15, 430, 808, 1260, 0.72),
-    (149, "东西分区标识", 15, 486, 808, 1000, 0.72),
-    (149, "East 圆角 / West 切角：视觉分区标识，不代表结构差异", 15, 516, 808, 1420, 0.72, 1),
-    (149, "上弦（板侧标注）", 15, 222, 350, 400, 0.72),
+    # T06-CORR-01：右侧面板整块右移 300px（末帧板右缘 1060，面板左缘 1080），
+    # 面板内文字与"上弦"标注的采样窗随之平移；判据（字高 ≥ 字号×系数）不变。
+    (149, "U10（面板 mono）", 15, 338, 1108, 1190, 0.62),
+    (149, "U10 East · 内侧（即西侧板）", 20, 372, 1108, 1540, 0.72),
+    (149, "端部 = 这页要测量的那条边", 15, 430, 1108, 1560, 0.72),
+    (149, "东西分区标识", 15, 486, 1108, 1300, 0.72),
+    (149, "East 圆角 / West 切角：视觉分区标识，不代表结构差异", 15, 516, 1108, 1720, 0.72, 1),
+    (149, "上弦（板侧标注）", 15, 346, 470, 580, 0.72),
 ]
 
 checks = {}
@@ -146,18 +151,37 @@ checks["F3-safe-area"] = {
     "pass": not bad,
 }
 
-# ---------- F4. 蓝弧不与说明面板重叠 ----------
+# ---------- F4. 说明面板不与节点板重叠、末帧无蓝 ----------
+# 变更说明（T06-CORR-01）：旧版比"蓝弧最右点 < 面板左缘"。新实现末帧自由边是直线、
+# 无蓝弧，面板整块右移到 x=1080。判据改为三条：面板左缘与板右缘留出空隙、
+# 面板在 f138 已有内容、末帧板区无蓝边残留。
+def edge_right(a, y=700, lo=1020, hi=1100):
+    row = a[y, lo:hi].mean(axis=1)
+    xs = np.where(row > BGL + 150)[0]
+    return int(xs.max() + lo) if len(xs) else None
+
+
+def panel_left(a, y=430, lo=1070, hi=1130):
+    row = a[y, lo:hi].mean(axis=1)
+    xs = np.where(row > BGL + 20)[0]
+    return int(xs.min() + lo) if len(xs) else None
+
+
 a138 = frame_img(138)
-r, g, b = a138[:, :, 0], a138[:, :, 1], a138[:, :, 2]
-bl = (np.abs(r - 46) < 40) & (np.abs(g - 111) < 40) & (np.abs(b - 168) < 40)
-ys, xs = np.where(bl[290:590, 690:790])
-arc_right = int(xs.max() + 690) if len(xs) else None
-panel_ink = int((a138[300:574, 780:1400].mean(axis=2) > BGL + 55).sum())
-checks["F4-arc-vs-panel"] = {
-    "desc": "端部蓝弧的最右点不与右侧说明面板（x≥780）重叠；面板在 f138 已有内容",
-    "expect": "蓝弧最右 < 780；面板区墨迹 > 2000",
-    "actual": {"arc_right": arc_right, "panel_ink": panel_ink},
-    "pass": arc_right is not None and arc_right < 780 and panel_ink > 2000,
+a149 = frame_img(149)
+pl = panel_left(a138)
+er = edge_right(a138)
+r, g, b = a149[:, :, 0], a149[:, :, 1], a149[:, :, 2]
+bl = (b - r >= 45) & (b >= 100)
+blue_tail = int(bl[420:740, 700:1075].sum())
+panel_ink = int((a138[300:580, 1080:1700].mean(axis=2) > BGL + 55).sum())
+checks["F4-panel-vs-plate"] = {
+    "desc": "右侧说明面板与节点板不重叠：面板内容左缘在板右缘之外并留出空隙（面板矩形底边为 C.rule 0.75px，像素亮度与背景过近，故以面板内文字左缘作为可测边界，口径更保守）；面板在 f138 已有内容；末帧板区无蓝边残留",
+    "expect": "面板内容左缘 − 板右缘 ≥ 8px；面板区墨迹 > 2000；末帧蓝色像素 = 0",
+    "actual": {"panel_text_left": pl, "plate_right": er,
+               "gap": (pl - er) if (pl is not None and er is not None) else None,
+               "panel_ink": panel_ink, "blue_tail": blue_tail},
+    "pass": pl is not None and er is not None and (pl - er) >= 8 and panel_ink > 2000 and blue_tail == 0,
 }
 
 for _c in checks.values():
@@ -166,7 +190,7 @@ out = {"scene": "S04 / 04-node", "script": "test-evidence/t06/t06_font_layout.py
        "all_pass": all(c["pass"] for c in checks.values()),
        "pass_count": sum(1 for c in checks.values() if c["pass"]), "total": len(checks),
        "checks": checks}
-(EV / "t06_font_layout_output.json").write_text(
+(EV / f"t06_font_layout_output{SUF}.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
 md = ["# T06 · S04 字号与版面检查", "",
@@ -175,7 +199,7 @@ for k, v in checks.items():
     md += [f"## {k} — {'通过' if v['pass'] else '未通过'}", "",
            f"- 判据：{v['desc']}", f"- 期望：`{json.dumps(v['expect'], ensure_ascii=False)}`",
            f"- 实测：`{json.dumps(v['actual'], ensure_ascii=False, default=str)}`", ""]
-(EV / "t06_font_layout_output.md").write_text("\n".join(md), encoding="utf-8")
+(EV / f"t06_font_layout_output{SUF}.md").write_text("\n".join(md), encoding="utf-8")
 print(json.dumps({k: v["pass"] for k, v in checks.items()}, ensure_ascii=False))
 print("all_pass:", out["all_pass"])
 

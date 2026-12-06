@@ -1,0 +1,3 @@
+T06-CORR-01 第二轮回归 · 运行时间 2026-12-06 12:39:03 · 代码基线 a267bc1(V1.0)+b46a7b4 · 脚本版本 = 本轮 _corr 版
+{"T1-composition": true, "T2-l1-inherit-s03": true, "T3-u10-box": true, "T4-l3-reuse-b0": true, "T5-camera": true, "T6-gussetend-defaults": true, "T7-rivets-same-as-s05": true, "T8-highlight-schedule": true, "T9-edge-highlight": true, "T10-comp-leg": true, "T11-copy": true, "T12-typography": true, "T13-motion-api": true, "T14-frozen-files": true}
+all_pass: True

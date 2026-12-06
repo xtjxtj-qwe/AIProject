@@ -10,11 +10,15 @@ T06 · S04 静态与边界检查（源码 / 时间线 / 相机与铆钉过渡常
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "test-evidence" / "t06"
+# T06-CORR-01：输出目录可用 T06_STATIC_OUT 指定（默认仍是 t06/）；落到 corr/ 时文件名加 _corr，
+# 避免与 T06 V1.x 的历史输出混用或被误认为新结果
+OUT = ROOT / os.environ.get("T06_STATIC_OUT", "test-evidence/t06")
+SUF = "_corr"  # 恒定加后缀：任何情况下都不覆盖 T06 V1.x 的历史输出文件
 SCENE = (ROOT / "src" / "scenes" / "NodeLayers.tsx").read_text(encoding="utf-8")
 S03 = (ROOT / "src" / "scenes" / "BridgeOverview.tsx").read_text(encoding="utf-8")
 MEASURE = (ROOT / "src" / "scenes" / "MeasureSteps.tsx").read_text(encoding="utf-8")
@@ -236,6 +240,9 @@ FROZEN = {
     "package.json": "505DB68AC9495CC4D2E4A5014CCAB458B170FE73EC713F4752B3EF5E8FD1DB2E",
     "package-lock.json": "BBD13291662809495AA1C1D2AE7B735D646690505485B349F742FA3E66C4199D",
     "src/components/gusset-b0.ts": "A47294E841E66260E998DCA0D563E6823AB3276C04EB1E345567BB3CE0BEF0AF",
+    # T06-CORR-01 补入：T06 V1.x 曾按当年任务单授权给 GussetEnd 增可选参数，故当时未冻结；
+    # 本轮任务单明确「不修改 Gusset.tsx」，故把它的基线哈希补进清单（17 项），而不是靠口头声明。
+    "src/components/Gusset.tsx": "906AA906A57C91BC7713E4554AE3E4305E485D0A2B75502B6A82EA850107C528",
     "src/components/Truss.tsx": "F8C1921B21F6C75B6F2F50D0BE4B4F3DC2E3F7A8ED7A8124C9772416F28E76D7",
     "src/components/Sheet.tsx": "76D102A3D81C8D8F7108ED807C02EA35827C2791A964BF65FABEDD4AFB124BC6",
     "src/components/Minimap.tsx": "F62DC0D565130FE7EC49BC920ABA5176003E645C02FFB98315A8110D0565B74E",
@@ -250,8 +257,8 @@ FROZEN = {
 }
 bad = [f"{k} ≠ {sha(k)}" for k, v in FROZEN.items() if sha(k) != v]
 checks["T14-frozen-files"] = {
-    "desc": "Root 时间线 / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（16 份）。MeasureSteps.tsx 一项已由 T06 开工基线的 209613E8… 更新为 T07 交付值 BF21E57…（T07 已验收并提交 eaa021b/b1b2cc1），本轮 S04 补正未再触碰；GussetEnd 默认行为由 B 组 B7（末帧 vs S05 首帧结构区 0 差异）证明",
-    "expect": "16 份哈希与各自已验收基线一致",
+    "desc": "Root 时间线 / theme / 依赖 / T01 几何 / 共用组件 / S01–S03·S05–S10 源码逐字节未改（17 份，含本轮补入的 Gusset.tsx）。MeasureSteps.tsx 一项已由 T06 开工基线的 209613E8… 更新为 T07 交付值 BF21E57…（T07 已验收并提交 eaa021b/b1b2cc1），本轮 S04 补正未再触碰；GussetEnd 默认行为由 B 组 B7（末帧 vs S05 首帧结构区 0 差异）与本轮 14 项动态回归共同证明",
+    "expect": "17 份哈希与各自已验收基线一致",
     "actual": "一致" if not bad else "; ".join(bad),
     "pass": not bad,
 }
@@ -264,7 +271,7 @@ out = {
     "total": len(checks),
     "checks": checks,
 }
-(OUT / "t06_static_output.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+(OUT / f"t06_static_output{SUF}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
 md = ["# T06 · S04 静态与边界检查", "",
       f"- 结论：**{out['pass_count']}/{out['total']} 通过**（all_pass = {out['all_pass']}）", ""]
@@ -272,7 +279,7 @@ for k, v in checks.items():
     md += [f"## {k} — {'通过' if v['pass'] else '未通过'}", "",
            f"- 判据：{v['desc']}", f"- 期望：`{json.dumps(v['expect'], ensure_ascii=False)}`",
            f"- 实测：`{json.dumps(v['actual'], ensure_ascii=False)}`", ""]
-(OUT / "t06_static_output.md").write_text("\n".join(md), encoding="utf-8")
+(OUT / f"t06_static_output{SUF}.md").write_text("\n".join(md), encoding="utf-8")
 
 print(json.dumps({k: v["pass"] for k, v in checks.items()}, ensure_ascii=False))
 print("all_pass:", out["all_pass"])

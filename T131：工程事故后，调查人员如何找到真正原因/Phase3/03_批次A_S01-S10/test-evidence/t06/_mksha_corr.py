@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT = Path(r"G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10")
 targets = [ROOT / "src" / "scenes" / "NodeLayers.tsx",
            ROOT / "test-evidence" / "t06" / "t06_static.py",
-           ROOT / "test-evidence" / "t06" / "t06_motion.py"]
+           ROOT / "test-evidence" / "t06" / "t06_motion.py",
+           ROOT / "test-evidence" / "t06" / "t06_font_layout.py"]
 targets += sorted(p for p in (ROOT / "test-evidence" / "t06" / "corr").rglob("*") if p.is_file())
 
 lines = []

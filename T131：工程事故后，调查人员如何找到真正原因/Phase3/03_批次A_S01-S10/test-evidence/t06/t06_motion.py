@@ -523,7 +523,7 @@ for _c in checks.values():
 out["all_pass"] = all(c["pass"] for c in checks.values())
 out["pass_count"] = sum(1 for c in checks.values() if c["pass"])
 out["total"] = len(checks)
-OUTNAME = "t06_motion_output_corr" if EV.name == "corr" else "t06_motion_output"
+OUTNAME = "t06_motion_output_corr"  # 恒定加后缀：不覆盖 T06 V1.x 的历史输出
 (EV / f"{OUTNAME}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
 md = ["# T06 · S04 动态与交接检查（逐帧像素实测）", "",
