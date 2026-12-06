@@ -1,0 +1,21 @@
+{
+  "task": "T13-CORR-01",
+  "variant": "B",
+  "outdir": "B_mix",
+  "run_start": "2026-12-06 17:26:15",
+  "run_end": "2026-12-06 17:26:34",
+  "steps": [
+    {
+      "step": "render-batch-a",
+      "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts batch-a test-evidence/t13/corr01/B_mix --sequence --image-format=png --frames=238-247",
+      "exit": 0,
+      "seconds": 19.5,
+      "start": "17:26:15",
+      "end": "17:26:34",
+      "tail": [
+        "Rendered 10/10",
+        "\u001b[34m+                    test-evidence/t13/corr01/B_mix\u001b[39m"
+      ]
+    }
+  ]
+}

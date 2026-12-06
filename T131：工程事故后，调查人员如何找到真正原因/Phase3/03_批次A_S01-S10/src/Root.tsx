@@ -23,23 +23,25 @@ const PhotoA: React.FC = () => <PhotoArchive />;
 const PhotoB: React.FC = () => <PhotoStructure />;
 
 /**
- * T13：整条时间线里的交叉淡出包装。
+ * T13 / T13-CORR-01：S02→S03 的 6 帧交叉淡出。
  *
- * 连续性设计 V1.2 §5 规定 S02→S03 是"全片唯一允许的 6 帧交叉淡出"，
- * 用来完成"板端 → 整桥"的尺度跃迁；而 Root 里十段 Sequence 原本首尾相接、无重叠，
- * 成片时间线上实际是硬切。这里只给这一处加 6 帧重叠：
- *   S02 的 Sequence 延长 6 帧（150→156），末 6 帧保持最后一帧画面淡出；
- *   S03 仍从 240 起手，前 6 帧淡入。
- * 其余八处仍是 0 帧硬接，总长仍为 1200 帧，不改任何单镜 Composition。
+ * 连续性设计 V1.2 §5 规定这是全片唯一允许的交叉淡出（"板端 → 整桥"的尺度跃迁）；
+ * Root 里十段 Sequence 原本首尾相接、无重叠，成片时间线上实际是硬切。这里只给这一处开 6 帧重叠：
+ *   S02 的 Sequence 由 150 帧延长到 156 帧（局部 150–155 继续显示最后一帧，该段画面已静止）；
+ *   S03 仍从 240 起手，局部 0→6 由 FadeIn 走完 0→1。
+ * 两条曲线互补：重叠帧 t=0,1/6,…,5/6，全局帧 246 只剩 S03。
+ *
+ * 为什么 S02 不写 opacity 1→0（T13-CORR-01 结论）：
+ * 两层都是满版不透明页面（Sheet 自带 C.bg 底），DOM 是"叠加合成"，不是 NLE 的"混叠"。
+ * 若下层也按 1→0 淡出，重叠加权后中点整帧 alpha 只剩 192（实测 A_literal 变体，240–245 帧
+ * 全部 alpha<250），h264 无 alpha 通道、会合成到黑场，实测平均亮度 −4.75（−25%）的 5 帧下陷，
+ * 等于一个近黑闪。让上层以 0→1 不透明覆盖下层，合成结果恰等于 (1−t)·S02 + t·S03，
+ * 与理想线性混叠逐像素对齐（差值见 report/批次A_T13_CORR01 报告），既完成淡出也不透背景。
+ * 其余八处仍是 0 帧硬接；总长仍 1200 帧；不改任何单镜 Composition。
  */
-const CrossFade: React.FC<{ mode: "in" | "out"; frames: number; children: React.ReactNode }> = ({
-  mode,
-  frames,
-  children,
-}) => {
+const FadeIn: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames, children }) => {
   const frame = useCurrentFrame();
-  const at = mode === "in" ? [0, frames] : [frames, frames * 2];
-  const opacity = interpolate(frame, at, mode === "in" ? [0, 1] : [1, 0], {
+  const opacity = interpolate(frame, [0, frames], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -53,14 +55,13 @@ const BatchA: React.FC = () => (
       <PhotoA />
     </Sequence>
     <Sequence from={90} durationInFrames={156}>
-      <CrossFade mode="out" frames={150}>
-        <PhotoB />
-      </CrossFade>
+      {/* T13-CORR-01：S02 保持不透明，局部 150–155 的淡出由 S03 的 0→1 覆盖承担（见 FadeIn 注释） */}
+      <PhotoB />
     </Sequence>
     <Sequence from={240} durationInFrames={120}>
-      <CrossFade mode="in" frames={6}>
+      <FadeIn frames={6}>
         <BridgeOverview />
-      </CrossFade>
+      </FadeIn>
     </Sequence>
     <Sequence from={360} durationInFrames={150}>
       <NodeLayers />
