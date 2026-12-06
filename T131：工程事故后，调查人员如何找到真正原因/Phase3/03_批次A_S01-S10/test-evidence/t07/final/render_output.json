@@ -2,16 +2,16 @@
   "task": "T07-final",
   "comp": "05-refline",
   "frames_rendered": 90,
-  "run_start": "2026-12-06 14:28:54",
-  "run_end": "2026-12-06 14:29:41",
+  "run_start": "2026-12-06 15:30:11",
+  "run_end": "2026-12-06 15:30:54",
   "steps": [
     {
       "step": "render-sequence",
       "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 05-refline test-evidence/t07/final/frames --sequence --image-format=png --frames=0-89",
       "exit": 0,
-      "seconds": 23.3,
-      "start": "14:28:54",
-      "end": "14:29:17",
+      "seconds": 21.2,
+      "start": "15:30:11",
+      "end": "15:30:32",
       "tail": [
         "\u001b[34m○                    test-evidence/t07/final/frames\u001b[39m"
       ]
@@ -20,11 +20,11 @@
       "step": "render-mp4",
       "cmd": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\03_批次A_S01-S10\\node_modules\\.bin\\remotion.cmd render src/index.ts 05-refline test-evidence/t07/final/preview_S05_90f_final.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
       "exit": 0,
-      "seconds": 23.9,
-      "start": "14:29:17",
-      "end": "14:29:41",
+      "seconds": 21.7,
+      "start": "15:30:32",
+      "end": "15:30:54",
       "tail": [
-        "\u001b[34m○                    test-evidence/t07/final/preview_S05_90f_final.mp4\u001b[39m \u001b[90m297.9 kB\u001b[39m"
+        "\u001b[34m○                    test-evidence/t07/final/preview_S05_90f_final.mp4\u001b[39m \u001b[90m300 kB\u001b[39m"
       ]
     }
   ]

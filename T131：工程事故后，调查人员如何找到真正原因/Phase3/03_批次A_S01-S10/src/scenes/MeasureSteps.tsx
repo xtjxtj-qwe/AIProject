@@ -222,12 +222,13 @@ export const RefLine: React.FC = () => {
 
       {/* 两线间距的显式标注：横向错开是画法，不是实测偏移。
           用屏幕坐标画、固定 y=600（避开三行说明与注记的横向带），文字不随 1.00→1.04 缩放；
-          与三行说明同步淡入。 */}
+          标注文字放在尺寸线下方（基线 626，字形 615–626，与短竖线抗锯齿底端 609 留 6px），
+          不压在线上；与三行说明同步淡入。 */}
       <g opacity={rows}>
         <line x1={edgeScreenX} y1={600} x2={refScreenX} y2={600} stroke={C.sub} strokeWidth={1} />
         <line x1={edgeScreenX} y1={594} x2={edgeScreenX} y2={606} stroke={C.sub} strokeWidth={1} />
         <line x1={refScreenX} y1={594} x2={refScreenX} y2={606} stroke={C.sub} strokeWidth={1} />
-        <text x={refScreenX + 12} y={604} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
+        <text x={refScreenX + 12} y={626} fontFamily={F.sans} fontSize={T.note} fill={C.sub}>
           横向错位仅为示意，非实际距离
         </text>
       </g>
