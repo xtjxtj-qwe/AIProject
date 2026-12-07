@@ -183,6 +183,6 @@ NTSB 官方事故页与 HAR-08/03 摘要同一表述：1,907 ft 全桥；**1,000
 
 ## 八、提交记录
 
-- 主提交：`（本次推送的 Phase4 correction C-02 提交；完整 SHA 由回填提交写入）`
-- 回填提交：本文件所在提交（提交信息含 `backfill main commit SHA <短SHA>`）
+- 主提交：`6fd8265a4919084d4212bc7839a73022dd891408`
+- 回填提交：本文件所在提交（提交信息含 `backfill main commit SHA 6fd8265`）
 - 校验：推送后 `git rev-list --left-right --count origin/main...HEAD` = `0 0`
