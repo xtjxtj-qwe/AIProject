@@ -3,7 +3,7 @@
 - **更新时间**：2026-12-07
 - **当前任务编号**：`T131-P3-A-FINAL-CHECK`（任务书 `867803e`）
 - **输入基线**：`3c5dd0cbb0c0d274aa6f6751a8b51034de86c874`
-- **最新提交**：`<FILL_MAIN_SHA>`（本任务主提交；记录回填提交见 `tasks/reports/T131-P3-A-FINAL-CHECK.md`）
+- **最新提交**：`115f40aa9eb3cb1efb9434374931e9a53f3d062b`（本任务主提交；记录回填提交见 `tasks/reports/T131-P3-A-FINAL-CHECK.md`）
 - **任务状态**：**待审核**（非"已通过"——审核结论由 GPT 侧给出）
 
 ## 一、本轮做了什么

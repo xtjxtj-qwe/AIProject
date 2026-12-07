@@ -2,7 +2,7 @@
 
 - **任务书**：`tasks/inbox/T131_Phase3_批次A最终动态复核与文档补正.md`（提交 `867803e`）
 - **输入基线**：`3c5dd0cbb0c0d274aa6f6751a8b51034de86c874`
-- **最终提交 SHA**：`<FILL_MAIN_SHA>`（记录回填提交见本文件末尾）
+- **最终提交 SHA**：`115f40aa9eb3cb1efb9434374931e9a53f3d062b`（记录回填提交见本文件末尾）
 - **交付时间**：2026-12-07
 - **性质**：批次级动态复核 + 文档口径补正。**源码零改动**。
 
@@ -77,7 +77,7 @@
 ## 五、Git 与证据路径
 
 - 工作副本：`Phase3/_github_upload/_work/AIProject`
-- 主提交：`<FILL_MAIN_SHA>`
+- 主提交：`115f40aa9eb3cb1efb9434374931e9a53f3d062b`
 - 记录回填提交：见文件末尾"回填记录"
 - 远端校验：`git rev-list --left-right --count origin/main...HEAD` → `0 0`
 - 预览：`…/test-evidence/t18_25/T131_batchA_final_dynamic_check.mp4`
@@ -126,5 +126,5 @@
 
 ## 回填记录
 
-- 主提交：`<FILL_MAIN_SHA>`
-- 记录回填提交：`<FILL_BACKFILL_SHA>`
+- 主提交：`115f40aa9eb3cb1efb9434374931e9a53f3d062b`
+- 记录回填提交：本次提交（仅把主提交 `115f40a` 写回本文件与 `STATUS.md`）

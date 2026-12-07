@@ -3,7 +3,7 @@
 - **任务编号**：`T131-P3-A-FINAL-CHECK`
 - **任务书**：`tasks/inbox/T131_Phase3_批次A最终动态复核与文档补正.md`（提交 `867803e`）
 - **输入基线**：`3c5dd0cbb0c0d274aa6f6751a8b51034de86c874`
-- **最终交付 SHA**：`<FILL_MAIN_SHA>`（主提交；记录回填提交见 `tasks/reports/T131-P3-A-FINAL-CHECK.md`）
+- **最终交付 SHA**：`115f40aa9eb3cb1efb9434374931e9a53f3d062b`（主提交；记录回填提交见 `tasks/reports/T131-P3-A-FINAL-CHECK.md`）
 - **任务性质**：批次级动态复核 + 文档口径补正。**源码零改动**，未重渲 40 秒合集，未启动批次 B/C。
 
 ---
