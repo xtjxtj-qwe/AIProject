@@ -87,10 +87,10 @@ SEGMENTS = [
      ]},
     {"id": "P10", "start": 158.0, "end": 178.0, "rate": 4.40, "lead_frames": 15,
      "v12": "他们把能找到的板端都量了一遍：十六个端部，七个能看出位移，五个看不出，两个照片太模糊，两个没有照片。能看出的位移，全部集中在受压斜杆和上弦之间。",
-     "v13": "他们把能找到的板端都量了一遍：十六个端部，七个能看出位移，五个没检出，两个照片太模糊，两个没有照片。能看出的位移，全部集中在受压斜杆和上弦之间。",
+     "v13": "他们把能找到的板端都量了一遍：十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。能看出的位移，全部集中在受压斜杆和上弦之间。",
      "cues": [
          ("他们把能找到的板端都量了一遍：", 12, "引出统计", "无"),
-         ("十六个端部，七个能看出位移，五个没检出，两个照片太模糊，两个没有照片。", 12, "四类数字像点名；不合并", "16→十六；7→七；5→五；2→两"),
+         ("十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。", 12, "四类数字像点名；不合并；“未检出可辨位移”留宾语", "16→十六；7→七；5→五；2→两"),
          ("能看出的位移，全部集中在受压斜杆和上弦之间。", 0, "放慢；“受压斜杆和上弦之间”逐词", "无"),
      ]},
     {"id": "P11", "start": 178.0, "end": 196.0, "rate": 4.40, "lead_frames": 15,
@@ -210,7 +210,17 @@ def build_rows() -> tuple[list[dict], list[dict], list[dict]]:
             if i < len(seg["cues"]) - 1:
                 cursor += pause_after
                 pause_frames_total += pause_after
-        tail = end_frame - cursor
+        remaining = end_frame - cursor
+        # 把“末字到段末”的剩余空间拆成三段：可听尾音、设计全轨静音、静音后画面余量。
+        silence_overlaps = []
+        for sid, ws, we, label in FULL_SILENCE:
+            a, b = max(cursor, ws), min(end_frame, we)
+            if b > a:
+                silence_overlaps.append((a, b))
+        design_silence_frames = sum(b - a for a, b in silence_overlaps)
+        first_silence = min((a for a, b in silence_overlaps), default=end_frame)
+        audible_tail_frames = max(0, first_silence - cursor)
+        post_silence_frames = max(0, remaining - audible_tail_frames - design_silence_frames)
         summaries.append({
             "segment": seg["id"],
             "segment_start": tc(start_frame),
@@ -223,8 +233,14 @@ def build_rows() -> tuple[list[dict], list[dict], list[dict]]:
             "speech_s": f"{speech_frames / FPS:.3f}",
             "pauses_frames": pause_frames_total,
             "pauses_s": f"{pause_frames_total / FPS:.3f}",
-            "tail_frames": tail,
-            "tail_s": f"{tail / FPS:.3f}",
+            "tail_remaining_frames": remaining,
+            "tail_remaining_s": f"{remaining / FPS:.3f}",
+            "audible_tail_frames": audible_tail_frames,
+            "audible_tail_s": f"{audible_tail_frames / FPS:.3f}",
+            "design_silence_frames": design_silence_frames,
+            "design_silence_s": f"{design_silence_frames / FPS:.3f}",
+            "post_silence_frames": post_silence_frames,
+            "post_silence_s": f"{post_silence_frames / FPS:.3f}",
             "rate": f"{seg['rate']:.2f}",
         })
         diffs.append({
@@ -242,8 +258,13 @@ def build_rows() -> tuple[list[dict], list[dict], list[dict]]:
 def check(rows: list[dict], summaries: list[dict]) -> list[str]:
     errors: list[str] = []
     for s in summaries:
-        if int(s["tail_frames"]) < 0:
-            errors.append(f"{s['segment']} 尾音帧为负：{s['tail_frames']}")
+        if int(s["tail_remaining_frames"]) < 0:
+            errors.append(f"{s['segment']} 段末剩余空间为负：{s['tail_remaining_frames']}")
+        if int(s["audible_tail_frames"]) < 0 or int(s["design_silence_frames"]) < 0 or int(s["post_silence_frames"]) < 0:
+            errors.append(f"{s['segment']} 尾音/静音拆分出现负值")
+        if (int(s["audible_tail_frames"]) + int(s["design_silence_frames"]) + int(s["post_silence_frames"])
+                != int(s["tail_remaining_frames"])):
+            errors.append(f"{s['segment']} 尾音/静音拆分不等于段末剩余空间")
         if int(s["first_cue"][-2:]) < 0:
             errors.append(f"{s['segment']} 入点异常")
     for r in rows:
@@ -273,30 +294,35 @@ def write_md(path: Path, rows: list[dict], summaries: list[dict], diffs: list[di
     total_chars_v13 = sum(s["chars_v13"] for s in summaries)
     total_speech = sum(s["speech_frames"] for s in summaries)
     total_pauses = sum(s["pauses_frames"] for s in summaries)
-    total_tail = sum(s["tail_frames"] for s in summaries)
+    total_remaining = sum(s["tail_remaining_frames"] for s in summaries)
+    total_audible = sum(s["audible_tail_frames"] for s in summaries)
+    total_silence = sum(s["design_silence_frames"] for s in summaries)
+    total_post = sum(s["post_silence_frames"] for s in summaries)
     first = min(r["start_frame"] for r in rows)
     last = max(r["end_frame"] for r in rows)
     lines = [
         "# 正式版旁白逐句时间轴｜VO_CueSheet_P01–P16",
         "",
-        "- **任务编号**：`T131-WPB-SOUND-PREP-01`",
+        "- **任务编号**：`T131-WPB-SOUND-PREP-01`（FIX01 补正）",
         "- **对应画面**：`Phase4/05_WP-A_第三幕与结尾P11-P16/preview/full_288s_silent.mp4`（8640 帧 / 288.000 s / 30 fps）",
         "- **对应文本**：V1.2（保留）与本轮 V1.3 最小修订建议稿（未锁定，见 `script/正式版旁白稿_V1.3_建议稿.md`）",
         "- **性质**：估算时间轴，不是录音实测；所有秒数按字数和基准语速计算，试录后必须重算。",
         "- **总字数**：V1.2 = **%d** 字（不含空格，含标点）；V1.3 = **%d** 字。" % (total_chars_v12, total_chars_v13),
         "- **声段跨度**：从 %s 到 %s；含段内停顿的总声段跨度 **%.3f s**。" % (tc(first), tc(last), (last - first) / FPS),
-        "- **纯讲述**：**%.3f s**；段内计划停顿 **%.3f s**；各段尾音合计 **%.3f s**（尾音不等于全轨静音）。" % (total_speech / FPS, total_pauses / FPS, total_tail / FPS),
+        "- **纯讲述**：**%.3f s**；段内计划停顿 **%.3f s**。" % (total_speech / FPS, total_pauses / FPS),
+        "- **段末剩余空间**：**%.3f s**；其中**可听尾音** **%.3f s**、**设计全轨静音** **%.3f s**、**静音后画面余量** **%.3f s**。" % (total_remaining / FPS, total_audible / FPS, total_silence / FPS, total_post / FPS),
         "- **校验结果**：**%s**。" % ("通过" if not errors else "失败（见文末）"),
         "",
         "> 读法：`HH:MM:SS:FF` 为 30 fps 时间码；`帧`为 0 起算的绝对帧号。入点/出点只描述声轨，不代表画面剪辑点。",
+        "> 统计口径：`段末剩余空间 = 可听尾音 + 设计全轨静音 + 静音后画面余量`；设计静音不得称为尾音。",
         "",
         "## 1. 逐段汇总",
         "",
-        "| 段 | 画面区间 | 入点 | 末字出点 | 字数 V1.2→V1.3 | 纯讲述 | 段内停顿 | 尾音 | 语速 |",
-        "|---|---|---|---|---:|---:|---:|---:|---:|",
+        "| 段 | 画面区间 | 入点 | 末字出点 | 字数 V1.2→V1.3 | 纯讲述 | 段内停顿 | 段末剩余 | 可听尾音 | 设计静音 | 静音后余量 | 语速 |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for s in summaries:
-        lines.append("| {segment} | {segment_start}–{segment_end} | {first_cue} | {last_cue} | {chars_v12}→{chars_v13} | {speech_s} s | {pauses_s} s | {tail_s} s | {rate} 字/s |".format(**s))
+        lines.append("| {segment} | {segment_start}–{segment_end} | {first_cue} | {last_cue} | {chars_v12}→{chars_v13} | {speech_s} s | {pauses_s} s | {tail_remaining_s} s | {audible_tail_s} s | {design_silence_s} s | {post_silence_s} s | {rate} 字/s |".format(**s))
     lines += [
         "",
         "## 2. 逐句时间轴",
@@ -315,12 +341,12 @@ def write_md(path: Path, rows: list[dict], summaries: list[dict], diffs: list[di
         "|---|---:|---|---|---|",
         "| SIL-01 | 0–90 | 00:00:00:00–00:00:03:00 | 全轨静音 | P01 入点 90 帧，边界相接，不覆盖 |",
         "| MUS-01 | 960–1020 | 00:00:32:00–00:00:34:00 | 音乐静音，旁白保留 | P03 正在讲述，允许；只停音乐 |",
-        "| SIL-02 | 1260–1440 | 00:00:42:00–00:00:48:00 | 全轨静音 | P03 末字 00:41.47 前结束 |",
-        "| SIL-03 | 4470–4650 | 00:02:29:00–00:02:35:00 | 全轨静音 | P09 末字 00:02:28.47 前结束 |",
-        "| SIL-04 | 6720–6900 | 00:03:44:00–00:03:50:00 | 全轨静音 | P13 末字 00:03:42.63 前结束 |",
-        "| SIL-05 | 8580–8640 | 00:04:46:00–00:04:48:00 | 全轨静音 | P16 末字 00:04:45.43 前结束 |",
+        "| SIL-02 | 1260–1440 | 00:00:42:00–00:00:48:00 | 全轨静音 | P03 末字 00:41.47 前结束；00:42–00:48 为设计静音，不计尾音 |",
+        "| SIL-03 | 4470–4650 | 00:02:29:00–00:02:35:00 | 全轨静音 | P09 末字 00:02:28.47 前结束；02:29–02:35 为设计静音，不计尾音 |",
+        "| SIL-04 | 6720–6900 | 00:03:44:00–00:03:50:00 | 全轨静音 | P13 末字 00:03:42.63 前结束；03:44–03:50 为设计静音，不计尾音 |",
+        "| SIL-05 | 8580–8640 | 00:04:46:00–00:04:48:00 | 全轨静音 | P16 末字 00:04:45.43；可听尾音至 04:46:00（约 0.57 s）；04:46–04:48 为设计静音，不计尾音 |",
         "",
-        "**统计口径**：全轨静音 5 处 = 23 s；音乐静音（旁白保留）1 处 = 2 s。不得把这 2 s 写成全轨静音。",
+        "**统计口径**：全轨静音 5 处 = 23 s；音乐静音（旁白保留）1 处 = 2 s。段末剩余空间 = 可听尾音 + 设计全轨静音 + 静音后画面余量；P16 的 2.567 s 段末剩余中，只有约 0.567 s 是可听尾音。",
         "",
         "## 4. V1.2→V1.3 字数与时长差异",
         "",
@@ -337,7 +363,7 @@ def write_md(path: Path, rows: list[dict], summaries: list[dict], diffs: list[di
         "2. P01 的 V1.2 注记写“0–3 s、9–12 s 无旁白”，但 33 字按 4.4 字/秒需 7.5 s；3.0 s 起读只能到 10.5 s（加句内停顿约 10.9 s）。本表以 0–3 s 固定全轨静音为准，P01 尾音改为 10.9–12 s，文字不改。",
         "3. P03 若按 V1.2 的“数字句 3.8 字/秒”执行，会超过 00:42 全轨静音；本表采用 V1.3 的 38 字版本并整体 4.2 字/秒，先保两个范围与 0.3 s 分句停顿，不机械加速。",
         "4. P09 的数字句若慢到 3.8 字/秒，会侵入 02:29 全轨静音；本表按 4.45 字/秒估算，试录时优先压缩“大约两厘米”后的停顿，不删两个数字。",
-        "5. P16 必须让三层在 04:46 前收完；V1.3 将“桥梁改造增重”缩为“改造增重”、将“共同让它失效”缩为“使它失效”，并用 4.55 字/秒估算，给最后 0.5 s 尾音。",
+        "5. P16 必须让三层在 04:46 前收完；V1.3 将“桥梁改造增重”缩为“改造增重”、将“共同让它失效”缩为“使它失效”，并用 4.55 字/秒估算。末字 04:45.43 后只有约 0.567 s 可听尾音；04:46–04:48 是设计全轨静音，不计入尾音。",
         "6. 所有数字读法均为建议；P16 的 NTSB 读法、P03 的一百四十米口播、P09 的“大约两厘米”仍是待确认项。",
     ]
     if errors:
@@ -362,18 +388,26 @@ def main() -> int:
     total_chars_v13 = sum(s["chars_v13"] for s in summaries)
     total_speech = sum(s["speech_frames"] for s in summaries)
     total_pauses = sum(s["pauses_frames"] for s in summaries)
-    total_tail = sum(s["tail_frames"] for s in summaries)
+    total_remaining = sum(s["tail_remaining_frames"] for s in summaries)
+    total_audible = sum(s["audible_tail_frames"] for s in summaries)
+    total_silence = sum(s["design_silence_frames"] for s in summaries)
+    total_post = sum(s["post_silence_frames"] for s in summaries)
     report = [
-        "T131 WP-B 旁白时间轴校验日志",
-        "任务编号：T131-WPB-SOUND-PREP-01",
+        "T131 WP-B 旁白时间轴校验日志（FIX01）",
+        "任务编号：T131-WPB-SOUND-PREP-FIX01",
         "生成时间：2026-12-07 (Asia/Shanghai)",
         "画面基线：full_288s_silent.mp4 / 8640 帧 / 288.000 s / 30 fps",
         f"V1.2 字数（不含空格，含标点）：{total_chars_v12}",
         f"V1.3 字数（不含空格，含标点）：{total_chars_v13}",
         f"纯讲述估算：{total_speech / FPS:.3f} s",
         f"段内停顿估算：{total_pauses / FPS:.3f} s",
-        f"各段尾音合计：{total_tail / FPS:.3f} s",
+        f"段末剩余空间合计：{total_remaining / FPS:.3f} s",
+        f"其中可听尾音合计：{total_audible / FPS:.3f} s",
+        f"其中设计全轨静音合计：{total_silence / FPS:.3f} s",
+        f"其中静音后画面余量合计：{total_post / FPS:.3f} s",
         f"声段跨度：{tc(min(r['start_frame'] for r in rows))}–{tc(max(r['end_frame'] for r in rows))}",
+        "",
+        "统计口径：段末剩余空间 = 可听尾音 + 设计全轨静音 + 静音后画面余量；设计静音不计入尾音。",
         "",
         "静音窗口：",
     ]
@@ -392,7 +426,9 @@ def main() -> int:
         report.append(
             f"- {s['segment']} 画面{s['segment_start']}–{s['segment_end']} 入点{s['first_cue']} "
             f"末字{s['last_cue']} 字数{s['chars_v12']}→{s['chars_v13']} "
-            f"讲述{s['speech_s']}s 停顿{s['pauses_s']}s 尾音{s['tail_s']}s"
+            f"讲述{s['speech_s']}s 停顿{s['pauses_s']}s "
+            f"段末剩余{s['tail_remaining_s']}s 可听尾音{s['audible_tail_s']}s "
+            f"设计静音{s['design_silence_s']}s 静音后余量{s['post_silence_s']}s"
         )
     report += ["", f"结果：{'PASS' if not errors else 'FAIL'}"]
     if errors:
@@ -404,31 +440,26 @@ def main() -> int:
         "2) P01 的 V1.2 9–12 s 无旁白与 33 字冲突；本表以 0–3 s 固定静音为准，尾音 10.9–12 s。",
         "3) P03 的数字句 3.8 字/s 会超过 00:42 静音；本表采用 V1.3 38 字、4.2 字/s。",
         "4) P09 的数字句 3.8 字/s 会超过 02:29 静音；本表采用 4.45 字/s。",
-        "5) P16 采用 V1.3 93 字、4.55 字/s，三层停顿 1.0 s，末字 04:45.43，04:46 全轨静音不被覆盖。",
+        "5) P10 采用 FIX01 的“五个未检出可辨位移”，7/5/2/2 统计不变；如末字后移，优先压缩段内停顿。",
+        "6) P16 采用 V1.3 93 字、4.55 字/s；末字 04:45.43，可听尾音至 04:46 约 0.567 s；04:46–04:48 为设计全轨静音，不计尾音。",
     ]
     (logs / "时间轴校验日志.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
-    (logs / "时间轴校验摘要.json").write_text(json.dumps({
+    summary_json = {
         "v12_chars": total_chars_v12,
         "v13_chars": total_chars_v13,
         "speech_s": round(total_speech / FPS, 3),
         "pauses_s": round(total_pauses / FPS, 3),
-        "tail_s": round(total_tail / FPS, 3),
+        "tail_remaining_s": round(total_remaining / FPS, 3),
+        "audible_tail_s": round(total_audible / FPS, 3),
+        "design_silence_s": round(total_silence / FPS, 3),
+        "post_silence_s": round(total_post / FPS, 3),
         "first": tc(min(r["start_frame"] for r in rows)),
         "last": tc(max(r["end_frame"] for r in rows)),
         "pass": not errors,
         "errors": errors,
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({
-        "v12_chars": total_chars_v12,
-        "v13_chars": total_chars_v13,
-        "speech_s": round(total_speech / FPS, 3),
-        "pauses_s": round(total_pauses / FPS, 3),
-        "tail_s": round(total_tail / FPS, 3),
-        "first": tc(min(r["start_frame"] for r in rows)),
-        "last": tc(max(r["end_frame"] for r in rows)),
-        "pass": not errors,
-        "errors": errors,
-    }, ensure_ascii=False, indent=2))
+    }
+    (logs / "时间轴校验摘要.json").write_text(json.dumps(summary_json, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary_json, ensure_ascii=False, indent=2))
     return 0 if not errors else 1
 
 

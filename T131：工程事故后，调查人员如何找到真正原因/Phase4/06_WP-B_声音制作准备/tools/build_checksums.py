@@ -16,8 +16,10 @@ OUT = WPB / "checksums" / "SHA256SUMS.txt"
 EXTRA = [
     "tasks/reports/T131-WPB-SOUND-PREP-01.md",
     "tasks/claimed/T131-WPB-SOUND-PREP-01.md",
+    "tasks/claimed/T131-WPB-SOUND-PREP-FIX01.md",
     "tasks/STATUS.md",
     "tasks/inbox/T131_WP-B_声音制作准备任务书.md",
+    "tasks/inbox/T131_WP-B_声音准备包审核补正_FIX01.md",
     "T131：工程事故后，调查人员如何找到真正原因/Phase4/01_整片审核与成片准备/script/正式版旁白稿_V1.2.md",
     "T131：工程事故后，调查人员如何找到真正原因/Phase4/01_整片审核与成片准备/audio/正式版声音设计方案_V1.1.md",
     "T131：工程事故后，调查人员如何找到真正原因/Phase4/01_整片审核与成片准备/storyboard/正式版3-5分钟分镜时间线_V1.2.md",
