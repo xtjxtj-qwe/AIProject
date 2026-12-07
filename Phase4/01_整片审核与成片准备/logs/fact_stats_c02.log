@@ -1,0 +1,18 @@
+fact matrix: Phase4_事实与叙事核对矩阵_V1.2.md
+rows=28
+ids=F01,F02,F03,F04,F05,F06,F07,F08,F09,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28
+duplicate_ids=none
+grades: A=24 | A/B=2 | B=1 | C=1
+sources: 一手摘录=15 | 转述=12 | —=1
+F02_has_1,000_ft=True
+F02_has_305_m=True
+F02_has_456_ft=True
+F02_has_139_m=True
+F02_has_108_ft=True
+F02_has_33_m=True
+F02_has_不得合并=True
+F28_source_online_check=True
+F28_no_pdf_claim=True
+
+storyboard_refs=F01,F02,F03,F04,F05,F06,F08,F09,F12,F13,F14,F15,F16,F17,F18,F19,F20,F23,F24,F25,F28
+storyboard_missing=none

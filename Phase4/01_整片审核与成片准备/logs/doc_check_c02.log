@@ -1,0 +1,23 @@
+matrix_rows=28 chars=877 tell_sum=199.4
+vo_paragraphs=16
+vo_chars_by_seg=P01:33,P02:47,P03:41,P04:43,P05:66,P06:61,P07:68,P08:51,P09:38,P10:72,P11:66,P12:59,P13:34,P14:36,P15:65,P16:97
+vo_chars_total=877
+vo_tell_total=199.4
+vo_gap_total=88.6
+vo_table_total_duration=288
+storyboard_segments=16 sum=288
+timeline_overlap_or_gap=none
+silence_rows=6 full=5 music_only=1
+full_silence_seconds=23
+music_only_seconds=2
+silence_overlap_violations=none
+wp_A6_F01_F28=True
+wp_A6_F27_stale=False
+wp_C4_has_F28=True
+storyboard_P02_139=True
+storyboard_P02_305_as_main=False
+storyboard_P03_305_139=True
+sound_has_full_type=True
+sound_has_music_type=True
+old_silence_0226=False
+old_silence_0434=False
