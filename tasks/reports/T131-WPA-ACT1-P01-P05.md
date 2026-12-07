@@ -4,8 +4,8 @@
 - **任务书**：`tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md`（提交 `19fd864bdd4ef42afd3fbaf4213b8fce7fe8023a`）
 - **输入基线**：`c3b9bce68a7e599aa1cfa28cf45e6507434ef85f`
 - **执行起点 HEAD**：`19fd864bdd4ef42afd3fbaf4213b8fce7fe8023a`
-- **主提交**：`待回填`
-- **回填提交**：`见文末`
+- **主提交**：`9cf0ca6a6924fa275e21450a7a79f5664726796a`
+- **回填提交**：`见文末（backfill main commit SHA 9cf0ca6）`
 - **状态**：**待 GPT 审核**（不自行宣布通过）
 - **日期**：2026-12-07
 
@@ -122,6 +122,6 @@ P01–P05 五镜、86 秒连续静音合辑、独立 Remotion 源码、15 张关
 
 ## 8. 提交记录
 
-- 主提交：`待回填`
-- 回填提交：`见本轮第二次提交`
+- 主提交：`9cf0ca6a6924fa275e21450a7a79f5664726796a`
+- 回填提交：`见本轮第二次提交（backfill main commit SHA 9cf0ca6）`
 - 同步校验：提交后执行 `git rev-list --left-right --count origin/main...HEAD`，目标 `0 0`。
