@@ -3,7 +3,7 @@
 - **更新时间**：2026-12-07
 - **当前任务编号**：`T131-P4-CORRECTION-01`（任务书 `e38afe3`）
 - **输入基线**：`e38afe3b8b2b3496c6415fa94dc16c53cc21591c`
-- **最新提交**：主提交见 `tasks/reports/T131-P4-CORRECTION-01.md` 文末（含回填 SHA）
+- **最新提交**：`6dae85bcec1b33cf7dbafa2685fd3fd2406caba0`（本任务主提交；回填提交信息含 `backfill main commit SHA 6dae85b`）
 - **任务状态**：**待 GPT 复审**（审核结论由 GPT 侧给出，本文件不宣布通过）
 - **阶段**：Phase 4 补正 —— 事实编号、结论措辞与统计统一
 

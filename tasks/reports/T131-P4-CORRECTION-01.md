@@ -145,8 +145,8 @@
 
 ## 提交回填
 
-- 主提交：`（待回填）`
-- 回填提交：`（待回填，提交信息含 backfill main commit SHA）`
+- 主提交：`6dae85bcec1b33cf7dbafa2685fd3fd2406caba0`
+- 回填提交：本文件所在提交（提交信息含 `backfill main commit SHA 6dae85b`）
 - 校验：推送后 `git rev-list --left-right --count origin/main...HEAD` = `0 0`
 
 > 状态：待 GPT 复审；本文件不声明审核通过。

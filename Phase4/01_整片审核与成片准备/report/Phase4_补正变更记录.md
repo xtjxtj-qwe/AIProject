@@ -190,6 +190,6 @@
 
 ## 10. 提交
 
-- 主提交：`（待回填）`
-- 回填提交：`（待回填）`
+- 主提交：`6dae85bcec1b33cf7dbafa2685fd3fd2406caba0`
+- 回填提交：本文件所在提交（提交信息含 `backfill main commit SHA 6dae85b`）
 - 状态：**待 GPT 复审**
