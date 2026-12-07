@@ -108,7 +108,10 @@ export const NodeLayers: React.FC = () => {
   // T18 批次3D / 3E 曾把 L2 起点前移到 36、37 验证：空档可消，但双线会挪到 f38–f39。
   // 批次3F 定稿采用 3C 的 38–46，接受 f38–f40 约 0.1 s 的过渡空档，换取不出现双节点。
   const l1 = 1 - fadeOp(frame, 34, 42);
-  const l2 = fadeOp(frame, 38, 46) * (1 - fade(frame, 118, 136));
+  // T18 批次4C：退场窗由 118–136 提前到 100–116（批次4B 方案A）。
+  // 依据：两层 >0.80 的「满亮共存」由 34 帧/1.13 s 降到 16 帧/0.53 s；L2 的三组说明
+  // （上弦 30–46 / 受压 46–62 / 受拉 62–74）均已在 74 帧前结束，提前退场不截断文字。
+  const l2 = fadeOp(frame, 38, 46) * (1 - fade(frame, 100, 116));
   const l3 = fadeOp(frame, 78, 90);
   const lPanel = fade(frame, 124, 138); // 138–149 共 12 帧完全静止，供 S05 硬切承接
   const uDash = lin(frame, 10, 30); // U10 框虚线巡回（整 4 个周期，首末相位相同）
