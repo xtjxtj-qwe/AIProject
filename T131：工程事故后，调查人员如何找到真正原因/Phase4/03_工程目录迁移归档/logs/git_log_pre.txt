@@ -1,0 +1,8 @@
+c4a229d (HEAD -> main, origin/main, origin/HEAD) Add T131 Phase4 directory migration task
+0dee083 Add T131 Phase4 directory normalization task
+e8e2e75 Record GPT approval for T131 WP-A Act1 P01-P05
+e7e8f57 Approve T131 WP-A Act1 P01-P05 visual review
+2107c9c record backfill commit SHA b1281b9
+b1281b9 backfill main commit SHA 9cf0ca6
+9cf0ca6 Phase4 WP-A Act1 P01-P05: 86s silent preview, source, evidence and reports
+19fd864 Add T131 WP-A first act visual production task

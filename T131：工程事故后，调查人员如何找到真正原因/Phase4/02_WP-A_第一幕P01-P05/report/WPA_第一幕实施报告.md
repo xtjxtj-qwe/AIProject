@@ -26,7 +26,7 @@ P01–P05 五镜、86 秒连续静音合辑、可复现 Remotion 源码、15 张
 | Phase 3 | 未修改 `Phase3/03_批次A_S01-S10/src/**`、Root、主题、预览、报告、证据；未重渲 75 秒 |
 | 资产 | 未使用 M-11 原始监控、未授权第三方照片、生成式事故影像 |
 
-本轮全部新增文件位于 `Phase4/02_WP-A_第一幕P01-P05/` 和 `tasks/`，不覆盖历史任务书、报告或证据。
+本轮全部新增文件位于 `T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/` 和 `tasks/`，不覆盖历史任务书、报告或证据。
 
 ---
 
@@ -34,7 +34,7 @@ P01–P05 五镜、86 秒连续静音合辑、可复现 Remotion 源码、15 张
 
 ### 3.1 独立工程，避免碰 Phase 3
 
-- 新建独立 Remotion 工程：`Phase4/02_WP-A_第一幕P01-P05/`。
+- 新建独立 Remotion 工程：`T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/`。
 - `node_modules` 用 Windows Junction 指向 `Phase3/03_批次A_S01-S10/node_modules`，复用 remotion 4.0.548、React 19.3.1、TypeScript 5.9.3 与本机 Chrome，不复制依赖、不改 Phase 3 的 `package.json`。
 - 新建 `src/index.ts`、`src/Root.tsx`、`src/theme.ts`、`src/lib/**`、`src/components/**`、`src/scenes/**`；不修改 Phase 3 的 `Root.tsx` 或任何已验收镜头。
 
@@ -134,7 +134,7 @@ P02 的 USGS 影像是 640×480 放大到 1160×870 再缩到 360×270，画质�
 
 ## 8. 交付路径
 
-- 工程：`Phase4/02_WP-A_第一幕P01-P05/`
+- 工程：`T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/`
 - 五段：`preview/P01.mp4` … `preview/P05.mp4`
 - 合辑：`preview/A1_act1_00-00_01-26.mp4`
 - 关键帧：`stills/P01_key_*.png` … `stills/P05_key_*.png`

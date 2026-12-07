@@ -126,23 +126,23 @@ C-02 五项补正全部完成并推送：P03/F02 拆开"约1,000 ft 桥面桁架
 
 | 文件 | 说明 |
 |---|---|
-| `Phase4/.../report/Phase4_事实与叙事核对矩阵_V1.2.md` | F02 三范围、F28 来源、G-09 |
-| `Phase4/.../script/正式版旁白稿_V1.2.md` | P03 重写、877 字 |
-| `Phase4/.../storyboard/正式版3-5分钟分镜时间线_V1.2.md` | P02 139 m、P03 拆分 |
-| `Phase4/.../audio/正式版声音设计方案_V1.1.md` | 静音窗口重算 |
-| `Phase4/.../plan/下一阶段制作工作包与验收标准_V1.1.md` | A-6/C-4 更新 |
-| `Phase4/.../report/Phase4_C-02补正变更记录.md` | 五项前后对照 |
-| `Phase4/.../logs/tsc_c02.log` | tsc exit 0 |
-| `Phase4/.../logs/fact_stats_c02.log` | 事实统计 |
-| `Phase4/.../logs/doc_check_c02.log` | 字数/时间/静音/引用核对 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../report/Phase4_事实与叙事核对矩阵_V1.2.md` | F02 三范围、F28 来源、G-09 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../script/正式版旁白稿_V1.2.md` | P03 重写、877 字 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../storyboard/正式版3-5分钟分镜时间线_V1.2.md` | P02 139 m、P03 拆分 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../audio/正式版声音设计方案_V1.1.md` | 静音窗口重算 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../plan/下一阶段制作工作包与验收标准_V1.1.md` | A-6/C-4 更新 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../report/Phase4_C-02补正变更记录.md` | 五项前后对照 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../logs/tsc_c02.log` | tsc exit 0 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../logs/fact_stats_c02.log` | 事实统计 |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../logs/doc_check_c02.log` | 字数/时间/静音/引用核对 |
 | `tasks/claimed/T131-P4-CORRECTION-02.md` | 领取记录 |
 | `tasks/reports/T131-P4-CORRECTION-02.md` | 本报告 |
 
 ### 6.2 更新
 
-- `Phase4/.../report/Phase4_交付总报告.md` → V1.2
-- `Phase4/.../README.md` → 现行/存档分段、65 文件
-- `Phase4/.../checksums/SHA256SUMS.txt` → 64 行
+- `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../report/Phase4_交付总报告.md` → V1.2
+- `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../README.md` → 现行/存档分段、65 文件
+- `T131：工程事故后，调查人员如何找到真正原因/Phase4/.../checksums/SHA256SUMS.txt` → 64 行
 - `tasks/STATUS.md` → C-02 状态
 - `tasks/reports/T131-P4-CORRECTION-01.md` → 加 C-02 后续说明（不追改历史数据）
 - `tasks/reports/T131-P4-FULL-REVIEW-PREP.md` → 加 C-02 后续说明

@@ -1,0 +1,36 @@
+T131 DIR MIGRATION ENGINEERING CHECK
+DATE=2026-12-07T17:00:37.5453836+08:00
+PROJECT=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\_github_upload\_work\AIProject\T131：工程事故后，调查人员如何找到真正原因\Phase4\02_WP-A_第一幕P01-P05
+DEP_TARGET=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\03_批次A_S01-S10\node_modules
+DEP_TARGET_EXISTS=True
+JUNCTION_CREATED=True
+--- TSC ---
+TSC_EXIT=0
+--- COMPOSITIONS ---
+🧹 Webpack config change detected. Clearing cache...
+Bundling code        [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m 6%
+Bundling code        [34m━━━╸[39m[2m━━━━━━━━━━━━━━[22m 21%
+Bundling code        [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m 32%
+Bundling code        [34m━━━━━━━╸[39m[2m━━━━━━━━━━[22m 43%
+Bundling code        [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m 54%
+Bundling code        [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m 65%
+Bundling code        [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 71%
+Bundling code        [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 76%
+Bundling code        [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 81%
+Bundling code        [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 87%
+Bundling code        [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 92%
+Bundling code        [34m━━━━━━━━━━━━━━━━━╸[39m 98%
+Bundling code        [34m━━━━━━━━━━━━━━━━━━[39m 100%
+Bundled code         [34m━━━━━━━━━━━━━━━━━━[39m [90m31406ms[39m
+⚡️ Cached bundle. Subsequent renders will be faster.
+
+The following compositions are available:
+
+wpa-p01     30      1920x1080      360 (12.00 sec)
+wpa-p02     30      1920x1080      600 (20.00 sec)
+wpa-p03     30      1920x1080      540 (18.00 sec)
+wpa-p04     30      1920x1080      540 (18.00 sec)
+wpa-p05     30      1920x1080      540 (18.00 sec)
+wpa-act1    30      1920x1080      2580 (86.00 sec)
+COMPOSITIONS_EXIT=0
+JUNCTION_REMOVED=True

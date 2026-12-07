@@ -1,0 +1,51 @@
+T131 PHASE4 OLD-ROOT PATH SCAN
+SCOPE=all tracked text except new Phase4/03_工程目录迁移归档 audit folder
+PATTERN=(?<!T131：工程事故后，调查人员如何找到真正原因/)Phase4/
+---
+README.md:11:该目录内包含 `Phase2/`、`Phase3/`、`Phase4/`、`资产/` 与项目 README。仓库根目录的 `Phase4/` 已整体迁入该目录，不再保留旧位置。
+T131：工程事故后，调查人员如何找到真正原因/Phase4/01_整片审核与成片准备/README.md:3:> 本文中的 `Phase3/...`、`Phase4/...`、`资产/...` 路径均相对于 T131 项目根目录；从仓库根目录引用时需加 `T131：工程事故后，调查人员如何找到真正原因/` 前缀。
+T131：工程事故后，调查人员如何找到真正原因/Phase4/01_整片审核与成片准备/report/Phase4_补正变更记录.md:159:**未改动**：`Phase3/**` 全部；`Phase4/**` 的 V1.0 原文件；历史证据图。
+T131：工程事故后，调查人员如何找到真正原因/README.MD:11:| `Phase4/` | Phase 4 整片审核、正式版准备与 WP-A 第一幕 |
+T131：工程事故后，调查人员如何找到真正原因/README.MD:17:`Phase4/` 于 2026-12-07 从仓库根目录整体迁入本目录，迁移记录见：
+T131：工程事故后，调查人员如何找到真正原因/README.MD:19:`Phase4/03_工程目录迁移归档/`
+T131：工程事故后，调查人员如何找到真正原因/README.MD:23:- 本目录内文档中的 `Phase3/...`、`Phase4/...`、`资产/...` 默认相对于本 T131 项目根目录。
+tasks/STATUS.md:18:2. **旧位置**：仓库根目录 `Phase4/`，已不存在。
+tasks/STATUS.md:20:4. **目标结构**：项目目录下同时存在 `Phase2/`、`Phase3/`、`Phase4/`、`资产/`、`README.MD`、资产总览图。
+tasks/STATUS.md:40:- 修复方向：`Phase4/<相对路径>` → `T131：工程事故后，调查人员如何找到真正原因/Phase4/<相对路径>`
+tasks/STATUS.md:86:    Phase4/
+tasks/claimed/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:9:- **范围**：根目录 `Phase4/` 整体迁入 `T131：工程事故后，调查人员如何找到真正原因/Phase4/`；修复路径引用；验证；归档。不渲染，不制作 P06–P10。
+tasks/claimed/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:15:- 目标项目目录已存在，迁移前无 `Phase4/`，无同名冲突。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:13:把仓库根目录现有的整个 `Phase4/` **完整迁移**到现有中文全名项目目录内：
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:15:- 迁移前：`Phase4/`
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:24:- 保留根目录旧 `Phase4/` 的任何残留文件；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:31:2. 确认仓库根目录现有四项：`Phase4/`、`README.md`、`T131：工程事故后，调查人员如何找到真正原因/`、`tasks/`。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:32:3. 确认目标中文全名目录已经存在，当前已有 `Phase2/`、`Phase3/`、`资产/` 和 `README.MD`；目标内目前没有 `Phase4/`。不得新建新的T131目录。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:39:1. 在同一Git仓库中将根目录 `Phase4/` 整体移动到：
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:44:5. 移动后确认根目录不再存在 `Phase4/`，目标目录恰好存在一个 `Phase4/`。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:51:- `Phase4/`、`./Phase4/`、`../Phase4/`；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:52:- `Phase4/01_整片审核与成片准备/`；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:53:- `Phase4/02_WP-A_第一幕P01-P05/`；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:83:1. **目录树检查**：根目录无 `Phase4/`；目标项目目录下有且只有一个 `Phase4/`；Phase2/Phase3/资产/README.MD均保持原位。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:8:- **当前错误位置**：仓库根目录 `Phase4/`
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:17:因此本任务必须把根目录现有 `Phase4/` 整体迁入上述现有目录，最终路径为：
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:23:- 只复制Phase4到目标后仍把旧 `Phase4/` 留在仓库根目录；
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:34:3. 盘点根目录 `Phase4/` 完整目录树、文件数、目录数、总字节数、文件SHA-256及Git blob SHA；当前基线树约189个条目（165文件、24目录），以实际最新盘点为准。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:41:1. 使用Git原生移动方式（`git mv`优先）把仓库根目录整个 `Phase4/` 移入现有中文全名目录。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:43:3. 迁移完成后，仓库根目录不得再存在 `Phase4/`。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:44:4. 不得新建第二个T131项目目录；最终应是现有中文目录内同时存在 `Phase2/`、`Phase3/`、`Phase4/`、`资产/`。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:49:迁移后必须扫描全仓库文本与配置文件（至少包括md/mdx/txt/json/yaml/yml/ts/tsx/js/jsx/css/html/sh/shell/ps1/cjs/mjs及相关工程配置），查找所有指向旧根目录 `Phase4/` 的引用。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:64:4. 不要全局盲目替换字符串 `Phase4/`：必须区分旧根路径与已经处于T131项目目录中的合法相对路径，避免把路径改成重复的 `T131.../T131.../Phase4`。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:71:1. **结构验证**：旧根目录 `Phase4/` 不存在；新目标目录存在；项目目录下Phase2/Phase3/Phase4/资产均存在；没有第二个T131目录。
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:16:仓库根目录 `Phase4/` 已用 `git mv` 整体迁入 `T131：工程事故后，调查人员如何找到真正原因/Phase4/`；165 个原文件、24 个目录（含根）、38,669,597 字节在迁移时逐文件 SHA-256 一致；14 个文档完成必要的路径修复；`tsc --noEmit` 与 `remotion compositions` 退出码均为 0；未渲染、未重编码、未启动 P06–P10。
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:35:- `Phase4/`：165 文件、24 目录（含根）、38,669,597 字节
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:38:- 目标内无 `Phase4/`，无冲突
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:48:- 根目录 `Phase4/` 已不存在
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:49:- 目标 `Phase4/` 存在且唯一
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:65:| 结构：根目录无 `Phase4/` | 通过 | `logs/structural_checks.log` |
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:66:| 目标有且只有一个 `Phase4/` | 通过 | 同上 |
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:67:| Phase2/Phase3/Phase4/资产均存在 | 通过 | 同上 |
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:85:3. 未修改 `Phase4/01_整片审核与成片准备/report/Phase4_补正变更记录.md:159` 中“`Phase4/**` 的 V1.0 原文件”这一历史范围表述；它是历史说明，不是运行时链接。
+tasks/reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md:86:4. 历史任务书、审核记录中仍有描述“旧根目录 Phase4/”的文字；已列为例外，不代表失效路径。
+tasks/reviews/T131_WP-A_第一幕P01-P05_GPT审核通过.md:47:下一轮任务书必须先安排目录整理：将仓库根目录现有`Phase4/`整体迁入该现有中文全名目录下，目标为：
+tasks/reviews/T131_WP-A_第一幕P01-P05_GPT审核通过.md:51:不得新建第二个`T131/`目录，不得只复制而留下根目录旧`Phase4/`。迁移时更新相对路径、源码/素材/预览/报告/日志/配置引用及文档链接，核对文件完整性和构建路径。仓库级`tasks/`继续留在根目录，不随Phase4迁移。
+GREP_EXIT=0

@@ -35,7 +35,7 @@ P01–P05 五镜、86 秒连续静音合辑、独立 Remotion 源码、15 张关
 
 | 文件 | 规格 | 大小 | SHA256 |
 |---|---|---:|---|
-| `Phase4/02_WP-A_第一幕P01-P05/preview/P01.mp4` | 12.000 s / 360f | 827,805 B | `2a910cadd34a983817c493e53ca4f11d2974f3c3bcc5f0b3ea2070ccaf3aa75c` |
+| `T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/preview/P01.mp4` | 12.000 s / 360f | 827,805 B | `2a910cadd34a983817c493e53ca4f11d2974f3c3bcc5f0b3ea2070ccaf3aa75c` |
 | `.../preview/P02.mp4` | 20.000 s / 600f | 4,663,937 B | `5bd8b8ccfb4c0bda49b2da6ddc42980d7e4734d0d2122b0816c522d347319ee8` |
 | `.../preview/P03.mp4` | 18.000 s / 540f | 1,749,891 B | `70e4d611143e4821280d22bf4fee7c0ac019a730a8458459f1b1a40104405067` |
 | `.../preview/P04.mp4` | 18.000 s / 540f | 1,354,538 B | `289672a9183097f32740c16c2c41ff3dd07495e92f7f67bb67c68ff10c2fd520` |
@@ -46,8 +46,8 @@ P01–P05 五镜、86 秒连续静音合辑、独立 Remotion 源码、15 张关
 
 ### 3.2 源码与资产
 
-- `Phase4/02_WP-A_第一幕P01-P05/src/**`：14 个文件、约 1,696 行；6 个 Composition。
-- `Phase4/02_WP-A_第一幕P01-P05/public/wpa/usgs_2004_bridge.jpg`：147,451 B，640×480，USGS 2004 M-05 公有领域。
+- `T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/src/**`：14 个文件、约 1,696 行；6 个 Composition。
+- `T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/public/wpa/usgs_2004_bridge.jpg`：147,451 B，640×480，USGS 2004 M-05 公有领域。
 - `node_modules` 为 Phase 3 依赖的 Windows Junction；未复制、未修改。
 
 ### 3.3 证据
@@ -59,7 +59,7 @@ P01–P05 五镜、86 秒连续静音合辑、独立 Remotion 源码、15 张关
 
 ### 3.4 报告与日志
 
-- `Phase4/02_WP-A_第一幕P01-P05/report/WPA_第一幕实施报告.md`
+- `T131：工程事故后，调查人员如何找到真正原因/Phase4/02_WP-A_第一幕P01-P05/report/WPA_第一幕实施报告.md`
 - `.../report/WPA_事实与画面核对表.md`
 - `.../report/WPA_技术质检报告.md`
 - `.../report/WPA_变更记录.md`

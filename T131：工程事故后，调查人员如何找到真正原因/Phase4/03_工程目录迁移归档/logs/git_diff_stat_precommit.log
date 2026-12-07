@@ -1,0 +1,208 @@
+ README.md                                          |  13 +-
+ .../Phase4}/01_整片审核与成片准备/README.md        |   4 +-
+ .../audio/正式版声音设计方案_V1.0.md               |   0
+ .../audio/正式版声音设计方案_V1.1.md               |   0
+ .../01_整片审核与成片准备/checksums/SHA256SUMS.txt |   0
+ .../evidence/切点条/cuts_01.png                    | Bin
+ .../evidence/切点条/cuts_02.png                    | Bin
+ .../evidence/切点条/cuts_03.png                    | Bin
+ .../evidence/切点条/cuts_04.png                    | Bin
+ .../evidence/切点条/cuts_05.png                    | Bin
+ .../evidence/切点条/cuts_06.png                    | Bin
+ .../evidence/切点条/cuts_07.png                    | Bin
+ .../01_整片审核与成片准备/evidence/播放检查记录.md |   0
+ .../整片关键帧与问题截图/contact_2fps_01.png       | Bin
+ .../整片关键帧与问题截图/contact_2fps_02.png       | Bin
+ .../整片关键帧与问题截图/contact_2fps_03.png       | Bin
+ .../整片关键帧与问题截图/contact_2fps_04.png       | Bin
+ .../整片关键帧与问题截图/contact_2fps_05.png       | Bin
+ .../整片关键帧与问题截图/contact_2fps_06.png       | Bin
+ .../整片关键帧与问题截图/crop_s01_card.png         | Bin
+ .../整片关键帧与问题截图/crop_s07_scale.png        | Bin
+ .../整片关键帧与问题截图/crop_s10_legend.png       | Bin
+ .../整片关键帧与问题截图/crop_s15_labels.png       | Bin
+ .../evidence/整片关键帧与问题截图/frame_0000.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0060.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0090.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0240.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0375.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0450.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0510.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0600.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0690.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0780.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_0870.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_1020.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_1200.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_1380.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_1620.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_1680.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_1800.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_2010.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_2100.png   | Bin
+ .../evidence/整片关键帧与问题截图/frame_2249.png   | Bin
+ .../01_整片审核与成片准备/logs/doc_check_c02.log   |   0
+ .../01_整片审核与成片准备/logs/fact_stats_c02.log  |   0
+ .../logs/fact_stats_check.log                      |   0
+ .../01_整片审核与成片准备/logs/tsc_baseline.log    |   0
+ .../Phase4}/01_整片审核与成片准备/logs/tsc_c02.log |   0
+ .../01_整片审核与成片准备/logs/tsc_correction.log  |   0
+ .../plan/下一阶段制作工作包与验收标准_V1.0.md      |   0
+ .../plan/下一阶段制作工作包与验收标准_V1.1.md      |   0
+ .../report/Phase4_C-02补正变更记录.md              |   0
+ .../report/Phase4_事实与叙事核对矩阵.md            |   0
+ .../report/Phase4_事实与叙事核对矩阵_V1.1.md       |   0
+ .../report/Phase4_事实与叙事核对矩阵_V1.2.md       |   0
+ .../report/Phase4_交付总报告.md                    |   0
+ .../report/Phase4_整片动态审核报告.md              |   0
+ .../report/Phase4_素材版权登记表.md                |   0
+ .../report/Phase4_素材版权登记表_V1.1.md           |   0
+ .../report/Phase4_补正变更记录.md                  |   0
+ .../script/正式版旁白稿_V1.0.md                    |   0
+ .../script/正式版旁白稿_V1.1.md                    |   0
+ .../script/正式版旁白稿_V1.2.md                    |   0
+ .../storyboard/正式版3-5分钟分镜时间线_V1.0.md     |   0
+ .../storyboard/正式版3-5分钟分镜时间线_V1.1.md     |   0
+ .../storyboard/正式版3-5分钟分镜时间线_V1.2.md     |   0
+ .../Phase4}/02_WP-A_第一幕P01-P05/README.md        |   2 +
+ .../evidence/contact_sheet.html                    |   0
+ .../evidence/cut_P01_P02.html                      |   0
+ .../evidence/cut_P02_P03.html                      |   0
+ .../evidence/cut_P03_P04.html                      |   0
+ .../evidence/cut_P04_P05.html                      |   0
+ .../evidence/range_305_139.html                    |   0
+ .../evidence/readability.html                      |   0
+ .../02_WP-A_第一幕P01-P05/logs/SHA256SUMS.txt      |   0
+ .../logs/black_A1_act1_00-00_01-26.log             |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_P01.log       |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_P02.log       |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_P03.log       |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_P04.log       |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_P05.log       |   0
+ .../logs/black_th004_A1_act1_00-00_01-26.log       |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_th004_P01.log |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_th004_P02.log |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_th004_P03.log |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_th004_P04.log |   0
+ .../02_WP-A_第一幕P01-P05/logs/black_th004_P05.log |   0
+ .../logs/compositions_final.log                    |   0
+ .../logs/compositions_initial.log                  |   0
+ .../02_WP-A_第一幕P01-P05/logs/exit_codes.log      |   0
+ .../02_WP-A_第一幕P01-P05/logs/extract_stills.log  |   0
+ .../logs/ffprobe_A1_act1_00-00_01-26.json          |   0
+ .../02_WP-A_第一幕P01-P05/logs/ffprobe_P01.json    |   0
+ .../02_WP-A_第一幕P01-P05/logs/ffprobe_P02.json    |   0
+ .../02_WP-A_第一幕P01-P05/logs/ffprobe_P03.json    |   0
+ .../02_WP-A_第一幕P01-P05/logs/ffprobe_P04.json    |   0
+ .../02_WP-A_第一幕P01-P05/logs/ffprobe_P05.json    |   0
+ .../logs/p01_narration_duration.log                |   0
+ .../logs/p01_narration_placeholder.wav             | Bin
+ .../02_WP-A_第一幕P01-P05/logs/render_wpa-act1.log |   0
+ .../02_WP-A_第一幕P01-P05/logs/render_wpa-p01.log  |   0
+ .../02_WP-A_第一幕P01-P05/logs/render_wpa-p02.log  |   0
+ .../02_WP-A_第一幕P01-P05/logs/render_wpa-p03.log  |   0
+ .../02_WP-A_第一幕P01-P05/logs/render_wpa-p04.log  |   0
+ .../02_WP-A_第一幕P01-P05/logs/render_wpa-p05.log  |   0
+ .../02_WP-A_第一幕P01-P05/logs/tsc_final.log       |   0
+ .../02_WP-A_第一幕P01-P05/logs/tsc_initial.log     |   0
+ .../Phase4}/02_WP-A_第一幕P01-P05/package.json     |   0
+ .../preview/A1_act1_00-00_01-26.mp4                | Bin
+ .../Phase4}/02_WP-A_第一幕P01-P05/preview/P01.mp4  | Bin
+ .../Phase4}/02_WP-A_第一幕P01-P05/preview/P02.mp4  | Bin
+ .../Phase4}/02_WP-A_第一幕P01-P05/preview/P03.mp4  | Bin
+ .../Phase4}/02_WP-A_第一幕P01-P05/preview/P04.mp4  | Bin
+ .../Phase4}/02_WP-A_第一幕P01-P05/preview/P05.mp4  | Bin
+ .../public/wpa/usgs_2004_bridge.jpg                | Bin
+ .../02_WP-A_第一幕P01-P05/remotion.config.ts       |   0
+ .../report/WPA_事实与画面核对表.md                 |   2 +-
+ .../02_WP-A_第一幕P01-P05/report/WPA_变更记录.md   |  10 +-
+ .../report/WPA_技术质检报告.md                     |   0
+ .../report/WPA_第一幕实施报告.md                   |   6 +-
+ .../Phase4}/02_WP-A_第一幕P01-P05/src/Root.tsx     |   0
+ .../src/components/BridgeElevation.tsx             |   0
+ .../02_WP-A_第一幕P01-P05/src/components/Tag.tsx   |   0
+ .../src/components/WpaFrame.tsx                    |   0
+ .../Phase4}/02_WP-A_第一幕P01-P05/src/index.ts     |   0
+ .../Phase4}/02_WP-A_第一幕P01-P05/src/lib/anim.ts  |   0
+ .../02_WP-A_第一幕P01-P05/src/lib/bridge.ts        |   0
+ .../02_WP-A_第一幕P01-P05/src/scenes/Act1.tsx      |   0
+ .../src/scenes/P01ColdOpen.tsx                     |   0
+ .../src/scenes/P02BridgeRiver.tsx                  |   0
+ .../src/scenes/P03Collapse.tsx                     |   0
+ .../02_WP-A_第一幕P01-P05/src/scenes/P04Camera.tsx |   0
+ .../02_WP-A_第一幕P01-P05/src/scenes/P05Debris.tsx |   0
+ .../Phase4}/02_WP-A_第一幕P01-P05/src/theme.ts     |   0
+ .../02_WP-A_第一幕P01-P05/stills/P01_key_02s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P01_key_05s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P01_key_09s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P01_key_11s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P02_key_08s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P02_key_15s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P02_key_19s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P03_key_04s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P03_key_11s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P03_key_16s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P04_key_04s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P04_key_08s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P04_key_15s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P05_key_04s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P05_key_11s.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/P05_key_15s.png   | Bin
+ .../stills/contact_sheet_P01-P05.png               | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P01_P02.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P01_last.png  | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P02_P03.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P02_first.png | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P02_last.png  | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P03_P04.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P03_first.png | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P03_last.png  | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P04_P05.png   | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P04_first.png | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P04_last.png  | Bin
+ .../02_WP-A_第一幕P01-P05/stills/cut_P05_first.png | Bin
+ .../stills/range_305_vs_139.png                    | Bin
+ .../stills/readability_P04_P05.png                 | Bin
+ .../Phase4}/02_WP-A_第一幕P01-P05/tsconfig.json    |   0
+ .../Phase4/03_工程目录迁移归档/README.md           |  23 +++
+ .../logs/code_config_ref_scan.log                  |   2 +
+ .../logs/engineering_checks.log                    |  36 ++++
+ .../03_工程目录迁移归档/logs/final_tree_stats.log  |  25 +++
+ .../03_工程目录迁移归档/logs/git_blob_check.log    |   3 +
+ .../03_工程目录迁移归档/logs/git_diff_stat.log     | 201 ++++++++++++++++++++
+ .../logs/git_diff_stat_precommit.log               | 205 ++++++++++++++++++++
+ .../03_工程目录迁移归档/logs/git_lfs_check.log     |   2 +
+ .../03_工程目录迁移归档/logs/git_log_pre.txt       |   8 +
+ .../03_工程目录迁移归档/logs/git_name_status.log   | 204 ++++++++++++++++++++
+ .../logs/git_rename_summary.log                    | 195 +++++++++++++++++++
+ .../03_工程目录迁移归档/logs/git_status_final.txt  | 206 +++++++++++++++++++++
+ .../03_工程目录迁移归档/logs/git_status_pre.txt    |   0
+ .../logs/invalid_root_phase4_refs_after_fix.txt    |  26 +++
+ .../03_工程目录迁移归档/logs/link_check_phase4.log |   3 +
+ .../03_工程目录迁移归档/logs/media_hash_check.log  |   9 +
+ .../logs/phase4_path_refs_after_fix.txt            |  84 +++++++++
+ .../logs/phase4_path_refs_pre.txt                  |  84 +++++++++
+ .../logs/phase4_ref_scan_final.txt                 |  51 +++++
+ .../logs/post_move_integrity.txt                   |   7 +
+ .../logs/pre_migration_summary.txt                 |  11 ++
+ .../03_工程目录迁移归档/logs/ref_fix_apply.log     |  11 ++
+ .../03_工程目录迁移归档/logs/structural_checks.log |  14 ++
+ .../03_工程目录迁移归档/logs/target_pre_stats.txt  |   6 +
+ .../03_工程目录迁移归档/logs/url_ref_scan.log      |   2 +
+ .../Phase4/03_工程目录迁移归档/完整性验证报告.md   |  66 +++++++
+ .../Phase4/03_工程目录迁移归档/工程路径验证报告.md |  81 ++++++++
+ .../03_工程目录迁移归档/残留引用与例外清单.md      |  52 ++++++
+ .../Phase4/03_工程目录迁移归档/路径引用修复清单.md |  42 +++++
+ .../03_工程目录迁移归档/迁移前后文件清单.csv       | 166 +++++++++++++++++
+ .../Phase4/03_工程目录迁移归档/迁移实施报告.md     | 107 +++++++++++
+ .../README.MD                                      |  24 +++
+ tasks/STATUS.md                                    | 140 ++++++++------
+ .../claimed/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md  |  16 ++
+ tasks/inbox/T131_Phase4_补正任务_01.md             |  12 +-
+ .../T131_WP-A_第一幕P01-P05_视觉制作任务书.md      |  12 +-
+ tasks/reports/T131-P4-CORRECTION-01.md             |  18 +-
+ tasks/reports/T131-P4-CORRECTION-02.md             |  24 +--
+ tasks/reports/T131-P4-FULL-REVIEW-PREP.md          |   2 +-
+ .../reports/T131-REPO-MOVE-PHASE4-INTO-PROJECT.md  | 109 +++++++++++
+ tasks/reports/T131-WPA-ACT1-P01-P05.md             |   8 +-
+ 207 files changed, 2224 insertions(+), 110 deletions(-)

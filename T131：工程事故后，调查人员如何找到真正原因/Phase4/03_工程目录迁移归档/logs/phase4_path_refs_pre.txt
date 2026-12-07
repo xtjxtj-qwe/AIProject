@@ -1,0 +1,84 @@
+Phase4/01_整片审核与成片准备/README.md:12:Phase4/01_整片审核与成片准备/
+Phase4/01_整片审核与成片准备/report/Phase4_补正变更记录.md:159:**未改动**：`Phase3/**` 全部；`Phase4/**` 的 V1.0 原文件；历史证据图。
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_事实与画面核对表.md:4:- **事实矩阵**：`Phase4/01_整片审核与成片准备/report/Phase4_事实与叙事核对矩阵_V1.2.md`（F01–F28）
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_变更记录.md:74:| `Phase4/01_整片审核与成片准备/storyboard/正式版3-5分钟分镜时间线_V1.2.md` | P01–P05 镜头卡与时间码 |
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_变更记录.md:75:| `Phase4/01_整片审核与成片准备/script/正式版旁白稿_V1.2.md` | P01–P05 旁白与字数 |
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_变更记录.md:76:| `Phase4/01_整片审核与成片准备/report/Phase4_事实与叙事核对矩阵_V1.2.md` | F01–F28 |
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_变更记录.md:77:| `Phase4/01_整片审核与成片准备/report/Phase4_素材版权登记表_V1.1.md` | M-05 授权状态 |
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_变更记录.md:78:| `Phase4/01_整片审核与成片准备/plan/下一阶段制作工作包与验收标准_V1.1.md` | A-3/A-4/A-6 验收标准 |
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_第一幕实施报告.md:29:本轮全部新增文件位于 `Phase4/02_WP-A_第一幕P01-P05/` 和 `tasks/`，不覆盖历史任务书、报告或证据。
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_第一幕实施报告.md:37:- 新建独立 Remotion 工程：`Phase4/02_WP-A_第一幕P01-P05/`。
+Phase4/02_WP-A_第一幕P01-P05/report/WPA_第一幕实施报告.md:137:- 工程：`Phase4/02_WP-A_第一幕P01-P05/`
+tasks/STATUS.md:17:2. **独立工程**：新建 `Phase4/02_WP-A_第一幕P01-P05/` Remotion 工程；`node_modules` 用 Junction 复用 Phase 3 依赖；未改 Phase 3 源码、Root、主题、预览。
+tasks/STATUS.md:58:2. 下一轮先完成目录整理：将根目录现有 `Phase4/` 整体迁入现有中文全名项目目录 `T131：工程事故后，调查人员如何找到真正原因/Phase4/`；不得新建第二个T131目录，仓库级 `tasks/` 保留根目录。
+tasks/inbox/T131_Phase4_75秒整片审核与正式成片准备.md:248:`T131：工程事故后，调查人员如何找到真正原因/Phase4/01_整片审核与成片准备/`
+tasks/inbox/T131_Phase4_补正任务_01.md:29:- `Phase4/01_整片审核与成片准备/report/Phase4_事实与叙事核对矩阵.md`
+tasks/inbox/T131_Phase4_补正任务_01.md:30:- `Phase4/01_整片审核与成片准备/report/Phase4_素材版权登记表.md`
+tasks/inbox/T131_Phase4_补正任务_01.md:31:- `Phase4/01_整片审核与成片准备/report/Phase4_交付总报告.md`
+tasks/inbox/T131_Phase4_补正任务_01.md:32:- `Phase4/01_整片审核与成片准备/script/正式版旁白稿_V1.0.md`（建议另存 V1.1）
+tasks/inbox/T131_Phase4_补正任务_01.md:33:- `Phase4/01_整片审核与成片准备/storyboard/正式版3-5分钟分镜时间线_V1.0.md`（建议另存 V1.1）
+tasks/inbox/T131_Phase4_补正任务_01.md:38:- `Phase4/01_整片审核与成片准备/report/Phase4_补正变更记录.md`
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:9:  `T131：工程事故后，调查人员如何找到真正原因/Phase4/`
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:13:把仓库根目录现有的整个 `Phase4/` **完整迁移**到现有中文全名项目目录内：
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:15:- 迁移前：`Phase4/`
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:16:- 迁移后：`T131：工程事故后，调查人员如何找到真正原因/Phase4/`
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:24:- 保留根目录旧 `Phase4/` 的任何残留文件；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:31:2. 确认仓库根目录现有四项：`Phase4/`、`README.md`、`T131：工程事故后，调查人员如何找到真正原因/`、`tasks/`。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:32:3. 确认目标中文全名目录已经存在，当前已有 `Phase2/`、`Phase3/`、`资产/` 和 `README.MD`；目标内目前没有 `Phase4/`。不得新建新的T131目录。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:39:1. 在同一Git仓库中将根目录 `Phase4/` 整体移动到：
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:40:   `T131：工程事故后，调查人员如何找到真正原因/Phase4/`
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:44:5. 移动后确认根目录不再存在 `Phase4/`，目标目录恰好存在一个 `Phase4/`。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:51:- `Phase4/`、`./Phase4/`、`../Phase4/`；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:52:- `Phase4/01_整片审核与成片准备/`；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:53:- `Phase4/02_WP-A_第一幕P01-P05/`；
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:83:1. **目录树检查**：根目录无 `Phase4/`；目标项目目录下有且只有一个 `Phase4/`；Phase2/Phase3/资产/README.MD均保持原位。
+tasks/inbox/T131_Phase4整体迁入现有中文项目目录_目录归一化任务书.md:107:   `T131：工程事故后，调查人员如何找到真正原因/Phase4/00_目录迁移记录/`
+tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md:9:  - `Phase4/01_整片审核与成片准备/storyboard/正式版3-5分钟分镜时间线_V1.2.md`
+tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md:10:  - `Phase4/01_整片审核与成片准备/script/正式版旁白稿_V1.2.md`
+tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md:11:  - `Phase4/01_整片审核与成片准备/report/Phase4_事实与叙事核对矩阵_V1.2.md`
+tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md:12:  - `Phase4/01_整片审核与成片准备/report/Phase4_素材版权登记表_V1.1.md`
+tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md:13:  - `Phase4/01_整片审核与成片准备/plan/下一阶段制作工作包与验收标准_V1.1.md`
+tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md:87:`Phase4/02_WP-A_第一幕P01-P05/`
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:7:- **唯一目标目录**：`T131：工程事故后，调查人员如何找到真正原因/Phase4/`
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:8:- **当前错误位置**：仓库根目录 `Phase4/`
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:17:因此本任务必须把根目录现有 `Phase4/` 整体迁入上述现有目录，最终路径为：
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:19:`T131：工程事故后，调查人员如何找到真正原因/Phase4/`
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:23:- 只复制Phase4到目标后仍把旧 `Phase4/` 留在仓库根目录；
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:34:3. 盘点根目录 `Phase4/` 完整目录树、文件数、目录数、总字节数、文件SHA-256及Git blob SHA；当前基线树约189个条目（165文件、24目录），以实际最新盘点为准。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:41:1. 使用Git原生移动方式（`git mv`优先）把仓库根目录整个 `Phase4/` 移入现有中文全名目录。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:43:3. 迁移完成后，仓库根目录不得再存在 `Phase4/`。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:44:4. 不得新建第二个T131项目目录；最终应是现有中文目录内同时存在 `Phase2/`、`Phase3/`、`Phase4/`、`资产/`。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:49:迁移后必须扫描全仓库文本与配置文件（至少包括md/mdx/txt/json/yaml/yml/ts/tsx/js/jsx/css/html/sh/shell/ps1/cjs/mjs及相关工程配置），查找所有指向旧根目录 `Phase4/` 的引用。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:61:1. 把旧的仓库根路径引用改为 `T131：工程事故后，调查人员如何找到真正原因/Phase4/` 下的新路径。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:64:4. 不要全局盲目替换字符串 `Phase4/`：必须区分旧根路径与已经处于T131项目目录中的合法相对路径，避免把路径改成重复的 `T131.../T131.../Phase4`。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:71:1. **结构验证**：旧根目录 `Phase4/` 不存在；新目标目录存在；项目目录下Phase2/Phase3/Phase4/资产均存在；没有第二个T131目录。
+tasks/inbox/T131_工程目录归档迁移_根目录Phase4迁入现有项目目录.md:85:`T131：工程事故后，调查人员如何找到真正原因/Phase4/03_工程目录迁移归档/`
+tasks/reports/T131-P4-CORRECTION-01.md:119:- `Phase4/.../report/Phase4_事实与叙事核对矩阵_V1.1.md`
+tasks/reports/T131-P4-CORRECTION-01.md:120:- `Phase4/.../report/Phase4_素材版权登记表_V1.1.md`
+tasks/reports/T131-P4-CORRECTION-01.md:121:- `Phase4/.../script/正式版旁白稿_V1.1.md`
+tasks/reports/T131-P4-CORRECTION-01.md:122:- `Phase4/.../storyboard/正式版3-5分钟分镜时间线_V1.1.md`
+tasks/reports/T131-P4-CORRECTION-01.md:123:- `Phase4/.../report/Phase4_补正变更记录.md`
+tasks/reports/T131-P4-CORRECTION-01.md:127:- `Phase4/.../report/Phase4_交付总报告.md`
+tasks/reports/T131-P4-CORRECTION-01.md:128:- `Phase4/.../plan/下一阶段制作工作包与验收标准_V1.0.md`（引用 V1.1）
+tasks/reports/T131-P4-CORRECTION-01.md:129:- `Phase4/.../audio/正式版声音设计方案_V1.0.md`（引用 V1.1）
+tasks/reports/T131-P4-CORRECTION-01.md:130:- `Phase4/.../README.md`
+tasks/reports/T131-P4-CORRECTION-02.md:129:| `Phase4/.../report/Phase4_事实与叙事核对矩阵_V1.2.md` | F02 三范围、F28 来源、G-09 |
+tasks/reports/T131-P4-CORRECTION-02.md:130:| `Phase4/.../script/正式版旁白稿_V1.2.md` | P03 重写、877 字 |
+tasks/reports/T131-P4-CORRECTION-02.md:131:| `Phase4/.../storyboard/正式版3-5分钟分镜时间线_V1.2.md` | P02 139 m、P03 拆分 |
+tasks/reports/T131-P4-CORRECTION-02.md:132:| `Phase4/.../audio/正式版声音设计方案_V1.1.md` | 静音窗口重算 |
+tasks/reports/T131-P4-CORRECTION-02.md:133:| `Phase4/.../plan/下一阶段制作工作包与验收标准_V1.1.md` | A-6/C-4 更新 |
+tasks/reports/T131-P4-CORRECTION-02.md:134:| `Phase4/.../report/Phase4_C-02补正变更记录.md` | 五项前后对照 |
+tasks/reports/T131-P4-CORRECTION-02.md:135:| `Phase4/.../logs/tsc_c02.log` | tsc exit 0 |
+tasks/reports/T131-P4-CORRECTION-02.md:136:| `Phase4/.../logs/fact_stats_c02.log` | 事实统计 |
+tasks/reports/T131-P4-CORRECTION-02.md:137:| `Phase4/.../logs/doc_check_c02.log` | 字数/时间/静音/引用核对 |
+tasks/reports/T131-P4-CORRECTION-02.md:143:- `Phase4/.../report/Phase4_交付总报告.md` → V1.2
+tasks/reports/T131-P4-CORRECTION-02.md:144:- `Phase4/.../README.md` → 现行/存档分段、65 文件
+tasks/reports/T131-P4-CORRECTION-02.md:145:- `Phase4/.../checksums/SHA256SUMS.txt` → 64 行
+tasks/reports/T131-P4-FULL-REVIEW-PREP.md:146:**交付文件**（`Phase4/01_整片审核与成片准备/`，补正后共 56 个文件）：
+tasks/reports/T131-WPA-ACT1-P01-P05.md:38:| `Phase4/02_WP-A_第一幕P01-P05/preview/P01.mp4` | 12.000 s / 360f | 827,805 B | `2a910cadd34a983817c493e53ca4f11d2974f3c3bcc5f0b3ea2070ccaf3aa75c` |
+tasks/reports/T131-WPA-ACT1-P01-P05.md:49:- `Phase4/02_WP-A_第一幕P01-P05/src/**`：14 个文件、约 1,696 行；6 个 Composition。
+tasks/reports/T131-WPA-ACT1-P01-P05.md:50:- `Phase4/02_WP-A_第一幕P01-P05/public/wpa/usgs_2004_bridge.jpg`：147,451 B，640×480，USGS 2004 M-05 公有领域。
+tasks/reports/T131-WPA-ACT1-P01-P05.md:62:- `Phase4/02_WP-A_第一幕P01-P05/report/WPA_第一幕实施报告.md`
+tasks/reviews/T131_WP-A_第一幕P01-P05_GPT审核通过.md:47:下一轮任务书必须先安排目录整理：将仓库根目录现有`Phase4/`整体迁入该现有中文全名目录下，目标为：
+tasks/reviews/T131_WP-A_第一幕P01-P05_GPT审核通过.md:49:`T131：工程事故后，调查人员如何找到真正原因/Phase4/`
+tasks/reviews/T131_WP-A_第一幕P01-P05_GPT审核通过.md:51:不得新建第二个`T131/`目录，不得只复制而留下根目录旧`Phase4/`。迁移时更新相对路径、源码/素材/预览/报告/日志/配置引用及文档链接，核对文件完整性和构建路径。仓库级`tasks/`继续留在根目录，不随Phase4迁移。

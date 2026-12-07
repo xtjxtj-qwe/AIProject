@@ -4,6 +4,8 @@
 
 ## 环境
 
+> 本文中的 `Phase3/...`、`资产/...` 路径均相对于 T131 项目根目录；从仓库根目录引用时需加 `T131：工程事故后，调查人员如何找到真正原因/` 前缀。
+
 - Node v22.23.2 / npm 10.9.8
 - Remotion 4.0.548、React 19.3.1、TypeScript 5.9.3
 - Chrome：`C:\Program Files\Google\Chrome\Application\chrome.exe`
