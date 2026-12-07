@@ -5,7 +5,7 @@
 - **输入基线**：`8dcd35c75459ad54aa098ed4463e8e8a3ab3d759`
 - **执行起点 HEAD**：`5db54c6b7666276af8ff76163da67c8b127ab750`
 - **主提交**：`1980b61424679e3a8259603b1723d7356d4f963d`
-- **回填提交**：见本轮第二次提交（backfill main commit SHA 1980b61）
+- **回填提交**：`f78d8d1a60c4c73dc93fdc971ca02e68ca3a5410`
 - **状态**：**待 GPT 审核**（不自行宣布通过）
 - **日期**：2026-12-07
 
@@ -182,4 +182,5 @@ node_modules\.bin\remotion.cmd render src/index.ts p06-truss-node-plate preview/
 - 78.2–78.8 s 的低亮度交接是否需要补一版过渡。
 
 状态：**待 GPT 审核**。不自行标记通过。
+
 
