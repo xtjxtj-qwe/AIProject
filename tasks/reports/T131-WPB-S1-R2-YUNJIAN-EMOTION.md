@@ -5,7 +5,7 @@
 - 任务书 blob SHA：`a8515caf935eef393d489ae90c98fe463148629a`
 - 执行起点 HEAD：`37faea5950db640e247987295cf2afa0930eb737`
 - 状态：**阻塞：无可用 Azure Speech 资源 / F0 额度不可确认；待 GPT 审核**
-- 主提交 SHA：`PENDING`
+- 主提交 SHA：`3cdba3b350d50f69dea15c853fd029c7a3e6db15`
 - 回填提交 SHA：`PENDING`
 - 日期：2026-12-08
 

@@ -2,7 +2,7 @@
 
 - 任务：`T131-WPB-S1-R2-YUNJIAN-EMOTION`
 - 执行起点 HEAD：`37faea5950db640e247987295cf2afa0930eb737`
-- 主提交 SHA：`PENDING`
+- 主提交 SHA：`3cdba3b350d50f69dea15c853fd029c7a3e6db15`
 - 回填提交 SHA：`PENDING`
 - 最终记录提交 SHA：`PENDING`
 - 状态：阻塞报告，待 GPT 审核（未合成音频）
