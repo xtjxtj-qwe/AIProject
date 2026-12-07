@@ -1,0 +1,26 @@
+{
+  "name": "t131-wpa-act3-end-p11-p16",
+  "version": "1.0.0",
+  "private": true,
+  "description": "T131 WP-A 第三幕与结尾 P11–P16（110 秒）视觉预览工程",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "still": "remotion still src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

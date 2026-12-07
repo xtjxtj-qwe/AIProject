@@ -1,0 +1,162 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\05_WP-A_第三幕与结尾P11-P16\preview\A4_end_04-24_04-48.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+    comment         : Made with Remotion 4.0.548
+  Duration: 00:00:24.00, start: 0.000000, bitrate: 539 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 536 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+[swscaler @ 00000238caf65cc0] deprecated pixel format used, make sure you did set range correctly
+Output #0, null, to 'pipe:':
+  Metadata:
+    comment         : Made with Remotion 4.0.548
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 wrapped_avframe
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:327 pblack:100 pts:981000 t:10.900000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:328 pblack:100 pts:984000 t:10.933333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:329 pblack:100 pts:987000 t:10.966667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:330 pblack:100 pts:990000 t:11.000000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:331 pblack:100 pts:993000 t:11.033333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:332 pblack:100 pts:996000 t:11.066667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:333 pblack:100 pts:999000 t:11.100000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:334 pblack:100 pts:1002000 t:11.133333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:335 pblack:100 pts:1005000 t:11.166667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:336 pblack:100 pts:1008000 t:11.200000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:337 pblack:100 pts:1011000 t:11.233333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:338 pblack:100 pts:1014000 t:11.266667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:339 pblack:100 pts:1017000 t:11.300000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:340 pblack:100 pts:1020000 t:11.333333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:341 pblack:100 pts:1023000 t:11.366667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:342 pblack:100 pts:1026000 t:11.400000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:343 pblack:100 pts:1029000 t:11.433333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:344 pblack:100 pts:1032000 t:11.466667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:345 pblack:100 pts:1035000 t:11.500000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:346 pblack:100 pts:1038000 t:11.533333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:347 pblack:100 pts:1041000 t:11.566667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:348 pblack:100 pts:1044000 t:11.600000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:349 pblack:100 pts:1047000 t:11.633333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:350 pblack:100 pts:1050000 t:11.666667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:351 pblack:100 pts:1053000 t:11.700000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:352 pblack:100 pts:1056000 t:11.733333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:353 pblack:100 pts:1059000 t:11.766667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:354 pblack:100 pts:1062000 t:11.800000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:355 pblack:100 pts:1065000 t:11.833333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:356 pblack:100 pts:1068000 t:11.866667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:357 pblack:100 pts:1071000 t:11.900000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:358 pblack:100 pts:1074000 t:11.933333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:359 pblack:100 pts:1077000 t:11.966667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:360 pblack:100 pts:1080000 t:12.000000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:361 pblack:100 pts:1083000 t:12.033333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:362 pblack:100 pts:1086000 t:12.066667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:363 pblack:100 pts:1089000 t:12.100000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:364 pblack:100 pts:1092000 t:12.133333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:365 pblack:100 pts:1095000 t:12.166667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:366 pblack:100 pts:1098000 t:12.200000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:367 pblack:100 pts:1101000 t:12.233333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:368 pblack:100 pts:1104000 t:12.266667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:369 pblack:100 pts:1107000 t:12.300000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:370 pblack:100 pts:1110000 t:12.333333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:371 pblack:100 pts:1113000 t:12.366667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:372 pblack:100 pts:1116000 t:12.400000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:373 pblack:100 pts:1119000 t:12.433333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:374 pblack:100 pts:1122000 t:12.466667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:375 pblack:100 pts:1125000 t:12.500000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:376 pblack:100 pts:1128000 t:12.533333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:377 pblack:100 pts:1131000 t:12.566667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:378 pblack:100 pts:1134000 t:12.600000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:379 pblack:100 pts:1137000 t:12.633333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:380 pblack:100 pts:1140000 t:12.666667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:381 pblack:100 pts:1143000 t:12.700000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:382 pblack:100 pts:1146000 t:12.733333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:383 pblack:100 pts:1149000 t:12.766667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:384 pblack:100 pts:1152000 t:12.800000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:385 pblack:100 pts:1155000 t:12.833333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:386 pblack:100 pts:1158000 t:12.866667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:387 pblack:100 pts:1161000 t:12.900000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:388 pblack:100 pts:1164000 t:12.933333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:389 pblack:100 pts:1167000 t:12.966667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:390 pblack:100 pts:1170000 t:13.000000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:391 pblack:100 pts:1173000 t:13.033333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:392 pblack:100 pts:1176000 t:13.066667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:393 pblack:100 pts:1179000 t:13.100000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:394 pblack:100 pts:1182000 t:13.133333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:395 pblack:100 pts:1185000 t:13.166667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:396 pblack:100 pts:1188000 t:13.200000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:397 pblack:100 pts:1191000 t:13.233333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:398 pblack:100 pts:1194000 t:13.266667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:399 pblack:100 pts:1197000 t:13.300000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:400 pblack:100 pts:1200000 t:13.333333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:401 pblack:100 pts:1203000 t:13.366667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:402 pblack:100 pts:1206000 t:13.400000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:403 pblack:100 pts:1209000 t:13.433333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:404 pblack:100 pts:1212000 t:13.466667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:405 pblack:100 pts:1215000 t:13.500000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:406 pblack:100 pts:1218000 t:13.533333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:407 pblack:100 pts:1221000 t:13.566667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:408 pblack:100 pts:1224000 t:13.600000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:409 pblack:100 pts:1227000 t:13.633333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:410 pblack:100 pts:1230000 t:13.666667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:411 pblack:100 pts:1233000 t:13.700000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:412 pblack:100 pts:1236000 t:13.733333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:413 pblack:100 pts:1239000 t:13.766667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:414 pblack:100 pts:1242000 t:13.800000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:415 pblack:100 pts:1245000 t:13.833333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:416 pblack:100 pts:1248000 t:13.866667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:417 pblack:100 pts:1251000 t:13.900000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:418 pblack:100 pts:1254000 t:13.933333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:419 pblack:100 pts:1257000 t:13.966667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:420 pblack:100 pts:1260000 t:14.000000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:421 pblack:100 pts:1263000 t:14.033333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:422 pblack:100 pts:1266000 t:14.066667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:423 pblack:100 pts:1269000 t:14.100000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:424 pblack:100 pts:1272000 t:14.133333 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:425 pblack:100 pts:1275000 t:14.166667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:426 pblack:100 pts:1278000 t:14.200000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:427 pblack:100 pts:1281000 t:14.233333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:428 pblack:100 pts:1284000 t:14.266667 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:429 pblack:100 pts:1287000 t:14.300000 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:430 pblack:100 pts:1290000 t:14.333333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:431 pblack:100 pts:1293000 t:14.366667 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:432 pblack:100 pts:1296000 t:14.400000 type:P last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:433 pblack:100 pts:1299000 t:14.433333 type:B last_keyframe:250
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:576 pblack:100 pts:1728000 t:19.200000 type:P last_keyframe:500
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:577 pblack:100 pts:1731000 t:19.233333 type:B last_keyframe:500
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:696 pblack:100 pts:2088000 t:23.200000 type:I last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:697 pblack:100 pts:2091000 t:23.233333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:698 pblack:100 pts:2094000 t:23.266667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:699 pblack:100 pts:2097000 t:23.300000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:700 pblack:100 pts:2100000 t:23.333333 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:701 pblack:100 pts:2103000 t:23.366667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:702 pblack:100 pts:2106000 t:23.400000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:703 pblack:100 pts:2109000 t:23.433333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:704 pblack:100 pts:2112000 t:23.466667 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:705 pblack:100 pts:2115000 t:23.500000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:706 pblack:100 pts:2118000 t:23.533333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:707 pblack:100 pts:2121000 t:23.566667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:708 pblack:100 pts:2124000 t:23.600000 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:709 pblack:100 pts:2127000 t:23.633333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:710 pblack:100 pts:2130000 t:23.666667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:711 pblack:100 pts:2133000 t:23.700000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:712 pblack:100 pts:2136000 t:23.733333 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:713 pblack:100 pts:2139000 t:23.766667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:714 pblack:100 pts:2142000 t:23.800000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:715 pblack:100 pts:2145000 t:23.833333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:716 pblack:100 pts:2148000 t:23.866667 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:717 pblack:100 pts:2151000 t:23.900000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:718 pblack:100 pts:2154000 t:23.933333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 00000238c9b76a80] frame:719 pblack:100 pts:2157000 t:23.966667 type:P last_keyframe:696
+[out#0/null @ 00000238c92027c0] video:298KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  720 fps=0.0 q=-0.0 Lsize=N/A time=00:00:24.00 bitrate=N/A speed=  26x elapsed=0:00:00.92    

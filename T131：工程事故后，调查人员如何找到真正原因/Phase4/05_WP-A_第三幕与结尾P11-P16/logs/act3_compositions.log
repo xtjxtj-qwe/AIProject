@@ -1,0 +1,28 @@
+
+> t131-wpa-act3-end-p11-p16@1.0.0 compositions
+> remotion compositions src/index.ts
+
+Bundling code        [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m 6%
+Bundling code        [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m 32%
+Bundling code        [34m━━━━━━╸[39m[2m━━━━━━━━━━━[22m 38%
+Bundling code        [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m 54%
+Bundling code        [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m 65%
+Bundling code        [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 71%
+Bundling code        [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 76%
+Bundling code        [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 81%
+Bundling code        [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 87%
+Bundling code        [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 92%
+Bundling code        [34m━━━━━━━━━━━━━━━━━╸[39m 98%
+Bundling code        [34m━━━━━━━━━━━━━━━━━━[39m 100%
+Bundled code         [34m━━━━━━━━━━━━━━━━━━[39m [90m6173ms[39m
+
+The following compositions are available:
+
+p11-design-documents     30      1920x1080      540 (18.00 sec)
+p12-measured-vs-set      30      1920x1080      540 (18.00 sec)
+p13-flat-condition       30      1920x1080      480 (16.00 sec)
+p14-bowed-condition      30      1920x1080      480 (16.00 sec)
+p15-direction-compare    30      1920x1080      540 (18.00 sec)
+p16-conclusion           30      1920x1080      720 (24.00 sec)
+wpa-act3-p11-p15         30      1920x1080      2580 (86.00 sec)
+wpa-act3-end-p11-p16     30      1920x1080      3300 (110.00 sec)

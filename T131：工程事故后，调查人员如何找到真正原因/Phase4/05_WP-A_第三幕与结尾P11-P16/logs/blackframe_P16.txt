@@ -1,0 +1,56 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'preview\P16.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+    comment         : Made with Remotion 4.0.548
+  Duration: 00:00:24.00, start: 0.000000, bitrate: 560 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 556 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0000020bf109df80] deprecated pixel format used, make sure you did set range correctly
+Output #0, null, to 'NUL':
+  Metadata:
+    comment         : Made with Remotion 4.0.548
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 wrapped_avframe
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+frame=  382 fps=0.0 q=-0.0 size=N/A time=00:00:12.73 bitrate=N/A speed=24.8x elapsed=0:00:00.51    
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:576 pblack:100 pts:1728000 t:19.200000 type:P last_keyframe:500
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:577 pblack:100 pts:1731000 t:19.233333 type:B last_keyframe:500
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:696 pblack:100 pts:2088000 t:23.200000 type:I last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:697 pblack:100 pts:2091000 t:23.233333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:698 pblack:100 pts:2094000 t:23.266667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:699 pblack:100 pts:2097000 t:23.300000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:700 pblack:100 pts:2100000 t:23.333333 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:701 pblack:100 pts:2103000 t:23.366667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:702 pblack:100 pts:2106000 t:23.400000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:703 pblack:100 pts:2109000 t:23.433333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:704 pblack:100 pts:2112000 t:23.466667 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:705 pblack:100 pts:2115000 t:23.500000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:706 pblack:100 pts:2118000 t:23.533333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:707 pblack:100 pts:2121000 t:23.566667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:708 pblack:100 pts:2124000 t:23.600000 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:709 pblack:100 pts:2127000 t:23.633333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:710 pblack:100 pts:2130000 t:23.666667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:711 pblack:100 pts:2133000 t:23.700000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:712 pblack:100 pts:2136000 t:23.733333 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:713 pblack:100 pts:2139000 t:23.766667 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:714 pblack:100 pts:2142000 t:23.800000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:715 pblack:100 pts:2145000 t:23.833333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:716 pblack:100 pts:2148000 t:23.866667 type:P last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:717 pblack:100 pts:2151000 t:23.900000 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:718 pblack:100 pts:2154000 t:23.933333 type:B last_keyframe:696
+[Parsed_blackframe_0 @ 0000020befd14f40] frame:719 pblack:100 pts:2157000 t:23.966667 type:P last_keyframe:696
+[out#0/null @ 0000020beda792c0] video:298KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  720 fps=0.0 q=-0.0 Lsize=N/A time=00:00:24.00 bitrate=N/A speed=27.6x elapsed=0:00:00.86    

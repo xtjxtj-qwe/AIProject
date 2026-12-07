@@ -1,0 +1,4 @@
+
+> t131-wpa-act3-end-p11-p16@1.0.0 typecheck
+> tsc --noEmit
+

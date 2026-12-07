@@ -1,0 +1,26 @@
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000021608b54940] Auto-inserting h264_mp4toannexb bitstream filter
+Input #0, concat, from 'logs\concat_full.txt':
+  Duration: N/A, start: 0.000000, bitrate: 895 kb/s
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 895 kb/s, 30 fps, 30 tbr, 90k tbn
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Stream mapping:
+  Stream #0:0 -> #0:0 (copy)
+Output #0, mp4, to 'preview\full_288s_silent.mp4':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 895 kb/s, 30 fps, 30 tbr, 90k tbn
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Press [q] to stop, [?] for help
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000021608b59cc0] Auto-inserting h264_mp4toannexb bitstream filter
+    Last message repeated 1 times
+frame= 5394 fps=0.0 q=-1.0 size=   13568KiB time=00:02:59.80 bitrate= 618.2kbits/s speed= 354x elapsed=0:00:00.50    
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0000021608b59cc0] Auto-inserting h264_mp4toannexb bitstream filter
+[mp4 @ 0000021608b5a800] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000216070f5e80] video:18912KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.522272%
+frame= 8640 fps=7350 q=-1.0 Lsize=   19011KiB time=00:04:47.93 bitrate= 540.9kbits/s speed= 245x elapsed=0:00:01.17    

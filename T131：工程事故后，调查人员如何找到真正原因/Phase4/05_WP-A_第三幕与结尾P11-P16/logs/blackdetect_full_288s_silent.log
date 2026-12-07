@@ -1,0 +1,33 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\05_WP-A_第三幕与结尾P11-P16\preview\full_288s_silent.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.16.100
+  Duration: 00:04:48.00, start: 0.000000, bitrate: 539 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 536 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 wrapped_avframe
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:0 black_end:3.6 black_duration:3.6
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:11.633333 black_end:12.133333 black_duration:0.5
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:49.933333 black_end:53.666667 black_duration:3.733333
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:66.1 black_end:72.633333 black_duration:6.533333
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:140 black_end:142.833333 black_duration:2.833333
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:158 black_end:160.1 black_duration:2.1
+[Parsed_blackdetect_0 @ 000001eb370cc0c0] black_start:274.533333 black_end:287.966667 black_duration:13.433333
+[out#0/null @ 000001eb35c65c00] video:3578KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 8640 fps=963 q=-0.0 Lsize=N/A time=00:04:48.00 bitrate=N/A speed=32.1x elapsed=0:00:08.97    

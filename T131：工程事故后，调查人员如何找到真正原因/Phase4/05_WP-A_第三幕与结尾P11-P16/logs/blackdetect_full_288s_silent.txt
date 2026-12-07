@@ -1,0 +1,47 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'preview\full_288s_silent.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.16.100
+  Duration: 00:04:48.00, start: 0.000000, bitrate: 540 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 537 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'NUL':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 wrapped_avframe
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:0 black_end:3.6 black_duration:3.6
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:11.633333 black_end:12.133333 black_duration:0.5
+frame=  492 fps=0.0 q=-0.0 size=N/A time=00:00:16.40 bitrate=N/A speed=31.7x elapsed=0:00:00.51    
+frame= 1032 fps=1005 q=-0.0 size=N/A time=00:00:34.40 bitrate=N/A speed=33.5x elapsed=0:00:01.02    
+frame= 1580 fps=1033 q=-0.0 size=N/A time=00:00:52.63 bitrate=N/A speed=34.4x elapsed=0:00:01.52    
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:49.933333 black_end:53.666667 black_duration:3.733333
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:66.1 black_end:72.633333 black_duration:6.533333
+frame= 2200 fps=1079 q=-0.0 size=N/A time=00:01:13.33 bitrate=N/A speed=  36x elapsed=0:00:02.03    
+frame= 2862 fps=1119 q=-0.0 size=N/A time=00:01:35.40 bitrate=N/A speed=37.3x elapsed=0:00:02.55    
+frame= 3507 fps=1120 q=-0.0 size=N/A time=00:01:56.90 bitrate=N/A speed=37.3x elapsed=0:00:03.13    
+frame= 4105 fps=1126 q=-0.0 size=N/A time=00:02:16.83 bitrate=N/A speed=37.5x elapsed=0:00:03.64    
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:140 black_end:142.833333 black_duration:2.833333
+frame= 4742 fps=1142 q=-0.0 size=N/A time=00:02:38.06 bitrate=N/A speed=38.1x elapsed=0:00:04.15    
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:158 black_end:160.1 black_duration:2.1
+frame= 5357 fps=1150 q=-0.0 size=N/A time=00:02:58.56 bitrate=N/A speed=38.3x elapsed=0:00:04.66    
+frame= 5955 fps=1154 q=-0.0 size=N/A time=00:03:18.40 bitrate=N/A speed=38.4x elapsed=0:00:05.16    
+frame= 6475 fps=1139 q=-0.0 size=N/A time=00:03:35.86 bitrate=N/A speed=  38x elapsed=0:00:05.68    
+frame= 7112 fps=1146 q=-0.0 size=N/A time=00:03:57.06 bitrate=N/A speed=38.2x elapsed=0:00:06.20    
+frame= 7699 fps=1148 q=-0.0 size=N/A time=00:04:16.63 bitrate=N/A speed=38.3x elapsed=0:00:06.70    
+frame= 8342 fps=1156 q=-0.0 size=N/A time=00:04:38.06 bitrate=N/A speed=38.5x elapsed=0:00:07.21    
+[Parsed_blackdetect_0 @ 00000237a4fbe1c0] black_start:274.633333 black_end:287.966667 black_duration:13.333333
+[out#0/null @ 00000237a69a1d00] video:3578KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 8640 fps=1152 q=-0.0 Lsize=N/A time=00:04:48.00 bitrate=N/A speed=38.4x elapsed=0:00:07.50    

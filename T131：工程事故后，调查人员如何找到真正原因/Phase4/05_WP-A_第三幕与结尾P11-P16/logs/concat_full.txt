@@ -1,0 +1,4 @@
+file 'G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\02_WP-A_第一幕P01-P05\preview\A1_act1_00-00_01-26.mp4'
+file 'G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\04_WP-A_第二幕P06-P10\preview\A2_act2_01-26_02-58.mp4'
+file 'G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\05_WP-A_第三幕与结尾P11-P16\preview\A3_act3_02-58_04-24.mp4'
+file 'G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\05_WP-A_第三幕与结尾P11-P16\preview\A4_end_04-24_04-48.mp4'
