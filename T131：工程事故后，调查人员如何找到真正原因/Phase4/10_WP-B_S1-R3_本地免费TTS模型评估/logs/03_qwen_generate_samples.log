@@ -1,0 +1,25 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+'sox' is not recognized as an internal or external command,
+operable program or batch file.
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+LOAD_OK seconds=4.61 speakers=['aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian'] languages=['auto', 'chinese', 'english', 'french', 'german', 'italian', 'japanese', 'korean', 'portuguese', 'russian', 'spanish']
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"id": "P01", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\qwen3tts_unclefu_P01_raw.wav", "text": "2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。", "text_sha256": "267cb86df8081684eabb5ecb258eea6f0c5f025a602c358c2fe7363a33569904", "char_count_no_spaces": 33, "cue_start": "00:00:03:00", "cue_target_end": "00:00:10:27", "cue_hard_end": "00:00:12:00", "sample_rate": 24000, "duration_s": 13.84, "peak_linear": 0.613821, "generation_seconds": 63.32, "gpu_max_allocated_mb": 5538.2, "gpu_max_reserved_mb": 6218.0}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"id": "P03", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\qwen3tts_unclefu_P03_raw.wav", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "char_count_no_spaces": 38, "cue_start": "00:00:32:03", "cue_target_end": "00:00:41:14", "cue_hard_end": "00:00:41:15", "sample_rate": 24000, "duration_s": 13.28, "peak_linear": 0.699779, "generation_seconds": 62.99, "gpu_max_allocated_mb": 5480.2, "gpu_max_reserved_mb": 6218.0}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"id": "P16", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\qwen3tts_unclefu_P16_raw.wav", "text": "NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。", "text_sha256": "29d19dba8ce1d72fcbb848cb647b3c3b3d87e314f4c0c398b5d3295c9b8c310f", "char_count_no_spaces": 93, "cue_start": "00:04:24:00", "cue_target_end": "00:04:45:13", "cue_hard_end": "00:04:45:15", "sample_rate": 24000, "duration_s": 22.72, "peak_linear": 0.692134, "generation_seconds": 107.38, "gpu_max_allocated_mb": 6450.8, "gpu_max_reserved_mb": 8584.0}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"id": "REF", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\qwen3tts_unclefu_REF_raw.wav", "text": "这是一段用于本地语音模型评测的合成参考音，不是真人录音。", "text_sha256": "bba6112760d56811b79d68c78ac46cc46844a895655caa25eb3f26f4a6fc01a1", "char_count_no_spaces": null, "cue_start": null, "cue_target_end": null, "cue_hard_end": null, "sample_rate": 24000, "duration_s": 8.48, "peak_linear": 0.533359, "generation_seconds": 40.53, "gpu_max_allocated_mb": 4986.8, "gpu_max_reserved_mb": 8584.0}
+METADATA G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\_github_upload\_work\AIProject\T131：工程事故后，调查人员如何找到真正原因\Phase4\10_WP-B_S1-R3_本地免费TTS模型评估\audio\raw\qwen3tts_unclefu_generation_metadata.json

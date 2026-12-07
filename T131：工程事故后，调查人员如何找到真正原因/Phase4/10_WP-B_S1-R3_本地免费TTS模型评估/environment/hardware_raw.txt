@@ -1,0 +1,68 @@
+T131 R3 本机环境盘点（脱敏）
+采集时间: 2026-12-08 01:22:30 +08:00
+说明: 用户名、机器名、序列号、凭据均已隐藏或未采集；本文件为原始命令输出整理。
+
+## OS
+Caption=Microsoft Windows 10 家庭版
+Version=10.0.19045
+BuildNumber=19045
+OSArchitecture=64 位
+
+## CPU
+Name=Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+NumberOfCores=4
+NumberOfLogicalProcessors=8
+MaxClockSpeedMHz=3601
+
+## GPU / NVIDIA
+nvidia-smi query: NVIDIA GeForce GTX 1060 6GB, 6144 MiB, 4553 MiB, 560.94
+nvidia-smi header: Tue Dec  8 01:22:32 2026       
+nvidia-smi header: +-----------------------------------------------------------------------------------------+
+nvidia-smi header: | NVIDIA-SMI 560.94                 Driver Version: 560.94         CUDA Version: N/A      |
+nvidia-smi header: |-----------------------------------------+------------------------+----------------------+
+nvidia-smi header: | GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+nvidia-smi header: | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+nvidia-smi header: |                                         |                        |               MIG M. |
+nvidia-smi header: |=========================================+========================+======================|
+nvidia-smi header: |   0  NVIDIA GeForce GTX 1060 6GB  WDDM  |   00000000:01:00.0  On |                  N/A |
+nvidia-smi header: | 24%   39C    P8              9W /  130W |    1477MiB /   6144MiB |     40%      Default |
+
+## Memory
+TotalVisibleMemoryGB=31.94
+FreePhysicalMemoryGB=11.69
+
+## Disks
+C: TotalGB=59.06 FreeGB=4.83
+D: TotalGB=50.03 FreeGB=7.58
+E: TotalGB=113.53 FreeGB=31.61
+F: TotalGB=100 FreeGB=23.93
+G: TotalGB=138.37 FreeGB=13.09
+
+## Python / package managers / media tools
+python=%USERPROFILE%\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe
+python --version: Python 3.13.16
+pip: pip 26.2.1 from %USERPROFILE%\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-packages\pip (python 3.13)
+pip: 
+py=NOT FOUND
+conda=NOT FOUND
+uv=NOT FOUND
+ffmpeg=NOT FOUND
+ffprobe=NOT FOUND
+torch probe: Traceback (most recent call last):
+torch probe:   File "<string>", line 1, in <module>
+torch probe:     import torch; print('torch', torch.__version__); print('cuda_available', torch.cuda.is_available())
+torch probe:     ^^^^^^^^^^^^
+torch probe: ModuleNotFoundError: No module named 'torch'
+
+## Network HEAD checks
+https://github.com -> HTTP 200
+https://huggingface.co -> HTTP 200
+https://modelscope.cn -> HTTP 200
+https://pypi.org -> HTTP 200
+https://download.pytorch.org/whl/cu121/ -> HTTP 200
+
+## Existing project directories (read-only check)
+07_WP-B_S1真人旁白试音 exists=True
+08_WP-B_S1_AI角色配音短样音 exists=True
+09_WP-B_S1-R2_YunjianNeural情绪控制样音 exists=True
+05_WP-A_第三幕与结尾P11-P16\preview\full_288s_silent.mp4 exists=True

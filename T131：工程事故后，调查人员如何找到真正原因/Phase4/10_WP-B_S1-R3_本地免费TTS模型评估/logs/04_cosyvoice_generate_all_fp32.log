@@ -1,0 +1,32 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+2026-12-08 02:53:47,142 INFO input frame rate=25
+E:\t131_r3\envs\cosyvoice\lib\site-packages\torch\nn\utils\weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+E:\t131_r3\envs\cosyvoice\lib\site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:69: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-08 02:53:56,309 INFO use wetext frontend
+LOAD_OK seconds=22.3 sample_rate=24000
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 02:54:02,420 INFO synthesis text 2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。
+E:\t131_r3\envs\cosyvoice\lib\site-packages\transformers\integrations\sdpa_attention.py:54: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:455.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+2026-12-08 02:54:19,731 INFO yield speech len 7.56, rtf 2.2899146748598294
+
+100%|██████████| 1/1 [00:19<00:00, 19.41s/it]
+100%|██████████| 1/1 [00:19<00:00, 19.41s/it]
+{"id": "P01", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\cosyvoice3_synthprompt_P01_raw.wav", "text": "2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。", "text_sha256": "267cb86df8081684eabb5ecb258eea6f0c5f025a602c358c2fe7363a33569904", "char_count_no_spaces": 33, "cue_start": "00:00:03:00", "cue_target_end": "00:00:10:27", "cue_hard_end": "00:00:12:00", "instruct_text": "You are a helpful assistant. 请用冷静、客观、克制的纪录片旁白语气，开头有吸引力，不要新闻播报腔，不要煽情。<|endofprompt|>", "sample_rate": 24000, "duration_s": 7.56, "peak_linear": 0.786535, "generation_seconds": 19.41, "gpu_max_allocated_mb": 3426.5, "gpu_max_reserved_mb": 3728.0, "device": "cuda"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 02:54:21,979 INFO synthesis text 约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。
+2026-12-08 02:54:39,088 INFO yield speech len 7.52, rtf 2.2752046902128993
+
+100%|██████████| 1/1 [00:19<00:00, 19.33s/it]
+100%|██████████| 1/1 [00:19<00:00, 19.33s/it]
+{"id": "P03", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\cosyvoice3_synthprompt_P03_raw.wav", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "char_count_no_spaces": 38, "cue_start": "00:00:32:03", "cue_target_end": "00:00:41:14", "cue_hard_end": "00:00:41:15", "instruct_text": "You are a helpful assistant. 请用调查叙述的语气，清晰区分三百米和一百四十米两个范围，适度强调，不夸张。<|endofprompt|>", "sample_rate": 24000, "duration_s": 7.52, "peak_linear": 0.909997, "generation_seconds": 19.33, "gpu_max_allocated_mb": 3433.7, "gpu_max_reserved_mb": 3684.0, "device": "cuda"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 02:54:40,968 INFO synthesis text NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。
+2026-12-08 02:55:28,869 INFO yield speech len 21.68, rtf 2.209432637559532
+
+100%|██████████| 1/1 [00:49<00:00, 49.76s/it]
+100%|██████████| 1/1 [00:49<00:00, 49.76s/it]
+{"id": "P16", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\cosyvoice3_synthprompt_P16_raw.wav", "text": "NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。", "text_sha256": "29d19dba8ce1d72fcbb848cb647b3c3b3d87e314f4c0c398b5d3295c9b8c310f", "char_count_no_spaces": 93, "cue_start": "00:04:24:00", "cue_target_end": "00:04:45:13", "cue_hard_end": "00:04:45:15", "instruct_text": "You are a helpful assistant. 请用稳重、有判断力的结尾语气，三层结构清楚，最后收住。<|endofprompt|>", "sample_rate": 24000, "duration_s": 21.68, "peak_linear": 0.802437, "generation_seconds": 49.77, "gpu_max_allocated_mb": 3889.1, "gpu_max_reserved_mb": 4202.0, "device": "cuda"}
+METADATA G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\_github_upload\_work\AIProject\T131：工程事故后，调查人员如何找到真正原因\Phase4\10_WP-B_S1-R3_本地免费TTS模型评估\audio\raw\cosyvoice3_synthprompt_generation_metadata.json

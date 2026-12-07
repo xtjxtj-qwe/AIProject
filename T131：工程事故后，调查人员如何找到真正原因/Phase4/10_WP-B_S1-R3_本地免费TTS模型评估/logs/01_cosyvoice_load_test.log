@@ -1,0 +1,13 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+2026-12-08 02:01:37,129 INFO input frame rate=25
+E:\t131_r3\envs\cosyvoice\lib\site-packages\torch\nn\utils\weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+E:\t131_r3\envs\cosyvoice\lib\site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:69: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+Downloading Model to directory: C:\Users\lms89\.cache\modelscope\hub\pengzhendong/wetext
+2026-12-08 02:01:49,035 DEBUG Starting new HTTPS connection (1): www.modelscope.cn:443
+2026-12-08 02:01:49,275 DEBUG https://www.modelscope.cn:443 "GET /api/v1/models/pengzhendong/wetext/revisions HTTP/1.1" 403 137
+2026-12-08 02:01:49,275 - modelscope - ERROR - Authentication token does not exist, 
+2026-12-08 02:01:49,275 INFO no frontend is avaliable
+LOAD_OK 82.44 sr 24000
+GPU_MB 3284.0 RESERVED_MB 3482.0

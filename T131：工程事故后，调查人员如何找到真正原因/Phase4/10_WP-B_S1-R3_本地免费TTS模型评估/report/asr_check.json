@@ -1,0 +1,185 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\cosyvoice3_synthprompt_P01_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "2007年8月1日名尼阿波利斯一座每天都有车流经过的桥塌了",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 1.64,
+        "text": "2007年8月1日"
+      },
+      {
+        "start": 2.2,
+        "end": 3.28,
+        "text": "名尼阿波利斯"
+      },
+      {
+        "start": 4.28,
+        "end": 6.4,
+        "text": "一座每天都有车流经过的桥"
+      },
+      {
+        "start": 7.08,
+        "end": 7.56,
+        "text": "塌了"
+      }
+    ],
+    "normalized_text": "2007年8月1日名尼阿波利斯一座每天都有车流经过的桥塌了"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\cosyvoice3_synthprompt_P03_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "约300米的桥面横架塌了。落进河里的,是其中约140米的主跨,落差30多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.0,
+        "text": "约300米的桥面横架塌了。"
+      },
+      {
+        "start": 2.76,
+        "end": 7.52,
+        "text": "落进河里的,是其中约140米的主跨,落差30多米。"
+      }
+    ],
+    "normalized_text": "约300米的桥面横架塌了落进河里的是其中约140米的主跨落差30多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\cosyvoice3_synthprompt_P16_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB 认定的可能原因是,優石节点板成在力不足源于设计错误。改造增重,加上当天交通与集中时光贺载,使它失向。设计审查与质量控制不足促成了这个错误。检查与贺载平极的不足促成了事故。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.36,
+        "text": "NTSB 认定的可能原因是,"
+      },
+      {
+        "start": 2.6,
+        "end": 6.2,
+        "text": "優石节点板成在力不足源于设计错误。"
+      },
+      {
+        "start": 6.92,
+        "end": 12.48,
+        "text": "改造增重,加上当天交通与集中时光贺载,使它失向。"
+      },
+      {
+        "start": 13.36,
+        "end": 17.32,
+        "text": "设计审查与质量控制不足促成了这个错误。"
+      },
+      {
+        "start": 18.12,
+        "end": 21.68,
+        "text": "检查与贺载平极的不足促成了事故。"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是優石节点板成在力不足源于设计错误改造增重加上当天交通与集中时光贺载使它失向设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 12.0,
+        "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。"
+      }
+    ],
+    "normalized_text": "2007年8月1日明尼阿波利斯一座每天都有车流经过的桥塌了"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P03_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "約三百米的橋面極貼架,塌了,落進河裡的是其中約一百四十米的主跨,落差三十多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 13.0,
+        "text": "約三百米的橋面極貼架,塌了,落進河裡的是其中約一百四十米的主跨,落差三十多米。"
+      }
+    ],
+    "normalized_text": "約三百米的橋面極貼架塌了落進河裡的是其中約一百四十米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P16_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是U10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工鹤载使它失效设计审查与质量控制不足促成了这个错误检查与鹤载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.96,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 2.96,
+        "end": 6.08,
+        "text": "U10节点版承载力不足"
+      },
+      {
+        "start": 6.08,
+        "end": 7.76,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 7.76,
+        "end": 9.04,
+        "text": "改造增重"
+      },
+      {
+        "start": 9.04,
+        "end": 12.24,
+        "text": "加上当天交通与集中施工鹤载"
+      },
+      {
+        "start": 12.24,
+        "end": 13.6,
+        "text": "使它失效"
+      },
+      {
+        "start": 13.6,
+        "end": 16.52,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 16.52,
+        "end": 18.12,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 18.12,
+        "end": 20.92,
+        "text": "检查与鹤载平极的不足"
+      },
+      {
+        "start": 20.92,
+        "end": 22.4,
+        "text": "促成了事故"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工鹤载使它失效设计审查与质量控制不足促成了这个错误检查与鹤载平极的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_REF_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "这是一段用于本地语音模型评测的合成参考音,不是真人录音。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "text": "这是一段用于本地语音模型评测的合成参考音,不是真人录音。"
+      }
+    ],
+    "normalized_text": "这是一段用于本地语音模型评测的合成参考音不是真人录音"
+  }
+]
