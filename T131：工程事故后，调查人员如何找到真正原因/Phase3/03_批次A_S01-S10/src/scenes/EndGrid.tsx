@@ -137,12 +137,12 @@ export const EndGrid: React.FC = () => {
                 height={CELL}
                 fill={det ? C.text : C.panel}
                 fillOpacity={det ? 0.1 : 1}
-                stroke={g.key === "nop" ? C.rule : det ? C.text : C.dim}
+                stroke={g.key === "nop" ? C.sub : det ? C.text : C.dim}
                 strokeWidth={1 + 1.5 * p}
                 strokeDasharray={g.key === "nop" ? "5 4" : undefined}
               />
               {g.key === "unk" ? (
-                <g opacity={0.5}>
+                <g opacity={0.8}>
                   {Array.from({ length: 5 }).map((_, k) => (
                     <line
                       key={k}
@@ -188,7 +188,7 @@ export const EndGrid: React.FC = () => {
                 height={BLOCK}
                 fill={g.key === "det" ? C.text : C.panel}
                 fillOpacity={g.key === "det" ? 0.1 : 1}
-                stroke={g.key === "nop" ? C.rule : g.key === "det" ? C.text : C.dim}
+                stroke={g.key === "nop" ? C.sub : g.key === "det" ? C.text : C.dim}
                 strokeWidth={1}
                 strokeDasharray={g.key === "nop" ? "4 3" : undefined}
               />
