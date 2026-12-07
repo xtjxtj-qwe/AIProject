@@ -3,7 +3,7 @@
 - 任务书：`tasks/inbox/T131_WP-B_S1-R3_本地免费TTS模型部署与试听任务书.md`
 - 任务书基线：`bcf5028ced7269954adf46e47f385a53bdb56827`
 - 主提交 SHA：`7843f9772dcd4dd95bb568e89de93bbf922124de`
-- 回填提交 SHA：`<待回填>`
+- 回填提交 SHA：`7de197b80b8eb20cc4104c04bc1e35e69b5d620f`
 - 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`
 - 状态：**待 GPT 审核**
 - 结论：CosyVoice 3 与 Qwen3-TTS 0.6B 均已隔离部署并生成 P01/P03/P16；Qwen 三段均超 Cue，Cosy P01 在窗口内、P03 偏快、P16 超硬上限 0.08 s；未做人工听感，不进入 S2。
