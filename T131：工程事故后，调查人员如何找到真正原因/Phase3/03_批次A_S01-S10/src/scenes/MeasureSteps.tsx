@@ -23,7 +23,11 @@ const EASE_CAM = Easing.bezier(0.4, 0, 0.25, 1);
 const animCam = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_CAM });
 
-/** 右侧解释块：统一的四步版式 */
+/** 右侧解释块：统一的四步版式
+ *
+ * T18 批次4E：由「15px mono 编号＋26px 名称」两行改为与 S07/S08 同构的单行
+ * `0X / 名称`（20px / 500 / C.text / letterSpacing 0.5），分隔线随之从 y=392 上移到
+ * y=348、长度统一 404，正文起始 432 → 382、行距 30 → 26。只改版式，正文一字未动。 */
 const Side: React.FC<{
   step: string;
   name: string;
@@ -31,15 +35,20 @@ const Side: React.FC<{
   opacity: number;
 }> = ({ step, name, lines, opacity }) => (
   <g opacity={opacity}>
-    <text x={1080} y={330} fontFamily={F.mono} fontSize={15} fill={C.sub} letterSpacing={2}>
-      {step}
+    <text
+      x={1080}
+      y={330}
+      fontFamily={F.sans}
+      fontSize={20}
+      fontWeight={500}
+      fill={C.text}
+      letterSpacing={0.5}
+    >
+      {step} / {name}
     </text>
-    <text x={1080} y={368} fontFamily={F.sans} fontSize={26} fontWeight={500} fill={C.text}>
-      {name}
-    </text>
-    <line x1={1080} y1={392} x2={1460} y2={392} stroke={C.rule} strokeWidth={0.75} />
+    <line x1={1080} y1={348} x2={1484} y2={348} stroke={C.rule} strokeWidth={0.75} />
     {lines.map((l, i) => (
-      <text key={i} x={1080} y={432 + i * 30} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+      <text key={i} x={1080} y={382 + i * 26} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
         {l}
       </text>
     ))}
@@ -239,7 +248,9 @@ export const RefLine: React.FC = () => {
       />
       <circle cx={refMid.x} cy={refMid.y} r={2.4} fill={C.text} opacity={lead} />
 
-      {/* 引线注记（18px C.text）：说清这根线代表什么，不再暗示两线应当合拢 */}
+      {/* 引线注记（18px C.text）：说清这根线代表什么，不再暗示两线应当合拢。
+          T18 批次4E：前置步骤编号 `01 / 参考线`（与 S06–S08 标题同一套字体/颜色/字距），
+          不新建独立标题块；原注记文字、坐标、字号、颜色全部不动。 */}
       <text
         x={tagX}
         y={tagY + 6}
@@ -248,7 +259,10 @@ export const RefLine: React.FC = () => {
         fill={C.text}
         opacity={tag}
       >
-        这块板此刻未弯，自由边就是基准。
+        <tspan fontSize={20} fontWeight={500} letterSpacing={0.5}>
+          01 / 参考线
+        </tspan>
+        <tspan dx={12}>这块板此刻未弯，自由边就是基准。</tspan>
       </text>
       {/* 补充行（13px C.sub）：把“横移只为看清”讲明白，防止把 46px 读成偏移 */}
       <text
