@@ -1,0 +1,1 @@
+src/lib/anim.ts(34,82): error TS2339: Property 'easeInOut' does not exist on type 'typeof Easing'.

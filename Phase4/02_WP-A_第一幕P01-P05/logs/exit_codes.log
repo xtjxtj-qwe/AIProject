@@ -1,0 +1,9 @@
+task=T131-WPA-ACT1-P01-P05
+tsc_exit=0
+compositions_exit=0
+render_wpa-p01_exit=0
+render_wpa-p02_exit=0
+render_wpa-p03_exit=0
+render_wpa-p04_exit=0
+render_wpa-p05_exit=0
+render_wpa-act1_exit=0

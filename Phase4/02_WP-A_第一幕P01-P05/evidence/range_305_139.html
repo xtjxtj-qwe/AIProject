@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0B0E13;color:#F2F4F7;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
+  .page{width:1920px;height:1080px;padding:36px 56px 24px;display:flex;flex-direction:column}
+  .kicker{font-size:21px;color:#E0A33C;letter-spacing:2px}
+  h1{font-size:40px;margin:6px 0 4px;font-weight:600}
+  .sub{font-size:21px;color:#A7B0BC}
+  .bars{margin-top:16px;border:1px solid #2A3542;background:#11161D;padding:14px 24px 10px}
+  .barline{display:flex;align-items:center;margin:4px 0}
+  .lab{width:330px;font-size:22px;line-height:1.3}
+  .lab b{font-family:Consolas,monospace;font-size:28px}
+  .track{flex:0 0 auto;height:24px;position:relative}
+  .bar305{width:900px;background:#E0A33C}
+  .bar139{width:410px;background:#4C8FC4}
+  .scale{font-family:Consolas,monospace;font-size:19px;color:#5A6675;margin-left:14px}
+  .same{font-size:20px;color:#A7B0BC;margin-top:2px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}
+  .shot{background:#11161D;border:1px solid #2A3542;padding:10px}
+  .shot img{width:100%;display:block;border:1px solid #1D2630}
+  .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+  .cap b{font-size:23px}
+  .cap span{font-family:Consolas,monospace;font-size:18px;color:#A7B0BC}
+  .note{font-size:19px;color:#A7B0BC;margin-top:4px;line-height:1.35}
+  .foot{margin-top:auto;border-top:1px solid #2A3542;padding-top:8px;font-size:19px;color:#5A6675;display:flex;justify-content:space-between}
+</style></head><body><div class="page">
+  <div class="kicker">T131 / WP-A / RANGE CHECK</div>
+  <h1>P02 / P03 范围对照：305 m 与 139 m 不是一回事</h1>
+  <div class="sub">同一比例尺下直接比较两条量尺；305 m 是桥面桁架坍塌范围，139 m 是其中落入河中的主跨。</div>
+
+  <div class="bars">
+    <div class="barline"><div class="lab"><b>305 m</b> · 约 1,000 ft<br><span style="font-size:21px;color:#A7B0BC">桥面桁架坍塌范围 · 三跨</span></div><div class="track bar305"></div><div class="scale">900 px / 305 m</div></div>
+    <div class="barline"><div class="lab"><b>139 m</b> · 约 456 ft<br><span style="font-size:21px;color:#A7B0BC">其中主跨落水 · 落差约 33 m</span></div><div class="track bar139"></div><div class="scale">410 px / 139 m</div></div>
+    <div class="same">同一比例 · 两条量尺直接可比 · 不把 305 m 标成主跨长度</div>
+  </div>
+
+  <div class="shots">
+    <div class="shot"><img src="../stills/P02_key_15s.png"><div class="cap"><b>P02｜只出现 139 m</b><span>00:27 / 主跨括号</span></div><div class="note">全桥 581 m 与主跨 139 m 同屏；305 m 在本镜完全不出现。</div></div>
+    <div class="shot"><img src="../stills/P03_key_16s.png"><div class="cap"><b>P03｜305 m + 139 m 同屏</b><span>00:48 / 两个范围</span></div><div class="note">305 m 琥珀括号覆盖三跨；139 m 蓝色括号只覆盖落水主跨；33 m 落差只绑定主跨。</div></div>
+  </div>
+
+  <div class="foot"><span>事实口径：F02；长度与落差取自 NTSB HWY07MH024 / HAR-08/03。</span><span>WPA / range check / v1.0</span></div>
+</div></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0B0E13;color:#F2F4F7;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif}
+  .page{width:1920px;height:1080px;padding:32px 56px 22px;display:flex;flex-direction:column}
+  .kicker{font-size:21px;color:#E0A33C;letter-spacing:2px}
+  h1{font-size:40px;margin:6px 0 4px;font-weight:600}
+  .sub{font-size:21px;color:#A7B0BC}
+  .shots{display:grid;grid-template-columns:760px 760px;justify-content:space-between;margin-top:12px}
+  .shot{background:#11161D;border:1px solid #2A3542;padding:9px}
+  .shot img{width:100%;display:block;border:1px solid #1D2630}
+  .cap{display:flex;justify-content:space-between;margin-top:4px;font-size:20px;color:#A7B0BC}
+  .cap b{color:#F2F4F7;font-size:22px}
+  .bottom{display:grid;grid-template-columns:620px 1fr;gap:22px;margin-top:10px}
+  .cropbox{background:#11161D;border:1px solid #2A3542;padding:8px}
+  .crop{width:600px;height:280px;background-image:url(../stills/P05_key_15s.png);background-size:1920px 1080px;background-position:-1280px -200px;border:1px solid #1D2630}
+  .croplabel{font-size:19px;color:#A7B0BC;margin-top:5px;line-height:1.35}
+  table{border-collapse:collapse;width:100%;font-size:20px}
+  th,td{border:1px solid #2A3542;padding:5px 8px;text-align:left}
+  th{color:#E0A33C;font-weight:600;background:#11161D}
+  td.num{font-family:Consolas,monospace;color:#F2F4F7}
+  .ok{color:#7FB77E}
+  .foot{margin-top:auto;border-top:1px solid #2A3542;padding-top:8px;font-size:19px;color:#5A6675;display:flex;justify-content:space-between}
+</style></head><body><div class="page">
+  <div class="kicker">T131 / WP-A / READABILITY</div>
+  <h1>P04 / P05 信息可读性：先看层级，再看小字</h1>
+  <div class="sub">1080p 辅助文字不低于 22px；标签不压结构线；右侧面板在 P05 15s 完整出现。</div>
+
+  <div class="shots">
+    <div class="shot"><img src="../stills/P04_key_15s.png"><div class="cap"><b>P04｜摄像头</b><span>空白框 / 时间轴 / 画格 / 解释句</span></div></div>
+    <div class="shot"><img src="../stills/P05_key_15s.png"><div class="cap"><b>P05｜残骸</b><span>构件编号 / 断口 / 方向 / 读图面板</span></div></div>
+  </div>
+
+  <div class="bottom">
+    <div class="cropbox"><div class="crop"></div><div class="croplabel">P05 右侧读图面板 1:1 裁切（1920×1080 原像素）：01 构件编号 / 02 断口位置；面板最小文字 22px。03 变形方向见上方全幅。</div></div>
+    <div>
+      <table>
+        <tr><th>元素</th><th>P04</th><th>P05</th></tr>
+        <tr><td>主标题</td><td class="num">46 px</td><td class="num">46 px</td></tr>
+        <tr><td>辅助标题 / 副题</td><td class="num">26–28 px</td><td class="num">26–28 px</td></tr>
+        <tr><td>标签 / 数据</td><td class="num">22–28 px</td><td class="num">22–26 px</td></tr>
+        <tr><td>来源脚注</td><td class="num">22 px</td><td class="num">22 px</td></tr>
+        <tr><td>断口主线</td><td>—</td><td class="num">12 px 红锯齿（细部 7 px）</td></tr>
+        <tr><td>检查结论</td><td class="ok">无小于 22px 的文字</td><td class="ok">无小于 22px 的文字</td></tr>
+      </table>
+      <div style="font-size:20px;color:#5A6675;margin-top:8px;line-height:1.4">说明：断口为图形线宽，不是文字；主线 12px 用于全景，细部 7px 仅用于 1:1 放大面板。</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>关键帧从成片 mp4 抽取；本页不替代逐帧人工观看。</span><span>WPA / readability / v1.0</span></div>
+</div></body></html>
