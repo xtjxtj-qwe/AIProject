@@ -1,0 +1,5 @@
+# T131-WPB-S1-VOICE-AUDITION SHA256
+# 生成脚本: Phase4/07_WP-B_S1真人旁白试音/tools/build_checksums.py
+# 文件数: 25
+# 注意：本清单在 status/report 回填主提交 SHA 前生成；回填后由最终复核提交刷新。
+0bfb0371d3236909e6e11f4768bf9635215172fef10e4f3c9d04ebfc95e97a1a  T131：工程事故后，调查人员如何找到真正原因/Phase4/07_WP-B_S1真人旁白试音/README.md
