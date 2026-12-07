@@ -154,6 +154,6 @@
 
 ## 八、提交记录
 
-- 主提交：`（待回填）`
-- 回填提交：`（待回填）`
-- 校验：推送后 `git rev-list --left-right --count origin/main...HEAD` 应为 `0 0`
+- 主提交：`b2d9698c00d8d937f00a0cfd52f9bcefeac9a12d`
+- 回填提交：本文件所在提交（提交信息含 `backfill main commit SHA b2d9698`）
+- 校验：推送后 `git rev-list --left-right --count origin/main...HEAD` = `0 0`

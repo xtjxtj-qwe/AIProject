@@ -180,8 +180,8 @@ checksums/SHA256SUMS.txt
 
 ## 提交回填
 
-- 主提交：`（待回填）`
-- 回填提交：`（待回填，提交信息含 backfill main commit SHA）`
+- 主提交：`b2d9698c00d8d937f00a0cfd52f9bcefeac9a12d`
+- 回填提交：本文件所在提交（提交信息含 `backfill main commit SHA b2d9698`）
 - 校验：推送后 `git rev-list --left-right --count origin/main...HEAD` = `0 0`
 
 > 两行 SHA 以 `git log` 为准；本文件不声明「审核通过」。

@@ -3,7 +3,7 @@
 - **更新时间**：2026-12-07
 - **当前任务编号**：`T131-P4-FULL-REVIEW-PREP`（任务书 `83b9741`）
 - **输入基线**：`2fd4abd9ce59624976ea9ac9d1cc3dbea83fb737`
-- **最新提交**：主提交见 `tasks/reports/T131-P4-FULL-REVIEW-PREP.md`（含回填 SHA）
+- **最新提交**：`b2d9698c00d8d937f00a0cfd52f9bcefeac9a12d`（本任务主提交；回填提交信息含 `backfill main commit SHA b2d9698`）
 - **任务状态**：**待审核**（审核结论由 GPT 侧给出，本文件不宣布通过）
 - **阶段**：Phase 4 —— 75 秒整片审核与正式成片准备
 
