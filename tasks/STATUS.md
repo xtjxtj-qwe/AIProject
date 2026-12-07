@@ -1,10 +1,10 @@
 # T131 项目状态 · STATUS
 
 - **更新时间**：2026-12-08
-- **当前任务编号**：`T131-WPB-S1-R2-YUNJIAN-EMOTION`
-- **当前任务书**：`tasks/inbox/T131_WP-B_S1-R2_YunjianNeural情绪控制短样音任务书.md`
-- **任务书 blob SHA**：`a8515caf935eef393d489ae90c98fe463148629a`
-- **当前任务状态**：**阻塞：无可用 Azure Speech 资源 / F0 额度不可确认；待 GPT 审核（未合成）**
+- **当前任务编号**：`T131-WPB-S1-R3-LOCAL-TTS-EVALUATION`
+- **当前任务书**：`tasks/inbox/T131_WP-B_S1-R3_本地免费TTS模型部署与试听任务书.md`
+- **任务书提交 SHA**：`3c8268b8b4c784961c5510f118d2647b20271b36`
+- **当前任务状态**：**READY：等待 WorkBuddy Agent 执行本地免费 TTS 模型部署与短样音评估**
 - **执行起点 HEAD**：`37faea5950db640e247987295cf2afa0930eb737`
 - **输入基线 V1.3 blob**：`eadbfd5998060aa012b93e4ad6aa475b14bc2e95`
 - **主提交 SHA**：`3cdba3b350d50f69dea15c853fd029c7a3e6db15`
@@ -16,7 +16,15 @@
 
 ## 当前执行任务
 
-- 任务书：`tasks/inbox/T131_WP-B_S1-R2_YunjianNeural情绪控制短样音任务书.md`
+- 任务书：`tasks/inbox/T131_WP-B_S1-R3_本地免费TTS模型部署与试听任务书.md`
+- 任务编号：`T131-WPB-S1-R3-LOCAL-TTS-EVALUATION`
+- 目标：盘点本机硬件，在隔离环境评估 CosyVoice 3 与 Qwen3-TTS，生成 P01/P03/P16 短样音；用户试听前不进入 S2。
+- 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`
+- 状态：**READY，等待 Agent 执行**。
+
+### 上一任务 S1-R2 结论
+
+Azure Speech 资源与凭据未配置，0 次合成请求、0 个 WAV、费用 0 元；SSML 准备与阻塞报告已归档。S1-R2 不进入音频验收。
 - 任务编号：`T131-WPB-S1-R2-YUNJIAN-EMOTION`
 - 目标：用 Azure Speech `zh-CN-YunjianNeural` 制作 P01/P03/P16 三段短样音，A/B/C 三种风格对照。
 - 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/09_WP-B_S1-R2_YunjianNeural情绪控制样音/`
