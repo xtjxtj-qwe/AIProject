@@ -4,7 +4,8 @@
 - **当前任务编号**：`T131-WPA-ACT1-P01-P05`
 - **任务书**：`tasks/inbox/T131_WP-A_第一幕P01-P05_视觉制作任务书.md`（提交 `19fd864`）
 - **输入基线**：`c3b9bce68a7e599aa1cfa28cf45e6507434ef85f`
-- **最新提交**：`9cf0ca6a6924fa275e21450a7a79f5664726796a`（本任务主提交；回填提交信息含 `backfill main commit SHA 9cf0ca6`）
+- **任务主提交**：`9cf0ca6a6924fa275e21450a7a79f5664726796a`
+- **回填提交**：`b1281b9ea8d36971a5a57f79c70840465ba94aa6`（提交信息 `backfill main commit SHA 9cf0ca6`）
 - **任务状态**：**待 GPT 审核**（审核结论由 GPT 侧给出，本文件不宣布通过）
 - **阶段**：Phase 4 WP-A 第一幕 P01–P05（00:00–01:26 / 86 秒）
 
