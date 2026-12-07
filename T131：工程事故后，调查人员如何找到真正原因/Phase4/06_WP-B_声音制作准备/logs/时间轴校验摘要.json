@@ -1,0 +1,11 @@
+{
+  "v12_chars": 877,
+  "v13_chars": 869,
+  "speech_s": 198.5,
+  "pauses_s": 10.2,
+  "tail_s": 70.0,
+  "first": "00:00:03:00",
+  "last": "00:04:45:13",
+  "pass": true,
+  "errors": []
+}
