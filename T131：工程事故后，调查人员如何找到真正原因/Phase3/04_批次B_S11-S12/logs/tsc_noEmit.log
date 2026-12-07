@@ -1,0 +1,4 @@
+# command: npx --no-install tsc --noEmit -p tsconfig.json
+# executed at: 2026-12-07 11:34:59
+# (no stdout/stderr output)
+# exit code: 0
