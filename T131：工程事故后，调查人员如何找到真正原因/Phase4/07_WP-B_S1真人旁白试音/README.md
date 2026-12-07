@@ -32,7 +32,8 @@
 ├── logs/
 │   ├── audio_probe.txt
 │   ├── 峰值与削波检查.txt
-│   └── S1执行日志.md
+│   ├── S1执行日志.md
+│   └── Git提交与推送记录.md
 ├── tools/
 │   ├── check_audition_audio.py
 │   ├── verify_s1_text.py

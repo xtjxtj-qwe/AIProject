@@ -7,7 +7,7 @@
 - **输入基线**：`b576641b91927c8cad7818ed411490cf7ad69451`
 - **准备包审核基线**：`7689fd23f386230eea2bb28f667c20f0be6c834e`
 - **执行起点 HEAD**：`52cd0bc50139a953114ee921fe241ebbed9b4d54`
-- **主提交 SHA**：`PENDING_MAIN_COMMIT`
+- **主提交 SHA**：`6250c0c9d4d5820350019f73fd8a657e4701abea`
 - **回填提交 SHA**：`PENDING_BACKFILL_COMMIT`
 - **当前状态**：**录音准备包完成，等待真人录音；准备包待审核，样音未交付。**
 
@@ -63,6 +63,7 @@
 - `logs/audio_probe.txt`
 - `logs/峰值与削波检查.txt`
 - `logs/S1执行日志.md`
+- `logs/Git提交与推送记录.md`
 - `tools/check_audition_audio.py`
 - `tools/verify_s1_text.py`
 - `tools/build_checksums.py`
@@ -75,7 +76,7 @@
 | `python -m py_compile tools/check_audition_audio.py tools/build_checksums.py` | 0 | 编译通过 |
 | `python tools/verify_s1_text.py` | 0 | `STATUS=PASS`；P01/P03/P16 均逐字匹配 V1.3；Cue 9 行、空白 Cue 9 行、Take 9 行 |
 | `python tools/check_audition_audio.py` | 0 | `STATUS=WAITING_FOR_HUMAN_AUDIO`；FOUND=0 / EXPECTED=9 |
-| `python tools/build_checksums.py` | 0 | 哈希清单生成；25 条；逐行复算 `OK=25 BAD=0` |
+| `python tools/build_checksums.py` | 0 | 哈希清单生成；26 条；逐行复算 `OK=26 BAD=0` |
 
 > 没有音频，因此没有采样率、位深、声道、时长、峰值、底噪、削波或听感数据。技术脚本“退出码 0”只表示脚本正常完成并正确报告“等待音频”，不表示样音通过。
 

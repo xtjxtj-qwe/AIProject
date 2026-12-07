@@ -8,7 +8,7 @@
 - **输入基线**：`b576641b91927c8cad7818ed411490cf7ad69451`
 - **准备包审核基线**：`7689fd23f386230eea2bb28f667c20f0be6c834e`
 - **执行起点 HEAD**：`52cd0bc50139a953114ee921fe241ebbed9b4d54`
-- **主提交 SHA**：`PENDING_MAIN_COMMIT`
+- **主提交 SHA**：`6250c0c9d4d5820350019f73fd8a657e4701abea`
 - **回填提交 SHA**：`PENDING_BACKFILL_COMMIT`
 - **当前任务状态**：**录音准备包完成，等待真人录音；准备包提交待GPT审核（样音未交付）**
 - **阶段**：Phase 4 / WP-B 声音制作 / S1 真人短样音试音
@@ -36,7 +36,7 @@
 | Python 编译检查 | `py_compile` 退出码 **0** |
 | 文本逐字校验 | `verify_s1_text.py` 退出码 **0**；P01/P03/P16 全段匹配 V1.3；Cue 9 行、空白 Cue 9 行、Take 9 行 |
 | 音频技术检查 | `check_audition_audio.py` 退出码 **0**；`STATUS=WAITING_FOR_HUMAN_AUDIO`；FOUND=0 / EXPECTED=9 |
-| 哈希清单 | `build_checksums.py` 退出码 **0**；见 `checksums/SHA256SUMS.txt` |
+| 哈希清单 | `build_checksums.py` 退出码 **0**；26 条；逐行复算 `OK=26 BAD=0` |
 | 音频文件 | **0 个 WAV**；`audio/raw/` 只有 README |
 | 288 秒基线 | 未修改；仍为 8640 帧 / 288.000000 s / 1920×1080 / 30 fps / H.264 / 无音轨 |
 | 人工听审 | **未执行**（无音频）；不能写“听感通过” |
@@ -55,6 +55,7 @@
 - 回收规范：`report/回收与验收规范.md`
 - 探测/检查日志：`logs/audio_probe.txt`、`logs/峰值与削波检查.txt`
 - 执行日志：`logs/S1执行日志.md`
+- 提交记录：`logs/Git提交与推送记录.md`
 - 工具：`tools/check_audition_audio.py`、`tools/verify_s1_text.py`、`tools/build_checksums.py`
 - 哈希清单：`checksums/SHA256SUMS.txt`
 - 任务报告：`tasks/reports/T131-WPB-S1-VOICE-AUDITION.md`
