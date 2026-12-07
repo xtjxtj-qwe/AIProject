@@ -1,0 +1,10 @@
+take_id,segment,expected_file,text_required,required,status,recorded_at,performer,mic_distance_cm,gain_note,technical_status,listening_status,notes
+P01-T1,P01,audio/raw/VO_P01_take1.wav,2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,首遍自然读
+P01-T2,P01,audio/raw/VO_P01_take2.wav,2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,第二遍保持一致
+P03-T1,P03,audio/raw/VO_P03_take1.wav,约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,首遍
+P03-T2,P03,audio/raw/VO_P03_take2.wav,约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,第二遍
+P03-T3,P03,audio/raw/VO_P03_take3_alt.wav,约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,数字/术语更清楚的备选
+P16-T1,P16,audio/raw/VO_P16_take1.wav,NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,首遍
+P16-T2,P16,audio/raw/VO_P16_take2.wav,NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,第二遍
+P16-T3,P16,audio/raw/VO_P16_take3_alt.wav,NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,三层最清楚的备选
+ROOM,P16,audio/raw/room_tone.wav,10 秒房间底噪，不说话、不移动。,YES,WAITING_FOR_HUMAN,,,,,NOT_CHECKED,NOT_LISTENED,与正式 take 同位置/同增益
