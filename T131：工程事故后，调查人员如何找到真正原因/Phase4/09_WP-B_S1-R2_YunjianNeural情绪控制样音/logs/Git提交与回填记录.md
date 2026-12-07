@@ -3,8 +3,8 @@
 - 任务：`T131-WPB-S1-R2-YUNJIAN-EMOTION`
 - 执行起点 HEAD：`37faea5950db640e247987295cf2afa0930eb737`
 - 主提交 SHA：`3cdba3b350d50f69dea15c853fd029c7a3e6db15`
-- 回填提交 SHA：`PENDING`
-- 最终记录提交 SHA：`PENDING`
+- 回填提交 SHA：`00a4de88806ee777a2112d24eee3c6b80074b7d4`
+- 最终记录提交：本提交（其 SHA 见 GitHub `main` HEAD / 交付回复）
 - 状态：阻塞报告，待 GPT 审核（未合成音频）
 
 ## 说明

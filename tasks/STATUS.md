@@ -8,7 +8,7 @@
 - **执行起点 HEAD**：`37faea5950db640e247987295cf2afa0930eb737`
 - **输入基线 V1.3 blob**：`eadbfd5998060aa012b93e4ad6aa475b14bc2e95`
 - **主提交 SHA**：`3cdba3b350d50f69dea15c853fd029c7a3e6db15`
-- **回填提交 SHA**：`PENDING`
+- **回填提交 SHA**：`00a4de88806ee777a2112d24eee3c6b80074b7d4`
 - **阶段**：Phase 4 / WP-B 声音制作 / S1-R2 YunjianNeural 情绪控制短样音
 - **上一阶段**：S1 Kokoro AI 角色短样音技术检查完成，但用户试听明确否决音色；Kokoro 仅作失败路线档案保留
 

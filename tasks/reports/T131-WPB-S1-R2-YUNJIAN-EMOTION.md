@@ -6,7 +6,7 @@
 - 执行起点 HEAD：`37faea5950db640e247987295cf2afa0930eb737`
 - 状态：**阻塞：无可用 Azure Speech 资源 / F0 额度不可确认；待 GPT 审核**
 - 主提交 SHA：`3cdba3b350d50f69dea15c853fd029c7a3e6db15`
-- 回填提交 SHA：`PENDING`
+- 回填提交 SHA：`00a4de88806ee777a2112d24eee3c6b80074b7d4`
 - 日期：2026-12-08
 
 ## 一、结论
