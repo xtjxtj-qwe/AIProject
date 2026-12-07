@@ -1,0 +1,42 @@
+fact matrix: Phase4_事实与叙事核对矩阵_V1.1.md
+rows=28
+ids=F01,F02,F03,F04,F05,F06,F07,F08,F09,F10,F11,F12,F13,F14,F15,F16,F17,F18,F19,F20,F21,F22,F23,F24,F25,F26,F27,F28
+duplicate_ids=none
+grades: A=24 | A/B=2 | B=1 | C=1
+sources: 一手摘录=15 | 转述=12 | —=1
+
+script refs= (旁白稿不标 ID；逐段映射见 storyboard 事实来源)
+script missing=none
+
+storyboard refs=F01,F02,F03,F04,F05,F06,F08,F09,F12,F13,F14,F15,F16,F17,F18,F19,F20,F23,F24,F25,F28
+storyboard missing=none
+
+per-row:
+  F01  grade=A   source=转述
+  F02  grade=A   source=转述
+  F03  grade=A   source=转述
+  F04  grade=A   source=转述
+  F05  grade=A   source=转述
+  F06  grade=A/B source=转述
+  F07  grade=A   source=转述
+  F08  grade=A   source=一手摘录
+  F09  grade=A   source=一手摘录
+  F10  grade=A   source=一手摘录
+  F11  grade=A   source=一手摘录
+  F12  grade=A   source=一手摘录
+  F13  grade=A   source=一手摘录
+  F14  grade=A   source=一手摘录
+  F15  grade=A   source=一手摘录
+  F16  grade=A   source=一手摘录
+  F17  grade=A   source=一手摘录
+  F18  grade=A   source=一手摘录
+  F19  grade=A   source=一手摘录
+  F20  grade=A   source=一手摘录
+  F21  grade=B   source=一手摘录
+  F22  grade=A/B source=一手摘录
+  F23  grade=A   source=转述
+  F24  grade=A   source=转述
+  F25  grade=A   source=转述
+  F26  grade=A   source=转述
+  F27  grade=C   source=—
+  F28  grade=A   source=转述
