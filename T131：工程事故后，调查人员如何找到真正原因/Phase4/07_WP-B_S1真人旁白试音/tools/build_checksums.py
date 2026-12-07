@@ -12,6 +12,7 @@ S1 = Path(__file__).resolve().parents[1]
 PROJECT = S1.parents[1]  # .../T131：工程事故后...
 ROOT = PROJECT.parent if (PROJECT.parent / ".git").is_dir() else PROJECT
 OUT = S1 / "checksums" / "SHA256SUMS.txt"
+TEXT_SUFFIXES = {".md", ".txt", ".csv", ".py", ".json"}
 
 EXTRA = [
     "tasks/inbox/T131_WP-B_S1_真人旁白短样音试音任务书.md",
@@ -36,6 +37,11 @@ def resolve(rel: str) -> Path | None:
 
 def digest(path: Path) -> str:
     h = hashlib.sha256()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        # Git/GitHub 以 LF 存储文本；本地 Windows 可能是 CRLF。
+        # 按 LF 归一化后计算，保证本地清单与远程原文一致。
+        h.update(path.read_bytes().replace(b"\r\n", b"\n"))
+        return h.hexdigest()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)

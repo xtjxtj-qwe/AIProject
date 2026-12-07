@@ -17,14 +17,16 @@
 | 6 | `6250c0c9d4d5820350019f73fd8a657e4701abea` | **主提交**：任务报告与 STATUS |
 | 7 | `9807884a05ea5fbd5490cffa9ec44e9199a27f1b` | 回填主提交 SHA、刷新 26 条校验清单 |
 
-> 第 5 个提交的 `checksums/SHA256SUMS.txt` 是中间版本，不是最终 26 条清单；最终校验清单在回填提交中刷新。不得把中间版本当作最终证据。
+> 第 5 个提交的 `checksums/SHA256SUMS.txt` 是中间版本，不是最终 26 条清单；回填提交首次刷新，最终记录/校验提交完成最终清单。不得把中间版本当作最终证据。
 
-## 2. 主提交与回填
+## 2. 主提交、回填与最终记录
 
 - **主提交 SHA**：`6250c0c9d4d5820350019f73fd8a657e4701abea`
 - **回填提交 SHA**：`9807884a05ea5fbd5490cffa9ec44e9199a27f1b`
-- 提交信息：`S1: backfill main commit SHA and refresh checksums`
-- 说明：回填提交已把主提交 SHA 写入任务报告与 STATUS；最终记录/校验提交见 `main` HEAD。
+- **最终记录/校验提交 SHA**：`007fea342daab0c071ac596d05965e75bfce430b`
+- 回填提交信息：`S1: backfill main commit SHA and refresh checksums`
+- 最终记录提交信息：`S1: record backfill SHA and finalize checksums`
+- 说明：回填提交已把主提交 SHA 写入任务报告与 STATUS；最终记录提交刷新 26 条清单并记录回填 SHA。
 
 ## 3. 未完成
 
