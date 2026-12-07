@@ -1,0 +1,51 @@
+{
+  "project": "T131",
+  "task_id": "T131-WPB-S1-AI-VOICE-DESIGN",
+  "source_file": "Phase4/06_WP-B_声音制作准备/script/正式版旁白稿_V1.3_建议稿.md",
+  "source_version": "V1.3",
+  "text_policy": "source_text 必须与 V1.3 对应段落逐字一致；tts_text 仅删除排版空白，不改字。P16 的 NTSB 由 en_callable 逐字母读，U10 由本地 G2P 读作 U 十。",
+  "cues": [
+    {
+      "cue_id": "P01",
+      "section": "P01",
+      "start_tc": "00:00:03:00",
+      "target_end_tc": "00:00:10:27",
+      "hard_end_tc": "00:00:12:00",
+      "speed": 0.84,
+      "source_text": "2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。",
+      "tts_text": "2007年8月1日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。",
+      "number_reading": "2007→二〇〇七；8 月 1 日→八月一日",
+      "performance": "日期平读，不拖腔；‘塌了’轻，不戏剧化。",
+      "raw_file": "audio/raw/P01_source.wav",
+      "standardized_file": "audio/standardized/VO_P01_AI.wav"
+    },
+    {
+      "cue_id": "P03",
+      "section": "P03",
+      "start_tc": "00:00:32:03",
+      "target_end_tc": "00:00:41:14",
+      "hard_end_tc": "00:00:41:15",
+      "speed": 0.84,
+      "source_text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。",
+      "tts_text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。",
+      "number_reading": "305 m→三百米（不读三百零五）；139 m→一百四十米；33 m→三十多米",
+      "performance": "两个范围必须分开；‘三百米’绑定桥面桁架，‘一百四十米’绑定主跨；分号处保留清晰停顿，不得连成‘主跨三百米’。",
+      "raw_file": "audio/raw/P03_source.wav",
+      "standardized_file": "audio/standardized/VO_P03_AI.wav"
+    },
+    {
+      "cue_id": "P16",
+      "section": "P16",
+      "start_tc": "00:04:24:00",
+      "target_end_tc": "00:04:45:13",
+      "hard_end_tc": "00:04:45:15",
+      "speed": 0.82,
+      "source_text": "NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。",
+      "tts_text": "NTSB认定的可能原因是：U10节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。",
+      "number_reading": "NTSB→英文逐字母 N-T-S-B；U10→U 十",
+      "performance": "全片最稳的一段；‘可能原因’是术语，不省略成‘原因’；三层之间停 0.4 s；最后一句收住。",
+      "raw_file": "audio/raw/P16_source.wav",
+      "standardized_file": "audio/standardized/VO_P16_AI.wav"
+    }
+  ]
+}

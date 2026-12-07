@@ -1,0 +1,6 @@
+V1.3 G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\06_WP-B_声音制作准备\script\正式版旁白稿_V1.3_建议稿.md
+TEXTS G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\08_WP-B_S1_AI角色配音短样音\script\voice_texts.json
+P01 SOURCE=PASS TTS_WHITESPACE=PASS
+P03 SOURCE=PASS TTS_WHITESPACE=PASS
+P16 SOURCE=PASS TTS_WHITESPACE=PASS
+STATUS=PASS

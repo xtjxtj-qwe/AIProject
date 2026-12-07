@@ -1,0 +1,48 @@
+{
+  "project": "T131",
+  "task_id": "T131-WPB-S1-AI-VOICE-DESIGN",
+  "role_id": "NAR-01",
+  "role_name": "调查纪录片旁白·01",
+  "role_description": "原创成年男性普通话纪录片旁白；中低音区，清晰、稳定、自然、克制；理性、客观、可信；不使用新闻播报、广告、悬疑或灾难片腔。",
+  "voice_design": {
+    "model_repo": "hexgrad/Kokoro-82M-v1.1-zh",
+    "model_revision": "01e7505bd6a7a2ac4975463114c3a7650a9f7218",
+    "model_weights_file": "kokoro-v1_1-zh.pth",
+    "model_weights_sha256": "B1D8410FA44DFB5C15471FD6C4225EA6B4E9AC7FA03C98E8BEA47A9928476E2B",
+    "voice_id": "zm_010",
+    "voice_file": "voices/zm_010.pt",
+    "voice_file_sha256": "D2EEBA86192EEE269F600CA6821038034ABD017532A1FE68FF7B0E86C2983B2A",
+    "lang_code": "z",
+    "device": "cpu",
+    "native_sample_rate": 24000,
+    "native_format": "WAV / PCM_16 / mono",
+    "standardized_format": "WAV / PCM_24 / mono / 48000 Hz",
+    "voice_cloning": false,
+    "reference_audio": false,
+    "paid_api": false
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4",
+    "torch": "2.15.0",
+    "soundfile": "0.14.0",
+    "numpy": "2.5.5",
+    "transformers": "5.26.0",
+    "huggingface_hub": "2.6.0",
+    "jieba": "0.42.1",
+    "cn2an": "0.5.24",
+    "torch_cuda": false,
+    "ffmpeg": "C:\\Users\\lms89\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+    "ffmpeg_version": "9.1-full_build-www.gyan.dev",
+    "ffprobe": "C:\\Users\\lms89\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffprobe.exe"
+  },
+  "generation_policy": {
+    "source_text": "V1.3 对应段落逐字",
+    "tts_input": "仅删除排版空白；不改字",
+    "ntsb": "en_callable 将 NTSB 逐字母返回 N T S B",
+    "u10": "cn2an 将 U10 读作 U 十",
+    "post_processing": "仅 24 kHz/16-bit → 48 kHz/24-bit 无损重采样与位深承载；不做降噪、压缩、EQ、混响、响度归一化、时间拉伸或变调。",
+    "speed": "P01 0.84；P03 0.84；P16 0.82；同一音色，按 Cue 窗口微调语速"
+  }
+}
