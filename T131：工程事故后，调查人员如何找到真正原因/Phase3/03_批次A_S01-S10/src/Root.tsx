@@ -9,6 +9,9 @@ import { RangeResult } from "./scenes/RangeResult";
 import { EndGrid } from "./scenes/EndGrid";
 import { BowInput } from "./scenes/BowInput";
 import { MeasuredVsSet } from "./scenes/MeasuredVsSet";
+import { FlatModel } from "./scenes/FlatModel";
+import { BowedModel } from "./scenes/BowedModel";
+import { DirectionCompare } from "./scenes/DirectionCompare";
 import { PhotoArchive } from "./scenes/PhotoArchive";
 import { PhotoStructure } from "./scenes/PhotoStructure";
 import { GussetTestCard } from "./t01/GussetTestCard";
@@ -104,6 +107,42 @@ const BatchB: React.FC = () => (
   </>
 );
 
+/**
+ * 批次 C 结构版时间线（630 帧）：S13 180 + S14 210 + S15 240，全部硬切。
+ * 与批次 A/B 隔离：不引用、不修改 A/B 的任何 Sequence。
+ */
+const BatchC: React.FC = () => (
+  <>
+    <Sequence from={0} durationInFrames={180}>
+      <FlatModel />
+    </Sequence>
+    <Sequence from={180} durationInFrames={210}>
+      <BowedModel />
+    </Sequence>
+    <Sequence from={390} durationInFrames={240}>
+      <DirectionCompare />
+    </Sequence>
+  </>
+);
+
+/**
+ * Phase 3 全片 2250 帧（75s）：A 1200 + B 420 + C 630。
+ * 只做时间线拼接，不改任何单镜参数；用于整片技术预览与整合检查。
+ */
+const Phase3All: React.FC = () => (
+  <>
+    <Sequence from={0} durationInFrames={1200}>
+      <BatchA />
+    </Sequence>
+    <Sequence from={1200} durationInFrames={420}>
+      <BatchB />
+    </Sequence>
+    <Sequence from={1620} durationInFrames={630}>
+      <BatchC />
+    </Sequence>
+  </>
+);
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -122,6 +161,13 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="11-bow-input" component={BowInput} durationInFrames={180} fps={FPS} width={W} height={H} />
       <Composition id="12-measured-vs-set" component={MeasuredVsSet} durationInFrames={240} fps={FPS} width={W} height={H} />
       <Composition id="batch-b" component={BatchB} durationInFrames={420} fps={FPS} width={W} height={H} />
+      {/* 批次 C（S13–S15）：独立 Composition，时长 630；不改 batch-a / batch-b 的任何帧 */}
+      <Composition id="13-flat-model" component={FlatModel} durationInFrames={180} fps={FPS} width={W} height={H} />
+      <Composition id="14-bowed-model" component={BowedModel} durationInFrames={210} fps={FPS} width={W} height={H} />
+      <Composition id="15-direction-compare" component={DirectionCompare} durationInFrames={240} fps={FPS} width={W} height={H} />
+      <Composition id="batch-c" component={BatchC} durationInFrames={630} fps={FPS} width={W} height={H} />
+      {/* Phase 3 全片：2250 帧 / 75s，仅拼接，不改单镜 */}
+      <Composition id="phase3" component={Phase3All} durationInFrames={2250} fps={FPS} width={W} height={H} />
       {/* T01 组件测试卡：只在开发/验收时使用，不进入 batch-a 时间线 */}
       <Composition
         id="t01-gusset"

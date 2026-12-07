@@ -1,0 +1,52 @@
+
+file   : batch_c
+comp   : batch-c
+codec  : h264
+w      : 1920
+h      : 1080
+fps    : 30/1
+frames : 630
+dur    : 21.000000
+pix    : yuvj420p
+
+file   : phase3_75s
+comp   : phase3
+codec  : h264
+w      : 1920
+h      : 1080
+fps    : 30/1
+frames : 2250
+dur    : 75.000000
+pix    : yuvj420p
+
+file   : s13
+comp   : 13-flat-model
+codec  : h264
+w      : 1920
+h      : 1080
+fps    : 30/1
+frames : 180
+dur    : 6.000000
+pix    : yuvj420p
+
+file   : s14
+comp   : 14-bowed-model
+codec  : h264
+w      : 1920
+h      : 1080
+fps    : 30/1
+frames : 210
+dur    : 7.000000
+pix    : yuvj420p
+
+file   : s15
+comp   : 15-direction-compare
+codec  : h264
+w      : 1920
+h      : 1080
+fps    : 30/1
+frames : 240
+dur    : 8.000000
+pix    : yuvj420p
+
+

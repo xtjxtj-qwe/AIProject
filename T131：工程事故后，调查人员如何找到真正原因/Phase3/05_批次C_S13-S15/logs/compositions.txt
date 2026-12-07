@@ -1,0 +1,35 @@
+Bundling code        [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m 6%
+Bundling code        [34m━━━━[39m[2m╺━━━━━━━━━━━━━[22m 24%
+Bundling code        [34m━━━━━━━━━╸[39m[2m━━━━━━━━[22m 54%
+Bundling code        [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m 65%
+Bundling code        [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 71%
+Bundling code        [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 76%
+Bundling code        [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 81%
+Bundling code        [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 87%
+Bundling code        [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 92%
+Bundling code        [34m━━━━━━━━━━━━━━━━━╸[39m 98%
+Bundling code        [34m━━━━━━━━━━━━━━━━━━[39m 100%
+Bundled code         [34m━━━━━━━━━━━━━━━━━━[39m [90m4991ms[39m
+
+The following compositions are available:
+
+01-photo-a              30      1920x1080      90 (3.00 sec)
+02-photo-b              30      1920x1080      150 (5.00 sec)
+03-bridge               30      1920x1080      120 (4.00 sec)
+04-node                 30      1920x1080      150 (5.00 sec)
+05-refline              30      1920x1080      90 (3.00 sec)
+06-perspective          30      1920x1080      90 (3.00 sec)
+07-scale                30      1920x1080      90 (3.00 sec)
+08-deflection           30      1920x1080      90 (3.00 sec)
+09-range                30      1920x1080      150 (5.00 sec)
+10-grid                 30      1920x1080      180 (6.00 sec)
+batch-a                 30      1920x1080      1200 (40.00 sec)
+11-bow-input            30      1920x1080      180 (6.00 sec)
+12-measured-vs-set      30      1920x1080      240 (8.00 sec)
+batch-b                 30      1920x1080      420 (14.00 sec)
+13-flat-model           30      1920x1080      180 (6.00 sec)
+14-bowed-model          30      1920x1080      210 (7.00 sec)
+15-direction-compare    30      1920x1080      240 (8.00 sec)
+batch-c                 30      1920x1080      630 (21.00 sec)
+phase3                  30      1920x1080      2250 (75.00 sec)
+t01-gusset              30      1920x1080      60 (2.00 sec)
