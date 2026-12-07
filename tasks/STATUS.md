@@ -1,109 +1,106 @@
 # T131 项目状态 · STATUS
 
 - **更新时间**：2026-12-08
-- **当前任务编号**：`T131-WPB-S1-R3-LOCAL-TTS-EVALUATION`
-- **当前任务书**：`tasks/inbox/T131_WP-B_S1-R3_本地免费TTS模型部署与试听任务书.md`
-- **任务书提交 SHA**：`bcf5028ced7269954adf46e47f385a53bdb56827`
-- **当前任务状态**：**待 GPT 审核；本地 TTS 样音已生成，未做人工听感验收，未进入 S2**
-- **执行起点 HEAD**：`bcf5028ced7269954adf46e47f385a53bdb56827`
+- **当前任务编号**：`T131-WPB-S1-R3-QWEN-SPEED-TEST`
+- **当前任务书**：`tasks/inbox/T131_WP-B_S1-R3-Qwen3语速优化试听任务书.md`
+- **任务书提交 SHA**：`d8afb770b5504f6aa581390afa6c1d807bf264f2`（`T131 WP-B：新增Qwen3 Uncle_Fu语速优化试听任务书`）
+- **当前任务状态**：**待 GPT 审核 / 等待用户试听；已完成语速对照，未选最终倍率，未进入 S2**
+- **执行起点 HEAD**：`d8afb770b5504f6aa581390afa6c1d807bf264f2`
 - **输入基线 V1.3 blob**：`eadbfd5998060aa012b93e4ad6aa475b14bc2e95`
-- **主提交 SHA**：`7843f9772dcd4dd95bb568e89de93bbf922124de`
-- **回填提交 SHA**：`7de197b80b8eb20cc4104c04bc1e35e69b5d620f`
-- **阶段**：Phase 4 / WP-B 声音制作 / S1-R3 本地免费 TTS 模型评估
-- **上一阶段**：S1-R2 Azure YunjianNeural 因无资源/凭据阻塞（0 请求、0 音频、0 元）；S1 Kokoro 因用户否决音色保留为失败路线档案
+- **主提交 SHA**：`<待回填>`
+- **回填提交 SHA**：`<待回填>`
+- **阶段**：Phase 4 / WP-B 声音制作 / S1-R3 后续 Qwen3 Uncle_Fu 语速优化
+- **上一阶段**：用户已选定 Qwen3-TTS 0.6B `Uncle_Fu` 音色，希望语速更快；R3 双模型对比保留，不再生成 CosyVoice 对照
 
 ---
 
 ## 当前执行任务
 
-- 任务书：`tasks/inbox/T131_WP-B_S1-R3_本地免费TTS模型部署与试听任务书.md`
-- 任务编号：`T131-WPB-S1-R3-LOCAL-TTS-EVALUATION`
-- 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`
-- 状态：**待 GPT 审核**；不进入 S2，不自动开始全片配音。
+- 任务书：`tasks/inbox/T131_WP-B_S1-R3-Qwen3语速优化试听任务书.md`
+- 任务编号：`T131-WPB-S1-R3-QWEN-SPEED-TEST`
+- 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/speed_test/`
+- 状态：**待 GPT 审核 / 等待用户试听**；不选最终倍率，不进入 S2。
 
 ## 一、本轮结果
 
-1. **硬件/软件盘点完成**：Windows 10 19045、i7-7700、GTX 1060 6GB、31.94 GB 内存；开始时 E/F 盘可用 31.61/23.93 GB；网络对 GitHub/Hugging Face/ModelScope/PyPI/PyTorch 均 200。
-2. **隔离部署完成**：`E:\t131_r3`（CosyVoice 3 环境 + Qwen3-TTS 环境 + Python + 代码），`F:\t131_r3_models`（Qwen 权重）。模型权重、环境、缓存未进入 Git。
-3. **许可证核验完成**：CosyVoice 3 代码/权重 Apache-2.0；Qwen3-TTS 0.6B 代码/权重 Apache-2.0；IndexTTS-2.5 仅文档评估，未下载。
-4. **有效样音 6 段**：
-   - Qwen3-TTS `Uncle_Fu`：P01 13.84 s、P03 13.28 s、P16 22.72 s；
-   - CosyVoice 3（Qwen 合成参考音）：P01 7.56 s、P03 7.52 s、P16 21.68 s。
-5. **技术检测完成**：48 kHz/24-bit/mono 标准化；Peak/True Peak/RMS/LUFS/削波/静音/DC/生成耗时/GPU 峰值均已记录；6 段均无数字削波。
-6. **Cue 结论**：Qwen 三段均超硬上限；Cosy P01 在窗口内，P03 比目标早 1.92 s，P16 超硬上限 0.08 s。未通过删字、改稿、变速或静音修剪伪装通过。
-7. **文本核对**：Whisper small 辅助转写；Qwen P01 最干净；Qwen P16 可辨 `NTSB`/`U10`；Cosy P16 的 `U10` 未被 ASR 识别，不能算通过。
-8. **未做/未验证**：人工听感、爆音/截断、Cosy GPU 全链路 HiFiGAN、真实 wetext、Qwen 0.6B instruct、P16 U10 发音、P09“大约两厘米”。
-9. **未修改** V1.3、288 秒静音视频、P01–P16 视觉工程、Phase 2/3 资产、Phase4/07、08、09；未进入 S2，未做音乐/音效/混音。
+1. **保留原版**：R3 Qwen3-TTS `Uncle_Fu` P01/P03/P16 原始与标准化 WAV 未覆盖、未删除。
+2. **生成 10 个变速 WAV**：P01/P03/P16 × 1.08x/1.15x/1.22x，P03 额外 1.30x 压力测试；全部 48 kHz/PCM_24/mono。
+3. **方法**：librosa 1.0.1 `effects.time_stretch` 相位声码器，`n_fft=2048`、`hop=512`；不是重采样变速，不主动改变音高；未安装 FFmpeg/SoX/Rubber Band。
+4. **技术检测**：10 个主文件均无数字削波；Peak/True Peak/RMS/LUFS/静音/DC 已记录；实际时长与预期误差在 `1e-5 s` 级。
+5. **音高辅助**：median F0 偏移在 ±60 cent 内，无整段八度漂移；P16 1.22x 的 +60 cent 与 p90 异常需人耳确认，不能写“完全无音高变化”。
+6. **ASR 辅助**：P01 三个倍率稳定；P03 1.15x 起连接词/术语退化，1.30x 更明显；P16 的 `NTSB/U10` 可辨，但“节点板/荷载/评级”仍有 ASR 误差。
+7. **试听合集**：3 个倍率分组、P03 1.30x 压力测试、3 个按段 A/B；预览做了 +2.533~+4.005 dB 的公平比较增益，主 WAV 未加增益。
+8. **Cue 结论**：没有任何版本被宣布为 Cue 通过。P01 1.22x 仍超硬上限 2.344 s；P03 1.30x 仍超硬 0.735 s；P16 1.08x 比目标短 0.483 s，1.22x 短 2.977 s。
+9. **未修改**：V1.3、R3 原始/标准化样音、CosyVoice 文件、模型权重/环境、P01–P16 视觉工程、Phase 2/3 资产、288 秒视频；未进入 S2，未做音乐/音效/混音。
 
 ## 二、验证摘要
 
 | 项 | 结果 |
 |---|---|
-| 硬件/磁盘 | `PASS_TO_DEPLOY`；新增资源约 18.576 GB，低于 20 GB |
-| 模型加载 | CosyVoice 3 `LOAD_OK`；Qwen3-TTS `LOAD_OK` |
-| 有效 WAV | 6 段（Qwen 3 + Cosy 3）+ 1 段合成参考音 |
-| 标准化 | 48 kHz / PCM_24 / mono；原始 24 kHz/PCM_16 保留 |
-| 数字削波 | 6 段均为 0 |
-| 时长是否进 Cue | Cosy P01 是；Cosy P03 偏快；Cosy P16 超硬 0.08 s；Qwen 3 段均超硬 |
-| 人工听感 | **未执行**；不能写“音色通过” |
-| 情绪控制 | Cosy 有 instruct 入口但未做 A/B；Qwen 0.6B 不支持 instruct |
+| 原速基准 | R3 Qwen Uncle_Fu：P01 13.840 s / P03 13.280 s / P16 22.720 s |
+| 变速文件 | 10 个；1.08x/1.15x/1.22x，P03 1.30x |
+| 格式 | 48 kHz / PCM_24 / mono |
+| 数字削波 | 10 个主文件均为 0 |
+| 音高辅助 | median F0 在 ±60 cent 内；非听感验收 |
+| 试听合集 | 7 个；最高 True Peak −1.652 dBTP |
+| 人工听感 | **未执行**；不能写“音色/自然度通过” |
+| Cue 达标 | **无**；P01/P03 超硬，P16 过短 |
 | 288 秒基线 | 未修改；SHA256 仍为 `DB1B0AC1E29BCF7B182DAF68BC374DD4DF104BD861D15272EA3CF4E744A61E09` |
 
 ## 三、关键交付
 
-- 工程：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`
-- 环境：`environment/hardware_raw.txt`
-- 许可证/部署：`models/MODEL_LICENSES_AND_SIZES.md`、`models/DEPLOYMENT.md`、`models/licenses/`
-- 配置：`config/narration_cues.json`
-- 原始音频：`audio/raw/`（6 段 + 1 参考音 + 2 份生成元数据）
-- 标准化：`audio/standardized/`（7 个 WAV + manifest）
-- 试听：`audio/preview/`（3 个合集 + manifest）
-- 检测：`report/qc_all_standardized.json`、`report/qc_all_standardized.csv`、`report/model_comparison.csv`
-- ASR：`report/asr_check.json`、`report/04_逐段文本核对.md`
-- 报告：`report/01_环境与部署报告.md`、`02_生成参数与技术检测.md`、`03_模型比较与试听说明.md`、`05_用户试听指引.md`、`06_卸载与回滚说明.md`、`07_任务总报告.md`、`08_事实与版权边界.md`
-- 哈希：`checksums/SHA256SUMS.txt`、`checksums/file_manifest.csv`
-- 任务报告：`tasks/reports/T131-WPB-S1-R3-LOCAL-TTS-EVALUATION.md`
+- 工程：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/speed_test/`
+- 主 WAV：`audio/speed_test/wav/`（10 个）
+- 试听：`audio/speed_test/preview/`（7 个）
+- 处理说明：`audio/speed_test/report/01_处理方法与参数.md`
+- Cue 核验：`audio/speed_test/report/02_时长与Cue核验.md`
+- 技术检测：`audio/speed_test/report/03_技术检测与音高辅助.md`
+- 试听指引：`audio/speed_test/report/04_试听指引.md`
+- 任务报告：`audio/speed_test/report/05_任务报告.md`
+- 哈希：`audio/speed_test/checksums/SHA256SUMS.txt`
+- 任务报告：`tasks/reports/T131-WPB-S1-R3-QWEN-SPEED-TEST.md`
 
 ## 四、未完成项 / 风险
 
-1. **人工听感未验收**：自然度、音色、爆音、截断、情绪控制均未由用户确认。
-2. **Qwen 三段均超 Cue 硬上限**：P01 +4.84 s、P03 +3.80 s、P16 +1.12 s；不能直接用于正式时间线。
-3. **Cosy P16 超硬上限 0.08 s**；P03 比目标早 1.92 s；P16 `U10` 读法未被 ASR 确认。
-4. **Cosy GPU 全链路未通过**：HiFiGAN `torch.stft` 在 GTX 1060/cuFFT 上 `0xC0000005`，本轮 HiFiGAN 走 CPU；fp16 产生 NaN，改 fp32。
-5. **Cosy wetext 未执行**：ModelScope 403；本轮是直通占位，不是真实文本规范化。
-6. **Qwen 0.6B 无 instruct**：不能声称做了情绪控制；reserved 8584 MB 超过标称 6 GB，长文本稳定性未证。
-7. **未进入 S2**：没有全片旁白、音乐、音效、混音，也没有替换 288 秒静音视频。
+1. **人工听感未验收**：自然度、瞬态、齿音、金属感、拖影、P16 稳重感均未由用户确认。
+2. **没有 Cue 达标版本**：P01/P03 仍超硬上限；P16 又短于目标。不能把“更快”写成“Cue 通过”。
+3. **没有做头尾剪切**：头尾静音只检测并报告；未交付去头尾版本，避免掩盖真实时长。
+4. **P03 1.30x 明显退化**：ASR 已出现“若竟合理/若差”等错误；只作上限压力测试，不默认推荐。
+5. **P16 1.22x 过短**：18.623 s，比目标 21.52 s 短 2.977 s；不能靠继续加速修复，需要重排停顿/尾白。
+6. **没有选最终倍率**：1.08/1.15/1.22 均保留，等待用户试听和 GPT 审核。
+7. **未进入 S2**：没有全片旁白、音乐、音效、混音，也没有替换 288 秒视频。
 
 ## 五、审核关注
 
-1. “Qwen 合成参考音 → CosyVoice 3”的音色链是否可接受为原创声音设计。
-2. Qwen 0.6B 的三段超时是否直接判为不适配；若保留，是否允许后续换模型/版本解决，但不得改 V1.3。
-3. Cosy P16 0.08 s 超硬上限、P03 偏快是否必须在 S2 前修正。
-4. P16 `NTSB`/`U10` 是否需要专门的发音测试；Cosy P16 的 U10 目前未确认。
-5. 是保留两个模型供用户试听，还是先卸载一个释放磁盘。
+1. P01/P03/P16 是否使用同一倍率，还是按段分别选择。
+2. 1.22x 是否已开始赶促；P03 1.30x 是否仅保留为压力测试。
+3. 是否需要下一步单独制作“去头尾填充”版本；本轮没有做，也不会自动做。
+4. P16 的时间线是否必须重新设计停顿/尾白，而不是继续加速。
+5. 用户试听前，不选最终倍率、不进入 S2。
 
 ## 六、下一步
 
-1. 用户试听 `audio/preview/` 三个合集与单段文件；
-2. GPT 审核本报告与许可证/音色链边界；
-3. 用户明确选择模型或否决两者；
-4. 只有用户确认后，才讨论 S2 全片配音；本轮不自动开始。
+1. 用户按 `report/04_试听指引.md` 试听 A/B 与按倍率合集；
+2. GPT 审核本轮报告、Cue 结论和音高辅助边界；
+3. 用户明确选择倍率，或要求重新处理；
+4. 只有用户确认后，才讨论 S2 或正式配音。本轮完成即停止。
 
 ## 七、历史与目录
 
 - 旧真人准备包：`Phase4/07_WP-B_S1真人旁白试音/`，0 个 WAV，`WAITING_FOR_HUMAN_AUDIO`，保留。
-- 旧 Kokoro 工程：`Phase4/08_WP-B_S1_AI角色配音短样音/`，技术检查完成但用户否决音色；保留、不覆盖。
-- S1-R2 工程：`Phase4/09_WP-B_S1-R2_YunjianNeural情绪控制样音/`，0 请求、0 音频、0 元，阻塞报告保留。
-- S1-R3 工程：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`，本轮新增。
+- 旧 Kokoro 工程：`Phase4/08_WP-B_S1_AI角色配音短样音/`，用户否决音色；保留、不覆盖。
+- R2 Azure 工程：`Phase4/09_WP-B_S1-R2_YunjianNeural情绪控制样音/`，0 请求、0 音频、0 元，阻塞报告保留。
+- R3 双模型评估：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`；已生成 Qwen/Cosy 各三段；用户选择 Qwen `Uncle_Fu`，Cosy 文件保留不覆盖。
+- R4 语速测试：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/speed_test/`。
 
 ```text
 仓库根/
   README.md
-  tasks/                         # 仓库级任务管理，保持原位
+  tasks/
     inbox/
     reports/
     STATUS.md
-  T131：工程事故后，调查人员如何找到真正原因/   # 唯一工程根目录
+  T131：工程事故后，调查人员如何找到真正原因/
     Phase2/
     Phase3/
     Phase4/
@@ -113,6 +110,7 @@
       08_WP-B_S1_AI角色配音短样音/
       09_WP-B_S1-R2_YunjianNeural情绪控制样音/
       10_WP-B_S1-R3_本地免费TTS模型评估/
+        audio/speed_test/
     资产/
     README.MD
 ```

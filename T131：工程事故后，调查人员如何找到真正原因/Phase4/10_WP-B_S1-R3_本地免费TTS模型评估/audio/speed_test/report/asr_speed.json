@@ -1,0 +1,327 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.08x_phase_vocoder.wav",
+    "model": "small",
+    "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。",
+    "normalized_text": "2007年8月1日明尼阿波利斯一座每天都有车流经过的桥塌了",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 12.0,
+        "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.15x_phase_vocoder.wav",
+    "model": "small",
+    "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。",
+    "normalized_text": "2007年8月1日明尼阿波利斯一座每天都有车流经过的桥塌了",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 11.0,
+        "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.22x_phase_vocoder.wav",
+    "model": "small",
+    "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。",
+    "normalized_text": "2007年8月1日明尼阿波利斯一座每天都有车流经过的桥塌了",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 10.0,
+        "text": "2007年8月1日,明尼阿波利斯,一座每天都有车流经过的桥,塌了。"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.08x_phase_vocoder.wav",
+    "model": "small",
+    "text": "約三百米的橋面極鐵架塌了落進河裡的是其中約一百四十米的主跨落差三十多米",
+    "normalized_text": "約三百米的橋面極鐵架塌了落進河裡的是其中約一百四十米的主跨落差三十多米",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.08,
+        "text": "約三百米的橋面極鐵架"
+      },
+      {
+        "start": 3.08,
+        "end": 4.16,
+        "text": "塌了"
+      },
+      {
+        "start": 4.16,
+        "end": 9.44,
+        "text": "落進河裡的是其中約一百四十米的主跨"
+      },
+      {
+        "start": 9.44,
+        "end": 12.12,
+        "text": "落差三十多米"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.15x_phase_vocoder.wav",
+    "model": "small",
+    "text": "約三百米的橋面極鐵架塌了若竟合理的是其中約一百四十米的主跨落差三十多米",
+    "normalized_text": "約三百米的橋面極鐵架塌了若竟合理的是其中約一百四十米的主跨落差三十多米",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "text": "約三百米的橋面極鐵架"
+      },
+      {
+        "start": 3.0,
+        "end": 4.0,
+        "text": "塌了"
+      },
+      {
+        "start": 4.0,
+        "end": 9.0,
+        "text": "若竟合理的是其中約一百四十米的主跨"
+      },
+      {
+        "start": 9.0,
+        "end": 11.0,
+        "text": "落差三十多米"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.22x_phase_vocoder.wav",
+    "model": "small",
+    "text": "約三百米的橋面極鐵架塌了落進河裡的是其中約一百四十米的主礦落差三十多米",
+    "normalized_text": "約三百米的橋面極鐵架塌了落進河裡的是其中約一百四十米的主礦落差三十多米",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.6,
+        "text": "約三百米的橋面極鐵架"
+      },
+      {
+        "start": 2.6,
+        "end": 3.6,
+        "text": "塌了"
+      },
+      {
+        "start": 3.6,
+        "end": 8.2,
+        "text": "落進河裡的是其中約一百四十米的主礦"
+      },
+      {
+        "start": 8.2,
+        "end": 10.6,
+        "text": "落差三十多米"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.30x_phase_vocoder.wav",
+    "model": "small",
+    "text": "約300米的橋面極鐵架塌了若竟合理的是其中約140米的主跨若差30多米",
+    "normalized_text": "約300米的橋面極鐵架塌了若竟合理的是其中約140米的主跨若差30多米",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.56,
+        "text": "約300米的橋面極鐵架"
+      },
+      {
+        "start": 2.56,
+        "end": 3.56,
+        "text": "塌了"
+      },
+      {
+        "start": 3.56,
+        "end": 7.92,
+        "text": "若竟合理的是其中約140米的主跨"
+      },
+      {
+        "start": 7.92,
+        "end": 10.12,
+        "text": "若差30多米"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.08x_phase_vocoder.wav",
+    "model": "small",
+    "text": "NTSB认定的可能原因是U10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平级的不足促成了事故",
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平级的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.6,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 2.6,
+        "end": 5.6,
+        "text": "U10节点版承载力不足"
+      },
+      {
+        "start": 5.6,
+        "end": 7.2,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 7.2,
+        "end": 8.4,
+        "text": "改造增重"
+      },
+      {
+        "start": 8.4,
+        "end": 11.4,
+        "text": "加上当天交通与集中施工贺载"
+      },
+      {
+        "start": 11.4,
+        "end": 12.6,
+        "text": "使它失效"
+      },
+      {
+        "start": 12.6,
+        "end": 15.3,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 15.3,
+        "end": 16.8,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 16.8,
+        "end": 19.4,
+        "text": "检查与贺载平级的不足"
+      },
+      {
+        "start": 19.4,
+        "end": 20.8,
+        "text": "促成了事故"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.15x_phase_vocoder.wav",
+    "model": "small",
+    "text": "NTSB认定的可能原因是U10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故",
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.6,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 2.6,
+        "end": 5.36,
+        "text": "U10节点版承载力不足"
+      },
+      {
+        "start": 5.36,
+        "end": 6.84,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 6.84,
+        "end": 7.96,
+        "text": "改造增重"
+      },
+      {
+        "start": 7.96,
+        "end": 10.68,
+        "text": "加上当天交通与集中施工贺载"
+      },
+      {
+        "start": 10.68,
+        "end": 12.04,
+        "text": "使它失效"
+      },
+      {
+        "start": 12.04,
+        "end": 14.4,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 14.4,
+        "end": 15.88,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 15.88,
+        "end": 18.24,
+        "text": "检查与贺载平极的不足"
+      },
+      {
+        "start": 18.24,
+        "end": 19.64,
+        "text": "促成了事故"
+      }
+    ]
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.22x_phase_vocoder.wav",
+    "model": "small",
+    "text": "NTSB认定的可能原因是U10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平级的不足促成了事故",
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平级的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.36,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 2.36,
+        "end": 4.92,
+        "text": "U10节点版承载力不足"
+      },
+      {
+        "start": 4.92,
+        "end": 6.32,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 6.32,
+        "end": 7.36,
+        "text": "改造增重"
+      },
+      {
+        "start": 7.36,
+        "end": 10.0,
+        "text": "加上当天交通与集中施工贺载"
+      },
+      {
+        "start": 10.0,
+        "end": 11.2,
+        "text": "使它失效"
+      },
+      {
+        "start": 11.2,
+        "end": 13.48,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 13.48,
+        "end": 14.84,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 14.84,
+        "end": 17.12,
+        "text": "检查与贺载平级的不足"
+      },
+      {
+        "start": 17.12,
+        "end": 18.32,
+        "text": "促成了事故"
+      }
+    ]
+  }
+]

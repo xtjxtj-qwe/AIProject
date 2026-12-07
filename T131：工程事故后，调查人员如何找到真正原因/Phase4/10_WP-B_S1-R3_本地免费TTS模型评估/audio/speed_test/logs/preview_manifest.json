@@ -1,0 +1,310 @@
+{
+  "gap_s": 1.0,
+  "level_matching": "preview only; primary wav/ files unchanged",
+  "items": [
+    {
+      "kind": "rate_group_component",
+      "segment": "P01",
+      "speed": 1.08,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.08x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -27.333,
+        "gain_db": 3.553,
+        "lufs_after": -23.78,
+        "true_peak_after_dbtp": -3.497
+      }
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P03",
+      "speed": 1.08,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.08x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -24.812,
+        "gain_db": 2.533,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -3.041
+      }
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P16",
+      "speed": 1.08,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.08x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -24.867,
+        "gain_db": 3.592,
+        "lufs_after": -21.275,
+        "true_peak_after_dbtp": -1.769
+      }
+    },
+    {
+      "kind": "rate_group",
+      "speed": 1.08,
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_预览_1.08x_P01-P03-P16.wav",
+      "duration_s": 48.148146,
+      "sha256": "c453180e57ecdf4f6bd126dab5f74ea80b21e73b9022377fc95f820cffdb71d7"
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P01",
+      "speed": 1.15,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.15x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -27.425,
+        "gain_db": 3.646,
+        "lufs_after": -23.78,
+        "true_peak_after_dbtp": -4.43
+      }
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P03",
+      "speed": 1.15,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.15x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -25.395,
+        "gain_db": 3.117,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -2.647
+      }
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P16",
+      "speed": 1.15,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.15x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -24.721,
+        "gain_db": 3.446,
+        "lufs_after": -21.275,
+        "true_peak_after_dbtp": -2.099
+      }
+    },
+    {
+      "kind": "rate_group",
+      "speed": 1.15,
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_预览_1.15x_P01-P03-P16.wav",
+      "duration_s": 45.339146,
+      "sha256": "e1047255dbf3f83dc45f4f2fb64b8a4378ca5df15b809f2b2f3e05d827c2eecb"
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P01",
+      "speed": 1.22,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.22x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -27.32,
+        "gain_db": 3.54,
+        "lufs_after": -23.78,
+        "true_peak_after_dbtp": -5.059
+      }
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P03",
+      "speed": 1.22,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.22x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -25.627,
+        "gain_db": 3.348,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -3.775
+      }
+    },
+    {
+      "kind": "rate_group_component",
+      "segment": "P16",
+      "speed": 1.22,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.22x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -25.28,
+        "gain_db": 4.005,
+        "lufs_after": -21.275,
+        "true_peak_after_dbtp": -1.652
+      }
+    },
+    {
+      "kind": "rate_group",
+      "speed": 1.22,
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_预览_1.22x_P01-P03-P16.wav",
+      "duration_s": 42.852479,
+      "sha256": "83f9bf4afbfade8e5981d1ce30590ed0b58413fd1641f0fa30ef3b990e6ab734"
+    },
+    {
+      "kind": "pressure_test",
+      "segment": "P03",
+      "speed": 1.3,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.30x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -26.072,
+        "gain_db": 3.793,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -3.669
+      },
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_预览_1.30x_P03_压力测试.wav",
+      "duration_s": 10.215375,
+      "sha256": "97d95298765ad5b329c084bca2f0b1b524747b773e95a12aea7e5734c4afeb81"
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P01",
+      "speed": 1.08,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.08x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -27.333,
+        "gain_db": 3.553,
+        "lufs_after": -23.78,
+        "true_peak_after_dbtp": -3.497
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P01",
+      "speed": 1.15,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.15x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -27.425,
+        "gain_db": 3.646,
+        "lufs_after": -23.78,
+        "true_peak_after_dbtp": -4.43
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P01",
+      "speed": 1.22,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.22x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -27.32,
+        "gain_db": 3.54,
+        "lufs_after": -23.78,
+        "true_peak_after_dbtp": -5.059
+      }
+    },
+    {
+      "kind": "ab",
+      "segment": "P01",
+      "rates": [
+        1.0,
+        1.08,
+        1.15,
+        1.22
+      ],
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_AB_P01_原速到1.22x.wav",
+      "duration_s": 53.033875,
+      "sha256": "1971e07df39b94cf33a4a7825ebd512e4941dcb59fcdb354ee01d6097d500b01"
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P03",
+      "speed": 1.08,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.08x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -24.812,
+        "gain_db": 2.533,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -3.041
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P03",
+      "speed": 1.15,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.15x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -25.395,
+        "gain_db": 3.117,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -2.647
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P03",
+      "speed": 1.22,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.22x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -25.627,
+        "gain_db": 3.348,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -3.775
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P03",
+      "speed": 1.3,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P03_1.30x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -26.072,
+        "gain_db": 3.793,
+        "lufs_after": -22.279,
+        "true_peak_after_dbtp": -3.669
+      }
+    },
+    {
+      "kind": "ab",
+      "segment": "P03",
+      "rates": [
+        1.0,
+        1.08,
+        1.15,
+        1.22,
+        1.3
+      ],
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_AB_P03_原速到1.30x.wav",
+      "duration_s": 62.22475,
+      "sha256": "95e0a116453c5d11b74fbe0d015783e15004cedbfb3a65269d4bcc9916824d17"
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P16",
+      "speed": 1.08,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.08x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -24.867,
+        "gain_db": 3.592,
+        "lufs_after": -21.275,
+        "true_peak_after_dbtp": -1.769
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P16",
+      "speed": 1.15,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.15x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -24.721,
+        "gain_db": 3.446,
+        "lufs_after": -21.275,
+        "true_peak_after_dbtp": -2.099
+      }
+    },
+    {
+      "kind": "ab_component",
+      "segment": "P16",
+      "speed": 1.22,
+      "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P16_1.22x_phase_vocoder.wav",
+      "gain": {
+        "lufs_before": -25.28,
+        "gain_db": 4.005,
+        "lufs_after": -21.275,
+        "true_peak_after_dbtp": -1.652
+      }
+    },
+    {
+      "kind": "ab",
+      "segment": "P16",
+      "rates": [
+        1.0,
+        1.08,
+        1.15,
+        1.22
+      ],
+      "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\preview\\R4_AB_P16_原速到1.22x.wav",
+      "duration_s": 85.136521,
+      "sha256": "590f66e2ac90aaef233334ba350d66269795986fc6c628270cab356bc621ff70"
+    }
+  ]
+}
