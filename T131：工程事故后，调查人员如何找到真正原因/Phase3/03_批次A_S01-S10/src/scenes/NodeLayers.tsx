@@ -331,7 +331,6 @@ export const NodeLayers: React.FC = () => {
           <text x={812} y={430} fontFamily={F.sans} fontSize={T.minFact} fill={C.text}>
             端部 = 这页要测量的那条边
           </text>
-          <line x1={Px - 294} y1={424} x2={778} y2={424} stroke={C.sub} strokeWidth={1} />
         </g>
       </g>
     </Sheet>
