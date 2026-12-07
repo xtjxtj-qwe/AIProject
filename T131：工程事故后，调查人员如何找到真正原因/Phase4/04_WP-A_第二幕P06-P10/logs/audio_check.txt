@@ -1,0 +1,8 @@
+T131-WPA-ACT2-P06-P10 / audio stream check
+P06.mp4 audio_streams=0
+P07.mp4 audio_streams=0
+P08.mp4 audio_streams=0
+P09.mp4 audio_streams=0
+P10.mp4 audio_streams=0
+A2_act2_01-26_02-58.mp4 audio_streams=0
+Conclusion: all delivered videos are silent (no audio stream).

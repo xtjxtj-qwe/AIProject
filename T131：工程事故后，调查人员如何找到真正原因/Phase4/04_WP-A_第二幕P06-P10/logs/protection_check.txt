@@ -1,0 +1,21 @@
+T131-WPA-ACT2-P06-P10 / protection check
+Date: 2026-12-07
+Repo: xtjxtj-qwe/AIProject
+Baseline: 8dcd35c75459ad54aa098ed4463e8e8a3ab3d759
+Repo HEAD before delivery: 5db54c6b7666276af8ff76163da67c8b127ab750 (only adds the Act2 task book on top of baseline)
+
+P01-P05 manifest check:
+- manifest: Phase4/02_WP-A_第一幕P01-P05/logs/SHA256SUMS.txt
+- entries checked: 99
+- matched: 99
+- mismatched: 0
+- missing: 0
+
+Git protection check (before copying new files):
+- `git status --porcelain` empty
+- `git diff --stat HEAD -- Phase2 Phase3 资产 Phase4/02_WP-A_第一幕P01-P05` empty
+- Phase 3 accepted sources/previews not modified
+- P01-P05 not re-rendered
+- 75s preview not re-rendered
+
+This log records the actual checks, not a claim of a full human viewing.

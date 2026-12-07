@@ -1,0 +1,14 @@
+T131-WPA-ACT2-P06-P10 / render exit codes (actual command results)
+P06=0
+P07=0
+P08=0
+P09=0
+P10=0
+concat_act2=0
+ffprobe=0
+decode=0
+blackdetect=0
+freezedetect=0
+blackframe_100_16=0
+tsc=0
+compositions=0

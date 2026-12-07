@@ -1,0 +1,19 @@
+T131-WPA-ACT2-P06-P10 / technical QA summary
+Generated: 2026-12-07
+
+[file] codec resolution fps frames pix_fmt audio duration
+P06.mp4 | h264 | 1920x1080 | 30/1 | 540 | yuvj420p | audio=0 | 18s
+P07.mp4 | h264 | 1920x1080 | 30/1 | 540 | yuvj420p | audio=0 | 18s
+P08.mp4 | h264 | 1920x1080 | 30/1 | 540 | yuvj420p | audio=0 | 18s
+P09.mp4 | h264 | 1920x1080 | 30/1 | 540 | yuvj420p | audio=0 | 18s
+P10.mp4 | h264 | 1920x1080 | 30/1 | 600 | yuvj420p | audio=0 | 20s
+A2_act2_01-26_02-58.mp4 | h264 | 1920x1080 | 30/1 | 2760 | yuvj420p | audio=0 | 92s
+
+decode_act2_final: exit 0
+blackdetect d=0.04 pix_th=0.10: exit 0; events at 54-56.833s, 72-74.1s, 78.233-78.833s (dark-background false positives, see luma evidence)
+blackframe amount=100 threshold=16: exit 0; 0 events (no 100%-black frame)
+luma (2760 frames): YMAX_MIN=255, YMAX_MAX=255, YAVG_MIN=13.553, YAVG_MAX=21.1494, YDIF_MAX=9.98264
+freezedetect: exit 0; 39 static-hold events; intentional end holds, not blank frames
+audio streams: 0 on all five shots and the 92s concatenation
+tsc --noEmit: exit 0
+remotion compositions: exit 0; 6 compositions (540/540/540/540/600/2760 frames)
