@@ -6,7 +6,8 @@
 - 输入：R3 Qwen3-TTS `Uncle_Fu` P01/P03/P16 标准化 WAV
 - 状态：**待 GPT 审核 / 等待用户试听**
 - 主提交 SHA：`0a3ad88ffd8c71ee9b581bc69ff8fb8586cd8d70`
-- 回填提交 SHA：见 STATUS 回填记录（主提交之后的文档与哈希回填提交）
+- 回填提交 SHA：`0b0d9fb8ac52808a0f8c40f69ce6dda1ec5ebe2d`
+- 校验口径：`audio/speed_test/checksums/SHA256SUMS.txt` 覆盖 `speed_test/` 下 46 个文件（不含清单自身），验证 0 不一致；清单在 LF 工作区计算，若克隆时发生 CRLF 转换，文本类文件哈希会变化，二进制 WAV 不受影响。
 
 ## 结果
 

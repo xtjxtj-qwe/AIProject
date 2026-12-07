@@ -8,7 +8,7 @@
 - **执行起点 HEAD**：`d8afb770b5504f6aa581390afa6c1d807bf264f2`
 - **输入基线 V1.3 blob**：`eadbfd5998060aa012b93e4ad6aa475b14bc2e95`
 - **主提交 SHA**：`0a3ad88ffd8c71ee9b581bc69ff8fb8586cd8d70`（`T131 WP-B S1-R3: 完成Qwen3 Uncle_Fu语速对照试听`）
-- **回填提交 SHA**：见下方回填记录（主提交之后的文档与哈希回填提交）
+- **回填提交 SHA**：`0b0d9fb8ac52808a0f8c40f69ce6dda1ec5ebe2d`（`T131 WP-B S1-R3: 回填主提交SHA并重算清单`；本 SHA 字段由其后一次纯台账记录提交写入）
 - **阶段**：Phase 4 / WP-B 声音制作 / S1-R3 后续 Qwen3 Uncle_Fu 语速优化
 - **上一阶段**：用户已选定 Qwen3-TTS 0.6B `Uncle_Fu` 音色，希望语速更快；R3 双模型对比保留，不再生成 CosyVoice 对照
 
