@@ -1,0 +1,45 @@
+T131-WPA-ACT2-P06-P10-FIX01 / QA summary
+Date: 2026-12-07
+Repo: xtjxtj-qwe/AIProject
+Task book: tasks/inbox/T131_WP-A_第二幕P06-P10_审核补正_FIX01.md
+Task book commit: a349c8d6f176b0afca2c1597a84d2cc51c1d86c0
+Input baseline: b24f216c6877e71dd7368aebd78be0736e47713c
+
+Exit codes:
+- tsc --noEmit: 0
+- remotion compositions: 0 (6 compositions)
+- P06 render: 0
+- P10 render: 0
+- concat: 0
+- full decode: 0
+- blackdetect: 0 (target 78.233-78.833 s has no event)
+- blackframe 100:16: 0 (0 events)
+- signalstats: 0
+
+Final specs:
+- P06.mp4: 540f / 18.000000 s / 1920x1080 / 30fps / h264 / no audio / 884,428 B
+- P10.mp4: 600f / 20.000000 s / 1920x1080 / 30fps / h264 / no audio / 707,353 B
+- A2_act2_01-26_02-58.mp4: 2760f / 92.000000 s / 1920x1080 / 30fps / h264 / no audio / 3,889,313 B
+
+Blackdetect:
+- 54.000-56.833333 s (P09 opening, dark board)
+- 72.000-74.100000 s (P10 opening, dark chart)
+- 78.233-78.833333 s: no event
+
+Luma:
+- frames=2760
+- YAVG_MIN=13.8887 (f2172 / 72.400000 s)
+- YAVG_MAX=21.1494 (f1047 / 34.900000 s)
+- YAVG_MEAN=17.3733
+- YMAX_MIN=255
+- YDIF_MAX=9.98264 (f2171 / 72.366667 s)
+- P10 local f186-210: 25 frames, YAVG 14.2984-15.3571, mean 15.0209
+
+Protection:
+- P01-P05 manifest: 95/99 matched, 4 mismatched (historical path-rewrite lag in 4 Markdown docs), 0 missing
+- Phase2/Phase3/assets/P01-P05: no git diff
+
+Caveats:
+- No continuous 92-second human viewing.
+- P10 f195 retains a very faint old chart band/axis; f196 onward clean.
+- Full film still has two dark-opening blackdetect segments; not zero alerts.

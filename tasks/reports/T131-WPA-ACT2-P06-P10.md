@@ -1,5 +1,7 @@
 # T131-WPA-ACT2-P06-P10｜任务交付报告
 
+> **历史版本说明**：本报告记录 FIX01 之前的上一轮交付；其中 P06/P10 预览哈希、P10 低亮度交接和 `blackdetect` 结论已被 `T131-WPA-ACT2-P06-P10-FIX01` 覆盖。最终审核请以 `tasks/reports/T131-WPA-ACT2-P06-P10-FIX01.md` 和 `Phase4/04_WP-A_第二幕P06-P10/` 下 FIX01 新版为准。
+
 - **任务编号**：`T131-WPA-ACT2-P06-P10`
 - **任务书**：`tasks/inbox/T131_WP-A_第二幕P06-P10_视觉制作任务书.md`（提交 `5db54c6b7666276af8ff76163da67c8b127ab750`）
 - **输入基线**：`8dcd35c75459ad54aa098ed4463e8e8a3ab3d759`

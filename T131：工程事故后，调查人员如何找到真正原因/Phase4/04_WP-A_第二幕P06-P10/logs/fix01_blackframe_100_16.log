@@ -1,0 +1,38 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'preview\A2_act2_01-26_02-58.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.16.100
+  Duration: 00:01:32.00, start: 0.000000, bitrate: 338 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 335 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+[swscaler @ 000002129e620a00] deprecated pixel format used, make sure you did set range correctly
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(pc, bt470bg/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 wrapped_avframe
+      handler_name    : VideoHandler
+    Side data:
+      ICC Profile: (456 bytes)
+frame=  299 fps=0.0 q=-0.0 size=N/A time=00:00:09.96 bitrate=N/A speed=19.1x elapsed=0:00:00.52    
+frame=  559 fps=533 q=-0.0 size=N/A time=00:00:18.63 bitrate=N/A speed=17.8x elapsed=0:00:01.04    
+frame=  838 fps=527 q=-0.0 size=N/A time=00:00:27.93 bitrate=N/A speed=17.6x elapsed=0:00:01.59    
+frame= 1132 fps=536 q=-0.0 size=N/A time=00:00:37.76 bitrate=N/A speed=17.9x elapsed=0:00:02.11    
+frame= 1347 fps=512 q=-0.0 size=N/A time=00:00:44.93 bitrate=N/A speed=17.1x elapsed=0:00:02.63    
+frame= 1570 fps=499 q=-0.0 size=N/A time=00:00:52.33 bitrate=N/A speed=16.6x elapsed=0:00:03.14    
+frame= 1805 fps=489 q=-0.0 size=N/A time=00:01:00.16 bitrate=N/A speed=16.3x elapsed=0:00:03.68    
+frame= 2069 fps=486 q=-0.0 size=N/A time=00:01:08.96 bitrate=N/A speed=16.2x elapsed=0:00:04.25    
+frame= 2296 fps=481 q=-0.0 size=N/A time=00:01:16.53 bitrate=N/A speed=  16x elapsed=0:00:04.77    
+frame= 2494 fps=471 q=-0.0 size=N/A time=00:01:23.16 bitrate=N/A speed=15.7x elapsed=0:00:05.29    
+frame= 2684 fps=462 q=-0.0 size=N/A time=00:01:29.46 bitrate=N/A speed=15.4x elapsed=0:00:05.80    
+[out#0/null @ 000002129c8c6f40] video:1143KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 2760 fps=462 q=-0.0 Lsize=N/A time=00:01:32.00 bitrate=N/A speed=15.4x elapsed=0:00:05.97    

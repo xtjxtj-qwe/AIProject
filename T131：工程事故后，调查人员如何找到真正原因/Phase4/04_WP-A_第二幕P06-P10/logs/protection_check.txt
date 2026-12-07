@@ -1,21 +1,21 @@
-T131-WPA-ACT2-P06-P10 / protection check
-Date: 2026-12-07
-Repo: xtjxtj-qwe/AIProject
-Baseline: 8dcd35c75459ad54aa098ed4463e8e8a3ab3d759
-Repo HEAD before delivery: 5db54c6b7666276af8ff76163da67c8b127ab750 (only adds the Act2 task book on top of baseline)
+T131-WPA-ACT2-P06-P10-FIX01 保护范围检查
+检查时间: 2026-12-07 (Asia/Shanghai)
+执行起点/任务书提交: a349c8d6f176b0afca2c1597a84d2cc51c1d86c0
+当前 HEAD: a349c8d6f176b0afca2c1597a84d2cc51c1d86c0
 
-P01-P05 manifest check:
-- manifest: Phase4/02_WP-A_第一幕P01-P05/logs/SHA256SUMS.txt
-- entries checked: 99
-- matched: 99
-- mismatched: 0
-- missing: 0
+变更条目总数: 51
+允许范围: P06-P10 工程 47 项；tasks 台账 4 项
+范围外变更: 0
 
-Git protection check (before copying new files):
-- `git status --porcelain` empty
-- `git diff --stat HEAD -- Phase2 Phase3 资产 Phase4/02_WP-A_第一幕P01-P05` empty
-- Phase 3 accepted sources/previews not modified
-- P01-P05 not re-rendered
-- 75s preview not re-rendered
+P01–P05 已验收内容保护（Git 基线比对）
+git diff HEAD -- Phase4/02: 0 项（应为 0）
 
-This log records the actual checks, not a claim of a full human viewing.
+清单复核: checked=99 matched=95 mismatched=4 missing=0
+差异项（均为历史哈希清单未随“工程目录归档迁移”路径改写更新，本轮未改动；Git 基线比对为 0 差异）:
+  - README.md
+  - report/WPA_变更记录.md
+  - report/WPA_第一幕实施报告.md
+  - report/WPA_事实与画面核对表.md
+
+结论: P01–P05 工作树相对 HEAD 零差异；Phase3/Phase2/资产无变更；本轮变更仅限 P06/P10 工程文件与 tasks 台账。
+说明: P01–P05 的 4 份 Markdown 与其旧 SHA256SUMS 记录不一致，属于归档迁移时仅更新路径引用造成的既有清单滞后，不是 FIX01 修改；本轮按任务要求未触碰 P01–P05。

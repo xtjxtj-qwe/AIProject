@@ -90,7 +90,7 @@ export const P06StructureLesson: React.FC = () => {
         <GussetB0
           camera={{ scale: 1.5, anchorB0: { x: 760, y: 430 }, anchorScreen: { x: 1120, y: 590 } }}
           bow={0}
-          members
+          members={false}
           edgeColor={C.text}
         />
         {/* 受压斜杆：从板左上方进入，作为“构件”而非第二块板 */}
@@ -101,7 +101,7 @@ export const P06StructureLesson: React.FC = () => {
           <text x={452} y={540} textAnchor="end" fontFamily={F.sans} fontSize={S.micro} fill={C.blue}>
             受压斜杆
           </text>
-          <line x1={810} y1={770} x2={730} y2={866} stroke={C.sub} strokeWidth={1.3} />
+          <line x1={786} y1={812} x2={722} y2={870} stroke={C.sub} strokeWidth={1.3} />
           <text x={722} y={878} textAnchor="end" fontFamily={F.sans} fontSize={S.micro} fill={C.sub}>
             内侧板
           </text>

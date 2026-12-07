@@ -1,0 +1,22 @@
+Bundling code        [34m━[39m[2m╺━━━━━━━━━━━━━━━━[22m 6%
+Bundling code        [34m━━━━━╸[39m[2m━━━━━━━━━━━━[22m 32%
+Bundling code        [34m━━━━━━╸[39m[2m━━━━━━━━━━━[22m 38%
+Bundling code        [34m━━━━━━━━[39m[2m╺━━━━━━━━━[22m 45%
+Bundling code        [34m━━━━━━━━━━━╸[39m[2m━━━━━━[22m 65%
+Bundling code        [34m━━━━━━━━━━━━╸[39m[2m━━━━━[22m 71%
+Bundling code        [34m━━━━━━━━━━━━━╸[39m[2m━━━━[22m 76%
+Bundling code        [34m━━━━━━━━━━━━━━╸[39m[2m━━━[22m 81%
+Bundling code        [34m━━━━━━━━━━━━━━━╸[39m[2m━━[22m 87%
+Bundling code        [34m━━━━━━━━━━━━━━━━╸[39m[2m━[22m 92%
+Bundling code        [34m━━━━━━━━━━━━━━━━━╸[39m 98%
+Bundling code        [34m━━━━━━━━━━━━━━━━━━[39m 100%
+Bundled code         [34m━━━━━━━━━━━━━━━━━━[39m [90m5705ms[39m
+
+The following compositions are available:
+
+p06-truss-node-plate          30      1920x1080      540 (18.00 sec)
+p07-records-1999-2003         30      1920x1080      540 (18.00 sec)
+p08-measurement-method        30      1920x1080      540 (18.00 sec)
+p09-calibration-deflection    30      1920x1080      540 (18.00 sec)
+p10-range-sixteen-ends        30      1920x1080      600 (20.00 sec)
+wpa-act2-p06-p10              30      1920x1080      2760 (92.00 sec)

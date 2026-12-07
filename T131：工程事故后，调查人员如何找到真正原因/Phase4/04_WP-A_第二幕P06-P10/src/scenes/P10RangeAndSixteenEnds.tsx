@@ -29,12 +29,15 @@ export const P10RangeAndSixteenEnds: React.FC = () => {
   const frame = useCurrentFrame();
 
   const band = p(frame, [18, 104], [0, 1]);
-  const chartText = p(frame, [62, 118], [0, 1]);
-  const chartCount = p(frame, [170, 205], [0, 1]);
-  const chartOut = 1 - p(frame, [170, 200], [0, 1]);
-  const gridChrome = p(frame, [200, 220], [0, 1]);
-  const cellBase = p(frame, [200, 206], [0, 1]);
-  const direction = p(frame, [205, 245], [0, 1]);
+  const chartTextIn = p(frame, [62, 118], [0, 1]);
+  const chartCountIn = p(frame, [170, 205], [0, 1]);
+  const chartLabelsOut = 1 - p(frame, [175, 190], [0, 1]);
+  const chartText = chartTextIn * chartLabelsOut;
+  const chartCount = chartCountIn * chartLabelsOut;
+  const chartOut = 1 - p(frame, [190, 196], [0, 1]);
+  const gridChrome = p(frame, [189, 195], [0, 1]);
+  const cellBase = p(frame, [190, 195], [0, 1]);
+  const direction = p(frame, [200, 240], [0, 1]);
   const legendIn = p(frame, [210, 255], [0, 1]);
   const totalIn = p(frame, [255, 315], [0, 1]);
   const footerIn = p(frame, [315, 380], [0, 1]);
@@ -61,7 +64,7 @@ export const P10RangeAndSixteenEnds: React.FC = () => {
     >
       {/* 区间图：0.60–0.90 轴，0.69–0.81 用琥珀色带标出 */}
       <g opacity={chartOut}>
-        <text x={96} y={246} fontFamily={F.sans} fontSize={S.micro} fill={C.sub}>
+        <text x={96} y={246} fontFamily={F.sans} fontSize={S.micro} fill={C.sub} opacity={chartLabelsOut}>
           照片测量区间 / PHOTO-MEASURED RANGE
         </text>
         <line x1={axisX0} y1={axisY} x2={axisX1} y2={axisY} stroke={C.ruleHi} strokeWidth={1.4} />
