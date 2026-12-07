@@ -1,0 +1,9 @@
+T131 S1 真人试音技术检查
+ROOT=G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase4\07_WP-B_S1真人旁白试音\audio\raw
+STATUS=WAITING_FOR_HUMAN_AUDIO
+FOUND=0 EXPECTED=9
+MISSING=VO_P01_take1.wav,VO_P01_take2.wav,VO_P03_take1.wav,VO_P03_take2.wav,VO_P03_take3_alt.wav,VO_P16_take1.wav,VO_P16_take2.wav,VO_P16_take3_alt.wav,room_tone.wav
+
+file	sample_rate	bit_depth	channels	duration_s	peak_dbfs	rms_dbfs	clipped	status	hint
+
+NOTE=没有发现任何 WAV；不生成占位音频，不伪造技术数据。

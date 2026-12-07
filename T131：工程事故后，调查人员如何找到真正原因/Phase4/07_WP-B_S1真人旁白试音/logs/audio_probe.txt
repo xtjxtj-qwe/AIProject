@@ -1,0 +1,51 @@
+T131-WPB-S1-VOICE-AUDITION / audio_probe
+检查时间：2026-12-07 23:30–23:45 Asia/Shanghai
+主机：Windows 10 家庭版 10.0.19045 / 64 位
+
+[1] Get-CimInstance Win32_SoundDevice
+NVIDIA High Definition Audio    NVIDIA    OK
+High Definition Audio 设备      Microsoft OK
+
+[2] Get-PnpDevice -Class AudioEndpoint
+OK  Digital Audio (S/PDIF) (High Definition Audio Device)    输出
+OK  Headphones (High Definition Audio Device)                 输出
+
+结论：只有输出端点，没有 Microphone / Line In / 音频采集端点。
+
+[3] PATH 录音工具
+audacity      NOT_FOUND
+reaper        NOT_FOUND
+ardour        NOT_FOUND
+adobe audition NOT_FOUND
+ocenaudio     NOT_FOUND
+sox           NOT_FOUND
+ffmpeg        NOT_FOUND (PATH)
+C:\Windows\System32\SoundRecorder.exe  NOT_FOUND
+
+[4] 项目内 FFmpeg
+路径：Phase3/_deps_check/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe
+版本：ffmpeg version n7.1
+配置：--disable-ffplay，带 dshow 采集支持，但构建为渲染/转码用途。
+命令：ffmpeg -devices
+输出包含：D  dshow
+
+命令：ffmpeg -hide_banner -list_devices true -f dshow -i dummy
+输出：
+[dshow] Could not enumerate video devices (or none found).
+[dshow] Could not enumerate audio only devices (or none found).
+[in#0] Error opening input: Immediate exit requested
+Error opening input file dummy.
+
+结论：dshow 可用，但没有可枚举的音频采集设备；不能录制。
+
+[5] 音频文件扫描
+Phase4/07_WP-B_S1真人旁白试音/audio/raw/*.wav
+数量：0
+说明：没有占位 WAV，没有 TTS/AI 样音，没有 room_tone.wav。
+
+[6] 最终判定
+可用输入端点：无
+可用录音软件：无已确认 DAW
+Agent 能否直接录真人：否
+是否已生成样音：否
+状态：WAITING_FOR_HUMAN_AUDIO
