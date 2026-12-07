@@ -27,7 +27,10 @@ const animCam = (f: number, a: number, b: number) =>
  *
  * T18 批次4E：由「15px mono 编号＋26px 名称」两行改为与 S07/S08 同构的单行
  * `0X / 名称`（20px / 500 / C.text / letterSpacing 0.5），分隔线随之从 y=392 上移到
- * y=348、长度统一 404，正文起始 432 → 382、行距 30 → 26。只改版式，正文一字未动。 */
+ * y=348、长度统一 404，正文起始 432 → 382、行距 30 → 26。只改版式，正文一字未动。
+ *
+ * T18 批次1D：整块右移 24px（1080 → 1104，分隔线 1104→1508，长度仍 404），
+ * 拉开与板角（x=1060）的间距；只动 x，y、字号、颜色、字距、行距全部不变。 */
 const Side: React.FC<{
   step: string;
   name: string;
@@ -36,7 +39,7 @@ const Side: React.FC<{
 }> = ({ step, name, lines, opacity }) => (
   <g opacity={opacity}>
     <text
-      x={1080}
+      x={1104}
       y={330}
       fontFamily={F.sans}
       fontSize={20}
@@ -46,9 +49,9 @@ const Side: React.FC<{
     >
       {step} / {name}
     </text>
-    <line x1={1080} y1={348} x2={1484} y2={348} stroke={C.rule} strokeWidth={0.75} />
+    <line x1={1104} y1={348} x2={1508} y2={348} stroke={C.rule} strokeWidth={0.75} />
     {lines.map((l, i) => (
-      <text key={i} x={1080} y={382 + i * 26} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
+      <text key={i} x={1104} y={382 + i * 26} fontFamily={F.sans} fontSize={T.minFact} fill={C.sub}>
         {l}
       </text>
     ))}
