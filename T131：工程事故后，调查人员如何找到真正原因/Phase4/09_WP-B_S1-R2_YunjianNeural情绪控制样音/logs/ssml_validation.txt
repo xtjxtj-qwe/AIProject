@@ -1,0 +1,9 @@
+P01_A_documentary-narration.ssml: PASS style=documentary-narration degree=0.95 chars=33
+P01_B_serious.ssml: PASS style=serious degree=0.9 chars=33
+P01_C_narration-relaxed.ssml: PASS style=narration-relaxed degree=0.85 chars=33
+P03_A_documentary-narration.ssml: PASS style=documentary-narration degree=0.95 chars=38
+P03_B_serious.ssml: PASS style=serious degree=0.9 chars=38
+P03_C_narration-relaxed.ssml: PASS style=narration-relaxed degree=0.85 chars=38
+P16_A_documentary-narration.ssml: PASS style=documentary-narration degree=0.95 chars=93
+P16_B_serious.ssml: PASS style=serious degree=0.9 chars=93
+P16_C_narration-relaxed.ssml: PASS style=narration-relaxed degree=0.85 chars=93

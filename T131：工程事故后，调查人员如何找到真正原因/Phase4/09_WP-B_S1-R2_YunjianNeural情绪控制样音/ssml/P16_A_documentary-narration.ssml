@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="zh-CN">
+  <voice name="zh-CN-YunjianNeural">
+      <mstts:express-as style="documentary-narration" styledegree="0.95">
+        <prosody rate="-4%" pitch="-2%"><say-as interpret-as="characters">NTSB</say-as> 认定的可能原因是：<say-as interpret-as="characters">U</say-as><say-as interpret-as="cardinal">10</say-as> 节点板承载力不足，源于设计错误；</prosody>
+      </mstts:express-as>
+      <break time="350ms"/>
+      <mstts:express-as style="documentary-narration" styledegree="0.95">
+        <prosody rate="-4%" pitch="-2%">改造增重，加上当天交通与集中施工荷载，使它失效。</prosody>
+      </mstts:express-as>
+      <break time="450ms"/>
+      <mstts:express-as style="documentary-narration" styledegree="0.95">
+        <prosody rate="-4%" pitch="-2%">设计审查与质量控制不足，促成了这个错误；</prosody>
+      </mstts:express-as>
+      <break time="350ms"/>
+      <mstts:express-as style="documentary-narration" styledegree="0.95">
+        <prosody rate="-4%" pitch="-2%">检查与荷载评级的不足，促成了事故。</prosody>
+      </mstts:express-as>
+  </voice>
+</speak>

@@ -1,0 +1,201 @@
+{
+  "task_id": "T131-WPB-S1-R2-YUNJIAN-EMOTION",
+  "voice": "zh-CN-YunjianNeural",
+  "records": [
+    {
+      "cue_id": "P01",
+      "variant": "A",
+      "style": "documentary-narration",
+      "styledegree": 0.95,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-2%",
+        "pitch": "-1%"
+      },
+      "breaks_ms": [
+        250
+      ],
+      "path": "ssml/P01_A_documentary-narration.ssml",
+      "char_count_source": 38,
+      "char_count_tts": 33,
+      "sha256": "5a562c03010eddccb6f2468f5b5cf77d9e0d6926c8cb51c9b37d786627c63409",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P01",
+      "variant": "B",
+      "style": "serious",
+      "styledegree": 0.9,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-2%",
+        "pitch": "-1%"
+      },
+      "breaks_ms": [
+        250
+      ],
+      "path": "ssml/P01_B_serious.ssml",
+      "char_count_source": 38,
+      "char_count_tts": 33,
+      "sha256": "7716d75c89ef9eaf1f5d648795ee96cb8800691ae014c5c1218fbdb7c4bd6c57",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P01",
+      "variant": "C",
+      "style": "narration-relaxed",
+      "styledegree": 0.85,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-2%",
+        "pitch": "-1%"
+      },
+      "breaks_ms": [
+        250
+      ],
+      "path": "ssml/P01_C_narration-relaxed.ssml",
+      "char_count_source": 38,
+      "char_count_tts": 33,
+      "sha256": "0ef182a4a1516dc5f14546297bf6cec8acba4fab20a7f43e0df92a0e464e957b",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P03",
+      "variant": "A",
+      "style": "documentary-narration",
+      "styledegree": 0.95,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-3%",
+        "pitch": "-1%"
+      },
+      "breaks_ms": [
+        320
+      ],
+      "path": "ssml/P03_A_documentary-narration.ssml",
+      "char_count_source": 38,
+      "char_count_tts": 38,
+      "sha256": "2097fd54a2a8a6cf3789e89295d388e4ab6beb2e94e95a539717753ca61cfb69",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P03",
+      "variant": "B",
+      "style": "serious",
+      "styledegree": 0.9,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-3%",
+        "pitch": "-1%"
+      },
+      "breaks_ms": [
+        320
+      ],
+      "path": "ssml/P03_B_serious.ssml",
+      "char_count_source": 38,
+      "char_count_tts": 38,
+      "sha256": "c4ff28752dce1fc9f933f1c3147055fafcf7dc8549efc7b568b3b860292c997f",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P03",
+      "variant": "C",
+      "style": "narration-relaxed",
+      "styledegree": 0.85,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-3%",
+        "pitch": "-1%"
+      },
+      "breaks_ms": [
+        320
+      ],
+      "path": "ssml/P03_C_narration-relaxed.ssml",
+      "char_count_source": 38,
+      "char_count_tts": 38,
+      "sha256": "990779f82fb87fc0b730af29fcca234c6f298113bef985d2c6e0239bf5af89cb",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P16",
+      "variant": "A",
+      "style": "documentary-narration",
+      "styledegree": 0.95,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-4%",
+        "pitch": "-2%"
+      },
+      "breaks_ms": [
+        350,
+        450,
+        350
+      ],
+      "path": "ssml/P16_A_documentary-narration.ssml",
+      "char_count_source": 95,
+      "char_count_tts": 93,
+      "sha256": "83e1e6de4f198c3742b10d0d1d188940ba8441cb5b4fd45320e17860f8c9f897",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P16",
+      "variant": "B",
+      "style": "serious",
+      "styledegree": 0.9,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-4%",
+        "pitch": "-2%"
+      },
+      "breaks_ms": [
+        350,
+        450,
+        350
+      ],
+      "path": "ssml/P16_B_serious.ssml",
+      "char_count_source": 95,
+      "char_count_tts": 93,
+      "sha256": "994955411e5b948f4cf13fce46fd0b4997bdfc463fcd22fe72f5f0f9782bd43d",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    },
+    {
+      "cue_id": "P16",
+      "variant": "C",
+      "style": "narration-relaxed",
+      "styledegree": 0.85,
+      "voice": "zh-CN-YunjianNeural",
+      "prosody": {
+        "rate": "-4%",
+        "pitch": "-2%"
+      },
+      "breaks_ms": [
+        350,
+        450,
+        350
+      ],
+      "path": "ssml/P16_C_narration-relaxed.ssml",
+      "char_count_source": 95,
+      "char_count_tts": 93,
+      "sha256": "e552e7a72a65edca1bd6b3be4dd79cdc51e465c7586a5628784dda10531a3738",
+      "local_xml_valid": true,
+      "errors": [],
+      "service_status": "NOT_SENT"
+    }
+  ]
+}

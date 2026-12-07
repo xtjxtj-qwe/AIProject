@@ -1,0 +1,57 @@
+{
+  "project": "T131",
+  "task_id": "T131-WPB-S1-R2-YUNJIAN-EMOTION",
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "locale": "zh-CN",
+    "gender": "male",
+    "identity": "同一位成年男性普通话纪录片旁白；三段不得换音色",
+    "provider": "Azure Speech / Microsoft Foundry Tools"
+  },
+  "source": {
+    "script": "T131：工程事故后，调查人员如何找到真正原因/Phase4/06_WP-B_声音制作准备/script/正式版旁白稿_V1.3_建议稿.md",
+    "version": "V1.3",
+    "lock": "正文、标点、事实、术语、数字、原 Cue 时间窗口全部锁定"
+  },
+  "cue_windows": {
+    "P01": {"start_tc": "00:00:03:00", "target_end_tc": "00:00:10:27", "hard_end_tc": "00:00:12:00"},
+    "P03": {"start_tc": "00:00:32:03", "target_end_tc": "00:00:41:14", "hard_end_tc": "00:00:41:15"},
+    "P16": {"start_tc": "00:04:24:00", "target_end_tc": "00:04:45:13", "hard_end_tc": "00:04:45:15", "designed_silence": "00:04:46:00–00:04:48:00"}
+  },
+  "variants": {
+    "A": {"style": "documentary-narration", "styledegree": 0.95, "role": "主方案：平稳、信息性、带适度兴趣"},
+    "B": {"style": "serious", "styledegree": 0.90, "role": "对照：更克制严肃；官方描述为较僵硬、节奏不轻松，需试听"},
+    "C": {"style": "narration-relaxed", "styledegree": 0.85, "role": "对照：更自然放松；可能偏柔，需试听"}
+  },
+  "prosody": {
+    "P01": {"rate": "-2%", "pitch": "-1%"},
+    "P03": {"rate": "-3%", "pitch": "-1%"},
+    "P16": {"rate": "-4%", "pitch": "-2%"}
+  },
+  "breaks_ms": {
+    "P01": [250],
+    "P03": [320],
+    "P16": [350, 450, 350]
+  },
+  "pronunciation": {
+    "P01": "2007→二〇〇七；8 月 1 日→八月一日（依赖 zh-CN 中文数字读法，服务端未验证）",
+    "P03": "三百米=桥面桁架坍塌范围；一百四十米=落水主跨；三十多米=落差；三者不得合并",
+    "P16": "NTSB→say-as characters 逐字母；U10→say-as characters U + cardinal 10（读 U 十）；三层结论不得合并"
+  },
+  "output_plan": {
+    "raw": "audio/raw/{cue}_{variant}_{style}.wav",
+    "standardized": "audio/standardized/VO_{cue}_{variant}_Yunjian.wav",
+    "work_format": "48 kHz / 24-bit / mono WAV",
+    "preserve_raw": true
+  },
+  "status": "BLOCKED_NO_AZURE_RESOURCE_AND_QUOTA_UNCONFIRMED",
+  "service_calls": 0,
+  "audio_files": 0,
+  "cost_cny": 0,
+  "created": "2026-12-08",
+  "notes": [
+    "当前仅完成 SSML 与本地 XML/文本校验；未向 Azure 发送任何请求。",
+    "服务端是否接受 documentary-narration / serious / narration-relaxed 及 styledegree，必须在有可用 F0 资源后以真实响应为准。",
+    "不得把本地 XML 校验写成 Azure 风格验收通过。"
+  ]
+}

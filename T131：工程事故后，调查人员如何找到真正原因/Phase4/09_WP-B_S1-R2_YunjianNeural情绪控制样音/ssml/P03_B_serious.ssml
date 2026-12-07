@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="zh-CN">
+  <voice name="zh-CN-YunjianNeural">
+      <mstts:express-as style="serious" styledegree="0.90">
+        <prosody rate="-3%" pitch="-1%">约三百米的桥面桁架塌了；</prosody>
+      </mstts:express-as>
+      <break time="320ms"/>
+      <mstts:express-as style="serious" styledegree="0.90">
+        <prosody rate="-3%" pitch="-1%">落进河里的，是其中约一百四十米的主跨，落差三十多米。</prosody>
+      </mstts:express-as>
+  </voice>
+</speak>

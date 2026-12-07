@@ -1,0 +1,17 @@
+{
+  "task_id": "T131-WPB-S1-R2-YUNJIAN-EMOTION",
+  "voice": "zh-CN-YunjianNeural",
+  "variants_per_cue": 3,
+  "cues": [
+    {"cue_id": "P01", "chars": 33, "variants": 3, "variant_chars": 99},
+    {"cue_id": "P03", "chars": 38, "variants": 3, "variant_chars": 114},
+    {"cue_id": "P16", "chars": 93, "variants": 3, "variant_chars": 279}
+  ],
+  "total_chars_9_variants": 492,
+  "optional_neutral_baseline_chars": 164,
+  "total_with_neutral_12_variants": 656,
+  "f0_public_free_chars_per_month": 500000,
+  "account_quota_status": "UNCONFIRMED",
+  "service_calls": 0,
+  "note": "字符数为去排版空白后的中文字符/数字/英文按字符计；实际 Azure 计费以服务端计数为准。"
+}

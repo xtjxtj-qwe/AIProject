@@ -1,0 +1,30 @@
+T131 R2 ENVIRONMENT SCAN
+UTC=2026-12-07T16:57:31.6819575Z
+LOCAL=2026-12-08T00:57:31.6869308+08:00
+COMPUTERNAME=DESKTOP-LIUV0SU
+USERPROFILE=C:\Users\lms89
+
+== CLI ==
+az=NOT_FOUND
+azd=NOT_FOUND
+func=NOT_FOUND
+
+== PYTHON ==
+PYTHON=C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe
+azure=NOT_FOUND; azure.cognitiveservices.speech=NOT_FOUND; azure.identity=NOT_FOUND
+
+== AZURE CONFIG PATHS ==
+MISSING C:\Users\lms89\.azure
+MISSING C:\Users\lms89\.config\azure
+MISSING C:\Users\lms89\AppData\Roaming\Microsoft\Azure
+MISSING C:\Users\lms89\AppData\Local\Microsoft\Azure
+
+== ENV VAR NAMES (names only) ==
+NO_MATCHING_ENV_NAMES
+
+== WINDOWS CREDENTIAL TARGETS (target names only) ==
+NO_AZURE_SPEECH_CREDENTIAL_TARGETS
+
+== RESULT ==
+NO_AZURE_RESOURCE_OR_CREDENTIAL_CONFIRMED
+CLOUD_SYNTHESIS=BLOCKED

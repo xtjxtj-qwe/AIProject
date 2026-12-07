@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="zh-CN">
+  <voice name="zh-CN-YunjianNeural">
+      <mstts:express-as style="serious" styledegree="0.90">
+        <prosody rate="-2%" pitch="-1%">2007 年 8 月 1 日，明尼阿波利斯。</prosody>
+      </mstts:express-as>
+      <break time="250ms"/>
+      <mstts:express-as style="serious" styledegree="0.90">
+        <prosody rate="-2%" pitch="-1%">一座每天都有车流经过的桥，塌了。</prosody>
+      </mstts:express-as>
+  </voice>
+</speak>

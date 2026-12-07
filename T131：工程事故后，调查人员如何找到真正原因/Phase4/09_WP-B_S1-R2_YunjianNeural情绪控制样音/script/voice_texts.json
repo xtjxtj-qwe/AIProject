@@ -1,0 +1,51 @@
+{
+  "project": "T131",
+  "task_id": "T131-WPB-S1-R2-YUNJIAN-EMOTION",
+  "source_file": "Phase4/06_WP-B_声音制作准备/script/正式版旁白稿_V1.3_建议稿.md",
+  "source_version": "V1.3",
+  "text_policy": "source_text 必须与 V1.3 逐字一致；tts_text 只删除排版空白；SSML 仅加 say-as/break/prosody/style，不改词。",
+  "cues": [
+    {
+      "cue_id": "P01",
+      "section": "P01",
+      "start_tc": "00:00:03:00",
+      "target_end_tc": "00:00:10:27",
+      "hard_end_tc": "00:00:12:00",
+      "source_text": "2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。",
+      "tts_text": "2007年8月1日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。",
+      "source_sha256": "267cb86df8081684eabb5ecb258eea6f0c5f025a602c358c2fe7363a33569904",
+      "tts_sha256": "3ab995a0b24bbb53a8c40e1d31519d69a79086108c2d9f756fb053feb959413d",
+      "char_count_source": 38,
+      "char_count_tts": 33,
+      "pronunciation_policy": "2007→二〇〇七；8 月 1 日→八月一日（由 Azure 中文数字读法处理）"
+    },
+    {
+      "cue_id": "P03",
+      "section": "P03",
+      "start_tc": "00:00:32:03",
+      "target_end_tc": "00:00:41:14",
+      "hard_end_tc": "00:00:41:15",
+      "source_text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。",
+      "tts_text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。",
+      "source_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9",
+      "tts_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9",
+      "char_count_source": 38,
+      "char_count_tts": 38,
+      "pronunciation_policy": "三百米=桥面桁架坍塌范围；一百四十米=落水主跨；三十多米=落差"
+    },
+    {
+      "cue_id": "P16",
+      "section": "P16",
+      "start_tc": "00:04:24:00",
+      "target_end_tc": "00:04:45:13",
+      "hard_end_tc": "00:04:45:15",
+      "source_text": "NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。",
+      "tts_text": "NTSB认定的可能原因是：U10节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。",
+      "source_sha256": "29d19dba8ce1d72fcbb848cb647b3c3b3d87e314f4c0c398b5d3295c9b8c310f",
+      "tts_sha256": "27593719b9e3f595ff7bd68b3e265bab7e777f416679b6bd5fe5f71e9e606df1",
+      "char_count_source": 95,
+      "char_count_tts": 93,
+      "pronunciation_policy": "NTSB 用 say-as characters 逐字母；U10 用 say-as characters U + cardinal 10"
+    }
+  ]
+}
