@@ -4,8 +4,8 @@
 - **任务书**：`tasks/inbox/T131_WP-A_第二幕P06-P10_视觉制作任务书.md`（提交 `5db54c6b7666276af8ff76163da67c8b127ab750`）
 - **输入基线**：`8dcd35c75459ad54aa098ed4463e8e8a3ab3d759`
 - **执行起点 HEAD**：`5db54c6b7666276af8ff76163da67c8b127ab750`
-- **主提交**：待回填
-- **回填提交**：待回填
+- **主提交**：`1980b61424679e3a8259603b1723d7356d4f963d`
+- **回填提交**：见本轮第二次提交（backfill main commit SHA 1980b61）
 - **状态**：**待 GPT 审核**（不自行宣布通过）
 - **日期**：2026-12-07
 
@@ -182,3 +182,4 @@ node_modules\.bin\remotion.cmd render src/index.ts p06-truss-node-plate preview/
 - 78.2–78.8 s 的低亮度交接是否需要补一版过渡。
 
 状态：**待 GPT 审核**。不自行标记通过。
+
