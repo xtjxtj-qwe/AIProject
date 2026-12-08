@@ -1,0 +1,71 @@
+{
+  "note": "HUD 锚点：世界坐标经 projectPoint 投影到屏幕，数字不随镜头缩放糊掉，但锚点跟随头部。value 为固定值或 'countdown'（由 countdownSeconds 计算）。",
+  "anchors": [
+    {
+      "id": "HUD-S02-A",
+      "shot": "S02",
+      "label": "路人 A",
+      "pos": [
+        -6.2,
+        1.92,
+        1.2
+      ],
+      "value": "00:47",
+      "from": 102,
+      "to": 179
+    },
+    {
+      "id": "HUD-S02-B",
+      "shot": "S02",
+      "label": "路人 B",
+      "pos": [
+        3.4,
+        2.04,
+        -1.6
+      ],
+      "value": "01:12",
+      "from": 120,
+      "to": 179
+    },
+    {
+      "id": "HUD-S02-C",
+      "shot": "S02",
+      "label": "路人 C",
+      "pos": [
+        8.1,
+        1.88,
+        0.6
+      ],
+      "value": "00:23",
+      "from": 140,
+      "to": 179
+    },
+    {
+      "id": "HUD-TARGET",
+      "shot": "S03",
+      "label": "目标女性",
+      "pos": [
+        -1.76,
+        1.9,
+        0.0
+      ],
+      "value": "countdown",
+      "from": 180,
+      "to": 389
+    },
+    {
+      "id": "HUD-PROTAGONIST",
+      "shot": "S05",
+      "label": "主角",
+      "pos": [
+        0.8,
+        1.9,
+        4.2
+      ],
+      "value": "00:09",
+      "from": 420,
+      "to": 449
+    }
+  ],
+  "protagonistPlaceholderValue": "00:09"
+}

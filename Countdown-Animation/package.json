@@ -1,0 +1,34 @@
+{
+  "name": "anim-countdown",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ANIM-COUNTDOWN：15 秒统一视听基准 + 轻量 Remotion/Three.js 工程骨架（不含风格版本与成片渲染）",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "docs:emit": "node scripts/emit-docs.mjs",
+    "docs:check": "node scripts/emit-docs.mjs --check",
+    "test": "tsx --test tests/timeline.test.mjs tests/camera.test.mjs tests/countdown.test.mjs tests/freeze.test.mjs tests/cues.test.mjs tests/subtitles.test.mjs tests/poses.test.mjs tests/projection.test.mjs tests/docs.test.mjs",
+    "still:330": "remotion still src/index.ts Countdown15 out/still-f330.png --frame=330 --props=scripts/props-debug.json",
+    "still:120": "remotion still src/index.ts Countdown15 out/still-f120.png --frame=120 --props=scripts/props-debug.json",
+    "still:440": "remotion still src/index.ts Countdown15 out/still-f440.png --frame=440 --props=scripts/props-debug.json"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/media": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.549",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}

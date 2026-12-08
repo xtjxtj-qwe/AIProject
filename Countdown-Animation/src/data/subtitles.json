@@ -1,0 +1,28 @@
+{
+  "defaultLanguage": "zh",
+  "note": "时间戳与 VO 的 cue 严格同帧；不强制同屏双语，渲染时按 lang 选择。",
+  "lines": [
+    {
+      "id": "SUB-01",
+      "cueId": "VO-01",
+      "speaker": "主角",
+      "from": 126,
+      "to": 158,
+      "startMs": 4200,
+      "endMs": 5300,
+      "zh": "那是什么？",
+      "en": "What is that?"
+    },
+    {
+      "id": "SUB-02",
+      "cueId": "VO-02",
+      "speaker": "神秘声音",
+      "from": 390,
+      "to": 425,
+      "startMs": 13000,
+      "endMs": 14200,
+      "zh": "轮到你了。",
+      "en": "Your turn."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "mix": {
+    "sampleRate": 48000,
+    "bitDepth": 24,
+    "channels": 2,
+    "integratedLufs": -14,
+    "truePeakDb": -1,
+    "stems": ["VO", "BGM", "AMBIENCE", "SFX"]
+  },
+  "silenceWindows": [
+    { "from": 342, "to": 371, "reason": "归零后暂停段：仅保留画面与摄影机运动，四轨全部静默（SFX-03 尾音已衰减完）" }
+  ],
+  "cues": [
+    {
+      "id": "BGM-01",
+      "track": "BGM",
+      "from": 0,
+      "to": 329,
+      "content": "原创悬疑氛围铺底：低频脉动 + 稀疏高频点，无旋律主导",
+      "role": "建立日常之下的不安，随数字倒数逐步收紧",
+      "gainStartDb": -20,
+      "gainEndDb": -12,
+      "sync": "330 归零瞬间切断；与 SFX-02 的频段错开",
+      "license": "待制作（原创，需记录生成方式与授权）",
+      "status": "planned",
+      "notes": "330 处 6 帧硬切；暂停段不铺音乐"
+    },
+    {
+      "id": "AMB-01",
+      "track": "AMBIENCE",
+      "from": 0,
+      "to": 329,
+      "content": "城市底噪：车流、人群、脚步、远景施工与风",
+      "role": "真实城市空间感，为“冻结”提供可被抽走的底",
+      "gainStartDb": -22,
+      "gainEndDb": -14,
+      "sync": "随镜头推近做轻微明暗变化，不做音量自动化以外的处理",
+      "license": "待制作（原创录制或 CC0 素材）",
+      "status": "planned",
+      "notes": "330 硬切；不留尾音，静默由 SFX-03 之后接管"
+    },
+    {
+      "id": "SFX-01",
+      "track": "SFX",
+      "from": 90,
+      "to": 179,
+      "content": "数字显现的轻微电子提示音（三次轻点）",
+      "role": "提示“数字”这一新信息进入视野",
+      "gainStartDb": -24,
+      "gainEndDb": -18,
+      "sync": "落点 102 / 140 / 168；单点时长 ≤ 120ms",
+      "license": "待制作（原创合成）",
+      "status": "planned",
+      "notes": "不得盖住 VO-01（126–159）"
+    },
+    {
+      "id": "VO-01",
+      "track": "VO",
+      "from": 126,
+      "to": 158,
+      "content": "主角低声：「那是什么？」",
+      "role": "困惑、向内自问，不喊出来",
+      "gainStartDb": -12,
+      "gainEndDb": -12,
+      "sync": "4.2–5.3s；与字幕 SUB-01 同帧",
+      "license": "待录制（需演员授权）",
+      "status": "planned",
+      "notes": "所有风格版本共用同一角色音色与语速"
+    },
+    {
+      "id": "SFX-02",
+      "track": "SFX",
+      "from": 180,
+      "to": 330,
+      "content": "倒计时滴答：主拍 6 次 + 末秒双拍",
+      "role": "建立不可逆的时间压力",
+      "gainStartDb": -24,
+      "gainEndDb": -6,
+      "sync": "主拍 180/210/240/270/300/330；副拍 315",
+      "license": "待制作（原创合成）",
+      "status": "planned",
+      "notes": "音量随数字递减递增；330 与 SFX-03 同帧"
+    },
+    {
+      "id": "SFX-03",
+      "track": "SFX",
+      "from": 330,
+      "to": 341,
+      "content": "归零冲击音：短促、克制的低频下坠",
+      "role": "世界停止的物理感，不做爆炸",
+      "gainStartDb": -8,
+      "gainEndDb": -20,
+      "sync": "与画面冻结同帧（330）",
+      "license": "待制作（原创合成）",
+      "status": "planned",
+      "notes": "12 帧内衰减到 -20dB，342 起彻底静默"
+    },
+    {
+      "id": "SFX-04",
+      "track": "SFX",
+      "from": 372,
+      "to": 420,
+      "content": "低频空间音：极轻、贴耳，几乎只可感知",
+      "role": "为神秘声音造出“贴近”的空间",
+      "gainStartDb": -26,
+      "gainEndDb": -26,
+      "sync": "VO-02（390）前 18 帧进入",
+      "license": "待制作（原创合成）",
+      "status": "planned",
+      "notes": "不得破坏寂静感；不铺满，不做惊吓"
+    },
+    {
+      "id": "VO-02",
+      "track": "VO",
+      "from": 390,
+      "to": 425,
+      "content": "神秘声音：「轮到你了。」",
+      "role": "冷静、克制、无性别指向",
+      "gainStartDb": -10,
+      "gainEndDb": -10,
+      "sync": "13.0–14.2s；与字幕 SUB-02 同帧",
+      "license": "待录制（需演员授权）",
+      "status": "planned",
+      "notes": "性别音色不锁死；六种风格版本沿用同一音色"
+    },
+    {
+      "id": "SFX-05",
+      "track": "SFX",
+      "from": 435,
+      "to": 449,
+      "content": "最后一个电子滴答（单点）",
+      "role": "结尾钩子",
+      "gainStartDb": -12,
+      "gainEndDb": -12,
+      "sync": "落点 435；余响持续到末帧",
+      "license": "待制作（原创合成）",
+      "status": "planned",
+      "notes": "末帧仍有余响，不提前收干净"
+    }
+  ]
+}

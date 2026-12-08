@@ -1,0 +1,3 @@
+﻿id,cue_id,speaker,from_frame,to_frame,start_ms,end_ms,duration_ms,zh,en
+SUB-01,VO-01,主角,126,158,4200,5300,1100,那是什么？,What is that?
+SUB-02,VO-02,神秘声音,390,425,13000,14200,1200,轮到你了。,Your turn.
