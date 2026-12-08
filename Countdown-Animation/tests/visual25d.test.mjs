@@ -123,7 +123,10 @@ test('声音原样复用 master，不在视觉层重新生成或改混音', () =
 test('330 后环境冻结但仍可采样机位，S05 表情不依赖视频生成', () => {
   const traffic = read('src/styles/twoPointFiveD/Traffic.tsx');
   const ambient = read('src/styles/twoPointFiveD/AmbientLife.tsx');
+  const crowd = read('src/styles/twoPointFiveD/Crowd25D.tsx');
   assert.match(traffic, /worldFrame/);
   assert.match(ambient, /worldFrame/);
-  assert.match(read('src/styles/twoPointFiveD/Crowd25D.tsx'), /MAX_FRAME|DURATION|worldFrame/);
+  assert.match(crowd, /const motionFrame = worldFrame\(frame\);/);
+  assert.match(crowd, /sampleCharacterMotion\(asset, motionFrame/);
+  assert.match(crowd, /export const Protagonist25D[\s\S]*?sampleCharacterMotion\(asset, frame\)/);
 });

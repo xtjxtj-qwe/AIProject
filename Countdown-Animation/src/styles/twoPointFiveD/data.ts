@@ -156,8 +156,8 @@ export const SCENE_LAYERS = {
     count: 11,
   },
   background: {
-    depth: 'z -109–88m，街道纵深、两侧建筑与远天际线',
-    elements: ['两侧建筑 28 栋', '远天际线 12 栋', '行驶车辆 4 辆', '停放车辆 5 辆', '飞鸟/雨滴/尘埃'],
+    depth: 'z -109–152m，街道纵深、两侧建筑与远天际线',
+    elements: ['两侧建筑 24 栋', '远天际线 12 栋', '行驶车辆 4 辆', '停放车辆 5 辆', '飞鸟/雨滴/尘埃'],
     count:
       BUILDING_BLOCKS.length +
       BACKDROP_SKYLINE.length +

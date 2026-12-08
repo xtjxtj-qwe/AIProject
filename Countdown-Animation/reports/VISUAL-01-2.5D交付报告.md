@@ -3,13 +3,13 @@
 > 任务书：`Countdown-Animation/tasks/COUNTDOWN-VISUAL-01_2.5D电影动画视觉首轮实现.md`
 > 基线：`fbe6503`（VISUAL-01 任务书提交；ASSET-01 完成提交为 `c24c2ece8522ce15cb628edb7bb0f77302ed95b4`）
 > 仓库：`xtjxtj-qwe/AIProject`，分支 `main`
-> 本轮代码提交：`99346ecb72cbfa32ca3a477d171d7e00184d2b54`
+> 本轮代码提交：`<待回填>`
 > 状态：**首轮实现完成，暂停等待审核**；没有开始等距 3D 或其他风格。
 
 ## 1. 结论
 
 - 已新增 `Countdown25D` 合成：450 帧 / 30fps / 1920×1080，15.000 秒。
-- 不是给旧几何体套滤镜：新增了独立的前景 / 中景 / 远景三层城市，包含 28 栋沿街建筑、12 栋远景天际线、4 辆行驶车、5 辆停放车、8 盏路灯、6 棵树、2 块路牌、3 名前景行人和完整街道表面。
+- 不是给旧几何体套滤镜：新增了独立的前景 / 中景 / 远景三层城市，包含 24 栋沿街建筑、12 栋远景天际线（7 栋 +Z 背景 + 5 栋 -Z 远景）、4 辆行驶车、5 辆停放车、8 盏路灯、6 棵树、2 块路牌、3 名前景行人和完整街道表面。
 - 角色层重做：主角、目标女性、3 类群演仍使用同一份 `CharacterAsset + CharacterMotion` 表演接口；新增肩线、外套下摆、门襟、袖口、手、鞋、耳、眉/眼/鼻/嘴、短发/肩长发/帽子/兜帽、包/围巾等部件。
 - 摄影机保留五段镜头意图和 90/180/330/390 边界；S03→S04、S04→S05 在 330/390 两侧逐值一致。S01 高位下降、S02 街道视高横移、S03 向目标女性推近、S04 绕过冻结人群、S05 主角面部推近均成立。
 - 声音没有重新生成、修改或混音：`public/audio/*`、`src/audio/*`、`cues.json`、`audio-manifest.json` 均未编辑。`Countdown25D` 只调用现有 `<AudioLayer mix="master">`。
@@ -28,7 +28,7 @@
 | `data.ts` | 建筑 / 天际线 / 车辆 / 路灯 / 树 / 路牌 / 前景行人 / 三层场景数据 |
 | `textures.ts` | Canvas 生成楼体立面、远景密集窗格、沥青、水泥砖、阴影、暖光、固定种子颗粒 |
 | `CinematicFigure.tsx` | 角色几何体与表演渲染；只消费 `CharacterAsset + CharacterMotion` |
-| `Crowd25D.tsx` | 现有 10 名 `CROWD`（含 target）+ 3 名前景行人 + 主角包装 |
+| `Crowd25D.tsx` | 现有 10 名 `CROWD`（含 target）+ 3 名前景行人 + 主角包装；`Agent25D` 的表演时钟读 `worldFrame`，330 后群演冻结，`Protagonist25D` 仍读 raw `frame` |
 | `Traffic.tsx` | 4 辆行驶车 + 5 辆停放车；位置只读 `worldFrame`，330 后冻结 |
 | `AmbientLife.tsx` | 110 个雨点、70 个尘埃、18 片树叶、4 只鸟；全部由 `worldFrame` 驱动，330 后悬停 |
 | `CinematicHud.tsx` | 读同一份 `hud.json` / `camera.json`，用 `projectPoint` 投影到真实头顶 |
@@ -41,7 +41,7 @@
 |---|---|---|---:|
 | 前景 | z 8.6–12.2m | 近景行人、路牌、路灯/树冠边缘、店面雨棚 | 5 |
 | 中景 | z -3.2–4.2m | 主角、目标女性、9 名群演、斑马线、近侧车道 | 11 |
-| 远景 | z -109–148m | 28 栋沿街建筑、12 栋天际线、4 辆行驶车、5 辆停放车、飞鸟/雨/尘 | 49 |
+| 远景 | z -109–152m | 24 栋沿街建筑、12 栋天际线、4 辆行驶车、5 辆停放车、飞鸟/雨/尘 | 45 |
 
 远景天际线单独使用 `createSkylineTexture()` 的密集小窗，避免远距离体块被读成几块巨大的发光面板。
 
@@ -97,8 +97,17 @@
 | 时长 | 15.000s |
 | 视频编码 | H.264 |
 | 音频 | AAC 48kHz 立体声，来自 `countdown-15s-master.wav` |
-| 文件体积 | 19,469,311 bytes |
+| 文件体积 | 19,362,168 bytes |
+| MP4 SHA256 | `B612CC3C407E3A69FB4BA4D3D3F45714FE30D233A1D1879A0A2ADF84C17ED82B` |
 | 实测响度 | −14.9 LUFS / −1.3 dBTP |
+
+### 4.3 成片复核与 330 冻结链路确认
+
+复核 S04 时专门检查了“除主角外全部冻结”的链路。`sampleCharacterMotion()` 本身已经对非主角角色内部调用 `worldFrame(frame)`，所以第一版成片并未出现群演在 330 后继续迈步的问题。为避免调用层误用 raw `frame` 造成回归，仍做了两项加固：
+
+- `Agent25D` 在调用前显式计算 `motionFrame = worldFrame(frame)`，再传入 `sampleCharacterMotion`；`Protagonist25D` 保持 raw `frame`，继续执行 330–333 零动作、334 眨眼、412 后抬头。
+- `tests/visual25d.test.mjs` 增加源码断言，锁定“群演先过 worldFrame、主角用 raw frame”的调用方式。
+- 加固后重新渲染全部 450 帧、重新从新 MP4 抽 8 张关键帧并重建联系表；画面内容与修正前一致，最终文件体积为 19,362,168 bytes。
 
 ## 5. 关键帧与检查图
 
@@ -122,11 +131,11 @@
 |---|---|---|
 | TypeScript | `npx tsc --noEmit` | **通过，0 error** |
 | 全量测试 | `npm test` | **79 tests / 79 pass / 0 fail** |
-| 文档同步 | `node scripts/emit-docs.mjs --check` | **通过：5 csv / 5 md blocks** |
+| 文档同步 | `npm run docs:check` | **通过：5 csv / 5 md blocks** |
 | 视频参数 | `ffprobe` | **h264 / 1920×1080 / 30fps / 450 帧 / 15.000s** |
 | 音频流 | `ffprobe` | **AAC / 48kHz / 2ch** |
 | MP4 响度 | `ffmpeg ebur128=peak=true` | **−14.9 LUFS / −1.3 dBTP** |
-| 文件体积 | `Get-Item` | **19,469,311 bytes** |
+| 文件体积 | `Get-Item` | **19,362,168 bytes** |
 | 音频 SHA256 | `Get-FileHash` | 10 个复用 WAV 已记录，见 `reports/audio/visual01-audio-sha256.txt` |
 | 关键帧 | `ffmpeg select=eq(n,...)` | **8 张，均从最终 MP4 抽取** |
 
@@ -216,14 +225,14 @@ npx remotion still src/index.ts Countdown25D reports/stills/visual01-final-f330.
 npx remotion render src/index.ts Countdown25D reports/render/countdown-15s-2.5d-silent.mp4 --props=scripts/props-final.json --overwrite --concurrency=1 --muted
 
 # 用现有母带封装（不重混）
-ffmpeg -y -i reports/render/countdown-15s-2.5d-silent.mp4 -i public/audio/countdown-15s-master.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -shortest reports/render/countdown-15s-2.5d.mp4
+ffmpeg -y -i reports/render/countdown-15s-2.5d-silent.mp4 -i public/audio/countdown-15s-master.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -t 15 reports/render/countdown-15s-2.5d.mp4
 ```
 
 ## 11. 提交与暂停
 
 - 基线：`fbe6503`（VISUAL-01 任务书提交；ASSET-01 完成提交为 `c24c2ec`）
-- 本轮代码提交：`99346ecb72cbfa32ca3a477d171d7e00184d2b54`
-- GitHub：`https://github.com/xtjxtj-qwe/AIProject/commit/99346ecb72cbfa32ca3a477d171d7e00184d2b54`
+- 本轮代码提交：`<待回填>`
+- GitHub：`<待回填>`
 - 提交后如回填本报告的 SHA，会再产生一个“report SHA backfill”提交；最终回答同时给出代码提交与回填提交。
 
 本轮完成后暂停，等待 ChatGPT / 用户审核；不自行开始等距 3D、Low Poly 或其他风格，不修改 T131。

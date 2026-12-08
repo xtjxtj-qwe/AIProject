@@ -15,12 +15,13 @@ const PALETTE: Record<AgentSpec['palette'], {top: string; bottom: string}> = {
 
 const Agent25D = ({spec, frame, foreground = false}: {spec: AgentSpec; frame: number; foreground?: boolean}) => {
   const asset = getCharacterAsset(spec.archetype);
-  const motion = sampleCharacterMotion(asset, frame, {
+  const motionFrame = worldFrame(frame);
+  const motion = sampleCharacterMotion(asset, motionFrame, {
     stepPhase: spec.stepPhase,
     cadence: spec.cadence,
   });
   const palette = spec.id === 'c04' ? PALETTE.dark : PALETTE[spec.palette];
-  const frozen = frame >= 330 && worldFrame(frame) === 330;
+  const frozen = frame >= 330;
   const colors =
     spec.isTarget
       ? {top: CINEMA.targetCoat, bottom: '#3d302b'}
