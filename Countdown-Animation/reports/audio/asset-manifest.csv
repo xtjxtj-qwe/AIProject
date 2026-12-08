@@ -1,0 +1,15 @@
+id,file,durationSeconds,sampleRate,bitDepth,channels,integratedLufs,truePeakDbfs,license
+BGM-01,public/audio/bgm-01.wav,15.000,48000,24,2,-14.9,-6.0,original-code-synthesis
+AMB-01,public/audio/amb-01.wav,15.000,48000,24,2,-17.8,-2.4,original-code-synthesis
+VO-01,public/audio/vo-01-zh.wav,15.000,48000,24,2,-20.9,-4.9,windows-sapi-local
+VO-02,public/audio/vo-02-zh.wav,15.000,48000,24,2,-21.3,-4.9,windows-sapi-local
+SFX-01,public/audio/sfx-01.wav,15.000,48000,24,2,-21.1,-6.0,original-code-synthesis
+SFX-02,public/audio/sfx-02.wav,15.000,48000,24,2,-20.3,-4.0,original-code-synthesis
+SFX-03,public/audio/sfx-03.wav,15.000,48000,24,2,-14.7,-3.0,original-code-synthesis
+SFX-04,public/audio/sfx-04.wav,15.000,48000,24,2,-21.0,-12.0,original-code-synthesis
+SFX-05,public/audio/sfx-05.wav,15.000,48000,24,2,-17.1,-6.0,original-code-synthesis
+stem-vo,public/audio/stem-vo.wav,15.000,48000,24,2,-32.0,-14.9,derived
+stem-bgm,public/audio/stem-bgm.wav,15.000,48000,24,2,-30.0,-18.5,derived
+stem-ambience,public/audio/stem-ambience.wav,15.000,48000,24,2,-35.1,-17.8,derived
+stem-sfx,public/audio/stem-sfx.wav,15.000,48000,24,2,-27.4,-6.4,derived
+master,public/audio/countdown-15s-master.wav,15.000,48000,24,2,-14.9,-1.4,derived

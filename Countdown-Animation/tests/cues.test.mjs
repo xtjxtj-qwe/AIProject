@@ -103,7 +103,11 @@ test('所有 cue 帧区间合法且音量范围可解释', () => {
   }
 });
 
-test('本轮没有任何音频落地（manifest 为空）', async () => {
+test('ASSET-01 已把 9 条 cue 全部登记为真实文件', async () => {
   const manifest = (await import('../src/data/audio-manifest.json', {with: {type: 'json'}})).default;
-  assert.deepEqual(manifest.files, {});
+  assert.equal(Object.keys(manifest.files).length, 9);
+  for (const cue of cues) {
+    assert.equal(cue.status, 'ready', `${cue.id} 未标记 ready`);
+    assert.ok(manifest.files[cue.id], `${cue.id} 未登记音频文件`);
+  }
 });

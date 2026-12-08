@@ -5,7 +5,12 @@
     "channels": 2,
     "integratedLufs": -14,
     "truePeakDb": -1,
-    "stems": ["VO", "BGM", "AMBIENCE", "SFX"]
+    "stems": [
+      "VO",
+      "BGM",
+      "AMBIENCE",
+      "SFX"
+    ]
   },
   "cutPolicy": {
     "zeroFrame": 330,
@@ -17,7 +22,11 @@
     "note": "BGM/AMB 在 329 后硬切；330 起静音；不做可听提前淡出；仅允许素材末端 ≤5ms 防爆音"
   },
   "silenceWindows": [
-    { "from": 342, "to": 371, "reason": "归零后暂停段：仅保留画面与摄影机运动，四轨全部静默（SFX-03 尾音已衰减完）" }
+    {
+      "from": 342,
+      "to": 371,
+      "reason": "归零后暂停段：仅保留画面与摄影机运动，四轨全部静默（SFX-03 尾音已衰减完）"
+    }
   ],
   "cues": [
     {
@@ -30,9 +39,9 @@
       "gainStartDb": -20,
       "gainEndDb": -12,
       "sync": "330 归零瞬间切断；与 SFX-02 的频段错开",
-      "license": "待制作（原创，需记录生成方式与授权）",
-      "status": "planned",
-      "notes": "329 为最后有声帧；330 起硬静音；无可听提前淡出；仅允许素材末端 ≤5ms 防爆音"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "329 为最后有声帧；330 起硬静音；无可听提前淡出；仅允许素材末端 ≤5ms 防爆音；素材：public/audio/bgm-01.wav，48kHz/24-bit，15.000s，末端5ms防爆音"
     },
     {
       "id": "AMB-01",
@@ -44,9 +53,9 @@
       "gainStartDb": -22,
       "gainEndDb": -14,
       "sync": "随镜头推近做轻微明暗变化，不做音量自动化以外的处理",
-      "license": "待制作（原创录制或 CC0 素材）",
-      "status": "planned",
-      "notes": "329 为最后有声帧；330 起硬静音；不留尾音；仅允许素材末端 ≤5ms 防爆音"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "329 为最后有声帧；330 起硬静音；不留尾音；仅允许素材末端 ≤5ms 防爆音；素材：public/audio/amb-01.wav，48kHz/24-bit，15.000s，末端5ms防爆音"
     },
     {
       "id": "SFX-01",
@@ -58,9 +67,9 @@
       "gainStartDb": -24,
       "gainEndDb": -18,
       "sync": "落点 102 / 140 / 168；单点时长 ≤ 120ms",
-      "license": "待制作（原创合成）",
-      "status": "planned",
-      "notes": "不得盖住 VO-01（126–158）"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "不得盖住 VO-01（126–158）；素材：public/audio/sfx-01.wav，48kHz/24-bit，15.000s"
     },
     {
       "id": "VO-01",
@@ -72,9 +81,9 @@
       "gainStartDb": -12,
       "gainEndDb": -12,
       "sync": "4.2–5.3s；与字幕 SUB-01 同帧",
-      "license": "待录制（需演员授权）",
-      "status": "planned",
-      "notes": "所有风格版本共用同一角色音色与语速"
+      "license": "Windows SAPI 5 本机语音 Microsoft Kangkang 合成；项目自有；系统语音组件不随仓库分发",
+      "status": "ready",
+      "notes": "所有风格版本共用同一角色音色与语速；默认 Kangkang Rate=-2；干声 public/audio/dry/vo-01-zh.wav；成品 public/audio/vo-01-zh.wav；本机中文 ASR 复核为“那是什么”"
     },
     {
       "id": "SFX-02",
@@ -86,9 +95,9 @@
       "gainStartDb": -24,
       "gainEndDb": -6,
       "sync": "主拍 180/210/240/270/300/330；副拍 315",
-      "license": "待制作（原创合成）",
-      "status": "planned",
-      "notes": "音量随数字递减递增；330 与 SFX-03 同帧"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "音量随数字递减递增；330 与 SFX-03 同帧；素材：public/audio/sfx-02.wav，48kHz/24-bit，15.000s"
     },
     {
       "id": "SFX-03",
@@ -100,9 +109,9 @@
       "gainStartDb": -8,
       "gainEndDb": -20,
       "sync": "与画面冻结同帧（330）",
-      "license": "待制作（原创合成）",
-      "status": "planned",
-      "notes": "12 帧内衰减到 -20dB，342 起彻底静默"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "12 帧内衰减到 -20dB，342 起彻底静默；素材：public/audio/sfx-03.wav，48kHz/24-bit，15.000s"
     },
     {
       "id": "SFX-04",
@@ -114,9 +123,9 @@
       "gainStartDb": -26,
       "gainEndDb": -26,
       "sync": "VO-02（390）前 18 帧进入",
-      "license": "待制作（原创合成）",
-      "status": "planned",
-      "notes": "不得破坏寂静感；不铺满，不做惊吓"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "不得破坏寂静感；不铺满，不做惊吓；素材：public/audio/sfx-04.wav，48kHz/24-bit，15.000s"
     },
     {
       "id": "VO-02",
@@ -128,9 +137,9 @@
       "gainStartDb": -10,
       "gainEndDb": -10,
       "sync": "13.0–14.2s；与字幕 SUB-02 同帧",
-      "license": "待录制（需演员授权）",
-      "status": "planned",
-      "notes": "性别音色不锁死；六种风格版本沿用同一音色"
+      "license": "Windows SAPI 5 本机语音 Microsoft Huihui 合成；项目自有；系统语音组件不随仓库分发",
+      "status": "ready",
+      "notes": "性别音色不锁死；六种风格版本沿用同一音色；默认 Huihui Rate=-3；干声 public/audio/dry/vo-02-zh.wav；成品 public/audio/vo-02-zh.wav；本机中文 ASR 复核为“轮到你了”"
     },
     {
       "id": "SFX-05",
@@ -142,9 +151,9 @@
       "gainStartDb": -12,
       "gainEndDb": -12,
       "sync": "落点 435；余响持续到末帧",
-      "license": "待制作（原创合成）",
-      "status": "planned",
-      "notes": "末帧仍有余响，不提前收干净"
+      "license": "原创代码合成（scripts/generate-audio.py），项目自有；可随仓库以 CC BY 4.0 使用",
+      "status": "ready",
+      "notes": "末帧仍有余响，不提前收干净；素材：public/audio/sfx-05.wav，48kHz/24-bit，15.000s"
     }
   ]
 }

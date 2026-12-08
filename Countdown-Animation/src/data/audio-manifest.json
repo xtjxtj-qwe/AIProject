@@ -1,4 +1,15 @@
 {
-  "note": "音频接口清单：键 = cue id，值 = public/audio/ 下的相对路径。本轮为空 = 不出声，但时间轴与音量曲线已经在 cue 表里定义好。",
-  "files": {}
+  "note": "ASSET-01：全部文件为 15.000s / 48kHz / 24-bit / 立体声，内容位于 cue 的绝对时间点；Remotion 侧统一 from=0，只限制播放长度。",
+  "master": "audio/countdown-15s-master.wav",
+  "files": {
+    "BGM-01": "audio/bgm-01.wav",
+    "AMB-01": "audio/amb-01.wav",
+    "SFX-01": "audio/sfx-01.wav",
+    "VO-01": "audio/vo-01-zh.wav",
+    "SFX-02": "audio/sfx-02.wav",
+    "SFX-03": "audio/sfx-03.wav",
+    "SFX-04": "audio/sfx-04.wav",
+    "VO-02": "audio/vo-02-zh.wav",
+    "SFX-05": "audio/sfx-05.wav"
+  }
 }

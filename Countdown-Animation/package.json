@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ANIM-COUNTDOWN：15 秒统一视听基准 + 轻量 Remotion/Three.js 工程骨架（不含风格版本与成片渲染）",
+  "description": "ANIM-COUNTDOWN：15 秒统一视听基准 + Remotion/Three.js 工程 + ASSET-01 角色与声音资产（不含视觉风格版本）",
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "docs:emit": "node scripts/emit-docs.mjs",
     "docs:check": "node scripts/emit-docs.mjs --check",
-    "test": "tsx --test tests/timeline.test.mjs tests/camera.test.mjs tests/countdown.test.mjs tests/freeze.test.mjs tests/cues.test.mjs tests/subtitles.test.mjs tests/poses.test.mjs tests/projection.test.mjs tests/docs.test.mjs",
+    "test": "tsx --test tests/timeline.test.mjs tests/camera.test.mjs tests/countdown.test.mjs tests/freeze.test.mjs tests/cues.test.mjs tests/subtitles.test.mjs tests/poses.test.mjs tests/projection.test.mjs tests/audio.test.mjs tests/characters.test.mjs tests/docs.test.mjs",
+    "render:15s": "remotion render src/index.ts Countdown15 out/countdown-15s-baseline.mp4 --props=scripts/props-final.json --overwrite",
+    "still:character": "remotion still src/index.ts CharacterSheet reports/characters/character-sheet.png --frame=0 --overwrite",
     "still:330": "remotion still src/index.ts Countdown15 out/still-f330.png --frame=330 --props=scripts/props-debug.json",
     "still:120": "remotion still src/index.ts Countdown15 out/still-f120.png --frame=120 --props=scripts/props-debug.json",
     "still:440": "remotion still src/index.ts Countdown15 out/still-f440.png --frame=440 --props=scripts/props-debug.json"

@@ -1,6 +1,6 @@
 import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {AudioLayer} from './audio/AudioLayer';
+import {AudioLayer, type AudioMixMode} from './audio/AudioLayer';
 import {CountdownHud} from './overlay/CountdownHud';
 import {DebugOverlay} from './overlay/DebugOverlay';
 import {SubtitleLayer} from './overlay/SubtitleLayer';
@@ -14,6 +14,7 @@ import {PLACEHOLDER} from './theme/tokens';
 export type Countdown15Props = {
   readonly debug: boolean;
   readonly subtitleLang: 'zh' | 'en';
+  readonly audioMix?: AudioMixMode;
 };
 
 /**
@@ -21,7 +22,7 @@ export type Countdown15Props = {
  * 这里只负责“把四层叠起来”：Three.js 世界 / 数字 HUD / 字幕 / 声音。
  * 任何具体镜头内容都不写在这个文件里，全部来自 timeline.json + camera.json + cues.json。
  */
-export const Countdown15 = ({debug, subtitleLang}: Countdown15Props) => {
+export const Countdown15 = ({debug, subtitleLang, audioMix = 'master'}: Countdown15Props) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
   const startPose = sampleCamera(0);
@@ -50,7 +51,7 @@ export const Countdown15 = ({debug, subtitleLang}: Countdown15Props) => {
 
       <CountdownHud frame={frame} />
       <SubtitleLayer frame={frame} lang={subtitleLang} />
-      <AudioLayer frame={frame} />
+      <AudioLayer frame={frame} mix={audioMix} />
       {debug ? <DebugOverlay frame={frame} /> : null}
     </AbsoluteFill>
   );

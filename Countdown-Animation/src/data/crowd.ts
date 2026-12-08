@@ -13,21 +13,22 @@ export type AgentSpec = {
   readonly stepPhase: number;
   readonly cadence: number;
   readonly palette: 'warm' | 'cool' | 'dark' | 'light';
+  readonly archetype: 'target' | 'extra-a' | 'extra-b' | 'extra-c';
   readonly isTarget?: boolean;
   readonly role: string;
 };
 
 export const CROWD: readonly AgentSpec[] = [
-  {id: 'c01', x: -6.2, z: 1.2, yaw: 1.21, height: 1.7, build: 0.94, stepPhase: 0.12, cadence: 1.9, palette: 'cool', role: '路人 A（S02 HUD 锚点）'},
-  {id: 'c02', x: 3.4, z: -1.6, yaw: -0.62, height: 1.82, build: 1.04, stepPhase: 0.48, cadence: 1.72, palette: 'dark', role: '路人 B（S02 HUD 锚点）'},
-  {id: 'c03', x: 8.1, z: 0.6, yaw: 0.41, height: 1.66, build: 0.9, stepPhase: 0.83, cadence: 2.05, palette: 'warm', role: '路人 C（S02 HUD 锚点）'},
-  {id: 'c04', x: -2.6, z: -2.0, yaw: 2.37, height: 1.75, build: 0.99, stepPhase: 0.27, cadence: 1.81, palette: 'light', role: '背景群演'},
-  {id: 'c05', x: 1.6, z: 1.6, yaw: -1.92, height: 1.68, build: 0.92, stepPhase: 0.64, cadence: 2.11, palette: 'cool', role: '背景群演'},
-  {id: 'c06', x: 5.2, z: -3.2, yaw: 0.91, height: 1.79, build: 1.02, stepPhase: 0.05, cadence: 1.76, palette: 'dark', role: '背景群演'},
-  {id: 'c07', x: -8.8, z: -0.6, yaw: 0.18, height: 1.72, build: 0.96, stepPhase: 0.71, cadence: 1.94, palette: 'warm', role: '背景群演'},
-  {id: 'c08', x: 10.4, z: -1.2, yaw: 2.79, height: 1.63, build: 0.88, stepPhase: 0.36, cadence: 2.18, palette: 'light', role: '背景群演'},
-  {id: 'c09', x: -4.4, z: 2.4, yaw: -2.21, height: 1.77, build: 1.0, stepPhase: 0.55, cadence: 1.68, palette: 'cool', role: '背景群演'},
-  {id: 'target', x: -1.76, z: 0.0, yaw: 0.35, height: 1.68, build: 0.9, stepPhase: 0.3, cadence: 1.4, palette: 'warm', isTarget: true, role: '目标女性（S03 主对象）'},
+  {id: 'c01', x: -6.2, z: 1.2, yaw: 1.21, height: 1.7, build: 0.94, stepPhase: 0.12, cadence: 1.9, palette: 'cool', archetype: 'extra-a', role: '路人 A（S02 HUD 锚点）'},
+  {id: 'c02', x: 3.4, z: -1.6, yaw: -0.62, height: 1.82, build: 1.04, stepPhase: 0.48, cadence: 1.72, palette: 'dark', archetype: 'extra-b', role: '路人 B（S02 HUD 锚点）'},
+  {id: 'c03', x: 8.1, z: 0.6, yaw: 0.41, height: 1.66, build: 0.9, stepPhase: 0.83, cadence: 2.05, palette: 'warm', archetype: 'extra-c', role: '路人 C（S02 HUD 锚点）'},
+  {id: 'c04', x: -2.6, z: -2.0, yaw: 2.37, height: 1.75, build: 0.99, stepPhase: 0.27, cadence: 1.81, palette: 'light', archetype: 'extra-b', role: '背景群演'},
+  {id: 'c05', x: 1.6, z: 1.6, yaw: -1.92, height: 1.68, build: 0.92, stepPhase: 0.64, cadence: 2.11, palette: 'cool', archetype: 'extra-a', role: '背景群演'},
+  {id: 'c06', x: 5.2, z: -3.2, yaw: 0.91, height: 1.79, build: 1.02, stepPhase: 0.05, cadence: 1.76, palette: 'dark', archetype: 'extra-c', role: '背景群演'},
+  {id: 'c07', x: -8.8, z: -0.6, yaw: 0.18, height: 1.72, build: 0.96, stepPhase: 0.71, cadence: 1.94, palette: 'warm', archetype: 'extra-a', role: '背景群演'},
+  {id: 'c08', x: 10.4, z: -1.2, yaw: 2.79, height: 1.63, build: 0.88, stepPhase: 0.36, cadence: 2.18, palette: 'light', archetype: 'extra-b', role: '背景群演'},
+  {id: 'c09', x: -4.4, z: 2.4, yaw: -2.21, height: 1.77, build: 1.0, stepPhase: 0.55, cadence: 1.68, palette: 'cool', archetype: 'extra-c', role: '背景群演'},
+  {id: 'target', x: -1.76, z: 0.0, yaw: 0.35, height: 1.68, build: 0.9, stepPhase: 0.3, cadence: 1.4, palette: 'warm', archetype: 'target', isTarget: true, role: '目标女性（S03 主对象）'},
 ];
 
 export const PROTAGONIST = {

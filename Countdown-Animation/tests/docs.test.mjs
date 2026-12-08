@@ -35,14 +35,21 @@ test('任务书要求的交付物（含 BASE-02 报告）都在 Countdown-Animat
     'docs/帧级分镜与运镜表.md',
     'docs/帧级分镜与运镜表.csv',
     'docs/角色与表演规范.md',
+    'docs/角色资产与表演接口.md',
     'docs/声音脚本与Cue表.md',
     'docs/声音脚本与Cue表.csv',
+    'docs/声音资产与混音记录.md',
+    'docs/ASSET-01技能筛选与工具调研.md',
     'docs/双语字幕稿.md',
     'docs/风格测试共用规范.md',
     'docs/技能采用记录.md',
     'README.md',
     'reports/阶段交付报告.md',
     'reports/BASE-02补正交付报告.md',
+    'reports/ASSET-01交付报告.md',
+    'reports/试听与技术验证.md',
+    'reports/audio/measurements.json',
+    'reports/characters/character-sheet.png',
   ];
   for (const relativePath of required) {
     assert.ok(existsSync(join(root, relativePath)), `缺少交付物：${relativePath}`);

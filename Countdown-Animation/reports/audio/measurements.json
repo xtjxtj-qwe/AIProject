@@ -1,0 +1,112 @@
+{
+  "sampleRate": 48000,
+  "bitDepth": 24,
+  "channels": 2,
+  "masterGainDb": 13.5,
+  "preMaster": {
+    "integratedLufs": -27.5,
+    "truePeakDbfs": -6.4,
+    "durationSeconds": 15.0
+  },
+  "cues": {
+    "bgm-01": {
+      "integratedLufs": -14.9,
+      "truePeakDbfs": -6.0,
+      "durationSeconds": 15.0
+    },
+    "amb-01": {
+      "integratedLufs": -17.8,
+      "truePeakDbfs": -2.4,
+      "durationSeconds": 15.0
+    },
+    "vo-01-zh": {
+      "integratedLufs": -20.9,
+      "truePeakDbfs": -4.9,
+      "durationSeconds": 15.0
+    },
+    "vo-02-zh": {
+      "integratedLufs": -21.3,
+      "truePeakDbfs": -4.9,
+      "durationSeconds": 15.0
+    },
+    "sfx-01": {
+      "integratedLufs": -21.1,
+      "truePeakDbfs": -6.0,
+      "durationSeconds": 15.0
+    },
+    "sfx-02": {
+      "integratedLufs": -20.3,
+      "truePeakDbfs": -4.0,
+      "durationSeconds": 15.0
+    },
+    "sfx-03": {
+      "integratedLufs": -14.7,
+      "truePeakDbfs": -3.0,
+      "durationSeconds": 15.0
+    },
+    "sfx-04": {
+      "integratedLufs": -21.0,
+      "truePeakDbfs": -12.0,
+      "durationSeconds": 15.0
+    },
+    "sfx-05": {
+      "integratedLufs": -17.1,
+      "truePeakDbfs": -6.0,
+      "durationSeconds": 15.0
+    }
+  },
+  "stems": {
+    "stem-vo": {
+      "integratedLufs": -32.0,
+      "truePeakDbfs": -14.9,
+      "durationSeconds": 15.0
+    },
+    "stem-bgm": {
+      "integratedLufs": -30.0,
+      "truePeakDbfs": -18.5,
+      "durationSeconds": 15.0
+    },
+    "stem-ambience": {
+      "integratedLufs": -35.1,
+      "truePeakDbfs": -17.8,
+      "durationSeconds": 15.0
+    },
+    "stem-sfx": {
+      "integratedLufs": -27.4,
+      "truePeakDbfs": -6.4,
+      "durationSeconds": 15.0
+    },
+    "countdown-15s-master": {
+      "integratedLufs": -14.9,
+      "truePeakDbfs": -1.4,
+      "durationSeconds": 15.0
+    }
+  },
+  "boundary": {
+    "bgm_rms_324_329_dbfs": -27.86,
+    "bgm_rms_330_341_dbfs": -240.0,
+    "amb_rms_324_329_dbfs": -33.98,
+    "amb_rms_330_341_dbfs": -240.0,
+    "bgm_max_330_449": 0.0,
+    "amb_max_330_449": 0.0
+  },
+  "silenceWindow": {
+    "vo_rms_342_371_dbfs": -240.0,
+    "bgm_rms_342_371_dbfs": -240.0,
+    "amb_rms_342_371_dbfs": -240.0,
+    "sfx_rms_342_371_dbfs": -240.0,
+    "master_rms_342_371_dbfs": -240.0
+  },
+  "overlap330": {
+    "sfx02_peak_330_341_dbfs": -10.04,
+    "sfx03_peak_330_341_dbfs": -11.31,
+    "sum_peak_330_341_dbfs": -6.53,
+    "clipped_samples_330_341": 0
+  },
+  "ducking": {
+    "bgmDbDuringVo01": -4.0,
+    "ambDbDuringVo01": -3.0,
+    "rampMs": 200.0,
+    "vo01Window": "126-158"
+  }
+}
