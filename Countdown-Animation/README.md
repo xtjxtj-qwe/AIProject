@@ -2,9 +2,9 @@
 
 《如果所有人头顶都有一个倒计时》15 秒概念样片的**统一制作基准**、**最小可运行骨架**与**ASSET-01 角色/声音基础资产**。
 
-当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 进一步交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口，并渲染 15 秒音画基准 MP4。
+当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 新增第一种风格版本 **2.5D 电影动画**，用纯代码分层城市/角色/灯光/HUD 完成 15 秒视觉首轮。
 
-**没有做的事**：没有制作任何一种视觉风格版本，没有做最终角色美术精修，没有调用任何视频生成模型，没有引入任何付费 API。15 秒 MP4 是**技术基准版**，不是风格成片。
+**没有做的事**：没有制作等距 3D、3D 卡通、科幻 HUD、2D 动态图形、Low Poly 等其他五种风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 仍是技术基准版，`Countdown25D` 是 2.5D 视觉首轮，不等同于最终美术成片。
 
 ## 快速开始
 
@@ -14,6 +14,7 @@ npm run typecheck   # tsc --noEmit
 npm test            # 时间轴/机位/cue/字幕/冻结/音频/角色/文档同步
 npm run dev         # 打开 Remotion Studio 预览（需要浏览器）
 npm run render:15s  # 渲染 15 秒音画基准 MP4（450 帧，含 AAC 音频）
+npm run render:25d  # 渲染 2.5D 视觉首轮 MP4（脚本见 package.json；含音频）
 ```
 
 单帧与角色检查：
@@ -49,12 +50,14 @@ Countdown-Animation/
 │   ├── data/                 # 唯一数据源（时间轴 / 机位 / cue / 字幕 / HUD / 群演 / 角色 / 音频 manifest）
 │   ├── lib/                  # 纯函数：时间轴、机位、冻结、倒计时、表演、投影
 │   ├── characters/           # ASSET-01：角色资产类型、表演接口、通用占位渲染、检查表
-│   ├── world/                # Three.js 层：城市、群演、主角、摄影机、灯光
-│   ├── overlay/              # SVG/HTML 层：倒计时数字、字幕、调试叠层
+│   ├── world/                # 基准版 Three.js 层：城市、群演、主角、摄影机、灯光
+│   ├── overlay/              # 基准版 SVG/HTML 层：倒计时数字、字幕、调试叠层
+│   ├── styles/twoPointFiveD/ # VISUAL-01：2.5D 分层城市、角色、灯光、HUD、后期
 │   ├── audio/                # 声音轨放置策略与 AudioLayer（9 条真实音频）
 │   ├── theme/tokens.ts       # 固定 token 与“占位可变”token
-│   ├── Countdown15.tsx       # 把一个 15 秒合成拼起来
-│   ├── Root.tsx              # 注册 Countdown15 / CharacterSheet
+│   ├── Countdown15.tsx       # 基准版 15 秒合成
+│   ├── styles/twoPointFiveD/Countdown25D.tsx # 2.5D 视觉首轮合成
+│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / CharacterSheet
 │   └── index.ts              # registerRoot
 ├── assets/                   # 角色/音频原始资产（SAPI 原始 WAV、候选、说明）
 ├── public/audio/             # 渲染时可读的音频（cue / 分轨 / master / previews / dry / candidates）
@@ -96,9 +99,33 @@ frame                                  // 摄影机、主角：继续读真实�
 
 | 状态 | 内容 |
 |---|---|
-| 已实现 | 450 帧时间轴与五段镜头、22 个 2.5D 参考机位关键帧（其他风格可适配）、冻结时钟、倒计时数值与滴答帧、主角动作表、5 个角色资产与 `sampleCharacterMotion` 表演接口、SVG 数字锚点（与 3D 共用投影）、双语字幕层、9 条真实音频与四轨混音、15 秒音画基准 MP4、静帧与角色检查图 |
-| 仅规划 | 六种风格版本、最终角色美术、面部表情与口型、衣物二级运动、SRT 导出、人耳主观混音终审 |
-| 未实现 | 视觉风格成片、任何视频生成模型调用、任何付费 API、T131 相关改动 |
+| 已实现 | 450 帧时间轴与五段镜头、22 个 2.5D 参考机位关键帧（其他风格可适配）、冻结时钟、倒计时数值与滴答帧、主角动作表、5 个角色资产与 `sampleCharacterMotion` 表演接口、SVG 数字锚点（与 3D 共用投影）、双语字幕层、9 条真实音频与四轨混音、15 秒音画基准 MP4、2.5D 分层城市与完整视觉首轮 MP4、静帧与角色检查图 |
+| 仅规划 | 其余五种风格版本、最终角色美术、面部表情与口型、衣物二级运动、SRT 导出、人耳主观混音终审 |
+| 未实现 | 其他风格成片、任何视频生成模型调用、任何付费 API、T131 相关改动 |
+
+## 2.5D 电影动画（VISUAL-01）
+
+合成 ID：`Countdown25D`。仍是 450 帧 / 30fps / 1920×1080，默认 props：
+
+```json
+{"debug": false, "subtitleLang": "zh", "audioMix": "master"}
+```
+
+视觉实现位于 `src/styles/twoPointFiveD/`：
+
+- `CityStatics`：道路、人行道、斑马线、28 栋沿街建筑、12 栋远景天际线、路灯、树、路牌、候车亭。
+- `CinematicFigure` / `Crowd25D`：主角、目标女性、10 名群演、3 名前景行人；仍只消费 `CharacterAsset + CharacterMotion`。
+- `Traffic` / `AmbientLife`：4 辆行驶车、5 辆停放车、雨/尘/树叶/鸟；全部由 `worldFrame` 驱动，330 后冻结。
+- `CinematicHud`：用同一份 `camera.json` 把数字投影到真实头顶。
+- `CinematicLighting` / `Atmosphere`：ACES、暖主光、冷补光、天空穹顶、暗角与固定种子颗粒。
+
+渲染：
+
+```bash
+npm run render:25d
+```
+
+本机受限时该脚本先渲染无声画面，再用 FFmpeg 把现有 `public/audio/countdown-15s-master.wav` 原样封装；音频内容不重新生成、不重混。
 
 ## 增加一种视觉风格（后续阶段）
 

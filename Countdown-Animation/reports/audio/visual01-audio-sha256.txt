@@ -1,0 +1,14 @@
+VISUAL-01 audio reuse manifest
+Generated: 2026-12-08
+Algorithm: SHA256
+
+b637edb911fa6ca2b140619f2c5c67efebf4fbb16b6d86c782361843df89023e  public/audio/countdown-15s-master.wav
+d8c524c5de28ac30b9faf116f675b126fcd59753179959c4574e7698169521b2  public/audio/vo-01-zh.wav
+5347a0a78118821a3eaa935363404c622376317ffa6345db652cf61f9fb74aa2  public/audio/vo-02-zh.wav
+57f68b4dcee3b44ed7c531f3bdfed223dee8e0fec0284517af1d3bbab54d1df0  public/audio/bgm-01.wav
+2542005e37055c01414ba8853c04e75dbbebe76f5196cc16791c153e4c17ae7d  public/audio/amb-01.wav
+bcdfa9d135eccf29f556f83149b1438b4c004158b7cc7156262bd5cfb449d346  public/audio/sfx-01.wav
+aaeaed66fa6782a91a5d5a0f5c43919bb1843af31ee7ac87b11c3b001f4041ab  public/audio/sfx-02.wav
+2e1d60124fa642776b8aa930e7847887c1485e65af91077fa2165827e75810e4  public/audio/sfx-03.wav
+2ca0b8ba5dfe95087d4c105624b86588ffea95126da0904c1e6bc26737a64cfe  public/audio/sfx-04.wav
+1623a1df4436cb4301182dea96b387b3c64181f333c14e60ae02bd2f2b9ac3f6  public/audio/sfx-05.wav
