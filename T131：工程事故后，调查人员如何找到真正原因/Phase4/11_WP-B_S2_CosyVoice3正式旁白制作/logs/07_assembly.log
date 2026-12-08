@@ -1,0 +1,36 @@
+{
+  "track": {
+    "frames": 13824000,
+    "duration_s": 288.0,
+    "exact_288s": true,
+    "peak_dbfs": -2.685,
+    "true_peak_dbtp": -2.68,
+    "lufs_i": -25.446,
+    "rms_dbfs": -27.299,
+    "clip_samples": 0,
+    "dc_offset": 1.996e-05,
+    "sha256": "58b95b6a727905b5f219abd6b1d4ed87b1742a7b40c8cc375d7e4595ef8f08fc"
+  },
+  "overlaps": [
+    {
+      "cue_id": "P05-S02",
+      "overlap_samples": 3840,
+      "overlap_s": 0.08,
+      "cause": "cue audio longer than its window / previous tail"
+    }
+  ],
+  "previews": [
+    [
+      "S2_288s_旁白整轨_48k24.wav",
+      288.0
+    ],
+    [
+      "S2_44Cue连续试听_48k24.wav",
+      216.82
+    ],
+    [
+      "S2_关键片段_P01-P03-P16_48k24.wav",
+      40.24
+    ]
+  ]
+}

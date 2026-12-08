@@ -1,0 +1,113 @@
+{
+  "task": "T131-WPB-S2-COSYVOICE-FULL-VO",
+  "baseline_drift": [],
+  "files": [
+    {
+      "path": "Phase4/06_WP-B_声音制作准备/script/正式版旁白稿_V1.3_建议稿.md",
+      "status": "match",
+      "expected": "d25902a04b0e0b8217237044eeebd10ba147c222078c5f518d463d9dc8b79beb",
+      "actual": "d25902a04b0e0b8217237044eeebd10ba147c222078c5f518d463d9dc8b79beb",
+      "bytes": 16983
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/standardized/qwen3tts_unclefu_P01_48k24.wav",
+      "status": "match",
+      "expected": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+      "actual": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+      "bytes": 1993004
+    },
+    {
+      "path": "Phase4/05_WP-A_第三幕与结尾P11-P16/preview/full_288s_silent.mp4",
+      "status": "match",
+      "expected": "db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09",
+      "actual": "db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09",
+      "bytes": 19467123
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/raw/P03_CosyVoice3_P01ref_raw.wav",
+      "status": "match",
+      "expected": "fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b",
+      "actual": "fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b",
+      "bytes": 487724
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/raw/P16_CosyVoice3_P01ref_raw.wav",
+      "status": "match",
+      "expected": "bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15",
+      "actual": "bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15",
+      "bytes": 1211564
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/standardized/P03_CosyVoice3_P01ref_48k24.wav",
+      "status": "match",
+      "expected": "0a4f640c3065b8924d22a834be8d92299e43a3ea6351063b50dbde9e37e0f8e2",
+      "actual": "0a4f640c3065b8924d22a834be8d92299e43a3ea6351063b50dbde9e37e0f8e2",
+      "bytes": 1463084
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/standardized/P16_CosyVoice3_P01ref_48k24.wav",
+      "status": "match",
+      "expected": "675604b3ffb65311a9ff6a7a04af4cc16c669714fdd0052416aef4962bfd8343",
+      "actual": "675604b3ffb65311a9ff6a7a04af4cc16c669714fdd0052416aef4962bfd8343",
+      "bytes": 3634604
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/preview/R7_连续试听_P01-P03-P16.wav",
+      "status": "match",
+      "expected": "20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b",
+      "actual": "20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b",
+      "bytes": 7378604
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/standardized/P03_speed1.10_48k24.wav",
+      "status": "match",
+      "expected": "a5e6e3258f05d539e28b6f9805fd02315b19c9b67da645857faca6a1151e9139",
+      "actual": "a5e6e3258f05d539e28b6f9805fd02315b19c9b67da645857faca6a1151e9139",
+      "bytes": 1327724
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/standardized/P16_speed1.20_48k24.wav",
+      "status": "match",
+      "expected": "10d9b4eb0f507d7ba6e51990a17251b615979423a07d4dfe5c5326a14e4e6be7",
+      "actual": "10d9b4eb0f507d7ba6e51990a17251b615979423a07d4dfe5c5326a14e4e6be7",
+      "bytes": 3026924
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/preview/R8_对照试听_P01-R7-P03-R8-P03-R7-P16-R8-P16.wav",
+      "status": "match",
+      "expected": "7dd0088ed51245030964e558b0c65eed8b5a3a4f6305e810ea2412960ef1cc64",
+      "actual": "7dd0088ed51245030964e558b0c65eed8b5a3a4f6305e810ea2412960ef1cc64",
+      "bytes": 12136364
+    },
+    {
+      "path": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/preview/R8_NTSB发音探针_三种输入对照.wav",
+      "status": "match",
+      "expected": "0dc587506a61bb5597f4446d302d9f24237f792e510d63feee5b487fc76cc4b3",
+      "actual": "0dc587506a61bb5597f4446d302d9f24237f792e510d63feee5b487fc76cc4b3",
+      "bytes": 1255724
+    }
+  ],
+  "env": {
+    "model_dir": "E:\\t131_r3\\models\\Fun-CosyVoice3-0.5B-2512",
+    "model_dir_exists": true,
+    "model_files": [
+      "CosyVoice-BlankEN",
+      "campplus.onnx",
+      "config.json",
+      "configuration.json",
+      "cosyvoice3.yaml",
+      "download_manifest.json",
+      "flow.pt",
+      "hift.pt",
+      "llm.pt",
+      "speech_tokenizer_v3.onnx"
+    ],
+    "cosy_repo": "E:\\t131_r3\\repos\\CosyVoice",
+    "cosy_repo_commit": "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc",
+    "cosy_repo_dirty": false,
+    "cosy_python": "E:\\t131_r3\\envs\\cosyvoice\\Scripts\\python.exe",
+    "cosy_python_exists": true,
+    "qc_python": "E:\\t131_r3\\envs\\qwen3tts\\Scripts\\python.exe",
+    "qc_python_exists": true
+  }
+}

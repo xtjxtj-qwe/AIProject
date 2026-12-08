@@ -1,0 +1,469 @@
+[
+  {
+    "cue_id": "P01-S01",
+    "segment": "P01",
+    "ref_text": "2007 年 8 月 1 日，明尼阿波利斯。",
+    "asr_text": "2007年8月1日 名尼阿波利斯",
+    "similarity": 0.933,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 3.74
+  },
+  {
+    "cue_id": "P01-S02",
+    "segment": "P01",
+    "ref_text": "一座每天都有车流经过的桥，塌了。",
+    "asr_text": "一座每天都有车流经过的桥,它了。",
+    "similarity": 0.929,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 3.52
+  },
+  {
+    "cue_id": "P02-S01",
+    "segment": "P02",
+    "ref_text": "这是 I-35W 公路桥，横跨密西西比河，全长近六百米。",
+    "asr_text": "这是I-35W公路桥横跨密西西比河,全长近600米。",
+    "similarity": 0.889,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 5.92
+  },
+  {
+    "cue_id": "P02-S02",
+    "segment": "P02",
+    "ref_text": "它经历过加固和改造，也一直按制度接受检查。",
+    "asr_text": "它经历过加固和改造,也一直按制度接受检查。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 4.68
+  },
+  {
+    "cue_id": "P03-S01",
+    "segment": "P03",
+    "ref_text": "约三百米的桥面桁架塌了；",
+    "asr_text": "約 300 米的橋面橫駕它了。",
+    "similarity": 0.348,
+    "missing_terms": [
+      "桁架"
+    ],
+    "flag": "low_similarity",
+    "duration_s": 2.78
+  },
+  {
+    "cue_id": "P03-S02",
+    "segment": "P03",
+    "ref_text": "落进河里的，是其中约一百四十米的主跨，落差三十多米。",
+    "asr_text": "落进河里的是其中约140米的主跨。落差30多米。",
+    "similarity": 0.756,
+    "missing_terms": [
+      "一百四十米"
+    ],
+    "flag": "term_missing",
+    "duration_s": 6.02
+  },
+  {
+    "cue_id": "P04-S01",
+    "segment": "P04",
+    "ref_text": "附近的摄像头拍下了坍塌。",
+    "asr_text": "附近的摄像头拍下了坍塌。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.64
+  },
+  {
+    "cue_id": "P04-S02",
+    "segment": "P04",
+    "ref_text": "但视频没有拍到最初破坏的那一瞬间——它记录的是结果，不是起点。",
+    "asr_text": "但视频没有拍到最初破坏的那一瞬间,它记录的是结果,不是起点。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 6.78
+  },
+  {
+    "cue_id": "P05-S01",
+    "segment": "P05",
+    "ref_text": "调查人员于是回到残骸。",
+    "asr_text": "调查人员,于是回到澹海。",
+    "similarity": 0.8,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.98
+  },
+  {
+    "cue_id": "P05-S02",
+    "segment": "P05",
+    "ref_text": "每一块构件来自哪里、断口在什么位置、变形朝哪个方向，都要先标出来。",
+    "asr_text": "每一块构建来自哪里、 断口在什么位置、变形朝哪个方向都要先标出来。",
+    "similarity": 0.966,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 7.28
+  },
+  {
+    "cue_id": "P05-S03",
+    "segment": "P05",
+    "ref_text": "视频给出时间，残骸给出顺序，两者必须对得上。",
+    "asr_text": "视频给出时间,残骸给出顺序。两者必须对得上。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 5.12
+  },
+  {
+    "cue_id": "P06-S01",
+    "segment": "P06",
+    "ref_text": "这是一座桁架桥。",
+    "asr_text": "这是一座横架桥。",
+    "similarity": 0.857,
+    "missing_terms": [
+      "桁架桥"
+    ],
+    "flag": "term_missing",
+    "duration_s": 1.94
+  },
+  {
+    "cue_id": "P06-S02",
+    "segment": "P06",
+    "ref_text": "桥面下面，一榀一榀的钢桁架把荷载传到桥墩。",
+    "asr_text": "桥面下面一品一品的鋼橫架把鶴在傳到桥端。",
+    "similarity": 0.579,
+    "missing_terms": [],
+    "flag": "low_similarity",
+    "duration_s": 5.12
+  },
+  {
+    "cue_id": "P06-S03",
+    "segment": "P06",
+    "ref_text": "杆件交汇的地方叫节点；把杆件连在节点上的，是一块钢板——节点板。",
+    "asr_text": "干键交汇的地方叫节点。把杆键连在节点上的是一块钢板节点板。",
+    "similarity": 0.889,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 7.76
+  },
+  {
+    "cue_id": "P07-S01",
+    "segment": "P07",
+    "ref_text": "在 U10 节点，调查人员注意到一块板。",
+    "asr_text": "在优实节点,调查人员注意到一块板。",
+    "similarity": 0.839,
+    "missing_terms": [
+      "u10",
+      "u十",
+      "节点板"
+    ],
+    "flag": "term_missing",
+    "duration_s": 3.96
+  },
+  {
+    "cue_id": "P07-S02",
+    "segment": "P07",
+    "ref_text": "1999 年和 2003 年的照片里，它的端部已经向外鼓出；四年之间，几乎没有变化。",
+    "asr_text": "1999年和2003年的照片里,它的端部已经向外鼓出。四年之间,几乎没有变化。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 8.56
+  },
+  {
+    "cue_id": "P07-S03",
+    "segment": "P07",
+    "ref_text": "它不是事故当天才弯的。",
+    "asr_text": "它不是事故,當天才彎的。",
+    "similarity": 0.8,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.42
+  },
+  {
+    "cue_id": "P08-S01",
+    "segment": "P08",
+    "ref_text": "照片是斜着拍的。",
+    "asr_text": "照片是写着拍的。",
+    "similarity": 0.857,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 1.78
+  },
+  {
+    "cue_id": "P08-S02",
+    "segment": "P08",
+    "ref_text": "要先立一条参考线，",
+    "asr_text": "要先立一条参考线。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 1.96
+  },
+  {
+    "cue_id": "P08-S03",
+    "segment": "P08",
+    "ref_text": "做透视校正，",
+    "asr_text": "做透視校正。",
+    "similarity": 0.8,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 1.32
+  },
+  {
+    "cue_id": "P08-S04",
+    "segment": "P08",
+    "ref_text": "再用图纸上已知的板边尺寸标定比例，才能量出端部到底偏了多少。",
+    "asr_text": "在用图纸上已知的板边尺寸标定比例才能量出端部到底偏了多少。",
+    "similarity": 0.964,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 6.6
+  },
+  {
+    "cue_id": "P09-S01",
+    "segment": "P09",
+    "ref_text": "量出来是 0.69 到 0.81 英寸，大约两厘米。",
+    "asr_text": "量出来是0.69到0.81英寸 大约2厘米。",
+    "similarity": 0.944,
+    "missing_terms": [
+      "零点六九",
+      "零点八一",
+      "两厘米"
+    ],
+    "flag": "term_missing",
+    "duration_s": 5.22
+  },
+  {
+    "cue_id": "P09-S02",
+    "segment": "P09",
+    "ref_text": "这是一个范围，不是一个点。",
+    "asr_text": "这是一个范围,不是一个点。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.84
+  },
+  {
+    "cue_id": "P10-S01",
+    "segment": "P10",
+    "ref_text": "他们把能找到的板端都量了一遍：",
+    "asr_text": "他们把能找到的板端都凉了一遍。",
+    "similarity": 0.929,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 3.28
+  },
+  {
+    "cue_id": "P10-S02",
+    "segment": "P10",
+    "ref_text": "十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。",
+    "asr_text": "16个端部,7个能砍出卫仪,5个未检出可变卫仪。2个照片太模糊,2个没有照片。",
+    "similarity": 0.647,
+    "missing_terms": [
+      "十六",
+      "七个",
+      "五个",
+      "两个"
+    ],
+    "flag": "term_missing",
+    "duration_s": 8.6
+  },
+  {
+    "cue_id": "P10-S03",
+    "segment": "P10",
+    "ref_text": "能看出的位移，全部集中在受压斜杆和上弦之间。",
+    "asr_text": "能看出的位移全部集中在瘦压、斜杆和上弦之间。",
+    "similarity": 0.95,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 4.84
+  },
+  {
+    "cue_id": "P11-S01",
+    "segment": "P11",
+    "ref_text": "照片只能说明弯了。",
+    "asr_text": "照片只能说明弯了。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 1.96
+  },
+  {
+    "cue_id": "P11-S02",
+    "segment": "P11",
+    "ref_text": "要说明这点弯曲有没有意义，得回到设计文件。",
+    "asr_text": "要说明这一点弯曲有没有意义,得回到设计文件。",
+    "similarity": 0.974,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 4.6
+  },
+  {
+    "cue_id": "P11-S03",
+    "segment": "P11",
+    "ref_text": "主桁节点板的计算并不完整——斜杆和竖杆带来的剪切作用，没有被充分算进去。",
+    "asr_text": "主横截點板的計算並不完整。斜桿和樹桿帶來的剪切作用沒有被充分算進去。",
+    "similarity": 0.625,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 7.92
+  },
+  {
+    "cue_id": "P12-S01",
+    "segment": "P12",
+    "ref_text": "模型里有两个数字。",
+    "asr_text": "模型里有两个数字。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 1.96
+  },
+  {
+    "cue_id": "P12-S02",
+    "segment": "P12",
+    "ref_text": "照片测量的是 0.69 到 0.81 英寸；模型设定的初始偏移，是半英寸。",
+    "asr_text": "照片测量的是0.69到0.81英寸。模型设定的初始偏移是半英寸。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 7.28
+  },
+  {
+    "cue_id": "P12-S03",
+    "segment": "P12",
+    "ref_text": "它们属于不同的节点，不能互相代入。",
+    "asr_text": "他们属于不同的节点,不能互相带入。",
+    "similarity": 0.867,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 3.74
+  },
+  {
+    "cue_id": "P13-S01",
+    "segment": "P13",
+    "ref_text": "先做一个假设：板面是平的。",
+    "asr_text": "先做一个假设版面是平的",
+    "similarity": 0.909,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.86
+  },
+  {
+    "cue_id": "P13-S02",
+    "segment": "P13",
+    "ref_text": "模型显示，失稳时，斜杆上端会向桥内侧偏移。",
+    "asr_text": "模型顯示,濕穩時斜桿上端會向橋內側偏移。",
+    "similarity": 0.5,
+    "missing_terms": [],
+    "flag": "low_similarity",
+    "duration_s": 4.62
+  },
+  {
+    "cue_id": "P14-S01",
+    "segment": "P14",
+    "ref_text": "再把照片里的弯曲方向输入进去。",
+    "asr_text": "再把照片裡的彎曲方向輸入進去。",
+    "similarity": 0.714,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 3.3
+  },
+  {
+    "cue_id": "P14-S02",
+    "segment": "P14",
+    "ref_text": "同一个视角、同一个尺度，上端转向了桥外侧。",
+    "asr_text": "同一个视角、同一个尺度, 上端转向了桥外侧。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 4.6
+  },
+  {
+    "cue_id": "P15-S01",
+    "segment": "P15",
+    "ref_text": "残骸给出的方向，是外侧。",
+    "asr_text": "殘骸给出的方向是外侧。",
+    "similarity": 0.9,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.64
+  },
+  {
+    "cue_id": "P15-S02",
+    "segment": "P15",
+    "ref_text": "含弯曲的模型，预测方向与它相同；",
+    "asr_text": "韓灣區的模型預測方向與它相同。",
+    "similarity": 0.571,
+    "missing_terms": [],
+    "flag": "low_similarity",
+    "duration_s": 3.86
+  },
+  {
+    "cue_id": "P15-S03",
+    "segment": "P15",
+    "ref_text": "这支持把初始几何取为含弯曲，但不能说明失稳之后的全过程——那需要动态求解。",
+    "asr_text": "这支持把初始几何取为寒弯曲,但不能说明湿稳之后的全过程,那需要动态求解。",
+    "similarity": 0.939,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 8.14
+  },
+  {
+    "cue_id": "P16-S01",
+    "segment": "P16",
+    "ref_text": "NTSB 认定的可能原因是：",
+    "asr_text": "NTSB 認定的可能原因是",
+    "similarity": 0.917,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 2.7
+  },
+  {
+    "cue_id": "P16-S02",
+    "segment": "P16",
+    "ref_text": "U10 节点板承载力不足，源于设计错误；",
+    "asr_text": "優石節點板承載力不足,源於設計錯誤。",
+    "similarity": 0.364,
+    "missing_terms": [
+      "u10",
+      "u十",
+      "节点板"
+    ],
+    "flag": "low_similarity",
+    "duration_s": 4.02
+  },
+  {
+    "cue_id": "P16-S03",
+    "segment": "P16",
+    "ref_text": "改造增重，加上当天交通与集中施工荷载，使它失效。",
+    "asr_text": "改造增重,加上当天交通与集中施工合载使它失效。",
+    "similarity": 0.952,
+    "missing_terms": [
+      "荷载"
+    ],
+    "flag": "term_missing",
+    "duration_s": 5.1
+  },
+  {
+    "cue_id": "P16-S04",
+    "segment": "P16",
+    "ref_text": "设计审查与质量控制不足，促成了这个错误；",
+    "asr_text": "设计、审查与质量控制不足促成了这个错误。",
+    "similarity": 1.0,
+    "missing_terms": [],
+    "flag": "ok",
+    "duration_s": 4.36
+  },
+  {
+    "cue_id": "P16-S05",
+    "segment": "P16",
+    "ref_text": "检查与荷载评级的不足，促成了事故。",
+    "asr_text": "检查與核载平級的不足促成了事故。",
+    "similarity": 0.733,
+    "missing_terms": [
+      "荷载评级"
+    ],
+    "flag": "term_missing",
+    "duration_s": 3.5
+  }
+]

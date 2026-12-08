@@ -1,0 +1,27 @@
+{
+  "drift": [],
+  "env": {
+    "model_dir": "E:\\t131_r3\\models\\Fun-CosyVoice3-0.5B-2512",
+    "model_dir_exists": true,
+    "model_files": [
+      "CosyVoice-BlankEN",
+      "campplus.onnx",
+      "config.json",
+      "configuration.json",
+      "cosyvoice3.yaml",
+      "download_manifest.json",
+      "flow.pt",
+      "hift.pt",
+      "llm.pt",
+      "speech_tokenizer_v3.onnx"
+    ],
+    "cosy_repo": "E:\\t131_r3\\repos\\CosyVoice",
+    "cosy_repo_commit": "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc",
+    "cosy_repo_dirty": false,
+    "cosy_python": "E:\\t131_r3\\envs\\cosyvoice\\Scripts\\python.exe",
+    "cosy_python_exists": true,
+    "qc_python": "E:\\t131_r3\\envs\\qwen3tts\\Scripts\\python.exe",
+    "qc_python_exists": true
+  },
+  "checked": 12
+}

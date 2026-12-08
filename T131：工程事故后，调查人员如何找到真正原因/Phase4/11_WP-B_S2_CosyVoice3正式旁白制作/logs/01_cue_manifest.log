@@ -1,0 +1,18 @@
+{
+  "cue_count": 44,
+  "segment_count": 16,
+  "checks": {
+    "count_44": true,
+    "unique_ids": true,
+    "v13_match_all": true,
+    "frames_within_288s": true,
+    "pause_gaps_match": true,
+    "no_overlap": true,
+    "narration_cues_segments_checked": [
+      "P01",
+      "P03",
+      "P16"
+    ]
+  },
+  "conflicts": []
+}

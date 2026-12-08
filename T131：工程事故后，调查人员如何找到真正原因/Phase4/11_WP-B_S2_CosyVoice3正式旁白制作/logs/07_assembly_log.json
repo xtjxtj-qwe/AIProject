@@ -1,0 +1,527 @@
+{
+  "task": "T131-WPB-S2-COSYVOICE-FULL-VO",
+  "fps": 30,
+  "total_frames": 8640,
+  "expected_duration_s": 288.0,
+  "track": {
+    "frames": 13824000,
+    "duration_s": 288.0,
+    "exact_288s": true,
+    "peak_dbfs": -2.685,
+    "true_peak_dbtp": -2.68,
+    "lufs_i": -25.446,
+    "rms_dbfs": -27.299,
+    "clip_samples": 0,
+    "dc_offset": 1.996e-05,
+    "sha256": "58b95b6a727905b5f219abd6b1d4ed87b1742a7b40c8cc375d7e4595ef8f08fc"
+  },
+  "placement": [
+    {
+      "cue_id": "P01-S01",
+      "start_s": 3.0,
+      "start_frame": 90,
+      "audio_duration_s": 3.74,
+      "window_s": 3.867,
+      "placed_end_s": 6.74,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P01-S02",
+      "start_s": 7.267,
+      "start_frame": 218,
+      "audio_duration_s": 3.52,
+      "window_s": 3.633,
+      "placed_end_s": 10.787,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P02-S01",
+      "start_s": 12.5,
+      "start_frame": 375,
+      "audio_duration_s": 5.92,
+      "window_s": 5.9,
+      "placed_end_s": 18.42,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P02-S02",
+      "start_s": 18.8,
+      "start_frame": 564,
+      "audio_duration_s": 4.68,
+      "window_s": 4.767,
+      "placed_end_s": 23.48,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P03-S01",
+      "start_s": 32.1,
+      "start_frame": 963,
+      "audio_duration_s": 2.78,
+      "window_s": 2.867,
+      "placed_end_s": 34.88,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P03-S02",
+      "start_s": 35.267,
+      "start_frame": 1058,
+      "audio_duration_s": 6.02,
+      "window_s": 6.2,
+      "placed_end_s": 41.287,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P04-S01",
+      "start_s": 50.5,
+      "start_frame": 1515,
+      "audio_duration_s": 2.64,
+      "window_s": 2.733,
+      "placed_end_s": 53.14,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P04-S02",
+      "start_s": 53.633,
+      "start_frame": 1609,
+      "audio_duration_s": 6.78,
+      "window_s": 7.033,
+      "placed_end_s": 60.413,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P05-S01",
+      "start_s": 68.5,
+      "start_frame": 2055,
+      "audio_duration_s": 2.98,
+      "window_s": 2.5,
+      "placed_end_s": 71.48,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P05-S02",
+      "start_s": 71.4,
+      "start_frame": 2142,
+      "audio_duration_s": 7.28,
+      "window_s": 7.5,
+      "placed_end_s": 78.68,
+      "truncated_by_track_end": false,
+      "overlap_samples": 3840
+    },
+    {
+      "cue_id": "P05-S03",
+      "start_s": 79.3,
+      "start_frame": 2379,
+      "audio_duration_s": 5.12,
+      "window_s": 5.0,
+      "placed_end_s": 84.42,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P06-S01",
+      "start_s": 86.5,
+      "start_frame": 2595,
+      "audio_duration_s": 1.94,
+      "window_s": 2.0,
+      "placed_end_s": 88.44,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P06-S02",
+      "start_s": 88.8,
+      "start_frame": 2664,
+      "audio_duration_s": 5.12,
+      "window_s": 5.267,
+      "placed_end_s": 93.92,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P06-S03",
+      "start_s": 94.367,
+      "start_frame": 2831,
+      "audio_duration_s": 7.76,
+      "window_s": 8.0,
+      "placed_end_s": 102.127,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P07-S01",
+      "start_s": 104.5,
+      "start_frame": 3135,
+      "audio_duration_s": 3.96,
+      "window_s": 4.1,
+      "placed_end_s": 108.46,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P07-S02",
+      "start_s": 109.0,
+      "start_frame": 3270,
+      "audio_duration_s": 8.56,
+      "window_s": 8.867,
+      "placed_end_s": 117.56,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P07-S03",
+      "start_s": 118.267,
+      "start_frame": 3548,
+      "audio_duration_s": 2.42,
+      "window_s": 2.5,
+      "placed_end_s": 120.687,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P08-S01",
+      "start_s": 122.5,
+      "start_frame": 3675,
+      "audio_duration_s": 1.78,
+      "window_s": 1.833,
+      "placed_end_s": 124.28,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P08-S02",
+      "start_s": 124.633,
+      "start_frame": 3739,
+      "audio_duration_s": 1.96,
+      "window_s": 2.033,
+      "placed_end_s": 126.593,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P08-S03",
+      "start_s": 126.967,
+      "start_frame": 3809,
+      "audio_duration_s": 1.32,
+      "window_s": 1.367,
+      "placed_end_s": 128.287,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P08-S04",
+      "start_s": 128.633,
+      "start_frame": 3859,
+      "audio_duration_s": 6.6,
+      "window_s": 6.833,
+      "placed_end_s": 135.233,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P09-S01",
+      "start_s": 140.2,
+      "start_frame": 4206,
+      "audio_duration_s": 5.22,
+      "window_s": 4.933,
+      "placed_end_s": 145.42,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P09-S02",
+      "start_s": 145.533,
+      "start_frame": 4366,
+      "audio_duration_s": 2.84,
+      "window_s": 2.933,
+      "placed_end_s": 148.373,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P10-S01",
+      "start_s": 158.5,
+      "start_frame": 4755,
+      "audio_duration_s": 3.28,
+      "window_s": 3.4,
+      "placed_end_s": 161.78,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P10-S02",
+      "start_s": 162.3,
+      "start_frame": 4869,
+      "audio_duration_s": 8.6,
+      "window_s": 8.867,
+      "placed_end_s": 170.9,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P10-S03",
+      "start_s": 171.567,
+      "start_frame": 5147,
+      "audio_duration_s": 4.84,
+      "window_s": 5.0,
+      "placed_end_s": 176.407,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P11-S01",
+      "start_s": 178.5,
+      "start_frame": 5355,
+      "audio_duration_s": 1.96,
+      "window_s": 2.033,
+      "placed_end_s": 180.46,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P11-S02",
+      "start_s": 180.933,
+      "start_frame": 5428,
+      "audio_duration_s": 4.6,
+      "window_s": 4.767,
+      "placed_end_s": 185.533,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P11-S03",
+      "start_s": 186.1,
+      "start_frame": 5583,
+      "audio_duration_s": 7.92,
+      "window_s": 8.167,
+      "placed_end_s": 194.02,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P12-S01",
+      "start_s": 196.5,
+      "start_frame": 5895,
+      "audio_duration_s": 1.96,
+      "window_s": 2.033,
+      "placed_end_s": 198.46,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P12-S02",
+      "start_s": 199.033,
+      "start_frame": 5971,
+      "audio_duration_s": 7.28,
+      "window_s": 7.5,
+      "placed_end_s": 206.313,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P12-S03",
+      "start_s": 207.033,
+      "start_frame": 6211,
+      "audio_duration_s": 3.74,
+      "window_s": 3.867,
+      "placed_end_s": 210.773,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P13-S01",
+      "start_s": 214.5,
+      "start_frame": 6435,
+      "audio_duration_s": 2.86,
+      "window_s": 2.967,
+      "placed_end_s": 217.36,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P13-S02",
+      "start_s": 217.867,
+      "start_frame": 6536,
+      "audio_duration_s": 4.62,
+      "window_s": 4.767,
+      "placed_end_s": 222.487,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P14-S01",
+      "start_s": 230.5,
+      "start_frame": 6915,
+      "audio_duration_s": 3.3,
+      "window_s": 3.4,
+      "placed_end_s": 233.8,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P14-S02",
+      "start_s": 234.3,
+      "start_frame": 7029,
+      "audio_duration_s": 4.6,
+      "window_s": 4.767,
+      "placed_end_s": 238.9,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P15-S01",
+      "start_s": 246.5,
+      "start_frame": 7395,
+      "audio_duration_s": 2.64,
+      "window_s": 2.733,
+      "placed_end_s": 249.14,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P15-S02",
+      "start_s": 249.633,
+      "start_frame": 7489,
+      "audio_duration_s": 3.86,
+      "window_s": 3.633,
+      "placed_end_s": 253.493,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P15-S03",
+      "start_s": 253.667,
+      "start_frame": 7610,
+      "audio_duration_s": 8.14,
+      "window_s": 8.4,
+      "placed_end_s": 261.807,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P16-S01",
+      "start_s": 264.0,
+      "start_frame": 7920,
+      "audio_duration_s": 2.7,
+      "window_s": 2.867,
+      "placed_end_s": 266.7,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P16-S02",
+      "start_s": 266.967,
+      "start_frame": 8009,
+      "audio_duration_s": 4.02,
+      "window_s": 4.167,
+      "placed_end_s": 270.987,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P16-S03",
+      "start_s": 271.233,
+      "start_frame": 8137,
+      "audio_duration_s": 5.1,
+      "window_s": 5.267,
+      "placed_end_s": 276.333,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P16-S04",
+      "start_s": 276.9,
+      "start_frame": 8307,
+      "audio_duration_s": 4.36,
+      "window_s": 4.4,
+      "placed_end_s": 281.26,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    },
+    {
+      "cue_id": "P16-S05",
+      "start_s": 281.7,
+      "start_frame": 8451,
+      "audio_duration_s": 3.5,
+      "window_s": 3.733,
+      "placed_end_s": 285.2,
+      "truncated_by_track_end": false,
+      "overlap_samples": 0
+    }
+  ],
+  "overlaps": [
+    {
+      "cue_id": "P05-S02",
+      "overlap_samples": 3840,
+      "overlap_s": 0.08,
+      "cause": "cue audio longer than its window / previous tail"
+    }
+  ],
+  "previews": [
+    {
+      "file": "S2_288s_旁白整轨_48k24.wav",
+      "sha256": "58b95b6a727905b5f219abd6b1d4ed87b1742a7b40c8cc375d7e4595ef8f08fc",
+      "sample_rate": 48000,
+      "subtype": "PCM_24",
+      "channels": 1,
+      "frames": 13824000,
+      "duration_s": 288.0,
+      "peak_dbfs": -2.685,
+      "true_peak_dbtp": -2.68,
+      "rms_dbfs": -27.299,
+      "lufs_i": -25.446,
+      "clip_samples": 0,
+      "dc_offset": 1.996e-05
+    },
+    {
+      "file": "S2_44Cue连续试听_48k24.wav",
+      "sha256": "3bbf4a3d293547e3cab1b2c6f39a1414e460ab97557a99482e47505a1d41e3ed",
+      "sample_rate": 48000,
+      "subtype": "PCM_24",
+      "channels": 1,
+      "frames": 10407360,
+      "duration_s": 216.82,
+      "peak_dbfs": -2.685,
+      "true_peak_dbtp": -2.68,
+      "rms_dbfs": -26.066,
+      "lufs_i": -25.456,
+      "clip_samples": 0,
+      "dc_offset": 2.651e-05
+    },
+    {
+      "file": "S2_关键片段_P01-P03-P16_48k24.wav",
+      "sha256": "13811953dbd9db490720a529cb1c1e68f0c159f011a277fd3a9d06b90843e303",
+      "sample_rate": 48000,
+      "subtype": "PCM_24",
+      "channels": 1,
+      "frames": 1931520,
+      "duration_s": 40.24,
+      "peak_dbfs": -3.23,
+      "true_peak_dbtp": -3.219,
+      "rms_dbfs": -25.973,
+      "lufs_i": -25.471,
+      "clip_samples": 0,
+      "dc_offset": 2.54e-05
+    }
+  ],
+  "key_cues": [
+    "P01-S01",
+    "P01-S02",
+    "P03-S01",
+    "P03-S02",
+    "P16-S01",
+    "P16-S02",
+    "P16-S03",
+    "P16-S04",
+    "P16-S05"
+  ],
+  "gap_between_cues_s": 0.5
+}

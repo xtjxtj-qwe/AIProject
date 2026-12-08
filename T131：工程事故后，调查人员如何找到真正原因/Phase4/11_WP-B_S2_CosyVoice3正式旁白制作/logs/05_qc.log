@@ -1,0 +1,16 @@
+{
+  "cue_count": 44,
+  "checks": {
+    "all_present": true,
+    "within_window_count": 39,
+    "over_window": [
+      "P02-S01",
+      "P05-S01",
+      "P05-S03",
+      "P09-S01",
+      "P15-S02"
+    ],
+    "any_clipping": [],
+    "true_peak_above_minus1": []
+  }
+}

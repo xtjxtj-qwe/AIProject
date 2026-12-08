@@ -1,0 +1,697 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+2026-12-08 10:33:23,589 INFO input frame rate=25
+E:\t131_r3\envs\cosyvoice\lib\site-packages\torch\nn\utils\weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+E:\t131_r3\envs\cosyvoice\lib\site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:69: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-08 10:33:30,956 INFO use wetext frontend
+LOAD_OK 18.61s sr=24000
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:33:34,769 WARNING synthesis text 2007 年 8 月 1 日，明尼阿波利斯。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:33:37,415 INFO synthesis text 2007 年 8 月 1 日，明尼阿波利斯。
+E:\t131_r3\envs\cosyvoice\lib\site-packages\transformers\integrations\sdpa_attention.py:54: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:455.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+2026-12-08 10:33:51,540 INFO yield speech len 5.28, rtf 2.6750415563583374
+
+100%|██████████| 1/1 [00:16<00:00, 16.79s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.79s/it]
+{"cue_id": "P01-S01", "take": 1, "speed": 1.0, "duration_s": 5.28, "gen_seconds": 16.79, "sha256": "281bd19144ee159208dd2befc9e33bbee8d8ba24ae9c73c21b0952b37afa51b9"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:33:51,580 WARNING synthesis text 2007 年 8 月 1 日，明尼阿波利斯。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:33:54,248 INFO synthesis text 2007 年 8 月 1 日，明尼阿波利斯。
+2026-12-08 10:34:06,349 INFO yield speech len 3.74, rtf 3.235566042323801
+
+100%|██████████| 1/1 [00:14<00:00, 14.78s/it]
+100%|██████████| 1/1 [00:14<00:00, 14.78s/it]
+{"cue_id": "P01-S01", "take": 2, "speed": 1.41, "duration_s": 3.74, "gen_seconds": 14.78, "sha256": "0bd8d8c544672452954fe00631bdfa1cdcbcba5dad27634594d9c57c72c5b4b4"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:34:06,383 WARNING synthesis text 一座每天都有车流经过的桥，塌了。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:34:08,838 INFO synthesis text 一座每天都有车流经过的桥，塌了。
+2026-12-08 10:34:19,830 INFO yield speech len 4.52, rtf 2.4319216213395114
+
+100%|██████████| 1/1 [00:13<00:00, 13.46s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.46s/it]
+{"cue_id": "P01-S02", "take": 1, "speed": 1.0, "duration_s": 4.52, "gen_seconds": 13.46, "sha256": "1c73113f650a35e3708d03bc587010987585068455a6344cb4bf38d47df620ba"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:34:19,864 WARNING synthesis text 一座每天都有车流经过的桥，塌了。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:34:22,419 INFO synthesis text 一座每天都有车流经过的桥，塌了。
+2026-12-08 10:34:33,422 INFO yield speech len 3.52, rtf 3.1256305223161522
+
+100%|██████████| 1/1 [00:13<00:00, 13.57s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.57s/it]
+{"cue_id": "P01-S02", "take": 2, "speed": 1.28, "duration_s": 3.52, "gen_seconds": 13.57, "sha256": "e13089b9c762a9e530d0c0531e8ddae5051cfa9594292eb07e322b11812d2d82"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:34:33,453 WARNING synthesis text 这是 I-35W 公路桥，横跨密西西比河，全长近六百米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:34:35,906 INFO synthesis text 这是 I-35W 公路桥，横跨密西西比河，全长近六百米。
+2026-12-08 10:34:55,862 INFO yield speech len 8.88, rtf 2.247305550016798
+
+100%|██████████| 1/1 [00:22<00:00, 22.42s/it]
+100%|██████████| 1/1 [00:22<00:00, 22.42s/it]
+{"cue_id": "P02-S01", "take": 1, "speed": 1.0, "duration_s": 8.88, "gen_seconds": 22.42, "sha256": "0677b66e2a507b9bbfa8554210517a2dadb9ced2f2ed5104517bb90d659df85f"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:34:55,905 WARNING synthesis text 这是 I-35W 公路桥，横跨密西西比河，全长近六百米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:34:58,398 INFO synthesis text 这是 I-35W 公路桥，横跨密西西比河，全长近六百米。
+2026-12-08 10:35:16,915 INFO yield speech len 5.92, rtf 3.1278903822641113
+
+100%|██████████| 1/1 [00:21<00:00, 21.02s/it]
+100%|██████████| 1/1 [00:21<00:00, 21.02s/it]
+{"cue_id": "P02-S01", "take": 2, "speed": 1.5, "duration_s": 5.92, "gen_seconds": 21.02, "sha256": "82d872bd87f684374a954148af6fec65b88e12076952cccb2992272b46b1f28b"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:35:16,952 WARNING synthesis text 它经历过加固和改造，也一直按制度接受检查。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:35:19,581 INFO synthesis text 它经历过加固和改造，也一直按制度接受检查。
+2026-12-08 10:35:35,237 INFO yield speech len 7.04, rtf 2.223954112692313
+
+100%|██████████| 1/1 [00:18<00:00, 18.30s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.30s/it]
+{"cue_id": "P02-S02", "take": 1, "speed": 1.0, "duration_s": 7.04, "gen_seconds": 18.3, "sha256": "934bb0f1fdff78a10b997977d441731cfa4e0b9529d9132c4a77ed744ccc48d0"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:35:35,276 WARNING synthesis text 它经历过加固和改造，也一直按制度接受检查。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:35:37,841 INFO synthesis text 它经历过加固和改造，也一直按制度接受检查。
+2026-12-08 10:35:52,549 INFO yield speech len 4.68, rtf 3.142725555305807
+
+100%|██████████| 1/1 [00:17<00:00, 17.28s/it]
+100%|██████████| 1/1 [00:17<00:00, 17.28s/it]
+{"cue_id": "P02-S02", "take": 2, "speed": 1.5, "duration_s": 4.68, "gen_seconds": 17.29, "sha256": "fe38fee914a74a5a4793e0dd78584f488b0026fe1e132ef069515160ff70b9ff"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:35:52,585 WARNING synthesis text 约三百米的桥面桁架塌了； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:35:55,064 INFO synthesis text 约三百米的桥面桁架塌了；
+2026-12-08 10:36:05,328 INFO yield speech len 3.56, rtf 2.8831825497445096
+
+100%|██████████| 1/1 [00:12<00:00, 12.75s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.75s/it]
+{"cue_id": "P03-S01", "take": 1, "speed": 1.1, "duration_s": 3.56, "gen_seconds": 12.75, "sha256": "50791b0c3befcda35a736a665850ee77bee17377a80b21b2c7634a832c55dc6f"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:36:05,359 WARNING synthesis text 约三百米的桥面桁架塌了； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:36:07,931 INFO synthesis text 约三百米的桥面桁架塌了；
+2026-12-08 10:36:18,126 INFO yield speech len 2.78, rtf 3.6674653883460615
+
+100%|██████████| 1/1 [00:12<00:00, 12.78s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.78s/it]
+{"cue_id": "P03-S01", "take": 2, "speed": 1.41, "duration_s": 2.78, "gen_seconds": 12.78, "sha256": "7fa13cf5dd01ce28aa1e4474d53a722b5a695e5479e1407b265fcde95cc6fd8e"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:36:18,157 WARNING synthesis text 落进河里的，是其中约一百四十米的主跨，落差三十多米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:36:20,598 INFO synthesis text 落进河里的，是其中约一百四十米的主跨，落差三十多米。
+2026-12-08 10:36:36,479 INFO yield speech len 6.46, rtf 2.4582832959414267
+
+100%|██████████| 1/1 [00:18<00:00, 18.33s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.33s/it]
+{"cue_id": "P03-S02", "take": 1, "speed": 1.1, "duration_s": 6.46, "gen_seconds": 18.33, "sha256": "63d1513894e03b26b71a15cf4e418251279eb988de7d07e2f3a2ebcc1c58b2df"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:36:36,518 WARNING synthesis text 落进河里的，是其中约一百四十米的主跨，落差三十多米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:36:39,076 INFO synthesis text 落进河里的，是其中约一百四十米的主跨，落差三十多米。
+2026-12-08 10:36:54,557 INFO yield speech len 6.02, rtf 2.5716182005365824
+
+100%|██████████| 1/1 [00:18<00:00, 18.05s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.05s/it]
+{"cue_id": "P03-S02", "take": 2, "speed": 1.18, "duration_s": 6.02, "gen_seconds": 18.05, "sha256": "11cfd214d11fc3e6174b0e6e9f42521a35fe7345b07391d60938bc74f6350161"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:36:54,593 WARNING synthesis text 附近的摄像头拍下了坍塌。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:36:57,233 INFO synthesis text 附近的摄像头拍下了坍塌。
+2026-12-08 10:37:07,959 INFO yield speech len 3.88, rtf 2.764637076977602
+
+100%|██████████| 1/1 [00:13<00:00, 13.38s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.38s/it]
+{"cue_id": "P04-S01", "take": 1, "speed": 1.0, "duration_s": 3.88, "gen_seconds": 13.38, "sha256": "0d5ddc88ca7cb6b2fe1d50a3d20e8e1745c9d542e36a5cdd004181b3aecd491e"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:37:07,991 WARNING synthesis text 附近的摄像头拍下了坍塌。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:37:10,581 INFO synthesis text 附近的摄像头拍下了坍塌。
+2026-12-08 10:37:20,543 INFO yield speech len 2.64, rtf 3.7736229824297354
+
+100%|██████████| 1/1 [00:12<00:00, 12.56s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.56s/it]
+{"cue_id": "P04-S01", "take": 2, "speed": 1.46, "duration_s": 2.64, "gen_seconds": 12.56, "sha256": "81cbef813d828763f7b0564111922b1daa0a73b166485ad7fe998909ca6fb142"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:37:20,573 WARNING synthesis text 但视频没有拍到最初破坏的那一瞬间——它记录的是结果，不是起点。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:37:23,160 INFO synthesis text 但视频没有拍到最初破坏的那一瞬间——它记录的是结果，不是起点。
+2026-12-08 10:37:40,484 INFO yield speech len 7.88, rtf 2.1984801679698345
+
+100%|██████████| 1/1 [00:19<00:00, 19.92s/it]
+100%|██████████| 1/1 [00:19<00:00, 19.92s/it]
+{"cue_id": "P04-S02", "take": 1, "speed": 1.0, "duration_s": 7.88, "gen_seconds": 19.92, "sha256": "d53fe2614c78ab76320c3ee8ee8eb1ff26a16f0e7072030fdfabe41397b8826e"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:37:40,527 WARNING synthesis text 但视频没有拍到最初破坏的那一瞬间——它记录的是结果，不是起点。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:37:43,124 INFO synthesis text 但视频没有拍到最初破坏的那一瞬间——它记录的是结果，不是起点。
+2026-12-08 10:38:00,573 INFO yield speech len 6.78, rtf 2.5735999982265594
+
+100%|██████████| 1/1 [00:20<00:00, 20.06s/it]
+100%|██████████| 1/1 [00:20<00:00, 20.06s/it]
+{"cue_id": "P04-S02", "take": 2, "speed": 1.16, "duration_s": 6.78, "gen_seconds": 20.06, "sha256": "5643e57058098c5ee1b6564a9e48c73814f13dc7481272fb6f4e7dae1fba3bd8"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:38:00,610 WARNING synthesis text 调查人员于是回到残骸。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:38:03,037 INFO synthesis text 调查人员于是回到残骸。
+2026-12-08 10:38:14,438 INFO yield speech len 4.48, rtf 2.54471983228411
+
+100%|██████████| 1/1 [00:13<00:00, 13.84s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.84s/it]
+{"cue_id": "P05-S01", "take": 1, "speed": 1.0, "duration_s": 4.48, "gen_seconds": 13.84, "sha256": "6707819c6a7f8a6cfd248258248cd65535f226ad99e9dc4a5a4175e72b856527"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:38:14,471 WARNING synthesis text 调查人员于是回到残骸。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:38:16,911 INFO synthesis text 调查人员于是回到残骸。
+2026-12-08 10:38:27,761 INFO yield speech len 2.98, rtf 3.640909562974968
+
+100%|██████████| 1/1 [00:13<00:00, 13.30s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.30s/it]
+{"cue_id": "P05-S01", "take": 2, "speed": 1.5, "duration_s": 2.98, "gen_seconds": 13.3, "sha256": "09c2b9875127087096d40095d07482989970fc8a9b91d1d2de12e47753c54400"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:38:27,791 WARNING synthesis text 每一块构件来自哪里、断口在什么位置、变形朝哪个方向，都要先标出来。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:38:30,305 INFO synthesis text 每一块构件来自哪里、断口在什么位置、变形朝哪个方向，都要先标出来。
+2026-12-08 10:38:50,819 INFO yield speech len 9.32, rtf 2.2010925501712912
+
+100%|██████████| 1/1 [00:23<00:00, 23.04s/it]
+100%|██████████| 1/1 [00:23<00:00, 23.04s/it]
+{"cue_id": "P05-S02", "take": 1, "speed": 1.0, "duration_s": 9.32, "gen_seconds": 23.04, "sha256": "8c0f46eb99054b5df028c42b0cd7e83cca29ff200e08cedc8a863e72f0b6ca5c"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:38:50,864 WARNING synthesis text 每一块构件来自哪里、断口在什么位置、变形朝哪个方向，都要先标出来。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:38:53,361 INFO synthesis text 每一块构件来自哪里、断口在什么位置、变形朝哪个方向，都要先标出来。
+2026-12-08 10:39:12,896 INFO yield speech len 7.28, rtf 2.6833994702978448
+
+100%|██████████| 1/1 [00:22<00:00, 22.04s/it]
+100%|██████████| 1/1 [00:22<00:00, 22.04s/it]
+{"cue_id": "P05-S02", "take": 2, "speed": 1.28, "duration_s": 7.28, "gen_seconds": 22.04, "sha256": "15cd8012e74485f1d01b23b61e4e1678c71c4a4e58d00c85504d56ec8b1e5554"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:39:12,934 WARNING synthesis text 视频给出时间，残骸给出顺序，两者必须对得上。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:39:15,439 INFO synthesis text 视频给出时间，残骸给出顺序，两者必须对得上。
+2026-12-08 10:39:32,176 INFO yield speech len 7.68, rtf 2.1793208395441375
+
+100%|██████████| 1/1 [00:19<00:00, 19.25s/it]
+100%|██████████| 1/1 [00:19<00:00, 19.25s/it]
+{"cue_id": "P05-S03", "take": 1, "speed": 1.0, "duration_s": 7.68, "gen_seconds": 19.25, "sha256": "e91293c31ad50072371a263b84a6a117e90767f9f84c45098753c6cfbf335aef"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:39:32,215 WARNING synthesis text 视频给出时间，残骸给出顺序，两者必须对得上。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:39:34,708 INFO synthesis text 视频给出时间，残骸给出顺序，两者必须对得上。
+2026-12-08 10:39:50,956 INFO yield speech len 5.12, rtf 3.1733959447592497
+
+100%|██████████| 1/1 [00:18<00:00, 18.75s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.75s/it]
+{"cue_id": "P05-S03", "take": 2, "speed": 1.5, "duration_s": 5.12, "gen_seconds": 18.75, "sha256": "c71c65cfe4224ab91662d8082d84e3e7a7f0ba4acfec614ff0c45e5c74fab9fd"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:39:50,991 WARNING synthesis text 这是一座桁架桥。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:39:53,472 INFO synthesis text 这是一座桁架桥。
+2026-12-08 10:40:01,363 INFO yield speech len 2.6, rtf 3.0348994181706352
+
+100%|██████████| 1/1 [00:10<00:00, 10.38s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.38s/it]
+{"cue_id": "P06-S01", "take": 1, "speed": 1.0, "duration_s": 2.6, "gen_seconds": 10.38, "sha256": "ceaba90ff9bd2b4982a91ffd88bc818d814306cfb4d33d997b34bd7f1b1bb180"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:40:01,391 WARNING synthesis text 这是一座桁架桥。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:40:03,859 INFO synthesis text 这是一座桁架桥。
+2026-12-08 10:40:11,658 INFO yield speech len 1.94, rtf 4.019940022340755
+
+100%|██████████| 1/1 [00:10<00:00, 10.28s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.28s/it]
+{"cue_id": "P06-S01", "take": 2, "speed": 1.34, "duration_s": 1.94, "gen_seconds": 10.28, "sha256": "91cfa262c302b8d497535730e910b7b88369adcecd89e9fafdcf1220dbde6081"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:40:11,686 WARNING synthesis text 桥面下面，一榀一榀的钢桁架把荷载传到桥墩。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:40:14,175 INFO synthesis text 桥面下面，一榀一榀的钢桁架把荷载传到桥墩。
+2026-12-08 10:40:30,466 INFO yield speech len 7.28, rtf 2.2378696845127983
+
+100%|██████████| 1/1 [00:18<00:00, 18.79s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.79s/it]
+{"cue_id": "P06-S02", "take": 1, "speed": 1.0, "duration_s": 7.28, "gen_seconds": 18.79, "sha256": "20b5a4a4f44e883c155d6bc02296d6f934344c97bb1070880b603f7979d3e03f"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:40:30,503 WARNING synthesis text 桥面下面，一榀一榀的钢桁架把荷载传到桥墩。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:40:32,941 INFO synthesis text 桥面下面，一榀一榀的钢桁架把荷载传到桥墩。
+2026-12-08 10:40:48,292 INFO yield speech len 5.12, rtf 2.9983435291796923
+
+100%|██████████| 1/1 [00:17<00:00, 17.80s/it]
+100%|██████████| 1/1 [00:17<00:00, 17.80s/it]
+{"cue_id": "P06-S02", "take": 2, "speed": 1.42, "duration_s": 5.12, "gen_seconds": 17.8, "sha256": "1a591d35470f281bbdb2f8a2dc4c1241ef70dc67a7e749d57a2dd5f03aead249"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:40:48,327 WARNING synthesis text 杆件交汇的地方叫节点；把杆件连在节点上的，是一块钢板——节点板。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:40:50,811 INFO synthesis text 杆件交汇的地方叫节点；把杆件连在节点上的，是一块钢板——节点板。
+2026-12-08 10:41:11,209 INFO yield speech len 9.24, rtf 2.2075719389564545
+
+100%|██████████| 1/1 [00:22<00:00, 22.90s/it]
+100%|██████████| 1/1 [00:22<00:00, 22.90s/it]
+{"cue_id": "P06-S03", "take": 1, "speed": 1.0, "duration_s": 9.24, "gen_seconds": 22.9, "sha256": "569eaf07221eb2e5a65833ddac6160106db2307ca024ea3bdcf7d5a271260e2b"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:41:11,253 WARNING synthesis text 杆件交汇的地方叫节点；把杆件连在节点上的，是一块钢板——节点板。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:41:13,757 INFO synthesis text 杆件交汇的地方叫节点；把杆件连在节点上的，是一块钢板——节点板。
+2026-12-08 10:41:33,220 INFO yield speech len 7.76, rtf 2.5081645889380546
+
+100%|██████████| 1/1 [00:21<00:00, 21.98s/it]
+100%|██████████| 1/1 [00:21<00:00, 21.98s/it]
+{"cue_id": "P06-S03", "take": 2, "speed": 1.19, "duration_s": 7.76, "gen_seconds": 21.98, "sha256": "ed8531d12ed05465b56e8ca855ec6eee72638a859426c21c3e5acfdf73bf1a23"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:41:33,261 WARNING synthesis text 在 U10 节点，调查人员注意到一块板。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:41:35,767 INFO synthesis text 在 U10 节点，调查人员注意到一块板。
+2026-12-08 10:41:48,910 INFO yield speech len 5.64, rtf 2.33035886541326
+
+100%|██████████| 1/1 [00:15<00:00, 15.66s/it]
+100%|██████████| 1/1 [00:15<00:00, 15.66s/it]
+{"cue_id": "P07-S01", "take": 1, "speed": 1.0, "duration_s": 5.64, "gen_seconds": 15.66, "sha256": "0c0ba1539e076bbe7da6d0e88cc695b04937c35a37fd8c9ca9343be4a992eddb"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:41:48,945 WARNING synthesis text 在 U10 节点，调查人员注意到一块板。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:41:51,453 INFO synthesis text 在 U10 节点，调查人员注意到一块板。
+2026-12-08 10:42:04,182 INFO yield speech len 3.96, rtf 3.2145387596554227
+
+100%|██████████| 1/1 [00:15<00:00, 15.25s/it]
+100%|██████████| 1/1 [00:15<00:00, 15.25s/it]
+{"cue_id": "P07-S01", "take": 2, "speed": 1.42, "duration_s": 3.96, "gen_seconds": 15.25, "sha256": "6687df33a9bd2440e5b5ce85e97640a71843ee4cabe9255621292b121b9ffa42"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:42:06,709 INFO synthesis text 1999 年和 2003 年的照片里，它的端部已经向外鼓出；四年之间，几乎没有变化。
+2026-12-08 10:42:30,284 INFO yield speech len 11.4, rtf 2.068002663160625
+
+100%|██████████| 1/1 [00:26<00:00, 26.08s/it]
+100%|██████████| 1/1 [00:26<00:00, 26.08s/it]
+{"cue_id": "P07-S02", "take": 1, "speed": 1.0, "duration_s": 11.4, "gen_seconds": 26.09, "sha256": "dfd028bc39a5e99fe863035f3a6b867205b4214dc5444b8e266671a54e6984cf"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:42:32,893 INFO synthesis text 1999 年和 2003 年的照片里，它的端部已经向外鼓出；四年之间，几乎没有变化。
+2026-12-08 10:42:55,829 INFO yield speech len 8.56, rtf 2.6794037807767634
+
+100%|██████████| 1/1 [00:25<00:00, 25.51s/it]
+100%|██████████| 1/1 [00:25<00:00, 25.51s/it]
+{"cue_id": "P07-S02", "take": 2, "speed": 1.33, "duration_s": 8.56, "gen_seconds": 25.51, "sha256": "480fcd03832afe3c09eb22e0b82125747c6ee0775b94e7e47c0f4ffabbb1f8f2"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:42:55,872 WARNING synthesis text 它不是事故当天才弯的。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:42:58,416 INFO synthesis text 它不是事故当天才弯的。
+2026-12-08 10:43:07,370 INFO yield speech len 3.2, rtf 2.7980051189661026
+
+100%|██████████| 1/1 [00:11<00:00, 11.51s/it]
+100%|██████████| 1/1 [00:11<00:00, 11.51s/it]
+{"cue_id": "P07-S03", "take": 1, "speed": 1.0, "duration_s": 3.2, "gen_seconds": 11.51, "sha256": "402079841aa850d625f9aecc175f52187c1e9f5a384fe256ce1c634f7673a048"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:43:07,399 WARNING synthesis text 它不是事故当天才弯的。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:43:09,889 INFO synthesis text 它不是事故当天才弯的。
+2026-12-08 10:43:18,678 INFO yield speech len 2.42, rtf 3.632015039112942
+
+100%|██████████| 1/1 [00:11<00:00, 11.29s/it]
+100%|██████████| 1/1 [00:11<00:00, 11.29s/it]
+{"cue_id": "P07-S03", "take": 2, "speed": 1.32, "duration_s": 2.42, "gen_seconds": 11.29, "sha256": "5a07a29ec172f2171127807b99eb7ffe9a44abf87eff957f4e8db6d874db563d"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:43:18,707 WARNING synthesis text 照片是斜着拍的。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:43:21,236 INFO synthesis text 照片是斜着拍的。
+2026-12-08 10:43:29,213 INFO yield speech len 2.28, rtf 3.498837926931549
+
+100%|██████████| 1/1 [00:10<00:00, 10.52s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.52s/it]
+{"cue_id": "P08-S01", "take": 1, "speed": 1.0, "duration_s": 2.28, "gen_seconds": 10.52, "sha256": "ae37bdf46a10152f0b6668f790f11ab602212a108cf26a6ec1d665201821f022"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:43:29,241 WARNING synthesis text 照片是斜着拍的。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:43:31,760 INFO synthesis text 照片是斜着拍的。
+2026-12-08 10:43:39,021 INFO yield speech len 1.78, rtf 4.078780801108714
+
+100%|██████████| 1/1 [00:09<00:00,  9.79s/it]
+100%|██████████| 1/1 [00:09<00:00,  9.79s/it]
+{"cue_id": "P08-S01", "take": 2, "speed": 1.28, "duration_s": 1.78, "gen_seconds": 9.79, "sha256": "6b420a48b0be03d5ac08adc994bdbf82625e6f2a5117d44f6dc382b11420f395"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:43:39,048 WARNING synthesis text 要先立一条参考线， too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:43:41,480 INFO synthesis text 要先立一条参考线，
+2026-12-08 10:43:48,678 INFO yield speech len 2.2, rtf 3.2719093019312075
+
+100%|██████████| 1/1 [00:09<00:00,  9.64s/it]
+100%|██████████| 1/1 [00:09<00:00,  9.64s/it]
+{"cue_id": "P08-S02", "take": 1, "speed": 1.0, "duration_s": 2.2, "gen_seconds": 9.64, "sha256": "f390fc9c1890a73ee3fe207fe0960aa0fa5e57c35781915f032f3db408b16f9b"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:43:48,707 WARNING synthesis text 要先立一条参考线， too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:43:51,154 INFO synthesis text 要先立一条参考线，
+2026-12-08 10:43:58,472 INFO yield speech len 1.96, rtf 3.7337523333880367
+
+100%|██████████| 1/1 [00:09<00:00,  9.77s/it]
+100%|██████████| 1/1 [00:09<00:00,  9.77s/it]
+{"cue_id": "P08-S02", "take": 2, "speed": 1.12, "duration_s": 1.96, "gen_seconds": 9.77, "sha256": "2d04031f8716f59ee127f3fc9c2a31fc593840b10f59d2f25327578b1f977cfa"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:43:58,500 WARNING synthesis text 做透视校正， too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:44:01,037 INFO synthesis text 做透视校正，
+2026-12-08 10:44:07,159 INFO yield speech len 1.48, rtf 4.136350509282705
+
+100%|██████████| 1/1 [00:08<00:00,  8.67s/it]
+100%|██████████| 1/1 [00:08<00:00,  8.67s/it]
+{"cue_id": "P08-S03", "take": 1, "speed": 1.0, "duration_s": 1.48, "gen_seconds": 8.67, "sha256": "34bee8ae072eca7cd43b7841e97dd04f7c3c73f3eaa061e951a4d1d2a6d78414"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:44:07,185 WARNING synthesis text 做透视校正， too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:44:09,653 INFO synthesis text 做透视校正，
+2026-12-08 10:44:15,782 INFO yield speech len 1.32, rtf 4.643391659765532
+
+100%|██████████| 1/1 [00:08<00:00,  8.60s/it]
+100%|██████████| 1/1 [00:08<00:00,  8.60s/it]
+{"cue_id": "P08-S03", "take": 2, "speed": 1.12, "duration_s": 1.32, "gen_seconds": 8.6, "sha256": "4403855740d68365b24782774ef4d0b1c5eb1a12aef859c42e6658a15f330e90"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:44:15,807 WARNING synthesis text 再用图纸上已知的板边尺寸标定比例，才能量出端部到底偏了多少。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:44:18,267 INFO synthesis text 再用图纸上已知的板边尺寸标定比例，才能量出端部到底偏了多少。
+2026-12-08 10:44:37,436 INFO yield speech len 8.72, rtf 2.1983413247887147
+
+100%|██████████| 1/1 [00:21<00:00, 21.64s/it]
+100%|██████████| 1/1 [00:21<00:00, 21.64s/it]
+{"cue_id": "P08-S04", "take": 1, "speed": 1.0, "duration_s": 8.72, "gen_seconds": 21.64, "sha256": "aaa8e46e8f940dbda862a577d8042ad6eb76e54d80119c10021de012608961c2"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:44:37,477 WARNING synthesis text 再用图纸上已知的板边尺寸标定比例，才能量出端部到底偏了多少。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:44:40,065 INFO synthesis text 再用图纸上已知的板边尺寸标定比例，才能量出端部到底偏了多少。
+2026-12-08 10:44:58,050 INFO yield speech len 6.6, rtf 2.7250978440949414
+
+100%|██████████| 1/1 [00:20<00:00, 20.59s/it]
+100%|██████████| 1/1 [00:20<00:00, 20.59s/it]
+{"cue_id": "P08-S04", "take": 2, "speed": 1.32, "duration_s": 6.6, "gen_seconds": 20.59, "sha256": "bb108d676118dc6fcc42de17c0d41f839429bcaf0f83fc183e46a24bb78254ea"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:44:58,089 WARNING synthesis text 量出来是 0.69 到 0.81 英寸，大约两厘米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:45:00,571 INFO synthesis text 量出来是 0.69 到 0.81 英寸，大约两厘米。
+2026-12-08 10:45:18,065 INFO yield speech len 7.84, rtf 2.2313631918965555
+
+100%|██████████| 1/1 [00:19<00:00, 19.99s/it]
+100%|██████████| 1/1 [00:19<00:00, 19.99s/it]
+{"cue_id": "P09-S01", "take": 1, "speed": 1.0, "duration_s": 7.84, "gen_seconds": 19.99, "sha256": "11e2377c66e1d1f2d4e988891782b7a90946acd5039f49f986e22485aaf3230f"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:45:18,106 WARNING synthesis text 量出来是 0.69 到 0.81 英寸，大约两厘米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:45:20,593 INFO synthesis text 量出来是 0.69 到 0.81 英寸，大约两厘米。
+2026-12-08 10:45:37,002 INFO yield speech len 5.22, rtf 3.1435736751191006
+
+100%|██████████| 1/1 [00:18<00:00, 18.91s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.91s/it]
+{"cue_id": "P09-S01", "take": 2, "speed": 1.5, "duration_s": 5.22, "gen_seconds": 18.91, "sha256": "90be6ffe7a34557341199b3994f5937ab2eb8810909079142c4e1e5a60858168"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:45:37,042 WARNING synthesis text 这是一个范围，不是一个点。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:45:39,551 INFO synthesis text 这是一个范围，不是一个点。
+2026-12-08 10:45:48,427 INFO yield speech len 3.08, rtf 2.8815499373844693
+
+100%|██████████| 1/1 [00:11<00:00, 11.39s/it]
+100%|██████████| 1/1 [00:11<00:00, 11.39s/it]
+{"cue_id": "P09-S02", "take": 1, "speed": 1.0, "duration_s": 3.08, "gen_seconds": 11.39, "sha256": "5bd3e85509fae0ee1092276d06fd3fa63348ea6aee0c4ff4ee9551c97b6df54f"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:45:48,457 WARNING synthesis text 这是一个范围，不是一个点。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:45:50,930 INFO synthesis text 这是一个范围，不是一个点。
+2026-12-08 10:45:59,819 INFO yield speech len 2.84, rtf 3.130018627139884
+
+100%|██████████| 1/1 [00:11<00:00, 11.37s/it]
+100%|██████████| 1/1 [00:11<00:00, 11.37s/it]
+{"cue_id": "P09-S02", "take": 2, "speed": 1.08, "duration_s": 2.84, "gen_seconds": 11.37, "sha256": "da84a5e44235c0978c74a999c37fbdb9b0c88bc19ec2773360fcff6d6195ba65"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:45:59,849 WARNING synthesis text 他们把能找到的板端都量了一遍： too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:46:02,327 INFO synthesis text 他们把能找到的板端都量了一遍：
+2026-12-08 10:46:12,947 INFO yield speech len 4.12, rtf 2.577710441015299
+
+100%|██████████| 1/1 [00:13<00:00, 13.11s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.11s/it]
+{"cue_id": "P10-S01", "take": 1, "speed": 1.0, "duration_s": 4.12, "gen_seconds": 13.11, "sha256": "4bda1dfcba9db51383fd515a7b7e6df1f3237b4097f19558f4c54d812c812693"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:46:12,980 WARNING synthesis text 他们把能找到的板端都量了一遍： too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:46:15,385 INFO synthesis text 他们把能找到的板端都量了一遍：
+2026-12-08 10:46:25,773 INFO yield speech len 3.28, rtf 3.1670214926324243
+
+100%|██████████| 1/1 [00:12<00:00, 12.80s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.80s/it]
+{"cue_id": "P10-S01", "take": 2, "speed": 1.25, "duration_s": 3.28, "gen_seconds": 12.81, "sha256": "a09db8db45179f2871ff07106f6e6d573d64d0f50bfaac7176b4c59d789b256c"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:46:25,805 WARNING synthesis text 十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:46:28,343 INFO synthesis text 十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。
+2026-12-08 10:46:53,110 INFO yield speech len 11.96, rtf 2.0708549580845146
+
+100%|██████████| 1/1 [00:27<00:00, 27.32s/it]
+100%|██████████| 1/1 [00:27<00:00, 27.32s/it]
+{"cue_id": "P10-S02", "take": 1, "speed": 1.0, "duration_s": 11.96, "gen_seconds": 27.32, "sha256": "280d45e28ad7d2e7195199a612165533d31e071e676d66ead90052404afb67d9"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:46:53,159 WARNING synthesis text 十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:46:55,640 INFO synthesis text 十六个端部，七个能看出位移，五个未检出可辨位移，两个照片太模糊，两个没有照片。
+2026-12-08 10:47:19,739 INFO yield speech len 8.6, rtf 2.802146257356156
+
+100%|██████████| 1/1 [00:26<00:00, 26.59s/it]
+100%|██████████| 1/1 [00:26<00:00, 26.60s/it]
+{"cue_id": "P10-S02", "take": 2, "speed": 1.39, "duration_s": 8.6, "gen_seconds": 26.6, "sha256": "fc4d08539893983b76b92f4b131795b62cef2dbea1ab3f58b0ba64ae98466f08"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:47:19,783 WARNING synthesis text 能看出的位移，全部集中在受压斜杆和上弦之间。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:47:22,309 INFO synthesis text 能看出的位移，全部集中在受压斜杆和上弦之间。
+2026-12-08 10:47:38,507 INFO yield speech len 7.28, rtf 2.2248752824552764
+
+100%|██████████| 1/1 [00:18<00:00, 18.74s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.74s/it]
+{"cue_id": "P10-S03", "take": 1, "speed": 1.0, "duration_s": 7.28, "gen_seconds": 18.74, "sha256": "8d668d3f82ffa7502cf83e6f252049dcfb686c1db95e94479d5a7490bbe4cc91"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:47:38,546 WARNING synthesis text 能看出的位移，全部集中在受压斜杆和上弦之间。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:47:41,025 INFO synthesis text 能看出的位移，全部集中在受压斜杆和上弦之间。
+2026-12-08 10:47:56,586 INFO yield speech len 4.84, rtf 3.2152322205630215
+
+100%|██████████| 1/1 [00:18<00:00, 18.05s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.05s/it]
+{"cue_id": "P10-S03", "take": 2, "speed": 1.5, "duration_s": 4.84, "gen_seconds": 18.05, "sha256": "59352f381919388df446bc0c7c6eb1198831b55499d63e241bbc9017eae4fc55"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:47:56,621 WARNING synthesis text 照片只能说明弯了。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:47:59,121 INFO synthesis text 照片只能说明弯了。
+2026-12-08 10:48:07,227 INFO yield speech len 2.56, rtf 3.1661550514400005
+
+100%|██████████| 1/1 [00:10<00:00, 10.61s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.61s/it]
+{"cue_id": "P11-S01", "take": 1, "speed": 1.0, "duration_s": 2.56, "gen_seconds": 10.61, "sha256": "426e22b6a94d104e06d94a059055d218e2ca9fc7cc109f91d7cb7f650cf41dcb"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:48:07,254 WARNING synthesis text 照片只能说明弯了。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:48:09,878 INFO synthesis text 照片只能说明弯了。
+2026-12-08 10:48:17,455 INFO yield speech len 1.96, rtf 3.86550852230617
+
+100%|██████████| 1/1 [00:10<00:00, 10.21s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.21s/it]
+{"cue_id": "P11-S01", "take": 2, "speed": 1.3, "duration_s": 1.96, "gen_seconds": 10.21, "sha256": "57211369867a389fae46dd57f296ff747bca703e3fdef7ef981d1ac9c361d973"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:48:17,485 WARNING synthesis text 要说明这点弯曲有没有意义，得回到设计文件。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:48:19,913 INFO synthesis text 要说明这点弯曲有没有意义，得回到设计文件。
+2026-12-08 10:48:34,788 INFO yield speech len 6.6, rtf 2.2538054350650674
+
+100%|██████████| 1/1 [00:17<00:00, 17.31s/it]
+100%|██████████| 1/1 [00:17<00:00, 17.31s/it]
+{"cue_id": "P11-S02", "take": 1, "speed": 1.0, "duration_s": 6.6, "gen_seconds": 17.31, "sha256": "d84fa31178656610a8f49625427450f6238a9a23b35fdf4b35c9ed9f605412e4"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:48:34,825 WARNING synthesis text 要说明这点弯曲有没有意义，得回到设计文件。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:48:37,322 INFO synthesis text 要说明这点弯曲有没有意义，得回到设计文件。
+2026-12-08 10:48:51,300 INFO yield speech len 4.6, rtf 3.038602238116057
+
+100%|██████████| 1/1 [00:16<00:00, 16.49s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.49s/it]
+{"cue_id": "P11-S02", "take": 2, "speed": 1.43, "duration_s": 4.6, "gen_seconds": 16.49, "sha256": "a764581a0375af15ff29d7adfb6f08ef4872433d7ce6dacce2912f586f056d1a"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:48:51,334 WARNING synthesis text 主桁节点板的计算并不完整——斜杆和竖杆带来的剪切作用，没有被充分算进去。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:48:53,797 INFO synthesis text 主桁节点板的计算并不完整——斜杆和竖杆带来的剪切作用，没有被充分算进去。
+2026-12-08 10:49:13,923 INFO yield speech len 9.36, rtf 2.1501990974458876
+
+100%|██████████| 1/1 [00:22<00:00, 22.60s/it]
+100%|██████████| 1/1 [00:22<00:00, 22.60s/it]
+{"cue_id": "P11-S03", "take": 1, "speed": 1.0, "duration_s": 9.36, "gen_seconds": 22.6, "sha256": "9d56e5ddd1c65d0f478cc19b63b7c518ae79f3ace58f3a3a25a9a2ef8d05e0f5"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:49:13,967 WARNING synthesis text 主桁节点板的计算并不完整——斜杆和竖杆带来的剪切作用，没有被充分算进去。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:49:16,439 INFO synthesis text 主桁节点板的计算并不完整——斜杆和竖杆带来的剪切作用，没有被充分算进去。
+2026-12-08 10:49:36,324 INFO yield speech len 7.92, rtf 2.510738162079243
+
+100%|██████████| 1/1 [00:22<00:00, 22.37s/it]
+100%|██████████| 1/1 [00:22<00:00, 22.37s/it]
+{"cue_id": "P11-S03", "take": 2, "speed": 1.18, "duration_s": 7.92, "gen_seconds": 22.37, "sha256": "136d24d2ef6110837800dfe4e686d7b1b26242606d998b285c015c072f8faf6c"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:49:36,364 WARNING synthesis text 模型里有两个数字。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:49:39,090 INFO synthesis text 模型里有两个数字。
+2026-12-08 10:49:46,844 INFO yield speech len 2.48, rtf 3.1266373011373703
+
+100%|██████████| 1/1 [00:10<00:00, 10.49s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.49s/it]
+{"cue_id": "P12-S01", "take": 1, "speed": 1.0, "duration_s": 2.48, "gen_seconds": 10.49, "sha256": "73b0ba3f5db6b254c03cf5730aaf326e24024c923f5da00a69ac8b55fe946f09"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:49:46,874 WARNING synthesis text 模型里有两个数字。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:49:49,336 INFO synthesis text 模型里有两个数字。
+2026-12-08 10:49:56,905 INFO yield speech len 1.96, rtf 3.86190803683534
+
+100%|██████████| 1/1 [00:10<00:00, 10.04s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.04s/it]
+{"cue_id": "P12-S01", "take": 2, "speed": 1.26, "duration_s": 1.96, "gen_seconds": 10.04, "sha256": "eb72bfa53e0cb4d75322e9f7d1a4d632c02cdf67fb7b4878774e40a0d14ee625"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:49:56,933 WARNING synthesis text 照片测量的是 0.69 到 0.81 英寸；模型设定的初始偏移，是半英寸。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:49:59,348 INFO synthesis text 照片测量的是 0.69 到 0.81 英寸；模型设定的初始偏移，是半英寸。
+2026-12-08 10:50:21,576 INFO yield speech len 10.64, rtf 2.0890350404538607
+
+100%|██████████| 1/1 [00:24<00:00, 24.66s/it]
+100%|██████████| 1/1 [00:24<00:00, 24.66s/it]
+{"cue_id": "P12-S02", "take": 1, "speed": 1.0, "duration_s": 10.64, "gen_seconds": 24.66, "sha256": "13956ca781956e4e285e425cea53fdb3680a61ebd1055301e92b5d186d0626e2"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:50:21,622 WARNING synthesis text 照片测量的是 0.69 到 0.81 英寸；模型设定的初始偏移，是半英寸。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:50:24,301 INFO synthesis text 照片测量的是 0.69 到 0.81 英寸；模型设定的初始偏移，是半英寸。
+2026-12-08 10:50:45,669 INFO yield speech len 7.28, rtf 2.9351644136093475
+
+100%|██████████| 1/1 [00:24<00:00, 24.06s/it]
+100%|██████████| 1/1 [00:24<00:00, 24.06s/it]
+{"cue_id": "P12-S02", "take": 2, "speed": 1.46, "duration_s": 7.28, "gen_seconds": 24.06, "sha256": "5043caac76e12a0908d0afe7066b4bb81710ff6ee53d1dc4af79a8ba7180efa6"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:50:45,708 WARNING synthesis text 它们属于不同的节点，不能互相代入。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:50:48,164 INFO synthesis text 它们属于不同的节点，不能互相代入。
+2026-12-08 10:50:59,774 INFO yield speech len 4.64, rtf 2.5020393318143386
+
+100%|██████████| 1/1 [00:14<00:00, 14.08s/it]
+100%|██████████| 1/1 [00:14<00:00, 14.08s/it]
+{"cue_id": "P12-S03", "take": 1, "speed": 1.0, "duration_s": 4.64, "gen_seconds": 14.08, "sha256": "a622ff79fa6e399ca81c1eb077d824174dbabe0a90692de4af410073f7f3c72d"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:50:59,806 WARNING synthesis text 它们属于不同的节点，不能互相代入。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:51:02,238 INFO synthesis text 它们属于不同的节点，不能互相代入。
+2026-12-08 10:51:13,359 INFO yield speech len 3.74, rtf 2.973617716906542
+
+100%|██████████| 1/1 [00:13<00:00, 13.56s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.56s/it]
+{"cue_id": "P12-S03", "take": 2, "speed": 1.24, "duration_s": 3.74, "gen_seconds": 13.56, "sha256": "67767240d3c937272ddf1133efb4d18785928cc4dd054e24d6032e79d409637b"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:51:13,391 WARNING synthesis text 先做一个假设：板面是平的。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:51:15,847 INFO synthesis text 先做一个假设：板面是平的。
+2026-12-08 10:51:25,765 INFO yield speech len 3.76, rtf 2.6376305742466704
+
+100%|██████████| 1/1 [00:12<00:00, 12.38s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.38s/it]
+{"cue_id": "P13-S01", "take": 1, "speed": 1.0, "duration_s": 3.76, "gen_seconds": 12.39, "sha256": "3bec9410ce041261d70243e9ec71f2253cdc4c231be437cdf371a73db4de61c2"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:51:25,798 WARNING synthesis text 先做一个假设：板面是平的。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:51:28,262 INFO synthesis text 先做一个假设：板面是平的。
+2026-12-08 10:51:38,043 INFO yield speech len 2.86, rtf 3.4197864832578007
+
+100%|██████████| 1/1 [00:12<00:00, 12.25s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.25s/it]
+{"cue_id": "P13-S01", "take": 2, "speed": 1.31, "duration_s": 2.86, "gen_seconds": 12.26, "sha256": "a322c006230ef95bcf7d566c3662d228bca902279183d3c3f8e38ce3d785acc9"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:51:38,072 WARNING synthesis text 模型显示，失稳时，斜杆上端会向桥内侧偏移。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:51:40,597 INFO synthesis text 模型显示，失稳时，斜杆上端会向桥内侧偏移。
+2026-12-08 10:51:54,712 INFO yield speech len 6.48, rtf 2.1782587707778553
+
+100%|██████████| 1/1 [00:16<00:00, 16.65s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.65s/it]
+{"cue_id": "P13-S02", "take": 1, "speed": 1.0, "duration_s": 6.48, "gen_seconds": 16.65, "sha256": "3c365b2e05e6fe5a4b7cc7f614b003683c49d22c8d57943f3344883333168a27"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:51:54,747 WARNING synthesis text 模型显示，失稳时，斜杆上端会向桥内侧偏移。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:51:57,202 INFO synthesis text 模型显示，失稳时，斜杆上端会向桥内侧偏移。
+2026-12-08 10:52:10,959 INFO yield speech len 4.62, rtf 2.977688436384325
+
+100%|██████████| 1/1 [00:16<00:00, 16.22s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.22s/it]
+{"cue_id": "P13-S02", "take": 2, "speed": 1.4, "duration_s": 4.62, "gen_seconds": 16.22, "sha256": "d7d861f6f79aa122f43d2572fb8e248af72512e4073ec7e3cf7615b2e095e9b3"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:52:10,991 WARNING synthesis text 再把照片里的弯曲方向输入进去。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:52:13,440 INFO synthesis text 再把照片里的弯曲方向输入进去。
+2026-12-08 10:52:23,863 INFO yield speech len 4.04, rtf 2.5799540599974073
+
+100%|██████████| 1/1 [00:12<00:00, 12.88s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.88s/it]
+{"cue_id": "P14-S01", "take": 1, "speed": 1.0, "duration_s": 4.04, "gen_seconds": 12.88, "sha256": "492c258404ca8de06b1f55da4932b2d5152e4d77b84b6d47f7fa5f771223e054"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:52:23,896 WARNING synthesis text 再把照片里的弯曲方向输入进去。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:52:26,741 INFO synthesis text 再把照片里的弯曲方向输入进去。
+2026-12-08 10:52:36,874 INFO yield speech len 3.3, rtf 3.0708169214653247
+
+100%|██████████| 1/1 [00:12<00:00, 12.99s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.99s/it]
+{"cue_id": "P14-S01", "take": 2, "speed": 1.22, "duration_s": 3.3, "gen_seconds": 12.99, "sha256": "8cbf438911d122c56e0f30c18244287970febd17f7c18cd148c5b0e0f568b4a6"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:52:36,906 WARNING synthesis text 同一个视角、同一个尺度，上端转向了桥外侧。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:52:39,392 INFO synthesis text 同一个视角、同一个尺度，上端转向了桥外侧。
+2026-12-08 10:52:53,655 INFO yield speech len 6.32, rtf 2.2568723068961614
+
+100%|██████████| 1/1 [00:16<00:00, 16.76s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.76s/it]
+{"cue_id": "P14-S02", "take": 1, "speed": 1.0, "duration_s": 6.32, "gen_seconds": 16.76, "sha256": "c502e5ec14eac603a6247f6ad107101f4c7e2b37f0dbdd86341381f59adfa877"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:52:53,692 WARNING synthesis text 同一个视角、同一个尺度，上端转向了桥外侧。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:52:56,174 INFO synthesis text 同一个视角、同一个尺度，上端转向了桥外侧。
+2026-12-08 10:53:09,699 INFO yield speech len 4.6, rtf 2.9400409822878633
+
+100%|██████████| 1/1 [00:16<00:00, 16.02s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.02s/it]
+{"cue_id": "P14-S02", "take": 2, "speed": 1.37, "duration_s": 4.6, "gen_seconds": 16.02, "sha256": "36c4bf8e1dec54527324b8c01bf5d3549704a2d7174539088d546e06e443a96b"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:53:09,733 WARNING synthesis text 残骸给出的方向，是外侧。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:53:12,195 INFO synthesis text 残骸给出的方向，是外侧。
+2026-12-08 10:53:22,354 INFO yield speech len 3.92, rtf 2.5916611053505725
+
+100%|██████████| 1/1 [00:12<00:00, 12.63s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.63s/it]
+{"cue_id": "P15-S01", "take": 1, "speed": 1.0, "duration_s": 3.92, "gen_seconds": 12.63, "sha256": "05c347a65b8838d817c99656501a6f69953ca5a15a1f4f59575b3d8ef113bec2"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:53:22,386 WARNING synthesis text 残骸给出的方向，是外侧。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:53:24,957 INFO synthesis text 残骸给出的方向，是外侧。
+2026-12-08 10:53:34,744 INFO yield speech len 2.64, rtf 3.707127318237767
+
+100%|██████████| 1/1 [00:12<00:00, 12.37s/it]
+100%|██████████| 1/1 [00:12<00:00, 12.37s/it]
+{"cue_id": "P15-S01", "take": 2, "speed": 1.48, "duration_s": 2.64, "gen_seconds": 12.37, "sha256": "d3be0daa66d9d3042cd10a661b40e228fb7015dfd3b15346691d929e3613d469"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:53:34,773 WARNING synthesis text 含弯曲的模型，预测方向与它相同； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:53:37,304 INFO synthesis text 含弯曲的模型，预测方向与它相同；
+2026-12-08 10:53:50,866 INFO yield speech len 5.8, rtf 2.3383277860181084
+
+100%|██████████| 1/1 [00:16<00:00, 16.10s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.10s/it]
+{"cue_id": "P15-S02", "take": 1, "speed": 1.0, "duration_s": 5.8, "gen_seconds": 16.1, "sha256": "52cf64440cdaf5663a2815d174abc78b95b66b4aa9797e1a168916dcf7777c0b"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:53:50,902 WARNING synthesis text 含弯曲的模型，预测方向与它相同； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:53:53,441 INFO synthesis text 含弯曲的模型，预测方向与它相同；
+2026-12-08 10:54:06,420 INFO yield speech len 3.86, rtf 3.362432600920682
+
+100%|██████████| 1/1 [00:15<00:00, 15.53s/it]
+100%|██████████| 1/1 [00:15<00:00, 15.53s/it]
+{"cue_id": "P15-S02", "take": 2, "speed": 1.5, "duration_s": 3.86, "gen_seconds": 15.53, "sha256": "3b09c35059315aefde42c2a134c8a2d4067b9e9bff622b693a3c769f3c3e141e"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:54:06,450 WARNING synthesis text 这支持把初始几何取为含弯曲，但不能说明失稳之后的全过程——那需要动态求解。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:54:08,887 INFO synthesis text 这支持把初始几何取为含弯曲，但不能说明失稳之后的全过程——那需要动态求解。
+2026-12-08 10:54:31,059 INFO yield speech len 10.52, rtf 2.1076403643241854
+
+100%|██████████| 1/1 [00:24<00:00, 24.62s/it]
+100%|██████████| 1/1 [00:24<00:00, 24.62s/it]
+{"cue_id": "P15-S03", "take": 1, "speed": 1.0, "duration_s": 10.52, "gen_seconds": 24.62, "sha256": "e2ef05333ad46c94aa094f1ec2e3d87b6038a1b0ef7520c0f91d96d332bc9fa6"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:54:31,104 WARNING synthesis text 这支持把初始几何取为含弯曲，但不能说明失稳之后的全过程——那需要动态求解。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:54:33,623 INFO synthesis text 这支持把初始几何取为含弯曲，但不能说明失稳之后的全过程——那需要动态求解。
+2026-12-08 10:54:55,041 INFO yield speech len 8.14, rtf 2.6312247248187988
+
+100%|██████████| 1/1 [00:23<00:00, 23.95s/it]
+100%|██████████| 1/1 [00:23<00:00, 23.95s/it]
+{"cue_id": "P15-S03", "take": 2, "speed": 1.29, "duration_s": 8.14, "gen_seconds": 23.95, "sha256": "45aff32415c49c0a28edd6721fac54629813333a40a5005646032b5260bc7d3f"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:54:55,083 WARNING synthesis text NTSB 认定的可能原因是： too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:54:57,687 INFO synthesis text NTSB 认定的可能原因是：
+2026-12-08 10:55:06,882 INFO yield speech len 2.7, rtf 3.405713152002405
+
+100%|██████████| 1/1 [00:11<00:00, 11.81s/it]
+100%|██████████| 1/1 [00:11<00:00, 11.81s/it]
+{"cue_id": "P16-S01", "take": 1, "speed": 1.2, "duration_s": 2.7, "gen_seconds": 11.81, "sha256": "027de135cd350b71d0e20889e60c606da12ae6fec6f6cf84a5ab339a2c03fc51"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:55:06,911 WARNING synthesis text U10 节点板承载力不足，源于设计错误； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:55:09,648 INFO synthesis text U10 节点板承载力不足，源于设计错误；
+2026-12-08 10:55:22,321 INFO yield speech len 4.6, rtf 2.7549363737520967
+
+100%|██████████| 1/1 [00:15<00:00, 15.42s/it]
+100%|██████████| 1/1 [00:15<00:00, 15.42s/it]
+{"cue_id": "P16-S02", "take": 1, "speed": 1.2, "duration_s": 4.6, "gen_seconds": 15.42, "sha256": "e7259a1b98ea4913d71433c1061c109d0331147b81e107cffe757573ab07d4df"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:55:22,353 WARNING synthesis text U10 节点板承载力不足，源于设计错误； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:55:24,989 INFO synthesis text U10 节点板承载力不足，源于设计错误；
+2026-12-08 10:55:37,546 INFO yield speech len 4.02, rtf 3.1232161901483493
+
+100%|██████████| 1/1 [00:15<00:00, 15.20s/it]
+100%|██████████| 1/1 [00:15<00:00, 15.20s/it]
+{"cue_id": "P16-S02", "take": 2, "speed": 1.37, "duration_s": 4.02, "gen_seconds": 15.2, "sha256": "1a57fe667230e56b2cdf69ebec57ba1ce3ee1e0948b5b91fa8a0ef361b7cf9b9"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:55:37,578 WARNING synthesis text 改造增重，加上当天交通与集中施工荷载，使它失效。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:55:40,057 INFO synthesis text 改造增重，加上当天交通与集中施工荷载，使它失效。
+2026-12-08 10:55:56,392 INFO yield speech len 6.3, rtf 2.593001297542027
+
+100%|██████████| 1/1 [00:18<00:00, 18.83s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.83s/it]
+{"cue_id": "P16-S03", "take": 1, "speed": 1.2, "duration_s": 6.3, "gen_seconds": 18.83, "sha256": "9012b04699527a979b4875eb42007f47ca8820c2968f6220f70272109cefda40"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:55:56,429 WARNING synthesis text 改造增重，加上当天交通与集中施工荷载，使它失效。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:55:58,929 INFO synthesis text 改造增重，加上当天交通与集中施工荷载，使它失效。
+2026-12-08 10:56:15,024 INFO yield speech len 5.1, rtf 3.1558509901458143
+
+100%|██████████| 1/1 [00:18<00:00, 18.61s/it]
+100%|██████████| 1/1 [00:18<00:00, 18.61s/it]
+{"cue_id": "P16-S03", "take": 2, "speed": 1.48, "duration_s": 5.1, "gen_seconds": 18.61, "sha256": "0ea63413f52281ffedf288b66097b36b00b6ec756ec0a523aedcec7b75ca7cf4"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:56:15,060 WARNING synthesis text 设计审查与质量控制不足，促成了这个错误； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:56:17,512 INFO synthesis text 设计审查与质量控制不足，促成了这个错误；
+2026-12-08 10:56:31,798 INFO yield speech len 5.46, rtf 2.6165561361627265
+
+100%|██████████| 1/1 [00:16<00:00, 16.75s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.75s/it]
+{"cue_id": "P16-S04", "take": 1, "speed": 1.2, "duration_s": 5.46, "gen_seconds": 16.75, "sha256": "1a6591e61b522d577144327b9ababf7e26cddbd25253264d57dba2711f232c9d"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:56:31,833 WARNING synthesis text 设计审查与质量控制不足，促成了这个错误； too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:56:34,302 INFO synthesis text 设计审查与质量控制不足，促成了这个错误；
+2026-12-08 10:56:48,171 INFO yield speech len 4.36, rtf 3.1810940405644406
+
+100%|██████████| 1/1 [00:16<00:00, 16.35s/it]
+100%|██████████| 1/1 [00:16<00:00, 16.35s/it]
+{"cue_id": "P16-S04", "take": 2, "speed": 1.5, "duration_s": 4.36, "gen_seconds": 16.35, "sha256": "5feb008cf112569bd21cef14f061098e5d65141a5d61c1eab281d8e87cf0240d"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 10:56:48,203 WARNING synthesis text 检查与荷载评级的不足，促成了事故。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 10:56:50,934 INFO synthesis text 检查与荷载评级的不足，促成了事故。
+2026-12-08 10:57:01,630 INFO yield speech len 3.5, rtf 3.05588436126709
+
+100%|██████████| 1/1 [00:13<00:00, 13.44s/it]
+100%|██████████| 1/1 [00:13<00:00, 13.44s/it]
+{"cue_id": "P16-S05", "take": 1, "speed": 1.2, "duration_s": 3.5, "gen_seconds": 13.44, "sha256": "1813a1b8e47382bd84019631d61659a22b4535d42c0483fa4ce519f72c644c32"}
+{"done": 44, "over_window": ["P02-S01", "P05-S01", "P05-S03", "P09-S01", "P15-S02"], "speeds": [1.08, 1.12, 1.16, 1.18, 1.19, 1.2, 1.22, 1.24, 1.25, 1.26, 1.28, 1.29, 1.3, 1.31, 1.32, 1.33, 1.34, 1.37, 1.39, 1.4, 1.41, 1.42, 1.43, 1.46, 1.48, 1.5], "metadata": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\11_WP-B_S2_CosyVoice3正式旁白制作\\logs\\03_generation_metadata_s2.json"}
