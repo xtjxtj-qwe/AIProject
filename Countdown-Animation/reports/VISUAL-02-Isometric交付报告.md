@@ -3,7 +3,7 @@
 > 任务书：`Countdown-Animation/tasks/COUNTDOWN-VISUAL-02_Isometric等距3D风格测试.md`
 > 基线：`e39ad77`（VISUAL-02 任务书提交；此前 ASSET-01 完成于 `c24e2ec`，VISUAL-01 完成于 `dadfe7a`）
 > 仓库：`xtjxtj-qwe/AIProject`，分支 `main`
-> 本轮代码提交：见 §11（提交后回填，回填会产生一个独立的 report-SHA 提交）
+> 本轮代码提交：`d37fbe7d003d92db84f7ee0a6ef0139d64ac46bf`（代码/产物），本报告所在的回填提交为其子提交
 > 状态：**风格测试完成，暂停等待审核**；没有开始第三种风格，没有回头改 2.5D，没有动 T131。
 
 ## 1. 结论
@@ -270,8 +270,9 @@ ffmpeg -y -i reports/render/countdown-15s-isometric-silent.mp4 \
 
 ## 11. 提交与暂停
 
-- 基线：`e39ad77`
-- 本轮代码与产物提交：`<待回填>`
-- 报告 SHA 回填提交：`<待回填>`
+- 基线：`e39ad77`（VISUAL-02 任务书提交）
+- 本轮代码与产物提交：`d37fbe7d003d92db84f7ee0a6ef0139d64ac46bf`
+  - GitHub：`https://github.com/xtjxtj-qwe/AIProject/commit/d37fbe7d003d92db84f7ee0a6ef0139d64ac46bf`
+- 报告 SHA 回填提交：本文件所在的提交（其父提交即上面的代码提交）
 
 本轮完成后暂停，等待审核；不自行开始第三种风格（3D 卡通 / 科幻 HUD / 2D 动态图形 / Low Poly），不回改 2.5D，不修改 T131。
