@@ -248,7 +248,7 @@ for (const [relativePath, content] of outputs) {
   const absolute = join(root, relativePath);
   if (checkOnly) {
     const current = existsSync(absolute) ? readFileSync(absolute, 'utf8') : '';
-    if (current !== content) failures.push(relativePath);
+    if (current.replaceAll('\r\n', '\n') !== content.replaceAll('\r\n', '\n')) failures.push(relativePath);
   } else {
     mkdirSync(dirname(absolute), {recursive: true});
     writeFileSync(absolute, content, 'utf8');

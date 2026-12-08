@@ -12,12 +12,14 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
  * BASE-02 经任务书授权修订基准（330 声音切断 + 风格摄影机边界）；
  * 哈希随之更新，用来防止后续无意改动基准正文。
  */
-const BASELINE_SHA256 = 'ff2271793f82e413faec00bd7d6c4ac73cb1539b147ebe91084931822dbcf5f2';
+// 统一按 LF 规范化后哈希正文，避免 Windows CRLF / Linux LF 造成误报。
+const BASELINE_SHA256 = 'bf6a3d9f02afc87d298d5d16a05462b9a71d72076c7b16cecfee52e19e89be37';
 
 test('统一视听基准与 BASE-02 修订版一致', () => {
   const file = join(root, 'docs/统一视听基准_V1.1.md');
   assert.ok(existsSync(file), '缺少基准文件');
-  const hash = createHash('sha256').update(readFileSync(file)).digest('hex');
+  const normalized = readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+  const hash = createHash('sha256').update(normalized, 'utf8').digest('hex');
   assert.equal(hash, BASELINE_SHA256, '基准文件被改动过');
 });
 

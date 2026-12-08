@@ -162,6 +162,32 @@ npm run render:iso   # 无声画面 → FFmpeg 原样封装 master 音频
 
 产物：`reports/render/countdown-15s-isometric.mp4`、关键帧联系表 `reports/render/visual02-isometric-contact-sheet.png`、交付报告 `reports/VISUAL-02-Isometric交付报告.md`。
 
+
+## 3D 卡通（VISUAL-03）
+
+合成 ID：`Countdown15Cartoon3D`。450 帧 / 30fps / 1920×1080，默认 props 与既有版本一致：
+
+```json
+{"debug": false, "subtitleLang": "zh", "audioMix": "master"}
+```
+
+这一版用**真正的透视相机 + 有体积的街区 + 卡通比例角色**，不是 2.5D 分层，也不是正交等距：
+
+- `camera.ts` / `CartoonCameraRig`：五段透视机位 S01–S05；90/180/330/390 为切点，330 与 390 两侧逐值连续；330 之后相机仍绕行/推近。
+- `CartoonCity`：复用等距版的世界布局数据，改为彩色卡通体块、程序化窗格、橙红屋顶、雨棚、树/路灯/长椅/花坛/护柱；S05 方向补了街区天际线，避免街道尽头空成天空。
+- `CartoonFigure` / `CartoonCrowd`：约 4.5 头身、胶囊四肢、大眼白+瞳孔、简化鼻/嘴的卡通角色；仍只消费 `CharacterAsset + CharacterMotion`。群演和车辆/飞鸟/树叶读 `worldFrame`，330 后冻结；主角读真实帧。
+- `CartoonHud`：复用 `hud.json` 锚点，用 `projectCartoonPoint` 做与 Three.js 同几何的 CPU 透视投影；329=`00:01`、330=`00:00`、S05 末帧=`00:09`。
+- `CartoonLighting` / `CartoonAtmosphere`：暖主光、冷补光、半球光、软阴影、轻暗角。
+- 音频：只放 `AudioLayer mix="master"`，原样复用 `public/audio/countdown-15s-master.wav`；不重新生成、不改混音。
+
+渲染：
+
+```bash
+npm run render:cartoon3d
+```
+
+无 GPU 的 Linux 云主机上使用 `--gl=angle --browser-executable=/usr/local/bin/chromium`；Windows 本机可直接用默认 Chrome。成片：`reports/render/countdown-15s-cartoon3d.mp4`。
+
 ## 增加一种视觉风格（后续阶段）
 
 1. 复制 `src/world/` 与 `src/overlay/` 到 `src/styles/<style-id>/`，改实现，不改语义。
