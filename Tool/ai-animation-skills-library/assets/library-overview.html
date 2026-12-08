@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 动画 Skills 技能库 · 分析与选型</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#151b23; --panel2:#1b232d; --line:#2a3441;
+    --txt:#e6edf3; --muted:#8b98a5; --accent:#6ea8fe; --accent2:#7ee787;
+    --warn:#f2cc60; --red:#ff7b72; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1240px;margin:0 auto;padding:40px 24px 80px}
+  header h1{font-size:32px;margin:0 0 8px;letter-spacing:.5px}
+  header p{color:var(--muted);margin:0 0 24px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;color:var(--accent)}
+  .stat span{font-size:12px;color:var(--muted)}
+  h2{font-size:20px;margin:36px 0 14px;border-left:3px solid var(--accent);padding-left:10px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+  button:hover{border-color:var(--accent)}
+  button.on{background:var(--accent);color:#0d1117;border-color:var(--accent);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card h3 small{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#223049;color:var(--accent);margin:0 6px 8px 0}
+  .tag.installed{background:#1d3527;color:var(--accent2)}
+  .tag.warn{background:#3a2f13;color:var(--warn)}
+  .desc{color:var(--txt);font-size:14px;margin:4px 0 10px}
+  .kv{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;font-size:13px;margin-bottom:10px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0}
+  .kv.quick{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(128,128,128,.35)}
+  details{border-top:1px solid var(--line);padding-top:8px}
+  summary{cursor:pointer;color:var(--accent);font-size:13px}
+  details p{font-size:13px;color:#c6d0da;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border-radius:10px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);font-weight:600}
+  .yes{color:var(--accent2)} .no{color:var(--muted)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  .step b{color:var(--warn)}
+  .arrow{color:var(--muted)}
+  .note{background:#1d232c;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:6px;padding:12px 16px;font-size:13px;color:#cbd5df;margin-top:12px}
+  code{background:#0b1016;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px;color:var(--accent2)}
+  footer{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+  @media(max-width:840px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 动画 Skills 技能库</h1>
+  <p>44 个条目的分类、对比与选型（每张卡片均含定位 / 核心优势 / 适合场景 / 使用提醒 / 结论五字段） · 核实至 2026-12-07 · 来源：各仓库官方文档、GitHub API、skills.sh 与项目官网。第 10 条含 threejs.cc 案例层；第 6 条含 HyperFrames 官方 5 子技能专题。</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>44</b><span>已收录条目</span></div>
+  <div class="stat"><b>8</b><span>分类范式</span></div>
+  <div class="stat"><b>18</b><span>本机已装相关技能</span></div>
+  <div class="stat"><b>0</b><span>本次安装数量</span></div>
+</div>
+
+<h2>一、九类分组</h2>
+<table>
+  <tr><th>范式</th><th>技能</th><th>本质</th></tr>
+  <tr><td>直接出片型</td><td>OpenMotion、Lemo-Opuscar、Animate、Vibe Knowledge Film、Manim Skill</td><td>从需求到 MP4 端到端</td></tr>
+  <tr><td>AI 云端素材</td><td>AI Video Generation、AI Avatar Video</td><td>belt CLI 调 40+ 托管模型出片段，联网 + 账号 + 按量计费</td></tr>
+  <tr><td>风格资产型</td><td>MG Styles 15、Lemo-Opuscar</td><td>提示词 / 风格规范 / 源码样板</td></tr>
+  <tr><td>引擎框架型</td><td>HyperFrames（含 5 个官方子技能专题）、Remotion Skills、OpenMotion</td><td>确定性渲染、项目规范</td></tr>
+  <tr><td>方法知识型</td><td>Motion Design Skill、Three.js Skills（外挂 threejs.cc 案例层）</td><td>提升 agent 写法正确率；案例层提供效果参考与源码线索，不出片</td></tr>
+  <tr><td>音频 / 字幕层</td><td>ElevenLabs Skills、Captions（remotion-captions）</td><td>配音音频与字幕对齐、高亮，叠加到出片引擎上</td></tr>
+  <tr><td>生产 / 剪辑工程型</td><td>OpenMontage、video-shotcraft、ffmpeg-skill、anything2explainer、chengfeng-videocut、herk-edit-kit</td><td>流水线治理、镜头库、本地后期、中文口播剪辑与短视频预设</td></tr>
+  <tr><td>场景 / 特效 / 工作流 / 输出工具链</td><td>Blender MCP、Lottie、rembg、Real-ESRGAN、EffectCraft、Meng To Skills、unslop、ComfyUI、Impeccable、Taste Skill、Hallmark</td><td>3D 场景、矢量动效、抠图超分、特效合成、生成节点、界面打磨</td></tr>
+  <tr><td>精剪 / B-roll / 动效校正</td><td>video-use、onetake、gbro-collage-broll、motionmaxxing、motion-graphics、motion-video-kit、SeeCut</td><td>长素材精剪、一镜到底、风格化 B-roll、成片级镜头组、动效纠偏、商单广告、网感口播</td></tr>
+  <tr><td>导演 / 镜头 / 绑定层</td><td>film-director-ai、seedance-sequence、seedance-continuation、seedance-camera、seedance-motion、2d-character-rig-animation</td><td>本机已装：分镜与诊断、跨镜状态、续接、单镜运镜与动作契约、2D 角色绑定</td></tr>
+</table>
+<div class="note"><b>统一五字段</b>：定位 / 核心优势 / 适合场景 / 使用提醒 / 结论。每张卡片默认展开，先看五字段再决定是否展开深度档案。<br>按用户第三批的分类维度：场景（HyperFrames、Remotion、Blender MCP、Three.js）→ 特效（Lottie、rembg、Real-ESRGAN、EffectCraft）→ 工作流（Meng To Skills、unslop、ComfyUI、Remotion Skills）→ 输出（Impeccable、Taste Skill、Hallmark、FFmpeg）。其中 HyperFrames / Remotion / Remotion Skills / Three.js / FFmpeg 已收录在前文条目，按重复跳过。</div>
+
+<h2>二、技能清单（点击展开详情）</h2>
+<div class="toolbar" id="bar">
+  <button class="on" data-f="all">全部 44</button>
+  <button data-f="piece">端到端出片</button>
+  <button data-f="asset">风格资产</button>
+  <button data-f="engine">引擎框架</button>
+  <button data-f="knowledge">方法知识</button>
+  <button data-f="audio">音频 / 字幕</button>
+  <button data-f="production">生产 / 剪辑</button>
+  <button data-f="scene3d">3D 场景</button>
+  <button data-f="fx">特效素材</button>
+  <button data-f="workflow">工作流</button>
+  <button data-f="ui">界面打磨</button>
+  <button data-f="aigen">AI 云端生成</button>
+  <button data-f="cut">精剪 / B-roll</button>
+  <button data-f="direct">导演 / 镜头 / 绑定</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<h2>三、能力矩阵</h2>
+<table>
+  <tr><th>Skill</th><th>出片</th><th>可编辑源码</th><th>风格预设</th><th>参考输入</th><th>许可</th></tr>
+  <tr><td>OpenMotion</td><td class="yes">✓</td><td class="yes">✓</td><td>模板库</td><td>视频/链接</td><td>Apache-2.0</td></tr>
+  <tr><td>Lemo-Opuscar</td><td class="yes">✓</td><td class="yes">✓</td><td>99 种</td><td>3 风格需生图</td><td>混合，商用需授权</td></tr>
+  <tr><td>Animate</td><td class="yes">✓</td><td class="yes">✓</td><td>7 + 自定义</td><td>图/视频/网页</td><td>MIT</td></tr>
+  <tr><td>Vibe Knowledge Film</td><td class="yes">✓</td><td class="yes">✓</td><td>2 种</td><td class="no">—</td><td>MIT*</td></tr>
+  <tr><td>MG Styles 15</td><td class="no">样板</td><td class="yes">✓</td><td>15 套</td><td class="no">—</td><td>MIT</td></tr>
+  <tr><td>HyperFrames</td><td class="yes">✓</td><td class="yes">✓</td><td>Catalog 块</td><td>自带素材</td><td>Apache-2.0</td></tr>
+  <tr><td>Remotion Skills</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td>媒体</td><td>见仓库</td></tr>
+  <tr><td>Motion Design Skill</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>MIT</td></tr>
+  <tr><td>Manim Skill</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td>论文/PDF</td><td>Apache-2.0</td></tr>
+  <tr><td>Three.js Skills</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>MIT</td></tr>
+  <tr><td>ElevenLabs Skills</td><td class="no">仅音频</td><td class="no">—</td><td>音色库</td><td>文本/音频</td><td>MIT</td></tr>
+  <tr><td>Captions 字幕专题</td><td class="no">—</td><td class="yes">Caption JSON</td><td class="no">—</td><td>音视频</td><td>随 Remotion</td></tr>
+  <tr><td>OpenMontage</td><td class="yes">✓</td><td class="yes">工程+审计</td><td>模板/素材库</td><td>视频/链接</td><td>AGPLv3</td></tr>
+  <tr><td>video-shotcraft</td><td class="yes">✓</td><td class="yes">Remotion 工程</td><td>124 卡</td><td>产品信息</td><td>Apache-2.0*</td></tr>
+  <tr><td>ffmpeg-skill</td><td class="yes">剪辑</td><td class="no">—</td><td class="no">—</td><td>本地素材</td><td>MIT</td></tr>
+  <tr><td>anything2explainer</td><td class="yes">✓</td><td class="yes">Remotion 源码</td><td>单一风格</td><td>主题/文档</td><td>Noncommercial</td></tr>
+  <tr><td>chengfeng-videocut</td><td class="yes">✓</td><td class="yes">Studio 工程</td><td class="no">—</td><td>口播素材</td><td>Apache-2.0*</td></tr>
+  <tr><td>herk-edit-kit</td><td class="yes">✓</td><td class="yes">HyperFrames 工程</td><td>406 卡</td><td>自有素材</td><td>MIT*</td></tr>
+  <tr><td>Blender MCP</td><td class="no">.blend</td><td class="yes">3D 场景</td><td class="no">—</td><td>自然语言</td><td>GPL-3.0</td></tr>
+  <tr><td>Lottie</td><td class="no">播放器</td><td class="yes">JSON/.lottie</td><td class="no">—</td><td>AE 导出</td><td>MIT</td></tr>
+  <tr><td>rembg</td><td class="no">抠图</td><td class="yes">透明 PNG</td><td class="no">—</td><td>图片</td><td>MIT</td></tr>
+  <tr><td>Real-ESRGAN</td><td class="no">修复</td><td class="yes">放大图/帧</td><td class="no">—</td><td>低清素材</td><td>BSD-3-Clause</td></tr>
+  <tr><td>EffectCraft</td><td class="yes">✓</td><td class="yes">.ecproj</td><td>308 特效</td><td>图层/关键帧</td><td>Apache-2.0 / MIT*</td></tr>
+  <tr><td>Meng To Skills</td><td class="no">—</td><td class="yes">prompt/规范</td><td>14 种 SVG 插画</td><td>录屏/截图</td><td>MIT</td></tr>
+  <tr><td>unslop</td><td class="no">改界面</td><td class="yes">改后页面</td><td class="no">—</td><td>页面/网址</td><td>CC-BY-4.0</td></tr>
+  <tr><td>ComfyUI</td><td class="yes">生成素材</td><td class="yes">工作流 JSON</td><td>模型生态</td><td>图/视/音/3D</td><td>GPL-3.0</td></tr>
+  <tr><td>Impeccable</td><td class="no">改界面</td><td class="yes">改后页面</td><td class="no">—</td><td>现有页面</td><td>Apache-2.0</td></tr>
+  <tr><td>Taste Skill</td><td class="no">建网页</td><td class="yes">网站工程</td><td>配色/字体/11 hero</td><td>客户 brief</td><td>MIT</td></tr>
+  <tr><td>Hallmark</td><td class="no">建网页</td><td class="yes">HTML/CSS</td><td>50 套材料主题</td><td>URL/服务器</td><td>MIT</td></tr>
+  <tr><td>seedance-camera</td><td class="no">提示词</td><td class="yes">镜头契约</td><td>镜头语法</td><td>参考视频/图</td><td>MIT</td></tr>
+  <tr><td>seedance-motion</td><td class="no">提示词</td><td class="yes">动作契约</td><td>动作参考</td><td>参考视频</td><td>MIT</td></tr>
+  <tr><td>seedance-sequence</td><td class="no">序列状态</td><td class="yes">镜头卡/胶囊</td><td>导演脊梁</td><td>故事/素材</td><td>MIT</td></tr>
+  <tr><td>seedance-continuation</td><td class="no">续镜提示词</td><td class="yes">状态胶囊</td><td class="no">—</td><td>末帧/片段</td><td>MIT</td></tr>
+  <tr><td>film-director-ai</td><td class="no">分镜方案</td><td class="yes">分镜/提示词</td><td>视觉板/四宫格</td><td>故事/分镜</td><td>无明确 LICENSE</td></tr>
+  <tr><td>2d-character-rig-animation</td><td class="no">Rig 资产</td><td class="yes">SVG/manifest</td><td>姿态/表情库</td><td>角色设计稿</td><td>无明确 LICENSE</td></tr>
+</table>
+<div class="note">* Vibe Knowledge Film 的部分参考文档与示例含第三方版权内容，不可作为自己的作品发布。</div>
+
+<h2>四、快速决策路径</h2>
+<div class="flow">
+  <span class="step"><b>参考视频同款？</b> → OpenMotion</span><span class="arrow">·</span>
+  <span class="step"><b>数学/论文？</b> → Manim Skill</span><span class="arrow">·</span>
+  <span class="step"><b>抖音科普？</b> → Vibe Knowledge Film</span><span class="arrow">·</span>
+  <span class="step"><b>多风格尝试？</b> → Lemo-Opuscar</span><span class="arrow">·</span>
+  <span class="step"><b>数据榜单？</b> → Remotion Skills</span><span class="arrow">·</span>
+  <span class="step"><b>动效生硬？</b> → Motion Design Skill</span><span class="arrow">·</span>
+  <span class="step"><b>3D 代码怕过时？</b> → Three.js Skills</span><span class="arrow">·</span>
+  <span class="step"><b>找 3D 案例/源码？</b> → threejs.cc（见 #10 档案）</span><span class="arrow">·</span>
+  <span class="step"><b>要 AI 配音？</b> → ElevenLabs</span><span class="arrow">·</span>
+  <span class="step"><b>要自动字幕？</b> → Captions</span><span class="arrow">·</span>
+  <span class="step"><b>搭生产线？</b> → OpenMontage</span><span class="arrow">·</span>
+  <span class="step"><b>产品广告镜头？</b> → video-shotcraft</span><span class="arrow">·</span>
+  <span class="step"><b>本地保密剪？</b> → ffmpeg-skill</span><span class="arrow">·</span>
+  <span class="step"><b>中文口播？</b> → chengfeng-videocut</span><span class="arrow">·</span>
+  <span class="step"><b>只发 Shorts？</b> → herk-edit-kit</span><span class="arrow">·</span>
+  <span class="step"><b>真实 3D 场景？</b> → Blender MCP</span><span class="arrow">·</span>
+  <span class="step"><b>要抠图？</b> → rembg</span><span class="arrow">·</span>
+  <span class="step"><b>低清要放大？</b> → Real-ESRGAN</span><span class="arrow">·</span>
+  <span class="step"><b>UI 矢量动效？</b> → Lottie</span><span class="arrow">·</span>
+  <span class="step"><b>复杂特效合成？</b> → EffectCraft</span><span class="arrow">·</span>
+  <span class="step"><b>连接生成节点？</b> → ComfyUI</span><span class="arrow">·</span>
+  <span class="step"><b>参考转 prompt？</b> → Meng To Skills</span><span class="arrow">·</span>
+  <span class="step"><b>界面去 AI 味？</b> → unslop / Impeccable / Hallmark 三选一</span><span class="arrow">·</span>
+  <span class="step"><b>定美术方向？</b> → Taste Skill</span><span class="arrow">·</span>
+  <span class="step"><b>AI 出视频素材？</b> → AI Video Generation</span><span class="arrow">·</span>
+  <span class="step"><b>数字人口播？</b> → AI Avatar Video</span><span class="arrow">·</span>
+  <span class="step"><b>HyperFrames 高装技能？</b> → 见 #6 的 5 子技能路由</span><span class="arrow">·</span>
+  <span class="step"><b>长素材去停顿？</b> → video-use</span><span class="arrow">·</span>
+  <span class="step"><b>一镜到底？</b> → onetake（先核协议）</span><span class="arrow">·</span>
+  <span class="step"><b>缺 B-roll？</b> → gbro-collage-broll / motion-graphics</span><span class="arrow">·</span>
+  <span class="step"><b>动效去 AI 味？</b> → motionmaxxing</span><span class="arrow">·</span>
+  <span class="step"><b>接商单？</b> → motion-video-kit</span><span class="arrow">·</span>
+  <span class="step"><b>口播要网感？</b> → SeeCut（先跑样片）</span><span class="arrow">·</span>
+  <span class="step"><b>Seedance 运镜？</b> → seedance-camera</span><span class="arrow">·</span>
+  <span class="step"><b>Seedance 动作？</b> → seedance-motion</span><span class="arrow">·</span>
+  <span class="step"><b>多镜/续写？</b> → seedance-sequence / seedance-continuation</span><span class="arrow">·</span>
+  <span class="step"><b>小说变分镜？</b> → film-director-ai</span><span class="arrow">·</span>
+  <span class="step"><b>2D 角色绑定？</b> → 2d-character-rig-animation</span>
+</div>
+<div class="note">组合原则：<b>一个端到端引擎 + 一个方法原则库 + 一个领域知识库</b>，音频/字幕按需叠加。不要同时启用两个端到端引擎；界面打磨类（unslop / Impeccable / Taste Skill / Hallmark）一次只选一个。<br>四层配音流水线示例：<b>HyperFrames</b>（骨架/分镜）→ <b>ElevenLabs</b>（旁白）→ <b>Remotion</b>（画面/转场）→ <b>Captions</b>（字幕高亮），用统一 cue 表对齐时间。<br>工具链示例：<b>Blender MCP</b>（3D 资产）+ <b>Three.js Skills</b>（代码正确性）+ <b>HyperFrames</b>（渲染）；<b>rembg</b>（抠图）+ <b>Real-ESRGAN</b>（放大修复）+ <b>ffmpeg-skill</b>（编码导出）。<br>案例驱动链路：<b>threejs.cc</b>（挑效果/拿源码线索）→ <b>Three.js Skills</b>（r186 校准）→ <b>HyperFrames / Remotion</b>（出片）。案例站非官方、非教程，源码版本与许可需逐仓核对。<br>HyperFrames 四层路由：<b>hyperframes</b>（契约）→ <b>registry</b>（现成组件）→ <b>media-use</b>（素材/配音）→ <b>cli</b>（检查/时间线/渲染）。AI 片段链路：<b>AI Video/Avatar</b>（云端素材）→ <b>HyperFrames / Remotion</b>（合成出片），注意按量计费与授权。<br>精剪链路：<b>video-use</b>（长素材去停顿）或 <b>SeeCut</b>（短片自迭代）→ <b>gbro-collage-broll / motion-graphics</b>（补 B-roll）→ <b>motionmaxxing</b>（动效校正）→ <b>ffmpeg-skill</b>（平台导出）。商单另加 <b>motion-video-kit</b> 做评审台账。<br>Seedance 链路：<b>film-director-ai</b>（故事→分镜与模型适配）→ <b>seedance-sequence</b>（场景/片段状态）→ <b>seedance-continuation</b>（真实末帧承接）→ <b>seedance-camera + seedance-motion</b>（单镜契约）→ <b>seedance-video</b>（Ark API 出片）。无真实末帧不续写。<br>2D 角色链路：<b>2d-character-rig-animation</b>（rig/manifest/姿态库/QA，角色设计先批准）→ <b>HyperFrames / Remotion</b>（确定性渲染）→ <b>ElevenLabs + Captions</b>（配音字幕）。</div>
+
+<h2>五、原描述纠错（关键）</h2>
+<table>
+  <tr><th>技能</th><th>需要修正的点</th></tr>
+  <tr><td>Vibe Knowledge Film</td><td>不是通用风格库，只有「夜曲 C / 寓言 B」两种画风；先出 30 秒样片确认再做全片。</td></tr>
+  <tr><td>HyperFrames</td><td>不只是网页转广告片，它是 HeyGen 开源 AI 视频编辑器 + 确定性渲染框架，含 CLI / Desktop / 9 个 skills / Lambda。</td></tr>
+  <tr><td>Remotion Skills</td><td>共 14 个 skills，数据动画只是其中一类；还有 create / markup / render / maps / captions / saas / license / upgrade 等。</td></tr>
+  <tr><td>Three.js Skills</td><td>是 13 个 r186 API 知识技能，不是视频生成器。粒子/发光要写代码实现，出片需配合渲染框架。</td></tr>
+  <tr><td>threejs.cc（案例补充层）</td><td>不是 skill、不是官方站、不是教程站：1,278 个 Demo/游戏/开源案例目录，主体英文，无系统学习路径。源码多为个人仓库（achrefelouafi 系列为主），版本可能早于 r186、许可各异；只作效果参考与源码线索，须经 Three.js Skills 校准并逐仓核对 LICENSE。</td></tr>
+  <tr><td>Lemo-Opuscar</td><td>文档 CC BY-NC 4.0，用于商业产品或服务通常需要商业许可；单片耗时 30–60 分钟。</td></tr>
+  <tr><td>Manim Skill</td><td>Windows 优先，插件安装后必须再装 Python venv 与 LaTeX，否则 MathTex 静默渲染为空。</td></tr>
+  <tr><td>ElevenLabs</td><td>默认 eleven_v4 不支持 speed / SSML / style；语速仅 v2/v3 可调，停顿靠标点与 audio tags。需 API key，按字符计费。</td></tr>
+  <tr><td>Captions</td><td>自动对齐成立（Whisper WebGPU + Caption 时间戳）；关键词高亮不是开箱能力，官方 Basic Captions 是白字灰底，需按时间戳自行实现。</td></tr>
+  <tr><td>OpenMontage</td><td>README 表格只列 11 条流水线；clone 地址 `calesthio/OpenMontage` 与页面 `OpenMontageInc` 不一致；AGPLv3 强 copyleft。星数已升至约 8.6 万。</td></tr>
+  <tr><td>video-shotcraft</td><td>约 2.5 万星；124 卡 + 150 预览；样片 MP4 不进 Git，需从 release 获取；音效与 Remotion 许可独立。</td></tr>
+  <tr><td>ffmpeg-skill</td><td>约 1.47 万星；对外主口径 41 个工具（仓库中亦有 42 说法）；需 FFmpeg 6.1+ / Python 3.10+。</td></tr>
+  <tr><td>anything2explainer</td><td>不是「直接生成」：有 4 个审批点；仅 1280×720；PolyForm Noncommercial，商用需授权。</td></tr>
+  <tr><td>chengfeng-videocut</td><td>高星仓是 `chengfeng-videocut-skills`（~3297），主仓仅 ~19 星；新 workbench 需 Runtime ≥0.5.9，公开 v0.4.11 不满足。</td></tr>
+  <tr><td>herk-edit-kit</td><td>约 3405 星；406 卡是草稿资产需实测；仓库内 AIS 品牌素材不可复用。</td></tr>
+  <tr><td>HyperFrames / Remotion / Three.js / FFmpeg</td><td>用户第三批点名的重复项：分别见第 6 / 7 / 10 / 15 条，不另建档；「React 编排」「成片步骤」「编码 MP4」均已覆盖。</td></tr>
+  <tr><td>Blender MCP</td><td>已改名 `ahujasid/mcp-for-blender`（约 3.76 万星）；GPL-3.0、第三方非官方；只出 `.blend` 场景，不含视频出片链路。</td></tr>
+  <tr><td>Lottie</td><td>是文件格式 + 播放器（`lottie-web` 约 3.28 万星 / `dotlottie-web` 约 974，均 MIT），不是出片 skill；与 Motion Design Skill 互补。社区生成 skill 星数均 &lt;30。</td></tr>
+  <tr><td>rembg / Real-ESRGAN</td><td>rembg 约 2.6 万星 MIT，Python 3.11–3.13，只抠图不出片；Real-ESRGAN 约 3.8 万星 BSD-3-Clause，4 倍超分但无法恢复不存在的细节。</td></tr>
+  <tr><td>EffectCraft</td><td>约 9596 星，纯 Rust 开源 AE 类合成器，308 特效 + MCP。**首个提交 2026-10-01，官方自述距专业生产就绪约 45%，暂不推荐生产客户片**；许可 API 标 Apache-2.0 / README 写双许可。</td></tr>
+  <tr><td>Meng To Skills</td><td>约 9381 星 MIT，作者为 Design+Code 创始人 Meng To；是「可复用 prompt / 设计流程库」，不出片。</td></tr>
+  <tr><td>unslop / ComfyUI</td><td>unslop 约 2.68 万星但为 **CC-BY-4.0**；ComfyUI 约 15 万星、已迁至 `Comfy-Org/ComfyUI`、**GPL-3.0**，只生成素材不剪辑成片。</td></tr>
+  <tr><td>Impeccable / Taste Skill / Hallmark</td><td>分别约 12.3 万 / 12.6 万 / 6.8 万星。三者高度同类，一次只选一个：Impeccable 有 62 条无需 LLM 的 slop 规则；Taste Skill 当前仓库只留 `design-taste-frontend`；Hallmark 由 Together AI 制作，50 套材料主题。</td></tr>
+  <tr><td>图片 5 个 HyperFrames 技能</td><td>确实同出 `heygen-com/hyperframes`，已并入 #6 专题。但官方 skill 数已增至 22 个；`hyperframes-animation` 在 main 分支源文件 404，skills.sh registry 仍提供文档；skills.sh 会滞后于仓库。</td></tr>
+  <tr><td>AI Video Generation / AI Avatar Video</td><td>是 `101-skills/superpowers` 的 belt CLI 路由说明书，不是本地生成器。需联网 + 登录 + 按量计费；仓库无 LICENSE；avatar 项 Snyk 审计 Warn。图片「只装官方和可信来源」提醒成立。</td></tr>
+  <tr><td>remotion-best-practices</td><td>已在 #7 收录且本机已装。它是 Remotion 官方 14 个 skill 的总入口/规范库，需已有 Remotion 工程，不是零基础一键出片。</td></tr>
+  <tr><td>seedance-* 四子技能</td><td>不是可单独安装的顶层 skill，而是 seedance-20/skills/ 下用相对链接加载的子技能；本机已装父技能 seedance-20 v6.7.0 与 seedance-video。camera 的「客户意图映射」实际是 Director's Read 十字段/两行记录；continuation 无已接受末帧就拒绝写续写提示词，跨场景默认剪辑点。</td></tr>
+  <tr><td>film-director-ai / 2d-character-rig-animation</td><td>本机已装顶层 skill，均不直接出片。film-director-ai 为 agent_created V2.1、无明确 LICENSE；2d-character-rig-animation 与摄像机无关，排除 3D 骨架、动捕、角色概念连续性与最终合成，运行时 transform/IK/导出需按渲染器版本实测。</td></tr>
+</table>
+<div class="note">点评图片核实：<b>onetake</b> 为 PolyForm 非商用，接单需 Pro $79；<b>motion-graphics</b> README 写 MIT 但根目录无 LICENSE；<b>motion-video-kit</b> 不自带渲染，价格锚点是 2026-09 快照；<b>SeeCut</b> 仅 macOS 实测，25 秒样片约 1 小时且需 Antigravity 额度；<b>gbro-collage-broll</b> 按秒计费，<b>motionmaxxing</b> 自标早期版本。video-shotcraft / remotion-dev/skills / animate 为重复项，已在 #14 / #7 / #3，只补图片数据。</div>
+<div class="note">星数核实：用户提供值来自较早榜单。OpenMontage 8.0万→~8.6万；video-shotcraft 1.9万→~2.5万；ffmpeg-skill 5319→~1.47万；anything2explainer 3265→~3920；chengfeng 3208→~3297；herk 2801→~3405。</div>
+
+<footer>
+  本地技能库路径：<code>~/.workbuddy/skills/ai-animation-skills-library/</code><br>
+  <code>SKILL.md</code> = 调用入口 · <code>references/catalog.md</code> = 深度档案 · <code>references/decision-guide.md</code> = 分类与选型 · 本页 = 可视化速览。<br>
+  本次仅做分析与归档，未安装任何外部技能。
+</footer>
+</div>
+
+<script>
+const data=[
+ {n:"OpenMotion",id:"nexu-io/openmotion",f:["piece","engine"],tags:["端到端出片","可编辑源码","模板库"],cls:"",d:"参考视频复刻成 HTML 工程，Studio 里改字调节奏，再导出 MP4。Video as Code + Motion.md。",
+  p:"唯一打通「参考复刻 + 可编辑源码 + Studio + 多模态生成」；支持 BYOA/BYOK；横竖方多尺寸。",c:"环境最重：Node 26.11.1、Chromium、FFmpeg、MCP/OAuth；完整参考视频走 Git LFS。",u:"品牌视频复刻、广告模板批量改编、需交付可编辑工程的团队。",dep:"Node 26.11.1 / npm / Chrome / FFmpeg / MCP",lic:"Apache-2.0",st:"本机已装 8 个 openmotion-* 技能"},
+ {n:"Lemo-Opuscar",id:"lemomo-ai/lemo-opuscar",f:["piece","asset"],tags:["99 种风格","代码导演","旁白配乐"],cls:"warn",d:"选一个风格说一句话，agent 逐帧写码出完整短片。不用视频生成，不用库存素材。",
+  p:"风格覆盖最广（99 种 / 15 类），有完整导演方法论；可自定义并保存个人风格。",c:"单片约 30–60 分钟、token 消耗大；文档 CC BY-NC，商业服务需授权；其他模型难复现风格。",u:"需要特定美术风格的叙事科普 / 品牌短片。",dep:"Node 20+ / ffmpeg 7+ / Python 3.11+ / Claude Opus",lic:"代码 MIT · 文档 CC BY-NC 4.0 · demo CC BY 4.0",st:"未安装"},
+ {n:"Animate",id:"cth9191/animate",f:["piece"],tags:["7 种画风","参考图克隆","审批流程"],cls:"",d:"剪纸/排线/孔版/素描本/数学/像素/等轴 7 种画风，第 8 种从你的参考图克隆。",
+  p:"五步审批 + 量化验收（卡点、响度、hero 锚定、旁白语速）；多格式分别排版，非裁切。",c:"需逐轮确认；WebGL 风格仍在 roadmap；依赖 Playwright 环境。",u:"品牌解释片、产品发布、要求风格一致和镜头节奏的商业内容。",dep:"Claude Code / Node 18+ / Playwright+Chromium / ffmpeg",lic:"MIT",st:"未安装"},
+ {n:"Vibe Knowledge Film",id:"HeyChengC/vibe-knowledge-film",f:["piece"],tags:["科普短片","2 种画风","样片确认"],cls:"warn",d:"丢文案或选题，先出 30 秒样片确认，再做全片。夜曲 C / 寓言 B 两种画风。",
+  p:"中文知识科普场景极致收敛；音效按画面事件自动配；字体全 OFL。",c:"只有 2 种画风；部分示例文案画面版权属第三方，不可当自己作品发布。",u:"抖音/B站知识区、科研机制讲解。",dep:"Google Chrome / ffmpeg / Python + Playwright",lic:"MIT*（部分示例有第三方版权）",st:"未安装"},
+ {n:"MG Styles 15",id:"Vincentwei1021/mg-styles-15",f:["asset"],tags:["15 套风格","完整源码","代码配乐"],cls:"",d:"15 种商业 MG 风格，每种一支 10 秒成片 + 风格说明 + 完整提示词 + 全部源码。",
+  p:"可直接抄提示词和源码学习；音频由代码合成，15 支配乐用 103 个乐器采样；MIT 宽松。",c:"不是自动出片 skill；同提示词每次结果不同，一次运行难达原片完成度；3D 那支需 Blender。",u:"学商业 MG 风格怎么做，复用渲染与配乐工具链。",dep:"Node 22.12+ / Chrome / ffmpeg / Python 3.11+ / Blender(3D)",lic:"MIT",st:"未安装"},
+ {n:"HyperFrames",id:"heygen-com/hyperframes",f:["piece","engine"],tags:["确定性渲染","22 个 skills","5 子技能专题"],cls:"",d:"HeyGen 开源 AI 视频编辑器。写 HTML + data 属性，headless Chrome 逐帧渲染成 MP4。含 cli / 主入口 / media-use / registry / animation 专题。",
+  p:"相同输入相同输出，适合 CI / 回归 / Lambda；无需 React；450 个可编辑块与组件（registry）；官方 cli/media-use/animation 分工明确；累计安装 180 万。",c:"偏底盘，风格需自己写或套 catalog；浏览器编辑器仍在演进；animation 子技能在 main 分支已 404，registry 可能滞后。",u:"规模化、可回归、可云端渲染的视频生产系统。",dep:"Node ≥22.19 / Chrome / FFmpeg / Git LFS(源码)",lic:"Apache-2.0",st:"未安装"},
+ {n:"Remotion Skills",id:"remotion-dev/skills",f:["engine"],tags:["14 个 skills","React 视频","官方维护","best-practices 100 万装"],cls:"installed",d:"Remotion 官方最佳实践集合：create / markup / render / maps / captions / saas / docs 等。图片第 08 项即 best-practices 总入口。",
+  p:"官方维护、随版本同步；数据驱动动画（数字、榜单、年报）最稳；生态组件可复用。",c:"必须先有 Remotion/React 工程；无美术风格预设；商业许可需自行确认。",u:"年度数据回顾、榜单、地图动画、组件化中大型项目。",dep:"React + Remotion 工程",lic:"见仓库 / Remotion 本体另有条款",st:"本机已装 best-practices / docs / markup / render"},
+ {n:"Motion Design Skill",id:"LottieFiles/motion-design-skill",f:["knowledge"],tags:["节奏缓动","UI 微交互","框架无关"],cls:"",d:"先想节奏、缓动、编排、情绪，再写动画代码。迪士尼 12 原则的 UI 改编 + 8 步 checklist。",
+  p:"解决动画生硬的根因；CSS / GSAP / Framer Motion / Lottie 通用；体量小可叠加。",c:"本身不出视频；偏 UI 场景；导出视频要另接 Creator MCP。",u:"按钮/卡片/仪表盘动效，或给其他动画技能补手感。",dep:"无（导出视频需 Creator MCP）",lic:"MIT",st:"未安装"},
+ {n:"Manim Skill",id:"vumichien/manim-skill",f:["piece"],tags:["四角色流水线","论文/数学","LaTeX"],cls:"warn",d:"主题 / 论文 / 数学概念 → 四角色 agent → Manim 推导动画，含旁白字幕。",
+  p:"学科动画唯一专门方案；storyboard.yaml schema 约束；6 个参考样例；支持 GEPA 提示词优化。",c:"Windows 优先；必须手动建 venv、装 LaTeX；pycairo 可能需要 MSVC/Conda；不适合逐帧 MG 精修。",u:"数学定理、物理推导、论文核心结果讲解、教学课件。",dep:"Win10/11 · Python 3.11+ · Claude Code · venv/MiKTeX",lic:"Apache-2.0",st:"未安装"},
+ {n:"Three.js Skills",id:"CloudAI-X/threejs-skills + threejs.cc",f:["knowledge"],tags:["r186 校准","13 个模块","threejs.cc 案例层"],cls:"warn",d:"13 个 Three.js r186 编码技能，专治模型凭记忆写旧 API；外挂 threejs.cc 的 1,278 个 Demo/游戏/开源案例作为效果与源码线索。",
+  p:"版本基线明确（r186 / R3F 9.8 / drei 10.7 / gltf-transform 4.5）；案例层覆盖 VFX、程序化建筑、天气模拟、游戏、科学可视化，可按效果反查应加载的模块。",c:"不是视频生成器；粒子/发光需自己写代码；出片要配合渲染框架。案例站非官方非教程，源码版本可能早于 r186、许可各异，须逐仓核对。",u:"3D 粒子、着色器、后期特效、glTF 优化的代码生成；找同类效果参考与可学习源码。",dep:"three r186（知识型，无渲染链路）+ 浏览器访问 threejs.cc",lic:"MIT（案例源码许可逐仓核对）",st:"未安装"},
+ {n:"ElevenLabs Skills",id:"elevenlabs/skills",f:["audio"],tags:["官方配音","12 个 skills","需 API key"],cls:"warn",d:"文字转语音、语音转写、音乐音效、变声去噪、翻译配音。11 + onboarding / setup-api-key 全套。",
+  p:"音色 stability / similarity_boost 可调；v2/v3 支持 speed 0.25–4.0；audio tags 控制情绪；支持 request stitching、音频效果、多格式输出、90+ 语言。",c:"默认 eleven_v4 不支持 speed / SSML / style；停顿靠标点与 audio tags；需 API key，按字符计费；免费套餐声音受限。",u:"AI 旁白、多语言配音、有声书、音效音乐生成、语音 agent。",dep:"ELEVENLABS_API_KEY / Python 或 @elevenlabs/elevenlabs-js 或 CLI",lic:"MIT",st:"补录 · 未安装"},
+ {n:"Captions 字幕专题",id:"remotion-dev/skills → remotion-captions",f:["audio","engine"],tags:["Whisper 本地转写","时间戳对齐","关键词高亮需自建"],cls:"installed",d:"Caption JSON 契约 + Whisper WebGPU 本地转写 + Basic Captions 元素显示，覆盖字幕全链路。",
+  p:"本地 GPU 转写，不依赖云端 ASR；时间轴相对源文件，剪辑变速不用重对齐；SRT 可导入；Studio 中可编辑。",c:"必须 GPU，Linux arm64 的 ONNX Runtime 不可用；不自动检测语言；关键词高亮不是开箱能力，需按时间戳自行实现。",u:"Remotion 项目的自动字幕、逐词同步、SRT 导入与高亮样式开发。",dep:"Remotion + @remotion/captions + @remotion/whisper-webgpu + GPU",lic:"随 Remotion Skills",st:"补录 · 随 Remotion 收录"},
+ {n:"OpenMontage",id:"OpenMontageInc/OpenMontage",f:["production","piece","engine"],tags:["全链生产系统","12 条流水线","AGPLv3"],cls:"warn",d:"研究→提案→脚本→分镜→素材→剪辑→合成→质检全流程。Agent-first，YAML 流水线 + Markdown skill + Python 工具。",
+  p:"12 条流水线（README 列 11）、100+ 工具、700+ 知识文件；审批门、预算 cap、pre/post-render 自审；可零 key 用开放素材 + Piper TTS。",c:"极重：Python 3.10+ / Node / FFmpeg；本地 LLM 未支持；高级质量依赖云 key 与费用；AGPLv3 强 copyleft；clone 地址与页面组织不一致。",u:"搭视频生产线、批量内容工厂、需要审计与预算治理的团队。",dep:"Python 3.10+ / Node 22+ / FFmpeg / coding assistant",lic:"GNU AGPLv3",st:"补录 · 未安装"},
+ {n:"video-shotcraft",id:"Vincentwei1021/video-shotcraft",f:["production","asset","piece"],tags:["124 镜头卡","150 动效预览","剪映导出"],cls:"",d:"镜头配方库 + Remotion 电影感产品片。124 张卡、150 个样式/预览/demo，按 10 类组织。",
+  p:"镜头当工具书查；beat sync + sound design；Motion Workbench 调整；可导出剪映/CapCut 与社媒发布。",c:"样片 MP4 不进 Git，需 release 获取；音效与 Remotion 各自许可；渲染细节多，可能需本地调试。",u:"电影感产品广告、想查镜头配方的人；新手首选见效快。",dep:"Remotion / Node / FFmpeg / Python（部分脚本）",lic:"Apache-2.0*",st:"补录 · 未安装"},
+ {n:"ffmpeg-skill",id:"kajisho5/ffmpeg-skill",f:["production"],tags:["41 个本地工具","MCP server","无云端无 key"],cls:"",d:"面向 coding agent 的本地视频编辑工具集，机器可读契约 + MCP server。全本地，适合保密客户片。",
+  p:"剪辑/字幕/ASR/响度/导出/重构图/色彩 HDR/多机位/审阅页；结构化 JSON 输出 + check.py 验证链；平台预设与 ProRes/DNxHR/alpha 母版。",c:"需 FFmpeg 6.1+ / Python 3.10+；部分能力依赖编码器与字体；不是 GUI；energy 多机位非说话人识别。",u:"有保密要求的客户片、批量转码字幕响度、Agent 驱动的精确后期。",dep:"FFmpeg 6.1+ / Python 3.10+ / 可选 Whisper",lic:"MIT",st:"补录 · 未安装"},
+ {n:"anything2explainer",id:"Vincentwei1021/anything2explainer",f:["production","piece"],tags:["主题转解说片","4 个审批点","非商用许可"],cls:"warn",d:"主题 → 调研/脚本/TTS/分镜/并行构建/QC 的黑底讲解片。中英文，Remotion 代码逐帧绘制。",
+  p:"事实带 URL 可溯源；逐词对齐字幕 + 章节进度条；9 阶段流程 + 4 审批点；量化 frame metrics 与 QC agent。",c:"不是「直接生成」，有 4 个审批点；仅 1280×720，单一风格；旁白锁定后改词重排全片；≥5GB 空间。",u:"知识科普、不露脸解说账号、需可溯源事实的中长讲解片。",dep:"Node 18 / FFmpeg / Python + edge-tts / kokoro（英文）",lic:"PolyForm Noncommercial 1.0.0",st:"补录 · 未安装"},
+ {n:"chengfeng-videocut",id:"Agentchengfeng/chengfeng-videocut-skills",f:["production"],tags:["中文口播","逐字稿审片","版本分层严格"],cls:"warn",d:"本地优先中文口播剪辑工作台 + CLI。Studio 对照视频/逐字稿/字幕审剪切，Agent 通过 CLI 编排。",
+  p:"断句字幕更准；口误/重复/多次 take 审核；剪切提交有并发保护；素材不上传；6 个独立 Skill + 工作台操作。",c:"Plugin/Runtime/Studio 版本分层严格；新 workbench 需 Runtime ≥0.5.9，公开 v0.4.11 不满足；整套远端安装未全部实现。",u:"中文口播、访谈、混剪、需要逐字稿审片的创作者。",dep:"Node 18+ / Bun / Git / Codex CLI / Runtime",lic:"Apache-2.0*",st:"补录 · 未安装"},
+ {n:"herk-edit-kit",id:"nateherkai/herk-edit-kit",f:["production","asset"],tags:["15 skills","406 动效卡","Shorts 专用"],cls:"",d:"Nate Herk 短视频剪辑工具包，基于 HyperFrames。去死气、查错、故事规划、GSAP 动效，专攻 Reels/Shorts。",
+  p:"剪辑哲学沉淀成 skill（短语间剪）；406 张动效卡 + 2 个整场模板；beat-sync、EDL review、transcript retiming；12 个教学项目。",c:"卡片是草稿资产需实测；AIS 品牌素材不可复用；依赖 HyperFrames 生态；不适合长片。",u:"只发短视频的人、批量 Reels/Shorts、想固化剪辑经验的团队。",dep:"Node / HyperFrames CLI / GSAP",lic:"MIT*",st:"补录 · 未安装"},
+ {n:"Blender MCP",id:"ahujasid/mcp-for-blender",f:["scene3d"],tags:["真实 3D 场景","MCP 控制","GPL-3.0"],cls:"warn",d:"把 Blender 3D 通过 MCP 接到 LLM，用自然语言建模、搭场景、调灯光相机。原仓库 blender-mcp 已改名。",
+  p:"出真实 .blend 资产而非代码模拟；一键安装器自动探测 MCP 客户端并备份配置；支持 Claude/Codex/Cursor/VS Code 等。",c:"第三方非 Blender 官方；GPL-3.0；只出场景不含视频链路；建模质量取决于提示精度。",u:"需要真实 3D 模型/场景的动画、产品 3D 展示，配合 Three.js Skills 生成资产。",dep:"uv / Blender / MCP 客户端 / Blender addon",lic:"GPL-3.0",st:"补录 · 未安装"},
+ {n:"Lottie 矢量动效",id:"airbnb/lottie-web + LottieFiles/dotlottie-web",f:["fx"],tags:["矢量动效格式","跨平台播放","MIT"],cls:"",d:"AE 导出的矢量动效 JSON，在 Web / iOS / Android / RN 原生播放；dotLottie 为 Rust+WASM 高性能版。",
+  p:"无损缩放、体积极小、跨平台一致；可嵌入 HyperFrames/Remotion 作为图层；与 Motion Design Skill 互补。",c:"播放器本身不生成视频；复杂滤镜/3D/混合模式支持有限；社区生成 skill 星数均 <30、非官方。",u:"网页/App 矢量动效、动效资产交付、给视频工程加 UI 动效层。",dep:"前端项目 + lottie-web 或 dotlottie-web",lic:"MIT",st:"补录 · 未安装"},
+ {n:"rembg",id:"danielgatis/rembg",f:["fx"],tags:["本地抠图","主体分离","CLI/库/HTTP"],cls:"",d:"本地深度学习抠图，输入图 → 透明 PNG。提供 CLI、Python 库、HTTP server、Docker 四种用法。",
+  p:"无需 API key；CPU/GPU(CUDA)/ROCm 三后端；i/p/s/b/d/m 六个子命令；ComfyUI、DaVinci 等均有集成。",c:"只抠图不做合成出片；首次需下模型；Windows CUDA/cudnn 安装易踩坑；发丝边缘需人工修。",u:"素材准备、人物/产品抠像、为视频工程准备透明层。",dep:"Python >=3.11 <3.14 / onnxruntime / 模型",lic:"MIT",st:"补录 · 未安装"},
+ {n:"Real-ESRGAN",id:"xinntao/Real-ESRGAN",f:["fx"],tags:["4 倍超分","图像视频修复","动漫模型"],cls:"",d:"用纯合成数据训练的通用超分修复算法，放大 4 倍并去模糊/JPEG 伪影，含动漫插画与动漫视频模型。",
+  p:"老片/低清素材画质兜底；有便携 exe（ncnn-vulkan）免 Python；Colab/Replicate 可在线试。",c:"BSD-3-Clause；不能恢复不存在的细节，过度放大会生伪纹理；视频逐帧可能闪烁；模型权重商用前核对。",u:"老素材放大、动漫修复、出片前画质兜底。",dep:"Python + PyTorch，或便携 exe + Vulkan",lic:"BSD-3-Clause",st:"补录 · 未安装"},
+ {n:"EffectCraft",id:"storytold/effectcraft",f:["fx","scene3d"],tags:["开源 AE 类合成器","308 特效","MCP + Lottie 互转"],cls:"warn",d:"纯 Rust 从零写的动态图形与视觉特效合成器，图层/关键帧/表达式/3D 相机 + 渲染队列。",
+  p:" H.264/ProRes/HEVC/AV1/WebM/EXR 全编码器纯 Rust 无 FFmpeg；MCP + CLI + JSON 控制通道；Lottie 双向导入导出。",c:"官方自述首个提交 2026-10-01，距专业生产就绪约 45%，暂不推荐生产客户片；macOS 测试最充分；许可表述双许可。",u:"开源特效合成、agent 驱动特效、Lottie 互转。",dep:"安装包开箱；源码编译需 Rust 1.95+",lic:"Apache-2.0 / MIT*",st:"补录 · 未安装(alpha)"},
+ {n:"Meng To Skills",id:"MengTo/Skills",f:["workflow"],tags:["设计方法沉淀","视频转超提示词","14 种 SVG 插画"],cls:"",d:"Design+Code 创始人 Meng To 的可移植 Agent Skill 集合，把参考录屏/页面变成可复用 prompt 与实现步骤。",
+  p:"旗舰 video-to-superprompt、整页捕获、日常灵感循环；另有 8 个电影技能、3D/交互特效与 14 种 SVG 插画风格。",c:"不是出片工具，产出是 prompt/规范；部分效果依赖 Fable 5 / Seedream 5.5 等外部模型；内容庞杂需按目录挑用。",u:"组织设计方法、把参考转成可复用 prompt 库、设计系统复现。",dep:"Codex / Claude Design / Aura Build / Lovable",lic:"MIT",st:"补录 · 未安装"},
+ {n:"unslop",id:"heydamir/unslop",f:["workflow","ui"],tags:["界面重设计","先诊断后改","CC-BY-4.0"],cls:"warn",d:"把一眼 AI 的 vibecoded 界面变成有设计性格的界面：先找 slop，再定方向，像设计师画红线稿一样逐屏修。",
+  p:"编辑前先审计并提方向可干预；界面已好会直说并只给微调；支持线上网址；跨 Next/React/Vue/Svelte/Tailwind。",c:"CC-BY-4.0 非 MIT；只管界面不出片；故事视频需另装 Playwright+Chromium+ffmpeg；与 Impeccable/Hallmark 同类。",u:"界面重设计、去 AI 味、做改造前后对比视频。",dep:"Claude 插件 / Codex / Antigravity；可选 Playwright+ffmpeg",lic:"CC-BY-4.0",st:"补录 · 未安装"},
+ {n:"ComfyUI",id:"Comfy-Org/ComfyUI",f:["workflow","scene3d"],tags:["节点图编排","生成素材","官方 MCP/CLI"],cls:"warn",d:"模块化节点式扩散模型 GUI/API/后端，连接图像、视频、3D、音频、文本生成工作流，已迁至 Comfy-Org。",
+  p:"控制粒度最细、节点生态最大、纯本地可离线；官方 Comfy MCP/CLI/Agent；最低 4GB VRAM + 8GB RAM。",c:"GPL-3.0；节点图学习曲线陡；模型兼容需自维护；只生成素材，不剪辑成片导出。",u:"连接生成节点、批量可复现生成图像/视频素材、把生成接入 agent。",dep:"GPU（4GB VRAM+）/ 节点与模型生态",lic:"GPL-3.0",st:"补录 · 未安装"},
+ {n:"Impeccable",id:"pbakaus/impeccable",f:["ui"],tags:["界面审查","24 命令","62 条 slop 规则"],cls:"",d:"给 coding agent 的设计词汇表 + 评审器：用明确的词指挥风格，critique 打分、audit 分级，上线前拦住 AI 味。",
+  p:"24 命令分 Steer/Review/Finish/Iterate/Plan 五组；62 条确定性规则无需 LLM/API key；design hook 编辑时自动扫描；live 模式浏览器热替换。",c:"对已存在界面最强，从零建站较难；live 只改本地 checkout，勿注入生产站；Apply 会跑 package.json 校验脚本。",u:"界面细节检查、上线前 audit、组件级迭代。",dep:"npx / Claude / Cursor / Codex 等 20+ agent",lic:"Apache-2.0",st:"补录 · 未安装"},
+ {n:"Taste Skill",id:"Leonxlnx/taste-skill",f:["ui","workflow"],tags:["确定美术方向","发牌配色布局","浏览器门禁"],cls:"",d:"让 agent 建出 figma.com / x.ai 水准公司网站。当前仓库只留 design-taste-frontend 一个 skill，v2.5.1。",
+  p:"先分类业务再逐屏规划，发牌配色/字体/11 种 hero；真实产品 UI 与照片；特效只给 tech/gaming；consistency.mjs 多宽度检查 + gate 最多 3 轮。",c:"只做网站不出视频；WebGL 有平台与无障碍限制；Node 22+ / Chrome；与 Hallmark/unslop/Impeccable 同类。",u:"确定美术方向、公司官网、需要浏览器验收的界面生产。",dep:"Node 22+ / Chrome 或 Edge / 可选 ffmpeg",lic:"MIT",st:"补录 · 未安装"},
+ {n:"Hallmark",id:"Nutlope/hallmark",f:["ui"],tags:["50 套材料主题","分层门禁","redesign/audit"],cls:"",d:"Together AI 制作的反 AI 味设计 skill：从 50 套材料主题发 3 套，围绕访问者要做的事搭页，再用真实浏览器 lint。",
+  p:"Floor/Reflex/Finish 三层门禁；按任务建页（预订能预订、商店能卖）；755 张开放许可照片；--before/--kept 保证重设计不丢功能。",c:"只做网页不出视频；需 Node 18+，浏览器检查需 puppeteer-core + Chrome；与 Taste Skill/unslop/Impeccable 同类。",u:"打磨界面风格、保留内容重设计、只报告式 audit。",dep:"Node 18+ / Chrome / puppeteer-core（可选）",lic:"MIT",st:"补录 · 未安装"},
+ {n:"AI Video Generation",id:"101-skills/superpowers",f:["aigen","piece"],tags:["40+ 模型路由","belt CLI","110 万安装"],cls:"warn",d:"图片第 05 项。一个入口调 40+ 托管视频模型（Veo 3.1 / Seedance 2.5 / Kling v4 / P-Video 2 等），按模型挑效果。",
+  p:"文生/图生/参考转视频、编辑、lipsync、超分全覆盖；同提示词横向比模型；不占本地 GPU；skills.sh 三项安全审计 Pass。",c:"不是本地生成器，只是 belt CLI 说明书；需联网 + 登录 + 按量付费；无镜头一致性保证；仓库未声明 LICENSE。",u:"社媒短视频、营销素材、概念片、给 HyperFrames/Remotion 供原始素材。",dep:"belt CLI + inference.sh 账号 + 网络",lic:"仓库无 LICENSE · 模型条款各异",st:"补录 · 未安装"},
+ {n:"AI Avatar Video",id:"101-skills/superpowers",f:["aigen","piece"],tags:["数字人口播","4 个模型","110 万安装"],cls:"warn",d:"图片第 06 项。图片 + 文本/音频 → lipsync 数字人视频；推荐 P-Video-Avatar（内置 TTS，30 声音/10 语言）。",
+  p:"P-Video-Avatar 约 1.83 秒生成 1 秒视频、$0.025/秒，官方称快 18 倍便宜 6 倍；支持 OmniHuman / Fabric / PixVerse 与 ElevenLabs 等音频。",c:"需 belt 登录 + 按量计费；肖像授权风险；skills.sh Snyk 审计为 Warn；仓库无 LICENSE；与 media-use 内置数字人重叠。",u:"AI 主播、产品讲解、虚拟 influencer、UGC 广告、不露脸口播。",dep:"belt CLI + inference.sh 账号 + 网络",lic:"仓库无 LICENSE · 声音/肖像条款各异",st:"补录 · 未安装"},
+ {n:"video-use",id:"browser-use/video-use",f:["cut","production"],tags:["词级转写剪辑","自评 3 轮","MIT"],cls:"",d:"把原始素材丢进文件夹，按转写与画面摘要剪成 final.mp4，去停顿、调色、烧字幕。",
+  p:"12KB 文本 + 少量 PNG 代替逐帧看视频；30ms 音频淡化；每个切点自评，最多 3 轮。",c:"需 FFmpeg + uv + ElevenLabs Key；联网转写；复杂素材仍要人工终审。",u:"口播、访谈、课程这类几十分钟长素材。",dep:"FFmpeg / uv / ElevenLabs Key",lic:"MIT",st:"补录 · 未安装"},
+ {n:"onetake",id:"feitangyuan/onetake",f:["cut","piece"],tags:["一镜到底","carry score","非商用"],cls:"warn",d:"不切镜的连续运镜短片：每一拍从上一拍长出来，而不是 PPT 式切页。",
+  p:"40+ 实测动作、180° 真实运动模糊、oracle 逐边界量化连续性，13 个案例。",c:"PolyForm 非商用，商用需 Pro $79；不含源码；Python 渲染链路重。",u:"发布会片头、功能演示、UI reel。",dep:"Python + oracle 验证",lic:"PolyForm Noncommercial 1.0.0",st:"补录 · 未安装"},
+ {n:"gbro-collage-broll",id:"pyang5166/gbro-collage-broll",f:["cut","fx"],tags:["纸拼贴 B-roll","三闸门","Gemini 计费"],cls:"warn",d:"把约 5 秒口播文稿压成半调纸拼贴组装动画，默认 9:16 / 5 秒无声 MP4。",
+  p:"隐喻→静帧→视频三道闸门，避免烧错生成费；首尾帧组装有逐秒 QA。",c:"需 GEMINI_API_KEY + Codex image_gen + Python 3.10+；按秒计费；长期未更新。",u:"口播里插一段有质感的比喻镜头。",dep:"Gemini Omni Flash / Python 3.10+ / ffmpeg",lic:"MIT",st:"补录 · 未安装"},
+ {n:"motionmaxxing",id:"Tejashmakwana/motionmaxxing",f:["cut","knowledge"],tags:["动效校正","G0–G5 门禁","早期版本"],cls:"warn",d:"把 AI 味动效改成像专业动效师做的，并诚实报告落在 Slop / Mid / Maxxed 哪一档。",
+  p:"53 个专业片段逐帧解码出约 150 条规则、12 种实测缓动、lint.mjs 自检。",c:"作者标注 early release；Node 22+ / Chrome / ffmpeg；语音音效另需 ElevenLabs。",u:"发布片、动态字、产品预告的动效提速与校正。",dep:"Node 22+ / Chrome / ffmpeg",lic:"Apache-2.0",st:"补录 · 未安装"},
+ {n:"motion-graphics",id:"Barty-Bart/motion-graphics",f:["cut","asset"],tags:["6 个 skill 一组","转写配镜头","许可待核"],cls:"warn",d:"六个 skill 组成的动效 B-roll 包：motion-broll / 抠像 / 三种 explainer / 音效。",
+  p:"按转写给每句配镜头，先出计划表再动手；音效真实并按节拍测量。",c:"成品仍要放回剪辑器；README 写 MIT 但根目录无 LICENSE；素材许可各异。",u:"口播、教程，需要成片级 B-roll 的人。",dep:"各 skill 本地渲染链 / CC0 音效",lic:"README MIT（根目录无 LICENSE）",st:"补录 · 未安装"},
+ {n:"motion-video-kit",id:"echris6/motion-video-kit",f:["cut","production"],tags:["商单广告","Gauntlet 评审","不自带渲染"],cls:"",d:"给真实商家做发布广告的套件：28 支发布片经验 + 独立评审循环 + 修改台账。",
+  p:"6 条运动语法 + 16 个机制 + 质量门槛 + 价格锚点；builder ≠ judge。",c:"不自己渲染，配 HyperFrames 最佳；价格锚点是 2026-09 快照；必须标注 AI 生成。",u:"接商单、要给客户看的 30 秒发布广告。",dep:"ffmpeg + Node 22+ / HyperFrames（可选）",lic:"MIT",st:"补录 · 未安装"},
+ {n:"SeeCut",id:"YeJe-cpu/SeeCut",f:["cut","production"],tags:["网感口播精剪","AI 看片自迭代","仅 macOS"],cls:"warn",d:"自己看片、自己打分再改：口播 → AI 精剪 → 网感竖屏短片 → 可选剪映分层草稿。",
+  p:"Gemini 直接看视频；两两对比校准评委；找真证据画面；最多 3 版迭代。",c:"25 秒样片约 1 小时；仅 macOS 实测；需 agy 额度 + HyperFrames；PolyForm 非商用。",u:"20–30 秒竖屏口播，手机拍的也行。",dep:"macOS / Antigravity CLI / HyperFrames / Node 22+",lic:"PolyForm Noncommercial 1.0.0",st:"补录 · 未安装"},
+ {n:"seedance-camera",id:"Emily2040/seedance-2.0",f:["direct","knowledge"],tags:["Seedance 运镜","六要素镜头契约","已装内嵌"],cls:"installed",d:"Seedance 2.0 运镜专用：景别/角度/推拉跟拍环绕升降/速度/主体关系/终点。",
+  p:"一镜一主运镜；强句式与焦段选型；继承已观察机位相位；参考视频只借运镜节奏。",c:"内嵌于 seedance-20 非顶层；平台参数需父技能核实；不生成视频。",u:"产品亮相、情绪推近、规模摇臂、微距细节。",dep:"seedance-20 v6.7.0 相对链接",lic:"MIT",st:"已装 · 父技能内嵌"},
+ {n:"seedance-motion",id:"Emily2040/seedance-2.0",f:["direct","knowledge"],tags:["Seedance 动作","物理因果","已装内嵌"],cls:"installed",d:"Seedance 2.0 动作与运动：角色/物体动作、编舞、物理后果、时序与参考映射。",
+  p:"七要素 Motion Contract；一个物理原因配两三个可见后果；三拍时序；保护手脸 Logo 免漂移。",c:"内嵌于 seedance-20；物理表现需实测；真人参考只传运动不传肖像。",u:"角色表演、打戏、产品材质、物体物理、音效卡点。",dep:"seedance-20 v6.7.0 相对链接",lic:"MIT",st:"已装 · 父技能内嵌"},
+ {n:"seedance-sequence",id:"Emily2040/seedance-2.0",f:["direct","production"],tags:["多镜序列","场景重锚","已装内嵌"],cls:"installed",d:"Seedance 多镜头序列：全局规划故事、只编译下一个未解决片段。",
+  p:"场景即重锚单元；max_chain_depth 默认 2 硬上限 3；20+ 字段镜头卡；arc_position 导演脊梁。",c:"内嵌于 seedance-20；平台未知用保守 profile；规划成本高，短片别用。",u:"长故事、campaign、动作/对白密集场景。",dep:"seedance-20 v6.7.0 相对链接",lic:"MIT",st:"已装 · 父技能内嵌"},
+ {n:"seedance-continuation",id:"Emily2040/seedance-2.0",f:["direct","production"],tags:["续镜","Canon 规则","已装内嵌"],cls:"installed",d:"Seedance 续写：从已接受末帧承接机位与运动相位，不从旧计划续写。",
+  p:"五种续写类型；已接受画面覆盖计划状态；extension_depth 链式上限；漂移重锚。",c:"内嵌于 seedance-20；无末帧拒绝编造；跨场景默认剪辑点。",u:"接上一镜、桥接已知帧、修失败尾部、重锚。",dep:"seedance-20 v6.7.0 相对链接",lic:"MIT",st:"已装 · 父技能内嵌"},
+ {n:"film-director-ai",id:"local/film-director-ai",f:["direct","piece"],tags:["分镜导演","7 输出模式","本机已装"],cls:"installed",d:"中文分镜/导演提示词总工坊：小说剧本变分镜、导演提示词、关键帧与生成诊断。",
+  p:"7 模式 + 5 交付模块 + 三条底线 + 14 项自检 + E 模块生成结果诊断闭环。",c:"不直接出片；无明确 LICENSE；不虚构模型参数，不确定标需核实。",u:"小说改分镜、打戏拆解、一镜到底、跨模型适配、失败诊断。",dep:"本机 skill + 8 个参考文档",lic:"无明确 LICENSE",st:"已装 · 顶层 skill"},
+ {n:"2d-character-rig-animation",id:"local/2d-character-rig-animation",f:["direct","asset"],tags:["2D 绑定","层级/枢轴/viseme","本机已装"],cls:"installed",d:"2D 角色绑定生产规范：层级、枢轴、FK/IK、姿态表情库、确定性交接与 Rig QA（非摄像机）。",
+  p:"运动责任驱动拆件 + overlap 防露缝 + 稳定 ASCII ID + viseme 按语言验证 + 裁剪变体 QA。",c:"不做 3D/动捕/口型服务/最终合成；运行时 IK/导出易变需按版本实测。",u:"多镜复用 2D 角色、讲解员、吉祥物循环、浏览器角色动画。",dep:"本机 skill / SVG-W3C 基线 / 渲染器实测",lic:"无明确 LICENSE",st:"已装 · 顶层 skill"}
+];
+const QUICK={"OpenMotion": ["把参考视频交给 agent 拆解后用 HTML/CSS/JS 重建为可编辑工程并导出 MP4 的全栈视频工作室。", "唯一打通「参考复刻 + 可编辑源码 + Studio 可视化编辑 + 多模态生成」，支持 BYOA/BYOK 与横竖方多尺寸。", "品牌视频复刻、广告模板批量改编、需交付可编辑工程的团队。", "环境最重：Node 26.11.1 + Chrome + FFmpeg + MCP/OAuth；完整参考视频走 Git LFS。", "要复刻爆款又要能改，选它（本机已装 8 个相关技能，优先用）。"], "Lemo-Opuscar": ["一句话 + 一个风格，由代码逐帧画出完整短片的电影风格库 + 导演系统。", "99 种风格 / 15 类，每套含 STYLE.md、demo 短片与导演/技术规范，可自建风格并长期保留。", "需要特定美术风格的叙事短片、中长科普与品牌片。", "文档 CC BY-NC 4.0，商业产品/服务需授权；单片 30–60 分钟、token 消耗大；6 条 demo 旁白不可复用。", "风格数量最多，商用前先确认许可。"], "Animate": ["用单个 canvas 程序化绘制、逐帧确定性渲染 MP4 的七风格讲解动画 skill。", "单文件 canvas + 五步审批 + 量化验收，支持参考图风格克隆与 9:16 / 1:1 / 4:5 / 16:9 分别排版。", "竖屏科普、原理讲解、不想出镜的频道与产品短片。", "需 Node 18+、Chromium、ffmpeg；配音走 ElevenLabs；必须逐轮确认，交互成本高。", "竖屏讲解片最省事（图片结论）。"], "Vibe Knowledge Film": ["复刻抖音 Vibe 知识大赏的中文科普短片工具，先出 30 秒样片再决定做全片。", "中文文案直接可用，样片确认降低返工，音效按画面事件自动配。", "知识科普账号、抖音/B 站知识区、科研机制讲解。", "只有「夜曲 C / 寓言 B」2 种画风；部分示例文案与画面版权属原作者，不可当自己作品发布。", "做中文知识号就用它，别当通用风格库。"], "MG Styles 15": ["15 套商业 MG 动态设计风格的完整开源样板间：成片 + 提示词 + 源码 + 配乐脚本。", "可直接抄完整提示词和源码，配乐由代码合成，MIT 许可宽松。", "想学某种商业 MG 风格怎么做、复用渲染/配乐工具链。", "不是自动化 skill，同一提示词每次成片不同；站点约 575 MB；字体需自备。", "当教材和源码库用，不要指望一句 prompt 出片。"], "HyperFrames": ["HeyGen 开源的 AI 视频编辑器 + 确定性渲染框架，写 HTML 逐帧出 MP4。", "相同输入相同输出，可接 CI/Lambda；官方 22 个 skill 家族覆盖 CLI、素材、组件、动画全链路。", "规模化、可回归、可云端渲染的视频生产系统，以及多数视频 skill 的渲染底盘。", "Node ≥22.19 + Chrome + FFmpeg；偏底盘，风格需自己写；hyperframes-animation 源文件已 404，需 skills update；启动有使用统计。", "搭生产线的底座；只装官方与可信来源。"], "Remotion Skills": ["Remotion 官方维护的 14 个 Agent Skill，沉淀项目最佳实践与渲染规范。", "官方 API 与版本同步，数据可视化 / 数字跳动 / 榜单 / 年度回顾最稳；本机已装 4 个子技能。", "已有 Remotion 工程的团队批量出片、组件化协作。", "仓库无 LICENSE；只管写法不管设计方向；Remotion 商业许可需 `/remotion-license` 自查。", "已有 Remotion 工程，先装它（图片结论）。"], "Motion Design Skill": ["方法论优先、实现无关的动效「手感补丁」，教 agent 先想节奏缓动再写代码。", "8 步检查清单 + 时长缓动查表 + 迪士尼 12 原则 UI 改编，CSS / GSAP / Lottie 通用。", "UI 微交互、加载/成功/错误状态、给其他动画技能补手感。", "本身不产出完整视频；导出 MP4 需另接 Creator MCP。", "动效生硬就叠它，不要单独用来出片。"], "Manim Skill": ["四角色 agent 流水线，把主题 / 论文 / 数学概念变成 Manim 推导动画。", "论文/数学场景唯一专门方案，schema 约束分镜，渲染失败自修复。", "数学定理、物理推导、论文核心结果、教学课件。", "Windows 优先；插件后必须建 venv 并装 LaTeX/MiKTeX，否则 MathTex 静默空白；pycairo 易踩坑。", "做理科推导就它，环境坑最多。"], "Three.js Skills": ["13 个按 r186 校准的 Three.js 编码知识技能，让 agent 别凭记忆写旧 API。", "每模块含 Quick Start + Common Mistakes，覆盖基础到性能与资产管线；可挂 threejs.cc 案例层。", "3D 场景、粒子、着色器、后期、glTF 优化的代码生成。", "不是视频生成器，出片要配 HyperFrames/Remotion；threejs.cc 源码版本与许可需逐仓核对。", "写对 3D 代码用它，出片还要另接渲染链路。"], "ElevenLabs Skills": ["ElevenLabs 官方 12 个音频 skill，负责 TTS/STT/音效/音乐/变声/翻译配音，不生成视频。", "90+ 语言，声音与后期效果最全，有 eval 框架与 Python/JS/CLI 三套示例。", "AI 配音、多语言旁白、有声书、音效音乐、语音 agent。", "需 ELEVENLABS_API_KEY 按字符计费；v4 不支持 speed / SSML / style，停顿靠 audio tags。", "配音层首选，别指望 v4 精确调语速数值。"], "Captions 字幕专题": ["Remotion 官方字幕子技能，覆盖转写 → 对齐 → 显示 → SRT 导入全链路。", "Whisper WebGPU 本地转写，Caption JSON 时间戳契约，剪辑变速不用重对齐。", "Remotion 项目的自动字幕与逐词同步。", "必须 GPU，Linux arm64 受限，不自动检测语言；关键词高亮不是开箱能力，需自行实现。", "字幕对齐稳，花字高亮要自己写。"], "OpenMontage": ["开源 agentic 视频生产系统，研究 → 脚本 → 分镜 → 素材 → 剪辑 → 质检全链路。", "11 条流水线、100+ 工具、审批门与预算治理，产出可审计。", "搭建生产线、批量内容工厂、需要审计和成本控制的团队。", "AGPLv3 强 copyleft；极重，需 Python/FFmpeg/Node；README clone 地址与页面不一致。", "当目录看，挑两三条流水线用即可。"], "video-shotcraft": ["用 Remotion 生成电影感、可编辑产品宣传片的镜头配方库。", "124 张镜头卡 + 150 条动效预览，卡点加剪映工程，多语翻译。", "SaaS 落地页、产品发布、App 推广片。", "依赖 Remotion 与真实截图；样片 MP4 不进 Git；装前先看安全审计与音效许可。", "产品片要像广告，选它（图片结论）。"], "ffmpeg-skill": ["本地 FFmpeg 驱动的视频剪辑工具集，41 个工具 + MCP，无云无 key。", "机器可读契约 + 验证链，平台预设与母版格式齐全，适合保密素材。", "有保密要求的客户片、批量转码/字幕/响度、Agent 精确后期。", "FFmpeg 6.1+ / Python 3.10+；不是 GUI；多机位 energy 不是说话人识别。", "本地剪辑兜底工具，保密片首选。"], "anything2explainer": ["主题进、带旁白讲解片出，Remotion 逐帧绘制的黑底 MG 科普片。", "调研 → 脚本 → 分镜 → 并行构建 → QC 全可复现，事实带 URL 可溯源。", "知识科普、不露脸解说账号、中长讲解片。", "PolyForm 非商用，商用需授权；4 个审批点；只有 1280×720，无 9:16。", "做知识号先审脚本再出片，商用先拿授权。"], "chengfeng-videocut": ["本地优先的中文口播剪辑工作台 + CLI，对照视频/逐字稿/字幕审剪切。", "中文断句与字幕更准，逐字稿审核，素材不上传，并发提交保护。", "中文口播、访谈、混剪。", "Plugin/Runtime/Studio 版本分层严格；新工作台需 Runtime ≥0.5.9，公开 v0.4.11 不满足。", "中文口播剪辑选它，但先对齐版本。"], "herk-edit-kit": ["构建在 HyperFrames 上的竖屏短视频剪辑工具包，15 skills + 406 动效卡。", "节奏/字幕/卡点预设最全，剪辑哲学沉淀成 skill，有真实样片与教学项目。", "只发 Shorts/Reels 的人、批量短视频。", "卡片是草稿资产需实测；AIS 品牌素材不可复用；不是长片生产系统。", "只发短视频就装它，省一半事。"], "Blender MCP": ["把 Blender 通过 MCP 接到 LLM，用自然语言建模与搭场景。", "出真实 .blend 资产，安装器自动探测 MCP 客户端并备份配置。", "需要真实 3D 模型/场景的产品展示与动画。", "GPL-3.0，第三方非官方；只出场景不含视频链路；需重启客户端与 Blender。", "要真 3D 资产才装，配 Three.js Skills + 渲染框架出片。"], "Lottie 矢量动效": ["矢量动效文件格式 + 播放器（lottie-web / dotlottie-web），不是单一 skill。", "无损缩放、体积极小、跨平台一致，可嵌入视频工程作为图层。", "网页/App 矢量动效、动效资产交付。", "播放器不生成视频；复杂滤镜/3D/混合模式受限；社区生成 skill 均小众。", "当动效资产格式用，和 Motion Design Skill 互补。"], "rembg": ["本地深度学习抠图工具，输入图输出透明 PNG。", "无 API key，CLI/库/HTTP/Docker 齐全，CPU/GPU/ROCm 三后端。", "素材准备、人物/产品抠像、为合成准备透明层。", "Python 3.11–3.13；首次需下模型；Windows CUDA 易踩坑；发丝边缘需人工修。", "抠图就用它，但只管抠不管出片。"], "Real-ESRGAN": ["通用图像/视频超分辨率与修复算法，4 倍放大并去模糊。", "有动漫专用模型与便携 exe，老片/低清素材画质兜底。", "老素材放大、动漫修复、出片前画质兜底。", "BSD-3-Clause；不能恢复不存在的细节；视频逐帧可能闪烁；模型权重商用需核对。", "画质兜底工具，别指望凭空生细节。"], "EffectCraft": ["纯 Rust 从零写的开源 AE 类合成器，308 特效 + MCP + CLI。", "编码器纯 Rust 无 FFmpeg，Lottie 双向互转，agent 可通过 MCP 驱动。", "开源特效合成、agent 驱动特效、Lottie 互转。", "官方自述 alpha，距生产就绪约 45%，暂不建议客户片；macOS 测试最充分。", "先玩不接单，等稳定再上生产。"], "Meng To Skills": ["Design+Code 创始人的可移植 Agent Skill 集合，把参考转成可复用 prompt 与实现步骤。", "video-to-superprompt、整页捕获、14 种 SVG 插画风格，Prompts are assets 理念。", "组织设计方法、参考转 prompt 库、设计系统复现。", "不是出片工具；部分效果依赖 Fable 5 / Seedream 5.5；内容庞杂需按目录挑用。", "当设计方法库用，不要当生成器。"], "unslop": ["把一眼 AI 的 vibecoded 界面重设计成有设计性格的界面。", "先诊断后改、编辑前可干预；界面已好会直说；支持线上网址与主流框架。", "界面重设计、去 AI 味、做改造前后对比视频。", "CC-BY-4.0；只管界面不出片；故事视频需 Playwright/Chromium/ffmpeg；旧手工拷贝要删。", "界面去 AI 味四选一，别和其他三个叠加。"], "ComfyUI": ["节点式扩散模型 GUI/API/后端，连接图像、视频、3D、音频生成工作流。", "控制粒度最细、节点生态最大、纯本地可离线，官方 MCP/CLI 便于 agent 驱动。", "连接生成节点、批量可复现地生成图像/视频素材。", "GPL-3.0；学习曲线陡；只生成素材不剪辑出片；最低 4GB VRAM。", "素材生成中枢，成片还要接 FFmpeg/HyperFrames。"], "Impeccable": ["给 coding agent 的设计词汇表 + 评审器 + AI slop 检测器。", "24 命令五组，62 条确定性规则无需 LLM/API key，design hook 编辑时自动扫描。", "界面细节检查、上线前 audit、组件级迭代。", "对已有界面最强，从零建站较难；live 只改本地 checkout；Apply 会跑校验脚本。", "上线前用 audit 拦住 AI 味。"], "Taste Skill": ["让 agent 建出 figma.com 水准公司网站的美术方向 skill，当前只留 design-taste-frontend。", "按业务分类发牌配色字体与 11 种 hero，真实浏览器 5 宽度门禁最多 3 轮。", "确定美术方向、公司官网、需浏览器验收的界面生产。", "只做网站不出视频；需 Node 22+ / Chrome；WebGL 有平台与无障碍限制。", "定美术方向选它，Hallmark/unslop/Impeccable 只选一个。"], "Hallmark": ["Together AI 制作的界面风格打磨 skill，50 套材料主题发 3 套再搭页并 lint。", "Floor/Reflex/Finish 分层门禁，按任务建页，redesign 可验证不丢功能。", "打磨界面风格、保留内容重设计、只报告式 audit。", "MIT；只做网页不出视频；需 Node 18+，浏览器检查需 puppeteer-core + Chrome。", "界面材料感不够就用它。"], "AI Video Generation": ["inference.sh 模型路由说明书，一个入口调 40+ 托管视频模型。", "文/图/参考转视频、编辑、lipsync、超分全覆盖，同提示词横向比模型，不占本地 GPU。", "社媒短视频、营销素材、概念片、给 HyperFrames/Remotion 供素材。", "非本地生成器，需 belt CLI + 登录 + 按量付费；仓库无 LICENSE；Snyk Pass。", "挑模型做素材可以，别当完整生产线。"], "AI Avatar Video": ["图片 + 文本/音频 → lipsync 数字人视频的云端模型路由 skill。", "推荐 P-Video-Avatar，内置 TTS，约 $0.025/秒，官方称快 18 倍便宜 6 倍。", "AI 主播、产品讲解、虚拟 influencer、不露脸口播。", "需 belt 登录按量付费；肖像授权风险；Snyk Warn；仓库无 LICENSE。", "数字人口播可用，先看协议和审计。"], "video-use": ["把原始素材丢进文件夹，用编码助手按转写与画面摘要剪出 final.mp4。", "ElevenLabs Scribe 词级转写 + 时间线合成图，LLM 不逐帧看视频（12KB 文本 + 少量 PNG），去停顿、去重拍、自动调色、30ms 音频淡化、自评最多 3 轮。", "口播、访谈、课程这类几十分钟长素材。", "需 FFmpeg、uv 与 ElevenLabs Key；产出是成片；约 31,984 星、MIT。", "纯 Skill 里最大的一份（图片结论）。"], "onetake": ["不切镜的连续运镜短片 skill，每一拍从上一拍长出来。", "连续性由 oracle 逐边界测量（carry score），40+ 测量过的动作、180° 真实运动模糊、确定性 4K60。", "发布会片头、功能演示、UI reel，避开 PPT 式切页。", "PolyForm 非商用，接商单需 onetake Pro（一次性 $79）；13 个案例不含源码；Python 渲染链路。", "形态最特别，先看协议（图片结论）。"], "gbro-collage-broll": ["把约 5 秒口播文稿压成半调纸拼贴质感 B-roll 的生成 skill。", "三闸门审批（隐喻 → 静帧 → 视频），Gemini Omni Flash 首尾帧组装，默认 9:16 / 5 秒 / 720×1280 / 24fps 无声 MP4。", "口播里插一段有质感的比喻镜头。", "画面走 Gemini 按秒计费；需 Codex image_gen + GEMINI_API_KEY + Python 3.10+；三处确认别跳过。", "缺 B-roll 又不想拍，选它（图片结论）。"], "motionmaxxing": ["把「AI 味」动效改成像人做的、带数值自检的校正 skill。", "53 个专业动效逐帧解码出约 150 条规则、12 种测量缓动、G0–G5 门禁 + lint.mjs 自检。", "发布片、动态字、产品预告的动效提速。", "作者标注早期版本；Node 22+ / Chrome / ffmpeg；语音与音效要 ElevenLabs。", "动效总差点意思，用它校（图片结论）。"], "motion-graphics": ["六个 skill 一组的动效 B-roll 包（motion-broll / 抠像 / 三种 explainer / 音效）。", "按转写给每句配镜头，先出计划表再动手；README 写 MIT，但 GitHub API 根目录无 LICENSE 字段。", "口播、教程，需要成片级 B-roll 的人。", "成品仍要放回剪辑器；仓库根目录无协议需核对；音效素材 CC0。", "一次装一组，最划算（图片结论）。"], "motion-video-kit": ["给真实商家做发布广告的 skill 套件（business-motion-film）。", "28 支发布片经验 + 6 条运动语法 + 16 个机制 + 独立评审 Gauntlet 循环与修改台账。", "接商单、要给客户看的 30 秒广告。", "它不自己渲染，配 HyperFrames 最佳；价格锚点是 2026 年 9 月快照；必须标注 AI 生成，不冒充真实客户。", "想接单，先装它（图片结论）。"], "SeeCut": ["自己看片、自己打分再改的网感口播精剪 skill。", "Gemini 直接看视频，两两对比校准评委，最多 3 版迭代；找真证据画面 + HyperFrames 渲染 + 可选剪映分层草稿。", "20–30 秒竖屏口播，手机拍的也行。", "25 秒样片约 1 小时；目前只测过 macOS；需 Antigravity CLI（agy）+ HyperFrames + Node 22+；PolyForm 非商用。", "精剪要「网感」，选它（图片结论）。"],
+"seedance-camera": ["Seedance 2.0 运镜专用子技能，把感受翻译成物理可行的镜头契约。", "六要素镜头契约 + 五类场景强句式 + 焦段/运镜选型表 + 冲突规则 + 继承序列机位相位。", "产品亮相、情绪推近、规模摇臂、微距细节、只借参考视频运镜节奏。", "内嵌于 seedance-20 非顶层独立 skill；短片只用一个主运镜；生成前必须完成 Director's Read；平台参数需父技能核实。", "Seedance 镜头「怎么运」问它；先定一个主运镜，再交给 motion 补动作。"],
+"seedance-motion": ["Seedance 2.0 动作与运动设计子技能，让动作有起因、落点和可见后果。", "七要素 Motion Contract + 物理因果写法 + 三拍时序 + 参考动作与身份隔离 + 易漂移部位保护。", "角色表演、编舞打戏、产品材质、物体物理、音效卡点、借参考动作。", "内嵌于 seedance-20；物理表现需实测；真人参考只传运动不传肖像；动作过多会导致手脸 Logo 漂移。", "Seedance 镜头「发生什么」问它；一个可见后果胜过三个模糊动作。"],
+"seedance-sequence": ["Seedance 多镜头序列规划器，全局规划故事、只编译下一镜。", "场景重锚单元 + max_chain_depth（默认 2 / 上限 3）+ 20+ 字段镜头卡 + arc_position 导演脊梁 + 生成后对账再编译下一镜。", "长故事、campaign、动作/对白密集场景、任何需要跨镜一致性的项目。", "内嵌于 seedance-20；平台未知只能用保守 profile；规划成本高，单条短片别用它；音乐配乐统一后期做。", "Seedance 做「一组片」用它；计划全局、提示词局部。"],
+"seedance-continuation": ["Seedance 续镜子技能，只从已接受画面继续，不从旧计划继续。", "严格源输入门 + 五种续写类型 + Canon 规则（观察覆盖计划）+ extension_depth 链式上限 + 漂移重锚。", "接上一镜、延长、首尾帧桥接、修失败尾部、身份漂移后重锚。", "内嵌于 seedance-20；没有源片段/末帧就拒绝编造；跨场景默认剪辑点；客户端看不了附件须标低置信度。", "Seedance 要「接上一镜」用它；先把真实末帧拿到手，再谈机位与运动相位。"],
+"film-director-ai": ["中文分镜 / 导演提示词总工坊，从故事到可生成、可拼接、可迭代的制作方案。", "7 种输出模式 + 5 个交付模块 + 三条底线（镜头数/空间连续性/模型能力）+ 14 项自检 + 生成结果诊断闭环。", "小说改分镜、打戏拆解、一镜到底、跨模型提示词适配、生成失败后定点修改。", "本机已装；不直接出片；不虚构模型参数；无明确 LICENSE 字段，商用前确认；用户确认过的设计不要推翻。", "Seedance 项目从「故事 → 分镜」先用它；分镜出来再交给 #39–#42 细化。"],
+"2d-character-rig-animation": ["2D 角色绑定生产规范，把已批准设计变成可复用、跨镜一致的表演系统。", "运动责任驱动拆件 + pivot/overlap/绘制顺序规则 + 姿态与 viseme 库 + 确定性时间线交接 + Rig QA 与权利台账。", "多镜复用的 2D 角色、讲解员、吉祥物循环、浏览器/视频中的角色动画。", "本机已装；角色设计必须先批准；运行时 transform/IK/导出行为易变需实测；不负责摄像机、3D、动捕与最终合成。", "2D 角色要「动得起来又不崩」用它；绑定完成后交给 HyperFrames / Remotion 出片。"]};
+const grid=document.getElementById('grid');
+function render(filter){
+  grid.innerHTML=data.filter(x=>filter==='all'||x.f.includes(filter)).map((x,i)=>`
+    <article class="card">
+      <h3>${i+1}. ${x.n}<small>${x.id.startsWith('local/')?`<code>${x.id.slice(6)}</code>`:`<a href="https://github.com/${x.id}" target="_blank" rel="noopener">${x.id}</a>`}</small></h3>
+      <div>${x.tags.map(t=>`<span class="tag${x.cls==='installed'&&t.includes('已装')?' installed':''}${x.cls==='warn'&&/风格|画风|流水线|r186/.test(t)?' warn':''}">${t}</span>`).join('')}<span class="tag ${x.st.includes('已装')?'installed':''}">${x.st}</span></div>
+      <p class="desc">${x.d}</p>
+      ${QUICK[x.n]?`<dl class="kv quick"><dt>定位</dt><dd>${QUICK[x.n][0]}</dd><dt>核心优势</dt><dd>${QUICK[x.n][1]}</dd><dt>适合场景</dt><dd>${QUICK[x.n][2]}</dd><dt>使用提醒</dt><dd>${QUICK[x.n][3]}</dd><dt>结论</dt><dd><b>${QUICK[x.n][4]}</b></dd></dl>`:""}
+      <dl class="kv"><dt>强项</dt><dd>${x.p}</dd><dt>局限</dt><dd>${x.c}</dd><dt>适合</dt><dd>${x.u}</dd><dt>依赖</dt><dd>${x.dep}</dd><dt>许可</dt><dd>${x.lic}</dd></dl>
+      <details><summary>展开核心机制</summary><p>详见本地技能库：<code>references/catalog.md</code> 中对应条目，含完整命令、版本参数、许可细则与本机状态说明。</p></details>
+    </article>`).join('');
+}
+render('all');
+document.querySelectorAll('#bar button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#bar button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); render(b.dataset.f);
+});
+</script>
+</body>
+</html>
