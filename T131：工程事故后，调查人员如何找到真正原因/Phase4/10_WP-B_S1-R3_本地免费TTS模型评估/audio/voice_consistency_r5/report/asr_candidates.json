@@ -1,0 +1,456 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P03_seed147_t0.75_base2_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "約三百米的橋面給架它了落井河裡的是其中約一百四十米的主跨落差三十多米",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.74,
+        "text": "約三百米的橋面給架它了"
+      },
+      {
+        "start": 3.74,
+        "end": 9.44,
+        "text": "落井河裡的是其中約一百四十米的主跨"
+      },
+      {
+        "start": 9.44,
+        "end": 11.74,
+        "text": "落差三十多米"
+      }
+    ],
+    "normalized_text": "約三百米的橋面給架它了落井河裡的是其中約一百四十米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P03_seed150_t0.75_base3_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "約三百米的橋面給它駕它了。落進河裡的是其中約140米的主跨,落差三十多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "text": "約三百米的橋面給它駕它了。"
+      },
+      {
+        "start": 3.0,
+        "end": 11.0,
+        "text": "落進河裡的是其中約140米的主跨,落差三十多米。"
+      }
+    ],
+    "normalized_text": "約三百米的橋面給它駕它了落進河裡的是其中約140米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P03_seed154_t0.75_base3_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "約三百米的橋面即駕它了。落進河裡的是其中約一百四十米的主跨。落差三十多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.3,
+        "text": "約三百米的橋面即駕它了。"
+      },
+      {
+        "start": 3.3,
+        "end": 8.8,
+        "text": "落進河裡的是其中約一百四十米的主跨。"
+      },
+      {
+        "start": 8.8,
+        "end": 11.3,
+        "text": "落差三十多米。"
+      }
+    ],
+    "normalized_text": "約三百米的橋面即駕它了落進河裡的是其中約一百四十米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P03_seed155_t0.75_base3_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "约三百米的桥面地巅垫塌了。落进河里的是其中约一百四十米的主跨。落差三十多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "text": "约三百米的桥面地巅垫塌了。"
+      },
+      {
+        "start": 5.0,
+        "end": 10.0,
+        "text": "落进河里的是其中约一百四十米的主跨。"
+      },
+      {
+        "start": 10.0,
+        "end": 13.0,
+        "text": "落差三十多米。"
+      }
+    ],
+    "normalized_text": "约三百米的桥面地巅垫塌了落进河里的是其中约一百四十米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed131_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是优实节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "text": "优实节点版承载力不足"
+      },
+      {
+        "start": 6.0,
+        "end": 8.0,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 8.0,
+        "end": 10.0,
+        "text": "改造增重"
+      },
+      {
+        "start": 10.0,
+        "end": 12.0,
+        "text": "加上当天交通"
+      },
+      {
+        "start": 12.0,
+        "end": 15.0,
+        "text": "与集中施工贺载使它失效"
+      },
+      {
+        "start": 15.0,
+        "end": 18.0,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 18.0,
+        "end": 20.0,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 20.0,
+        "end": 22.0,
+        "text": "检查与贺载平极的不足"
+      },
+      {
+        "start": 22.0,
+        "end": 24.0,
+        "text": "促成了事故"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是优实节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed132_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "人地SB認定的可能原因是優勢節點板承載力不足源於設計錯誤改造增重加上當天交通與集中施工鶴載使它失效設計審查與質量控制不足促成了這個錯誤檢查與鶴載平級的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.36,
+        "text": "人地SB認定的可能原因是"
+      },
+      {
+        "start": 3.36,
+        "end": 6.84,
+        "text": "優勢節點板承載力不足"
+      },
+      {
+        "start": 6.84,
+        "end": 9.56,
+        "text": "源於設計錯誤"
+      },
+      {
+        "start": 9.56,
+        "end": 11.56,
+        "text": "改造增重"
+      },
+      {
+        "start": 11.56,
+        "end": 15.96,
+        "text": "加上當天交通與集中施工鶴載"
+      },
+      {
+        "start": 15.96,
+        "end": 17.56,
+        "text": "使它失效"
+      },
+      {
+        "start": 17.56,
+        "end": 21.8,
+        "text": "設計審查與質量控制不足"
+      },
+      {
+        "start": 21.8,
+        "end": 23.84,
+        "text": "促成了這個錯誤"
+      },
+      {
+        "start": 23.84,
+        "end": 27.84,
+        "text": "檢查與鶴載平級的不足"
+      },
+      {
+        "start": 27.84,
+        "end": 29.64,
+        "text": "促成了事故"
+      }
+    ],
+    "normalized_text": "人地sb認定的可能原因是優勢節點板承載力不足源於設計錯誤改造增重加上當天交通與集中施工鶴載使它失效設計審查與質量控制不足促成了這個錯誤檢查與鶴載平級的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed133_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是U10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工鹤载使它失效设计审查与质量控制不足促成了这个错误检查与鹤载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.96,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 2.96,
+        "end": 6.08,
+        "text": "U10节点版承载力不足"
+      },
+      {
+        "start": 6.08,
+        "end": 7.76,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 7.76,
+        "end": 9.04,
+        "text": "改造增重"
+      },
+      {
+        "start": 9.04,
+        "end": 12.24,
+        "text": "加上当天交通与集中施工鹤载"
+      },
+      {
+        "start": 12.24,
+        "end": 13.6,
+        "text": "使它失效"
+      },
+      {
+        "start": 13.6,
+        "end": 16.52,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 16.52,
+        "end": 18.12,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 18.12,
+        "end": 20.92,
+        "text": "检查与鹤载平极的不足"
+      },
+      {
+        "start": 20.92,
+        "end": 22.4,
+        "text": "促成了事故"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工鹤载使它失效设计审查与质量控制不足促成了这个错误检查与鹤载平极的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed134_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB 認定的可能原因是,優石節點板承載力不足,源於設計錯誤。改造增重,加上當天交通與集中施工核載使它失效。設計審查與質量控制不足,促成了這個錯誤。檢查與核載平級的不足促成了事故。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 9.0,
+        "text": "NTSB 認定的可能原因是,優石節點板承載力不足,源於設計錯誤。"
+      },
+      {
+        "start": 9.0,
+        "end": 16.0,
+        "text": "改造增重,加上當天交通與集中施工核載使它失效。"
+      },
+      {
+        "start": 16.0,
+        "end": 22.0,
+        "text": "設計審查與質量控制不足,促成了這個錯誤。"
+      },
+      {
+        "start": 22.0,
+        "end": 27.0,
+        "text": "檢查與核載平級的不足促成了事故。"
+      }
+    ],
+    "normalized_text": "ntsb認定的可能原因是優石節點板承載力不足源於設計錯誤改造增重加上當天交通與集中施工核載使它失效設計審查與質量控制不足促成了這個錯誤檢查與核載平級的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed135_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "云TSB认定的可能原因是又十节点板承载力不足源于设计错误 改造增重加上当天交通与集中施工鹤载使它失效设计审查与质量控制不足促成了这个错误检查与核载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "text": "云TSB认定的可能原因是"
+      },
+      {
+        "start": 6.0,
+        "end": 10.0,
+        "text": "又十节点板承载力不足"
+      },
+      {
+        "start": 11.0,
+        "end": 16.0,
+        "text": "源于设计错误 改造增重"
+      },
+      {
+        "start": 16.0,
+        "end": 18.0,
+        "text": "加上当天交通"
+      },
+      {
+        "start": 18.0,
+        "end": 23.0,
+        "text": "与集中施工鹤载使它失效"
+      },
+      {
+        "start": 25.0,
+        "end": 29.0,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 29.0,
+        "end": 32.0,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 32.0,
+        "end": 37.0,
+        "text": "检查与核载平极的不足"
+      },
+      {
+        "start": 37.0,
+        "end": 40.0,
+        "text": "促成了事故"
+      }
+    ],
+    "normalized_text": "云tsb认定的可能原因是又十节点板承载力不足源于设计错误改造增重加上当天交通与集中施工鹤载使它失效设计审查与质量控制不足促成了这个错误检查与核载平极的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed136_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是U10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.36,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 3.36,
+        "end": 6.4,
+        "text": "U10节点版承载力不足"
+      },
+      {
+        "start": 6.4,
+        "end": 8.0,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 8.0,
+        "end": 9.32,
+        "text": "改造增重"
+      },
+      {
+        "start": 9.32,
+        "end": 12.36,
+        "text": "加上当天交通与集中施工贺载"
+      },
+      {
+        "start": 12.36,
+        "end": 13.76,
+        "text": "使它失效"
+      },
+      {
+        "start": 13.76,
+        "end": 16.8,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 16.8,
+        "end": 18.52,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 18.52,
+        "end": 22.52,
+        "text": "检查与贺载平极的不足促成了事故"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_candidates\\P16_seed137_t0.75_base_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是有时节点版承载力不足源于设计错误改造增重加上当天交通与集中施工和载使它失效设计审查与质量控制不足促成了这个错误检查与和载平级的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.96,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 2.96,
+        "end": 5.92,
+        "text": "有时节点版承载力不足"
+      },
+      {
+        "start": 5.92,
+        "end": 7.68,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 7.68,
+        "end": 12.4,
+        "text": "改造增重加上当天交通与集中施工和载"
+      },
+      {
+        "start": 12.4,
+        "end": 14.08,
+        "text": "使它失效"
+      },
+      {
+        "start": 14.08,
+        "end": 17.72,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 17.72,
+        "end": 19.72,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 19.72,
+        "end": 24.32,
+        "text": "检查与和载平级的不足促成了事故"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是有时节点版承载力不足源于设计错误改造增重加上当天交通与集中施工和载使它失效设计审查与质量控制不足促成了这个错误检查与和载平级的不足促成了事故"
+  }
+]

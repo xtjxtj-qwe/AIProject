@@ -1,0 +1,15 @@
+[
+  {
+    "input": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed154_t0.75_base3_raw.wav",
+    "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\standardized\\P03_seed154_t0.75_base3_48k24.wav",
+    "input_sr": 24000,
+    "output_sr": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "duration_s": 11.92,
+    "peak_in_linear": 0.49319458,
+    "peak_out_linear": 0.49344979,
+    "safety_gain": 1.0,
+    "loudness_processing": "none; resample + PCM-24 only"
+  }
+]

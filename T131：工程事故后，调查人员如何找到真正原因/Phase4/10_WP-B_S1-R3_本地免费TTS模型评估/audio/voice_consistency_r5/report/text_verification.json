@@ -1,0 +1,26 @@
+{
+  "v13_blob": "eadbfd5998060aa012b93e4ad6aa475b14bc2e95",
+  "segments": [
+    {
+      "id": "P01",
+      "text": "2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。",
+      "chars_no_spaces": 33,
+      "sha256": "267cb86df8081684eabb5ecb258eea6f0c5f025a602c358c2fe7363a33569904",
+      "verbatim_in_v13": true
+    },
+    {
+      "id": "P03",
+      "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。",
+      "chars_no_spaces": 38,
+      "sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9",
+      "verbatim_in_v13": true
+    },
+    {
+      "id": "P16",
+      "text": "NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。",
+      "chars_no_spaces": 93,
+      "sha256": "29d19dba8ce1d72fcbb848cb647b3c3b3d87e314f4c0c398b5d3295c9b8c310f",
+      "verbatim_in_v13": true
+    }
+  ]
+}

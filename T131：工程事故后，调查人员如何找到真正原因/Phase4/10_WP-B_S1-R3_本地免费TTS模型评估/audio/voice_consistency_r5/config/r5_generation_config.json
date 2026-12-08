@@ -1,0 +1,41 @@
+{
+  "task": "T131-WPB-S1-R5-QWEN-VOICE-CONSISTENCY",
+  "baseline_voice_identity": {
+    "source_raw": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/raw/qwen3tts_unclefu_P01_raw.wav",
+    "source_standardized": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/standardized/qwen3tts_unclefu_P01_48k24.wav",
+    "sha256_raw": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+    "sha256_standardized": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+    "approved_rate_multiplier": null,
+    "rate_note": "任务记录未留痕用户通过的精确倍率；不猜测，音色身份以 P01 原始生成为准，倍率留待用户决定。"
+  },
+  "model": {
+    "name": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "local_dir": "F:\\t131_r3_models\\Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "package": "qwen-tts 0.1.1",
+    "license": "Apache-2.0",
+    "dtype": "float32",
+    "attn_implementation": "eager",
+    "device": "cuda:0",
+    "speaker": "Uncle_Fu",
+    "language": "Chinese"
+  },
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.75,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_new_tokens": 8192,
+    "seed_policy": "每条固定 seed，并在生成前同时设置 torch.manual_seed 与 torch.cuda.manual_seed_all；不再使用 R3 的 seed+offset 方案。"
+  },
+  "candidates": {
+    "P03": [132, 133, 134, 135, 136, 137],
+    "P16": [131, 132, 133, 134, 135, 136, 137]
+  },
+  "post_processing": {
+    "standardization": "24 kHz PCM_16 -> 48 kHz PCM_24 mono，仅重采样与量化（沿用 R3 standardize_audio.py 逻辑）",
+    "loudness": "不做响度归一化；试听合集如需响度匹配，只对副本做固定增益并记录",
+    "speed": "仅对最终候选使用 librosa 1.0.1 effects.time_stretch 相位声码器；倍率单独记录"
+  },
+  "license_note": "CustomVoice 权重许可证为 Apache-2.0；本轮不训练、不微调、不克隆真人声音，只使用预置 speaker Uncle_Fu 生成。参考音条件生成（Base 的 generate_voice_clone）本轮不启用，因为本地只有 CustomVoice 权重。"
+}

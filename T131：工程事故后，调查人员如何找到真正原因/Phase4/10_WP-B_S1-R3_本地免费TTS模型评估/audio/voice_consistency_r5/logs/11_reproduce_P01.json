@@ -1,0 +1,10 @@
+{
+  "text_sha256": "267cb86df8081684eabb5ecb258eea6f0c5f025a602c358c2fe7363a33569904",
+  "new_file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\repro_P01_seed131_raw.wav",
+  "new_sha256": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+  "new_duration_s": 13.84,
+  "ref_file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\qwen3tts_unclefu_P01_raw.wav",
+  "ref_sha256": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+  "ref_duration_s": 13.84,
+  "byte_identical": true
+}

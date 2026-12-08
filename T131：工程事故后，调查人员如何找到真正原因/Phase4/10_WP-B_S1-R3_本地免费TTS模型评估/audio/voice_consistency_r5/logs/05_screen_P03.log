@@ -1,0 +1,11 @@
+reference={'duration_s': 13.84, 'f0_median_hz': 133.15, 'f0_span_st': 8.2, 'centroid_hz': 2801.7}
+rank file                                           dur      F0  cents   span  cent%   score
+   1 P03_seed131_t0.65_t065_raw.wav               12.24   100.9   -480    8.3    7.3    6.38
+   2 P03_seed133_t0.75_base_raw.wav                9.36    93.6   -610    8.8   -6.4    8.01
+   3 P03_seed131_t0.55_t055_raw.wav               11.76   100.9   -480   10.9    4.9    8.48
+   4 P03_seed131_t0.75_pilot_raw.wav              11.20   100.3   -490   12.6    0.2    9.37
+   5 P03_seed134_t0.75_base_raw.wav               12.64   100.9   -480    4.1   13.4   11.59
+   6 P03_seed132_t0.75_base_raw.wav               13.28    92.5   -630    5.7   14.5   11.72
+   7 P03_seed135_t0.75_base_raw.wav               14.00    95.2   -580    9.2   25.7   11.96
+   8 P03_seed137_t0.75_base_raw.wav               11.20    93.6   -610   14.2  -14.3   14.96
+   9 P03_seed136_t0.75_base_raw.wav               14.08    86.6   -745    5.3   24.2   15.24

@@ -1,0 +1,148 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_input\\P03_seed154_1.26x_phase_vocoder_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "約三百米的橋面擠架它了落進河裡的是其中約一百四十米的主跨落差三十多米",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.92,
+        "text": "約三百米的橋面擠架它了"
+      },
+      {
+        "start": 2.92,
+        "end": 7.2,
+        "text": "落進河裡的是其中約一百四十米的主跨"
+      },
+      {
+        "start": 7.2,
+        "end": 9.2,
+        "text": "落差三十多米"
+      }
+    ],
+    "normalized_text": "約三百米的橋面擠架它了落進河裡的是其中約一百四十米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_input\\P03_seed154_t0.75_base3_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "約三百米的橋面即駕它了。落進河裡的是其中約一百四十米的主跨。落差三十多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.3,
+        "text": "約三百米的橋面即駕它了。"
+      },
+      {
+        "start": 3.3,
+        "end": 8.8,
+        "text": "落進河裡的是其中約一百四十米的主跨。"
+      },
+      {
+        "start": 8.8,
+        "end": 11.3,
+        "text": "落差三十多米。"
+      }
+    ],
+    "normalized_text": "約三百米的橋面即駕它了落進河裡的是其中約一百四十米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_input\\P16_seed131_1.13x_phase_vocoder_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是,优实节点版承载力不足,源于设计错误。改造增重,加上当天交通与集中施工贺载,使它失效。设计审查与质量控制不足,促成了这个错误。检查与贺载平级的不足,促成了事故。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.96,
+        "text": "NTSB认定的可能原因是,"
+      },
+      {
+        "start": 2.96,
+        "end": 5.92,
+        "text": "优实节点版承载力不足,"
+      },
+      {
+        "start": 5.92,
+        "end": 7.8,
+        "text": "源于设计错误。"
+      },
+      {
+        "start": 7.8,
+        "end": 13.32,
+        "text": "改造增重,加上当天交通与集中施工贺载,使它失效。"
+      },
+      {
+        "start": 13.32,
+        "end": 17.56,
+        "text": "设计审查与质量控制不足,促成了这个错误。"
+      },
+      {
+        "start": 17.56,
+        "end": 21.4,
+        "text": "检查与贺载平级的不足,促成了事故。"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是优实节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平级的不足促成了事故"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\logs\\asr_input\\P16_seed131_t0.75_base_48k24.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB认定的可能原因是优实节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.0,
+        "text": "NTSB认定的可能原因是"
+      },
+      {
+        "start": 3.0,
+        "end": 6.0,
+        "text": "优实节点版承载力不足"
+      },
+      {
+        "start": 6.0,
+        "end": 8.0,
+        "text": "源于设计错误"
+      },
+      {
+        "start": 8.0,
+        "end": 10.0,
+        "text": "改造增重"
+      },
+      {
+        "start": 10.0,
+        "end": 12.0,
+        "text": "加上当天交通"
+      },
+      {
+        "start": 12.0,
+        "end": 15.0,
+        "text": "与集中施工贺载使它失效"
+      },
+      {
+        "start": 15.0,
+        "end": 18.0,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 18.0,
+        "end": 20.0,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 20.0,
+        "end": 22.0,
+        "text": "检查与贺载平极的不足"
+      },
+      {
+        "start": 22.0,
+        "end": 24.0,
+        "text": "促成了事故"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是优实节点版承载力不足源于设计错误改造增重加上当天交通与集中施工贺载使它失效设计审查与质量控制不足促成了这个错误检查与贺载平极的不足促成了事故"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\preview\\R5_AB_P03_旧版vs新版1.26x.wav",
+  "sr": 48000,
+  "subtype": "PCM_24",
+  "duration_s": 23.240313,
+  "gap_s": 0.5,
+  "target_lufs": -23.8,
+  "ceiling_dbtp": -1.5,
+  "segments": [
+    {
+      "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P03_48k24.wav",
+      "name": "qwen3tts_unclefu_P03_48k24.wav",
+      "duration_s": 13.28,
+      "lufs_in": -22.28,
+      "gain_db_applied": -1.521,
+      "peak_dbfs_out": -4.617,
+      "true_peak_dbtp_out": -4.612,
+      "ceiling_limited": false
+    },
+    {
+      "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\speed\\P03_seed154_1.26x_phase_vocoder_48k24.wav",
+      "name": "P03_seed154_1.26x_phase_vocoder_48k24.wav",
+      "duration_s": 9.460313,
+      "lufs_in": -25.82,
+      "gain_db_applied": 2.017,
+      "peak_dbfs_out": -7.639,
+      "true_peak_dbtp_out": -7.607,
+      "ceiling_limited": false
+    }
+  ],
+  "note": "仅试听副本；主 WAV 未做响度或增益处理。"
+}

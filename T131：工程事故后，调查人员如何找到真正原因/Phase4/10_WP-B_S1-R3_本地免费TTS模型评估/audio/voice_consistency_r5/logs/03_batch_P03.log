@@ -1,0 +1,29 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+'sox' is not recognized as an internal or external command,
+operable program or batch file.
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+LOAD_OK speakers=['aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian']
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"segment": "P03", "seed": 132, "temperature": 0.75, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.05, "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice", "speaker": "Uncle_Fu", "language": "Chinese", "dtype": "float32", "attn_implementation": "eager", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed132_t0.75_base_raw.wav", "sample_rate": 24000, "frames": 318720, "duration_s": 13.28, "peak_linear": 0.699779, "generation_seconds": 54.48, "gpu_max_allocated_mb": 5481.1}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"segment": "P03", "seed": 133, "temperature": 0.75, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.05, "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice", "speaker": "Uncle_Fu", "language": "Chinese", "dtype": "float32", "attn_implementation": "eager", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed133_t0.75_base_raw.wav", "sample_rate": 24000, "frames": 224640, "duration_s": 9.36, "peak_linear": 0.559297, "generation_seconds": 43.34, "gpu_max_allocated_mb": 5077.2}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"segment": "P03", "seed": 134, "temperature": 0.75, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.05, "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice", "speaker": "Uncle_Fu", "language": "Chinese", "dtype": "float32", "attn_implementation": "eager", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed134_t0.75_base_raw.wav", "sample_rate": 24000, "frames": 303360, "duration_s": 12.64, "peak_linear": 0.383273, "generation_seconds": 59.84, "gpu_max_allocated_mb": 5414.4}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"segment": "P03", "seed": 135, "temperature": 0.75, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.05, "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice", "speaker": "Uncle_Fu", "language": "Chinese", "dtype": "float32", "attn_implementation": "eager", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed135_t0.75_base_raw.wav", "sample_rate": 24000, "frames": 336000, "duration_s": 14.0, "peak_linear": 0.274179, "generation_seconds": 65.1, "gpu_max_allocated_mb": 5554.8}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"segment": "P03", "seed": 136, "temperature": 0.75, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.05, "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice", "speaker": "Uncle_Fu", "language": "Chinese", "dtype": "float32", "attn_implementation": "eager", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed136_t0.75_base_raw.wav", "sample_rate": 24000, "frames": 337920, "duration_s": 14.08, "peak_linear": 0.264785, "generation_seconds": 64.69, "gpu_max_allocated_mb": 5562.4}
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+{"segment": "P03", "seed": 137, "temperature": 0.75, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.05, "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice", "speaker": "Uncle_Fu", "language": "Chinese", "dtype": "float32", "attn_implementation": "eager", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\raw\\P03\\P03_seed137_t0.75_base_raw.wav", "sample_rate": 24000, "frames": 268800, "duration_s": 11.2, "peak_linear": 0.636036, "generation_seconds": 44.11, "gpu_max_allocated_mb": 5266.4}
+DONE P03 tag=base
