@@ -1,9 +1,9 @@
 # VISUAL-01：2.5D 电影动画视觉首轮交付报告
 
 > 任务书：`Countdown-Animation/tasks/COUNTDOWN-VISUAL-01_2.5D电影动画视觉首轮实现.md`
-> 基线：`c24c2ece8522ce15cb628edb7bb0f77302ed95b4`（ASSET-01 完成后的 `main`）
+> 基线：`fbe6503`（VISUAL-01 任务书提交；ASSET-01 完成提交为 `c24c2ece8522ce15cb628edb7bb0f77302ed95b4`）
 > 仓库：`xtjxtj-qwe/AIProject`，分支 `main`
-> 本轮代码提交：`<待回填>`
+> 本轮代码提交：`99346ecb72cbfa32ca3a477d171d7e00184d2b54`
 > 状态：**首轮实现完成，暂停等待审核**；没有开始等距 3D 或其他风格。
 
 ## 1. 结论
@@ -175,6 +175,7 @@
 - `reports/VISUAL-01-2.5D交付报告.md`
 - `reports/render/countdown-15s-2.5d.mp4`
 - `reports/render/visual01-contact-sheet.png`
+- `scripts/visual01-contact-sheet.filter`
 - `reports/stills/visual01-final-*.png`
 - `reports/audio/visual01-audio-sha256.txt`
 
@@ -220,9 +221,9 @@ ffmpeg -y -i reports/render/countdown-15s-2.5d-silent.mp4 -i public/audio/countd
 
 ## 11. 提交与暂停
 
-- 基线：`c24c2ece8522ce15cb628edb7bb0f77302ed95b4`
-- 本轮代码提交：`<待回填>`
-- GitHub：`<待回填>`
+- 基线：`fbe6503`（VISUAL-01 任务书提交；ASSET-01 完成提交为 `c24c2ec`）
+- 本轮代码提交：`99346ecb72cbfa32ca3a477d171d7e00184d2b54`
+- GitHub：`https://github.com/xtjxtj-qwe/AIProject/commit/99346ecb72cbfa32ca3a477d171d7e00184d2b54`
 - 提交后如回填本报告的 SHA，会再产生一个“report SHA backfill”提交；最终回答同时给出代码提交与回填提交。
 
 本轮完成后暂停，等待 ChatGPT / 用户审核；不自行开始等距 3D、Low Poly 或其他风格，不修改 T131。
