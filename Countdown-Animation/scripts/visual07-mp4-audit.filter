@@ -1,0 +1,13 @@
+[0:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='01 2.5D F330':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v0];
+[1:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='01 2.5D F426':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v1];
+[2:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='02 ISO F330':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v2];
+[3:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='02 ISO F426':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v3];
+[4:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='03 TOON F330':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v4];
+[5:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='03 TOON F426':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v5];
+[6:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='04 HUD F330':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v6];
+[7:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='04 HUD F426':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v7];
+[8:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='05 MG F330':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v8];
+[9:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='05 MG F426':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v9];
+[10:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='06 LOW F330':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v10];
+[11:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='06 LOW F426':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6[v11];
+[v0][v1][v2][v3][v4][v5][v6][v7][v8][v9][v10][v11]xstack=inputs=12:layout=0_0|480_0|0_270|480_270|0_540|480_540|0_810|480_810|0_1080|480_1080|0_1350|480_1350[vout]
