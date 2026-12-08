@@ -4,7 +4,7 @@
 - **当前任务编号**：`T131-WPB-S1-R7-COSYVOICE-REFERENCE-AUDIO`
 - **当前任务书**：`tasks/inbox/T131_WP-B_S1-R7_CosyVoice3_P01参考音频生成P03-P16试听任务书.md`
 - **任务书提交 SHA**：`36908edc666aa8029017ffa9c0df8dbe69d20962`
-- **主提交 SHA**：`（主提交后回填）`
+- **主提交 SHA**：`171fa66040157fe8fdce483ea50c04312a45e693`
 - **回填提交 SHA**：`（回填后回填）`
 - **当前任务状态**：**待 GPT 技术审核、等待用户试听；未宣布音色通过；未进入 S2**
 - **执行起点 HEAD**：`36908edc666aa8029017ffa9c0df8dbe69d20962`
