@@ -2,20 +2,21 @@
 
 《如果所有人头顶都有一个倒计时》15 秒概念样片的**统一制作基准**、**最小可运行骨架**与**ASSET-01 角色/声音基础资产**。
 
-当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01/02/03/04`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 完成 2.5D 电影动画首轮，VISUAL-02 完成等距 3D，VISUAL-03 完成 3D 卡通，VISUAL-04 完成科幻 HUD / 未来界面；四种风格复用同一套剧情、帧级时间线、角色身份、字幕和音频，各自新增独立 Composition。
+当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01/02/03/04/05`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 完成 2.5D 电影动画首轮，VISUAL-02 完成等距 3D，VISUAL-03 完成 3D 卡通，VISUAL-04 完成科幻 HUD / 未来界面，VISUAL-05 完成 2D 动态图形；五种风格复用同一套剧情、帧级时间线、角色身份、字幕和音频，各自新增独立 Composition。
 
-**没有做的事**：没有制作 2D 动态图形、Low Poly 等其余风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 是技术基准版，`Countdown25D`、`Countdown15Isometric`、`Countdown15Cartoon3D`、`Countdown15HUD` 是四种风格测试版，都不等同于最终美术成片。
+**没有做的事**：没有制作 Low Poly 等其余风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 是技术基准版，`Countdown25D`、`Countdown15Isometric`、`Countdown15Cartoon3D`、`Countdown15HUD`、`Countdown15Motion2D` 是五种风格测试版，都不等同于最终美术成片。
 
 ## 快速开始
 
 ```bash
 npm install
 npm run typecheck   # tsc --noEmit
-npm test            # 时间轴/机位/cue/字幕/冻结/音频/角色/文档同步/等距风格
+npm test            # 时间轴/机位/cue/字幕/冻结/音频/角色/文档同步/五种风格
 npm run dev         # 打开 Remotion Studio 预览（需要浏览器）
 npm run render:15s  # 渲染 15 秒音画基准 MP4（450 帧，含 AAC 音频）
 npm run render:25d  # 渲染 2.5D 视觉首轮 MP4（脚本见 package.json；含音频）
 npm run render:iso  # 渲染等距 3D 无声画面，再用 FFmpeg 封装 master 音频
+npm run render:motion2d # 渲染 2D 动态图形成片，封装现有 master 音频
 ```
 
 单帧与角色检查：
@@ -62,7 +63,8 @@ Countdown-Animation/
 │   ├── styles/isometric/CountdownIsometric.tsx # 等距 3D 风格合成
 │   ├── styles/cartoon3d/     # VISUAL-03：3D 卡通
 │   ├── styles/hud/           # VISUAL-04：科幻 HUD / 未来界面
-│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / Countdown15Isometric / Countdown15Cartoon3D / Countdown15HUD / CharacterSheet
+│   ├── styles/motion2d/      # VISUAL-05：2D 动态图形 / SVG 平面木偶
+│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / Countdown15Isometric / Countdown15Cartoon3D / Countdown15HUD / Countdown15Motion2D / CharacterSheet
 │   └── index.ts              # registerRoot
 ├── assets/                   # 角色/音频原始资产（SAPI 原始 WAV、候选、说明）
 ├── public/audio/             # 渲染时可读的音频（cue / 分轨 / master / previews / dry / candidates）
@@ -104,9 +106,9 @@ frame                                  // 摄影机、主角：继续读真实�
 
 | 状态 | 内容 |
 |---|---|
-| 已实现 | 450 帧时间轴与五段镜头、22 个 2.5D 参考机位关键帧（其他风格可适配）、冻结时钟、倒计时数值与滴答帧、主角动作表、5 个角色资产与 `sampleCharacterMotion` 表演接口、SVG 数字锚点（与 3D 共用投影）、双语字幕层、9 条真实音频与四轨混音、15 秒音画基准 MP4、2.5D 分层城市与完整视觉首轮 MP4、等距正交街区与等距风格 15 秒 MP4、静帧与角色检查图 |
-| 仅规划 | 其余四种风格版本、最终角色美术、面部表情与口型、衣物二级运动、SRT 导出、人耳主观混音终审 |
-| 未实现 | 其他风格成片、任何视频生成模型调用、任何付费 API、T131 相关改动 |
+| 已实现 | 450 帧时间轴与五段镜头、22 个 2.5D 参考机位关键帧（其他风格可适配）、冻结时钟、倒计时数值与滴答帧、主角动作表、5 个角色资产与 `sampleCharacterMotion` 表演接口、SVG 数字锚点（与 3D 共用投影）、双语字幕层、9 条真实音频与四轨混音、15 秒音画基准 MP4、2.5D 分层城市与完整视觉首轮 MP4、等距正交街区与等距风格 15 秒 MP4、3D 卡通与 HUD 风格 15 秒 MP4、2D 动态图形 15 秒 MP4、静帧与角色检查图 |
+| 仅规划 | Low Poly 风格、最终角色美术、面部表情与口型、衣物二级运动、SRT 导出、人耳主观混音终审 |
+| 未实现 | Low Poly 成片、任何视频生成模型调用、任何付费 API、T131 相关改动 |
 
 ## 2.5D 电影动画（VISUAL-01）
 
@@ -208,6 +210,35 @@ npm run render:cartoon3d
 - 音频：只放 `AudioLayer mix="master"`，原样复用 `public/audio/countdown-15s-master.wav`。
 
 成片：`reports/render/countdown-15s-hud.mp4`；关键帧与联系表见 `reports/stills/visual04-f*.png`、`reports/render/visual04-hud-contact-sheet.png`；说明见 `reports/VISUAL-04-HUD交付报告.md`。
+
+## 2D 动态图形（VISUAL-05）
+
+合成 ID：`Countdown15Motion2D`。450 帧 / 30fps / 1920×1080，默认 props 与既有版本一致：
+
+```json
+{"debug": false, "subtitleLang": "zh", "audioMix": "master"}
+```
+
+这一版以**原生 SVG 平面图形、版式、遮罩和运动编排**为主体，不是 3D 场景换皮：
+
+- `theme.ts` / `camera.ts`：有限调色板（纸、墨、海军蓝、珊瑚红、芥末黄）、系统字体 token，以及只有平移/缩放的二维虚拟摄影机；五段为 S01 0–89、S02 90–179、S03 180–329、S04 330–389、S05 390–449，90/180 为硬切，330/390 两侧连续重构图。
+- `Motion2DCity.tsx`：S01 高位平面城市（楼体、窗格网格、道路透视线、车流、斑马线、群演）；S02 街面横向 track，异常数字逐个压入；S03–S05 共用左右色块舞台，靠摄影机和遮罩重组叙事焦点。
+- `Motion2DCharacter.tsx`：SVG 色块木偶，头/肩/髋/腿有限枢轴；主角短发深色长大衣，目标女性肩长发锈红长外套 + 腰带 + 开衩；群演用不同色块和帽型区分；全部消费 `sampleCharacterMotion`，不新建动作数据。
+- `Motion2DCountdowns.tsx`：S02 的 `00:47 / 01:12 / 00:23` 异常标签；168 帧目标预览 `00:05`；180–329 `00:05→00:01`；330 `00:00 / EXPIRED`；420 帧主角 `00:09`；数字用 clipPath 遮罩揭示，并用引导线绑定人物头顶。
+- `Motion2DSubtitles.tsx`：只读 `src/data/subtitles.json`（126–158 / 390–425），不改文案与时点。
+- `Motion2DCuts.tsx` / `Motion2DChrome.tsx`：90/180 的图形切点标记、段落标题、帧号、时间码和底部进度线；切点标记不改变底层硬切。
+- 冻结：330 起非主角角色与群演采样 `motionWorldFrame(frame)=329`，主角继续真实帧，摄影机继续移动；S04 显示 `WORLD PAUSED / 00:00`。
+- 音频：只放 `AudioLayer mix="master"`，原样复用 `public/audio/countdown-15s-master.wav`；不生成、不重混、不改 cue。
+
+渲染：
+
+```bash
+npm run render:motion2d
+```
+
+产物：`reports/render/countdown-15s-motion2d.mp4`、12 张 `reports/stills/visual05-*.png`、联系表 `reports/render/visual05-motion2d-contact-sheet.png`；说明与真实测试见 `reports/VISUAL-05-Motion2D交付报告.md`。
+
+已知取舍：S01 是平面高位构图而非严格鸟瞰；S02 前段主角从右缘进入，部分帧只露半身；角色共用简化脸模板，身份主要靠发型、外套和色彩；本轮不做美术精修。
 
 ## 增加一种视觉风格（后续阶段）
 
