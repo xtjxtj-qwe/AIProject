@@ -5,7 +5,7 @@
 - 任务书：`tasks/inbox/T131_WP-B_S1-R8_CosyVoice3语速适配与术语验证任务书.md`
 - 任务书提交 SHA：`56a9f2e`（`T131 WP-B S1-R8：创建CosyVoice3语速与术语验证任务书`，完整 SHA 见 git log）
 - 主提交 SHA：`f9c19e07f541f59884080a619751b0310f7445ee`
-- 回填提交 SHA：`（回填后回填）`
+- 回填提交 SHA：`89d121cc81aca41a63294ca58797bd4c2ac4091a`
 - 状态：**待 GPT 审核、等待用户试听；不宣布自然度通过；未进入 S2**
 
 ## 1. 目标与边界
