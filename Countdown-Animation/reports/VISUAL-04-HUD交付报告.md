@@ -133,7 +133,7 @@ npx remotion still src/index.ts Countdown15HUD reports/stills/visual04-f329.png 
 
 ## 8. 提交
 
-- 代码/素材提交：`<待回填 SHA1>`
+- 代码/素材提交：`cc4ec746b7f1ce8bf8d640a7c44ae186b7be45f5`
 - 报告回填提交：见本次 GitHub HEAD
 - 仓库：`xtjxtj-qwe/AIProject`
 - 所有产物位于 `Countdown-Animation/`，未修改 `T131/`，未使用视频生成模型或未经批准的付费 API。
