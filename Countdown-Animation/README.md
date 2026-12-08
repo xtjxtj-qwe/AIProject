@@ -2,9 +2,9 @@
 
 《如果所有人头顶都有一个倒计时》15 秒概念样片的**统一制作基准**、**最小可运行骨架**与**ASSET-01 角色/声音基础资产**。
 
-当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01` + `VISUAL-02`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 新增第一种风格版本 **2.5D 电影动画**，用纯代码分层城市/角色/灯光/HUD 完成 15 秒视觉首轮；VISUAL-02 新增第二种风格版本 **等距 3D（Isometric）**，用正交摄影机 + 低面数色块 + 程序化材质重做同一套 15 秒，剧情/帧级时间线/表演/音频全部原样复用。
+当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01/02/03/04`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 完成 2.5D 电影动画首轮，VISUAL-02 完成等距 3D，VISUAL-03 完成 3D 卡通，VISUAL-04 完成科幻 HUD / 未来界面；四种风格复用同一套剧情、帧级时间线、角色身份、字幕和音频，各自新增独立 Composition。
 
-**没有做的事**：没有制作 3D 卡通、科幻 HUD、2D 动态图形、Low Poly 等其余四种风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 仍是技术基准版，`Countdown25D` 是 2.5D 视觉首轮，`Countdown15Isometric` 是等距 3D 风格测试，三者都不等同于最终美术成片。
+**没有做的事**：没有制作 2D 动态图形、Low Poly 等其余风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 是技术基准版，`Countdown25D`、`Countdown15Isometric`、`Countdown15Cartoon3D`、`Countdown15HUD` 是四种风格测试版，都不等同于最终美术成片。
 
 ## 快速开始
 
@@ -60,7 +60,9 @@ Countdown-Animation/
 │   ├── Countdown15.tsx       # 基准版 15 秒合成
 │   ├── styles/twoPointFiveD/Countdown25D.tsx # 2.5D 视觉首轮合成
 │   ├── styles/isometric/CountdownIsometric.tsx # 等距 3D 风格合成
-│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / Countdown15Isometric / CharacterSheet
+│   ├── styles/cartoon3d/     # VISUAL-03：3D 卡通
+│   ├── styles/hud/           # VISUAL-04：科幻 HUD / 未来界面
+│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / Countdown15Isometric / Countdown15Cartoon3D / Countdown15HUD / CharacterSheet
 │   └── index.ts              # registerRoot
 ├── assets/                   # 角色/音频原始资产（SAPI 原始 WAV、候选、说明）
 ├── public/audio/             # 渲染时可读的音频（cue / 分轨 / master / previews / dry / candidates）
@@ -187,6 +189,25 @@ npm run render:cartoon3d
 ```
 
 无 GPU 的 Linux 云主机上使用 `--gl=angle --browser-executable=/usr/local/bin/chromium`；Windows 本机可直接用默认 Chrome。成片：`reports/render/countdown-15s-cartoon3d.mp4`。
+
+## 科幻 HUD / 未来界面（VISUAL-04）
+
+合成 ID：`Countdown15HUD`。450 帧 / 30fps / 1920×1080，默认 props 与既有版本一致：
+
+```json
+{"debug": false, "subtitleLang": "zh", "audioMix": "master"}
+```
+
+这一版以**未来城市感知系统的界面叙事**为主体，不是给旧场景加线框：
+
+- `camera.ts` / `HudCameraRig`：五段透视机位 S01–S05；90/180/330/390 为切点，330 与 390 两侧逐值连续；330 之后相机继续转向主角。
+- `HudCity` / `HudLighting`：深色体块城市、发光边缘、街道网格、远景数据塔；S03 起收起近景道具与车辆，避免挡住人物。
+- `HudFigure` / `HudCrowd`：暗色简化角色，主角短发深色外套、目标女性肩长发长外套；群演读 `worldFrame`，330 后冻结，主角读真实帧。
+- `HudTracking` / `HudPanels` / `HudScan`：`hud.json` 锚点 + 透视投影，目标框、头顶倒计时、SUBJECT 018 档案、SENSOR ARRAY、S04 `WORLD CLOCK LOCKED`、S05 `REACQUIRE 001`。
+- `HudSubtitles`：只读既有字幕（126–158 / 390–425），不改文案与时点。
+- 音频：只放 `AudioLayer mix="master"`，原样复用 `public/audio/countdown-15s-master.wav`。
+
+成片：`reports/render/countdown-15s-hud.mp4`；关键帧与联系表见 `reports/stills/visual04-f*.png`、`reports/render/visual04-hud-contact-sheet.png`；说明见 `reports/VISUAL-04-HUD交付报告.md`。
 
 ## 增加一种视觉风格（后续阶段）
 

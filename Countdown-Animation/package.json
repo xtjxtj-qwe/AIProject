@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "docs:emit": "node scripts/emit-docs.mjs",
     "docs:check": "node scripts/emit-docs.mjs --check",
-    "test": "tsx --test --test-concurrency=1 tests/timeline.test.mjs tests/camera.test.mjs tests/countdown.test.mjs tests/freeze.test.mjs tests/cues.test.mjs tests/subtitles.test.mjs tests/poses.test.mjs tests/projection.test.mjs tests/audio.test.mjs tests/characters.test.mjs tests/docs.test.mjs tests/visual25d.test.mjs tests/isometric.test.mjs tests/cartoon3d.test.mjs",
+    "test": "tsx --test --test-concurrency=1 tests/timeline.test.mjs tests/camera.test.mjs tests/countdown.test.mjs tests/freeze.test.mjs tests/cues.test.mjs tests/subtitles.test.mjs tests/poses.test.mjs tests/projection.test.mjs tests/audio.test.mjs tests/characters.test.mjs tests/docs.test.mjs tests/visual25d.test.mjs tests/isometric.test.mjs tests/cartoon3d.test.mjs tests/hud.test.mjs",
     "render:15s": "remotion render src/index.ts Countdown15 out/countdown-15s-baseline.mp4 --props=scripts/props-final.json --overwrite",
     "render:25d": "remotion render src/index.ts Countdown25D out/countdown-15s-2.5d-silent.mp4 --props=scripts/props-final.json --overwrite --concurrency=1 --muted && ffmpeg -y -i out/countdown-15s-2.5d-silent.mp4 -i public/audio/countdown-15s-master.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -shortest reports/render/countdown-15s-2.5d.mp4",
     "render:iso": "remotion render src/index.ts Countdown15Isometric reports/render/countdown-15s-isometric-silent.mp4 --props=scripts/props-final.json --overwrite --concurrency=1 --muted",

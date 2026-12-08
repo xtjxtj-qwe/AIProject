@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {
   CARTOON_SHOT_SEGMENTS,
   projectCartoonPoint,
@@ -15,7 +16,7 @@ import {worldFrame} from '../src/lib/freeze.ts';
 import {sampleCharacterMotion} from '../src/characters/performance.ts';
 import {getCharacterAsset} from '../src/characters/types.ts';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const styleDir = join(ROOT, 'src/styles/cartoon3d');
 const distance = (a, b) => Math.hypot(...a.map((value, index) => value - b[index]));

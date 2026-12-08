@@ -1,0 +1,9 @@
+[0:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F020 S01':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v0];
+[1:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F150 S02':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v1];
+[2:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F300 S03':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v2];
+[3:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F329 00\:01':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v3];
+[4:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F330 00\:00':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v4];
+[5:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F366 S04':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v5];
+[6:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F420 REACQUIRE':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v6];
+[7:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F449 00\:09':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v7];
+[v0][v1][v2][v3][v4][v5][v6][v7]xstack=inputs=8:layout=0_0|480_0|960_0|1440_0|0_270|480_270|960_270|1440_270[vout]

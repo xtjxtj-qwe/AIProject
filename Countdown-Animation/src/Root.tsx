@@ -3,6 +3,7 @@ import {CharacterSheet} from './characters/CharacterSheet';
 import {Countdown15} from './Countdown15';
 import {CountdownIsometric} from './styles/isometric/CountdownIsometric';
 import {CountdownCartoon3D} from './styles/cartoon3d/CountdownCartoon3D';
+import {CountdownHUD} from './styles/hud/CountdownHUD';
 import {Countdown25D} from './styles/twoPointFiveD/Countdown25D';
 import {DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH} from './lib/timeline';
 
@@ -10,6 +11,7 @@ import {DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH} from './lib/timeline';
  * Countdown15 是 ASSET-01 的基准合成；Countdown25D 是 VISUAL-01 的 2.5D 电影动画版本；
  * CountdownIsometric 是 VISUAL-02 的等距 3D 风格测试版本；
  * CountdownCartoon3D 是 VISUAL-03 的 3D 卡通风格测试版本。
+ * CountdownHUD 是 VISUAL-04 的科幻 HUD / 未来界面风格测试版本。
  * CharacterSheet 只用于静帧核对，不参与 15 秒成片。
  */
 export const RemotionRoot = () => (
@@ -44,6 +46,15 @@ export const RemotionRoot = () => (
     <Composition
       id="Countdown15Cartoon3D"
       component={CountdownCartoon3D}
+      durationInFrames={DURATION_IN_FRAMES}
+      fps={FPS}
+      width={WIDTH}
+      height={HEIGHT}
+      defaultProps={{debug: false, subtitleLang: 'zh' as const, audioMix: 'master' as const}}
+    />
+    <Composition
+      id="Countdown15HUD"
+      component={CountdownHUD}
       durationInFrames={DURATION_IN_FRAMES}
       fps={FPS}
       width={WIDTH}
