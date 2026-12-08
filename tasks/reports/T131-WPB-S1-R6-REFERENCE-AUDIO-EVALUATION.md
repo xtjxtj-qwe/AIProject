@@ -3,6 +3,7 @@
 - 任务编号：`T131-WPB-S1-R6-REFERENCE-AUDIO-EVALUATION`
 - 执行日期：2026-12-08
 - 任务书：`tasks/inbox/T131_WP-B_S1-R6_P01参考音频条件生成路线可行性评估任务书.md`
+- 主提交 SHA：`63c57b0eefa9e8f9880fde3ace00757c2919d759`
 - 状态：**待 GPT 审核；等待用户批准是否下载 Base 0.6B；未进入 S2**
 
 ## 1. 本轮目标与边界
