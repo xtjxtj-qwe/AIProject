@@ -3,7 +3,7 @@
 **任务书**：`Countdown-Animation/tasks/ANIM-COUNTDOWN-BASE-02_统一规范补正任务.md`
 **执行日期**：2026-12-08
 **本轮性质**：只做两项规范补正（330 声音切断、风格摄影机边界），不做美术精修、不重构工程。
-**GitHub commit SHA**：`__COMMIT_SHA__`
+**GitHub commit SHA**：`4c14d2845d48390245b94f503dcfdaee002333af`（主提交；本报告 SHA 回填为紧随其后的文档提交）
 
 ---
 
