@@ -1,0 +1,13 @@
+[0:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F020 S01 CITY':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v0];
+[1:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F100 S02 ANOMALY':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v1];
+[2:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F132 SUBTITLE':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v2];
+[3:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F174 PREVIEW 00\:05':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v3];
+[4:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F180 S03 00\:05':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v4];
+[5:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F300 S03 00\:01':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v5];
+[6:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F329 BEFORE 00\:01':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v6];
+[7:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F330 ZERO 00\:00':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v7];
+[8:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F366 FROZEN WORLD':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v8];
+[9:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F390 S05 TURN':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v9];
+[10:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F426 MAIN 00\:09':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v10];
+[11:v]scale=480:270,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='F449 END':x=10:y=10:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55[v11];
+[v0][v1][v2][v3][v4][v5][v6][v7][v8][v9][v10][v11]xstack=inputs=12:layout=0_0|480_0|960_0|1440_0|0_270|480_270|960_270|1440_270|0_540|480_540|960_540|1440_540[vout]

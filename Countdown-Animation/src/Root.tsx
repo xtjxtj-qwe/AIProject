@@ -4,6 +4,7 @@ import {Countdown15} from './Countdown15';
 import {CountdownIsometric} from './styles/isometric/CountdownIsometric';
 import {CountdownCartoon3D} from './styles/cartoon3d/CountdownCartoon3D';
 import {CountdownHUD} from './styles/hud/CountdownHUD';
+import {CountdownLowPoly} from './styles/lowpoly/CountdownLowPoly';
 import {CountdownMotion2D} from './styles/motion2d/CountdownMotion2D';
 import {Countdown25D} from './styles/twoPointFiveD/Countdown25D';
 import {DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH} from './lib/timeline';
@@ -14,6 +15,7 @@ import {DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH} from './lib/timeline';
  * CountdownCartoon3D 是 VISUAL-03 的 3D 卡通风格测试版本。
  * CountdownHUD 是 VISUAL-04 的科幻 HUD / 未来界面风格测试版本。
  * Countdown15Motion2D 是 VISUAL-05 的 2D 动态图形风格测试版本。
+ * Countdown15LowPoly 是 VISUAL-06 的 Low Poly 低多边形风格测试版本。
  * CharacterSheet 只用于静帧核对，不参与 15 秒成片。
  */
 export const RemotionRoot = () => (
@@ -66,6 +68,15 @@ export const RemotionRoot = () => (
     <Composition
       id="Countdown15Motion2D"
       component={CountdownMotion2D}
+      durationInFrames={DURATION_IN_FRAMES}
+      fps={FPS}
+      width={WIDTH}
+      height={HEIGHT}
+      defaultProps={{debug: false, subtitleLang: 'zh' as const, audioMix: 'master' as const}}
+    />
+    <Composition
+      id="Countdown15LowPoly"
+      component={CountdownLowPoly}
       durationInFrames={DURATION_IN_FRAMES}
       fps={FPS}
       width={WIDTH}
