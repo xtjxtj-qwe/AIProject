@@ -3,7 +3,7 @@
 > 任务书：`Countdown-Animation/tasks/ANIM-COUNTDOWN-ASSET-01_统一角色与声音资产制作.md`
 > 基线：`40ba870`（只新增 ASSET-01 任务书）
 > 仓库：`xtjxtj-qwe/AIProject`，分支 `main`
-> 本轮提交：`<待回填>`
+> 本轮提交：`4357eb0e4c02d36396e27e7f8bb01180e7f831d7`
 > 状态：**已完成，暂停等待 ChatGPT 审核**；没有开始视觉风格测试。
 
 ## 1. 结论
@@ -224,7 +224,8 @@ npm run still:character
 ## 10. 提交与 SHA
 
 - 基线：`40ba870`
-- 本轮提交：`<待回填>`
+- 本轮提交：`4357eb0e4c02d36396e27e7f8bb01180e7f831d7`
+- GitHub：`https://github.com/xtjxtj-qwe/AIProject/commit/4357eb0e4c02d36396e27e7f8bb01180e7f831d7`
 - 提交后回填本报告的 SHA 会再产生一个“report SHA backfill”提交；最终回答同时给出两个 SHA 与 GitHub 链接。
 
 ## 11. 暂停声明
