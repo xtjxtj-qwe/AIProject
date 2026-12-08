@@ -1,0 +1,15 @@
+VISUAL-02 audio reuse manifest
+Generated: 2026-12-08
+Algorithm: SHA256
+Purpose: 证明等距 3D 版本没有重新生成、修改或重混任何声音；只把同一份 master 原样封装进 MP4。
+
+# 与 VISUAL-01 的 visual01-audio-sha256.txt 逐字节一致（同一份母带）
+b637edb911fa6ca2b140619f2c5c67efebf4fbb16b6d86c782361843df89023e  public/audio/countdown-15s-master.wav
+57f68b4dcee3b44ed7c531f3bdfed223dee8e0fec0284517af1d3bbab54d1df0  public/audio/bgm-01.wav
+2542005e37055c01414ba8853c04e75dbbebe76f5196cc16791c153e4c17ae7d  public/audio/amb-01.wav
+
+# 封装方式（不重混，只做容器/编码转换）
+# ffmpeg -y -i reports/render/countdown-15s-isometric-silent.mp4 \
+#   -i public/audio/countdown-15s-master.wav \
+#   -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -shortest \
+#   reports/render/countdown-15s-isometric.mp4

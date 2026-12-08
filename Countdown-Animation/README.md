@@ -2,19 +2,20 @@
 
 《如果所有人头顶都有一个倒计时》15 秒概念样片的**统一制作基准**、**最小可运行骨架**与**ASSET-01 角色/声音基础资产**。
 
-当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 新增第一种风格版本 **2.5D 电影动画**，用纯代码分层城市/角色/灯光/HUD 完成 15 秒视觉首轮。
+当前阶段（`ANIM-COUNTDOWN-BASE-01/02` + `ASSET-01` + `VISUAL-01` + `VISUAL-02`）：把剧情/分镜/声音/字幕/风格共用规则写成可执行文档，把 Remotion + Three.js + SVG 的工程结构搭起来，把“归零后环境冻结、摄影机可动、主角可动”跑通；ASSET-01 交付两句 VO、原创 BGM、城市环境音、5 组 SFX、四轨分轨、完整混音、5 个基础角色资产与可复用表演接口；VISUAL-01 新增第一种风格版本 **2.5D 电影动画**，用纯代码分层城市/角色/灯光/HUD 完成 15 秒视觉首轮；VISUAL-02 新增第二种风格版本 **等距 3D（Isometric）**，用正交摄影机 + 低面数色块 + 程序化材质重做同一套 15 秒，剧情/帧级时间线/表演/音频全部原样复用。
 
-**没有做的事**：没有制作等距 3D、3D 卡通、科幻 HUD、2D 动态图形、Low Poly 等其他五种风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 仍是技术基准版，`Countdown25D` 是 2.5D 视觉首轮，不等同于最终美术成片。
+**没有做的事**：没有制作 3D 卡通、科幻 HUD、2D 动态图形、Low Poly 等其余四种风格；没有做影视级角色精修；没有调用任何视频生成模型，没有引入任何付费 API。`Countdown15` 仍是技术基准版，`Countdown25D` 是 2.5D 视觉首轮，`Countdown15Isometric` 是等距 3D 风格测试，三者都不等同于最终美术成片。
 
 ## 快速开始
 
 ```bash
 npm install
 npm run typecheck   # tsc --noEmit
-npm test            # 时间轴/机位/cue/字幕/冻结/音频/角色/文档同步
+npm test            # 时间轴/机位/cue/字幕/冻结/音频/角色/文档同步/等距风格
 npm run dev         # 打开 Remotion Studio 预览（需要浏览器）
 npm run render:15s  # 渲染 15 秒音画基准 MP4（450 帧，含 AAC 音频）
 npm run render:25d  # 渲染 2.5D 视觉首轮 MP4（脚本见 package.json；含音频）
+npm run render:iso  # 渲染等距 3D 无声画面，再用 FFmpeg 封装 master 音频
 ```
 
 单帧与角色检查：
@@ -53,11 +54,13 @@ Countdown-Animation/
 │   ├── world/                # 基准版 Three.js 层：城市、群演、主角、摄影机、灯光
 │   ├── overlay/              # 基准版 SVG/HTML 层：倒计时数字、字幕、调试叠层
 │   ├── styles/twoPointFiveD/ # VISUAL-01：2.5D 分层城市、角色、灯光、HUD、后期
+│   ├── styles/isometric/     # VISUAL-02：等距正交摄影机、色块城市、低面数角色、HUD
 │   ├── audio/                # 声音轨放置策略与 AudioLayer（9 条真实音频）
 │   ├── theme/tokens.ts       # 固定 token 与“占位可变”token
 │   ├── Countdown15.tsx       # 基准版 15 秒合成
 │   ├── styles/twoPointFiveD/Countdown25D.tsx # 2.5D 视觉首轮合成
-│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / CharacterSheet
+│   ├── styles/isometric/CountdownIsometric.tsx # 等距 3D 风格合成
+│   ├── Root.tsx              # 注册 Countdown15 / Countdown25D / Countdown15Isometric / CharacterSheet
 │   └── index.ts              # registerRoot
 ├── assets/                   # 角色/音频原始资产（SAPI 原始 WAV、候选、说明）
 ├── public/audio/             # 渲染时可读的音频（cue / 分轨 / master / previews / dry / candidates）
@@ -99,8 +102,8 @@ frame                                  // 摄影机、主角：继续读真实�
 
 | 状态 | 内容 |
 |---|---|
-| 已实现 | 450 帧时间轴与五段镜头、22 个 2.5D 参考机位关键帧（其他风格可适配）、冻结时钟、倒计时数值与滴答帧、主角动作表、5 个角色资产与 `sampleCharacterMotion` 表演接口、SVG 数字锚点（与 3D 共用投影）、双语字幕层、9 条真实音频与四轨混音、15 秒音画基准 MP4、2.5D 分层城市与完整视觉首轮 MP4、静帧与角色检查图 |
-| 仅规划 | 其余五种风格版本、最终角色美术、面部表情与口型、衣物二级运动、SRT 导出、人耳主观混音终审 |
+| 已实现 | 450 帧时间轴与五段镜头、22 个 2.5D 参考机位关键帧（其他风格可适配）、冻结时钟、倒计时数值与滴答帧、主角动作表、5 个角色资产与 `sampleCharacterMotion` 表演接口、SVG 数字锚点（与 3D 共用投影）、双语字幕层、9 条真实音频与四轨混音、15 秒音画基准 MP4、2.5D 分层城市与完整视觉首轮 MP4、等距正交街区与等距风格 15 秒 MP4、静帧与角色检查图 |
+| 仅规划 | 其余四种风格版本、最终角色美术、面部表情与口型、衣物二级运动、SRT 导出、人耳主观混音终审 |
 | 未实现 | 其他风格成片、任何视频生成模型调用、任何付费 API、T131 相关改动 |
 
 ## 2.5D 电影动画（VISUAL-01）
@@ -126,6 +129,38 @@ npm run render:25d
 ```
 
 本机受限时该脚本先渲染无声画面，再用 FFmpeg 把现有 `public/audio/countdown-15s-master.wav` 原样封装；音频内容不重新生成、不重混。
+
+## 等距 3D（VISUAL-02）
+
+合成 ID：`Countdown15Isometric`。仍是 450 帧 / 30fps / 1920×1080，默认 props 与 2.5D 相同：
+
+```json
+{"debug": false, "subtitleLang": "zh", "audioMix": "master"}
+```
+
+这一版不是“透视相机往后拉”，而是**严格等距**：
+
+- `isoCamera.ts` 里 `ISO_VIEW_OFFSET` 三个分量都等于 1/√3（方位角 45°、俯角 35.264°），相机到焦点固定 320m，450 帧内视线方向一字不变 → 没有透视灭点，平行线永远平行。
+- `ThreeCanvas orthographic` 建的是 `THREE.OrthographicCamera`，“运镜”只由 focus（平移）与 zoom（像素/米）两个量完成；可视世界高度 = `1080 / zoom`。
+- `projectIso()` 用手写的同一套正交投影把 `hud.json` 的锚点钉在人物头顶，SVG 数字与 3D 永远对齐。
+
+视觉实现位于 `src/styles/isometric/`：
+
+- `IsoCity`：300×300 底板、车行道/交叉路、8 段人行道、路缘石、斑马线、车道虚线、35 栋建筑（6 面材质数组，+X/+Z 立面贴程序化 facade）、路灯、树、长椅/花坛/邮筒/报刊亭/护柱。
+- `IsoFigure` / `IsoCrowd`：低面数色块角色（六棱锥台大衣、flatShading），只消费 `CharacterAsset + CharacterMotion`；群演读 `worldFrame`，主角读真实帧。
+- `IsoTraffic` / `IsoAmbient`：4 辆行驶车 + 3 辆停放车、落叶/尘埃/飞鸟，全部 `worldFrame` 驱动。
+- `IsoLighting` / `IsoAtmosphere`：ACES、主光放在 +X/+Z（与等距可见面一致）、半球光提亮阴影面；后期只做暗角、上下渐隐与固定种子颗粒。
+- `textures.ts`：全部贴图由 `CanvasTexture` 程序化生成，`mulberry32` 固定种子 → 同一帧永远渲染同一张图。
+
+等距特有的硬约束（测试会验证）：视线沿 (+1,+1,+1)/√3 抬升，水平前进 1m 就上升 1m，所以近侧（+X）临街楼必须压低到 2 层，否则会把站在它前面的人整个吃掉；`tests/isometric.test.mjs` 会对主角、目标女性与三名群演逐个建筑做“视线走廊”断言。
+
+渲染：
+
+```bash
+npm run render:iso   # 无声画面 → FFmpeg 原样封装 master 音频
+```
+
+产物：`reports/render/countdown-15s-isometric.mp4`、关键帧联系表 `reports/render/visual02-isometric-contact-sheet.png`、交付报告 `reports/VISUAL-02-Isometric交付报告.md`。
 
 ## 增加一种视觉风格（后续阶段）
 
