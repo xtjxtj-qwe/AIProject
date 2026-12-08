@@ -1,0 +1,11 @@
+序号,资产名称,文件或路径,类型,来源与生成方式,许可与使用依据,哈希(SHA256),备注
+1,S2 旁白整轨,Phase4/11_WP-B_S2_CosyVoice3正式旁白制作/audio/preview/S2_288s_旁白整轨_48k24.wav,音频,本地 CosyVoice3 zero-shot 生成（P01 参考音，V1.3 稿）,CosyVoice3 模型 Apache-2.0；旁白稿与录音输出归本项目,58b95b6a727905b5f219abd6b1d4ed87b1742a7b40c8cc375d7e4595ef8f08fc,只读引用；本样片按 206.4–240.4 s 切片，未改一字
+2,288 秒静音片,Phase4/05_WP-A_第三幕与结尾P11-P16/preview/full_288s_silent.mp4,视频,本项目 Remotion 工程渲染,项目自有（自有图形/自有排版；档案照片沿用 WP-A 已核验范围）,db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09,只读引用；样片仅截取 34 s，未重渲染
+3,环境底音,audio/layers/01_amb_room.wav,音频,脚本合成：带限粉噪 55–5200 Hz＋45/67 Hz 极弱正弦，seed 20261208,项目原创，无第三方采样，可商用,6b2f4d51494aea504670970bd34902c74f547942761297239e71f5cafc60c6e1,−49.5 dBFS RMS；首 0.6 s／尾 1.2 s 淡入淡出
+4,氛围垫,audio/layers/02_mus_pad.wav,音频,脚本合成：D2/A2/D3 正弦＋带通气声层,项目原创，无第三方采样，可商用,016ed8cb36f6048e06572196de9446771974d3f035a1d1cc1c7bca4678f9933c,停顿 −46/−44.5 dBFS RMS；旁白下 −55
+5,拟音总线,audio/layers/03_sfx_bus.wav,音频,脚本合成：whoosh／扫频／tick 共 6 个事件,项目原创，无第三方采样，可商用,6752cdc778e8acbbad2520d90edd5db96a3a61f893480a7cb54770a620befe6d,峰值 −36.4 dBFS；与切镜/箭头/注记帧位对齐
+6,样片音频,audio/preview/声音设计样片_音频.wav,音频,上列各层＋S2 旁白切片混音,项目原创（旁白见第 1 项）,9bba20081ec53a211f40e78730aed350b527d41ffefb2a6da33d540247c4aa97,48 kHz／24 bit／立体声／34.000 s
+7,样片 MP4,preview/声音设计样片_画面同步.mp4,视频,ffmpeg libx264+AAC 合成,画面项目自有；声音见第 6 项,ef750f3fad46e380fe57a2b833b363c344d4eed38117ac39b09afdbd7206a288,1920×1080／30 fps／1020 帧／34.000 s
+8,渲染与 QC 工具,ffmpeg/ffprobe（Remotion 随附构建）,工具,本机已安装的 @remotion/compositor-win32-x64-msvc 内二进制,作为工具使用，不随交付再分发；许可依其构建选项（LGPL/GPL）,不适用,仅本地调用
+9,分析库,Python numpy/scipy/soundfile/pyloudnorm,工具,本机 E:\t131_r3\envs\qwen3tts 环境,BSD／MIT／ISC 等宽松许可，作为工具使用,不适用,仅本地调用
+10,联系图,preview/frames/whole_contact_8s.png 等,图片,本机 Chrome headless 对本地抽帧排版截图,仅含本项目画面，无外部素材,见 checksums/SHA256SUMS.txt,文档证据用

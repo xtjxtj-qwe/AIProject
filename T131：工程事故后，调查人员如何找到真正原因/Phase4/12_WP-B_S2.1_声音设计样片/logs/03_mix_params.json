@@ -1,0 +1,30 @@
+{
+  "segment": [
+    206.4,
+    240.4,
+    34.0
+  ],
+  "sample_rate": 48000,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "gains": {
+    "voice": 1.0,
+    "amb": 1.26,
+    "mus": 2.82,
+    "sfx": 1.0
+  },
+  "layers": {
+    "amb_rms_dbfs": -52.0,
+    "mus_peak_dbfs": -43.21,
+    "sfx_peak_dbfs": -36.4
+  },
+  "events_local_s": {
+    "cut_214": 7.6,
+    "arrow_215": 9.2,
+    "note_217": 10.8,
+    "cut_230": 23.6,
+    "arrow_231": 25.2,
+    "note_233": 26.8
+  },
+  "mix_peak_dbfs": -3.814
+}

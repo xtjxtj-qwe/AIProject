@@ -1,0 +1,42 @@
+{
+  "voice_P12S03": {
+    "rms_dbfs": -26.36,
+    "peak_dbfs": -4.94
+  },
+  "gap_G13": {
+    "rms_dbfs": -44.67,
+    "peak_dbfs": -32.99
+  },
+  "voice_P13S01": {
+    "rms_dbfs": -26.82,
+    "peak_dbfs": -5.38
+  },
+  "voice_P13S02": {
+    "rms_dbfs": -26.04,
+    "peak_dbfs": -7.01
+  },
+  "gap_G14": {
+    "rms_dbfs": -43.73,
+    "peak_dbfs": -31.49
+  },
+  "voice_P14S01": {
+    "rms_dbfs": -24.2,
+    "peak_dbfs": -4.42
+  },
+  "voice_P14S02": {
+    "rms_dbfs": -27.14,
+    "peak_dbfs": -3.81
+  },
+  "tail": {
+    "rms_dbfs": -44.75,
+    "peak_dbfs": -31.81
+  },
+  "head": {
+    "rms_dbfs": -53.26,
+    "peak_dbfs": -37.95
+  },
+  "max_abs_diff": 0.168361,
+  "n_diff_gt_0.1": 142,
+  "head_50ms_rms": -91.34,
+  "last_50ms_rms": -103.1
+}
