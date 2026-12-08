@@ -31,6 +31,36 @@ test('BGM 与环境音在 330 归零处切断（最后一个有声帧是 329）'
   assert.equal(boundary(byId('AMB-01')), 11);
 });
 
+test('330 切断策略是硬切：不存在提前淡出', () => {
+  const policy = cuesData.cutPolicy;
+  assert.equal(policy.zeroFrame, 330);
+  assert.equal(policy.lastAudibleFrame, 329);
+  assert.equal(policy.bgmAmbience, 'hard-cut');
+  assert.equal(policy.preFade, 'none');
+  assert.ok(policy.antiClickMaxMs <= 5, '防爆音上限必须 ≤5ms');
+  assert.equal(policy.postZero, 'silent-except-sfx');
+  for (const id of ['BGM-01', 'AMB-01']) {
+    const cue = byId(id);
+    assert.equal(cue.to, policy.lastAudibleFrame, `${id} 最后一个有声帧必须是 329`);
+    assert.ok(cue.gainEndDb >= cue.gainStartDb, `${id} 在切点前是向下收，可能被听成提前淡出`);
+  }
+});
+
+test('330 起 BGM/AMB 不延续，331–341 只有 SFX-03', () => {
+  for (let frame = 330; frame <= 341; frame += 1) {
+    const bed = cues.filter(
+      (cue) => (cue.track === 'BGM' || cue.track === 'AMBIENCE') && frame >= cue.from && frame <= cue.to,
+    );
+    assert.deepEqual(bed, [], `第 ${frame} 帧仍有 BGM/AMB`);
+  }
+  for (let frame = 331; frame <= 341; frame += 1) {
+    const sfx = cues
+      .filter((cue) => cue.track === 'SFX' && frame >= cue.from && frame <= cue.to)
+      .map((cue) => cue.id);
+    assert.deepEqual(sfx, ['SFX-03'], `第 ${frame} 帧 SFX 不是只有 SFX-03`);
+  }
+});
+
 test('342–371 是真正的静默窗口（没有任何 cue 处于活动状态）', () => {
   const window = cuesData.silenceWindows[0];
   assert.deepEqual([window.from, window.to], [342, 371]);

@@ -7,6 +7,15 @@
     "truePeakDb": -1,
     "stems": ["VO", "BGM", "AMBIENCE", "SFX"]
   },
+  "cutPolicy": {
+    "zeroFrame": 330,
+    "lastAudibleFrame": 329,
+    "bgmAmbience": "hard-cut",
+    "preFade": "none",
+    "antiClickMaxMs": 5,
+    "postZero": "silent-except-sfx",
+    "note": "BGM/AMB 在 329 后硬切；330 起静音；不做可听提前淡出；仅允许素材末端 ≤5ms 防爆音"
+  },
   "silenceWindows": [
     { "from": 342, "to": 371, "reason": "归零后暂停段：仅保留画面与摄影机运动，四轨全部静默（SFX-03 尾音已衰减完）" }
   ],
@@ -23,7 +32,7 @@
       "sync": "330 归零瞬间切断；与 SFX-02 的频段错开",
       "license": "待制作（原创，需记录生成方式与授权）",
       "status": "planned",
-      "notes": "330 处 6 帧硬切；暂停段不铺音乐"
+      "notes": "329 为最后有声帧；330 起硬静音；无可听提前淡出；仅允许素材末端 ≤5ms 防爆音"
     },
     {
       "id": "AMB-01",
@@ -37,7 +46,7 @@
       "sync": "随镜头推近做轻微明暗变化，不做音量自动化以外的处理",
       "license": "待制作（原创录制或 CC0 素材）",
       "status": "planned",
-      "notes": "330 硬切；不留尾音，静默由 SFX-03 之后接管"
+      "notes": "329 为最后有声帧；330 起硬静音；不留尾音；仅允许素材末端 ≤5ms 防爆音"
     },
     {
       "id": "SFX-01",
@@ -51,7 +60,7 @@
       "sync": "落点 102 / 140 / 168；单点时长 ≤ 120ms",
       "license": "待制作（原创合成）",
       "status": "planned",
-      "notes": "不得盖住 VO-01（126–159）"
+      "notes": "不得盖住 VO-01（126–158）"
     },
     {
       "id": "VO-01",
