@@ -1,0 +1,24 @@
+{
+  "previews": [
+    {
+      "name": "R8_对照试听_P01-R7-P03-R8-P03-R7-P16-R8-P16",
+      "gap_s": 1.2,
+      "segments": [
+        {"label": "P01 参考（音色基准，R3 标准化）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/standardized/qwen3tts_unclefu_P01_48k24.wav"},
+        {"label": "R7 P03（speed 1.00，10.160 s，超 Cue）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/standardized/P03_CosyVoice3_P01ref_48k24.wav"},
+        {"label": "R8 P03（speed 1.10，候选）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/standardized/P03_speed1.10_48k24.wav"},
+        {"label": "R7 P16（speed 1.00，25.240 s，超 Cue）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/standardized/P16_CosyVoice3_P01ref_48k24.wav"},
+        {"label": "R8 P16（speed 1.20，候选）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/standardized/P16_speed1.20_48k24.wav"}
+      ]
+    },
+    {
+      "name": "R8_NTSB发音探针_三种输入对照",
+      "gap_s": 1.0,
+      "segments": [
+        {"label": "输入 NTSB（锁定稿原样）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/probes/standardized/probe_NTSB_literal_48k24.wav"},
+        {"label": "输入 N-T-S-B（连字符）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/probes/standardized/probe_NTSB_hyphen_48k24.wav"},
+        {"label": "输入 N T S B（空格）", "rel": "Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/probes/standardized/probe_NTSB_space_48k24.wav"}
+      ]
+    }
+  ]
+}

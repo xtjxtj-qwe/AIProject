@@ -1,0 +1,70 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\raw\\P03_speed1.10_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "约三百米的桥面横架塌了,落进河里的是其中约140米的主跨,落差三十多米。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 9.0,
+        "text": "约三百米的桥面横架塌了,落进河里的是其中约140米的主跨,落差三十多米。"
+      }
+    ],
+    "normalized_text": "约三百米的桥面横架塌了落进河里的是其中约140米的主跨落差三十多米"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\raw\\P16_speed1.20_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB 认定的可能原因是U10 节点版 承载力不足源于设计错误 改造增重加上当天交通与集中施工核载使它失效。设计审查与质量控制不足促成了这个错误检查与核载平极的不足促成了事故。",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.88,
+        "text": "NTSB 认定的可能原因是"
+      },
+      {
+        "start": 3.0,
+        "end": 5.76,
+        "text": "U10 节点版 承载力不足"
+      },
+      {
+        "start": 5.88,
+        "end": 8.24,
+        "text": "源于设计错误 改造增重"
+      },
+      {
+        "start": 8.36,
+        "end": 11.56,
+        "text": "加上当天交通与集中施工核载"
+      },
+      {
+        "start": 11.68,
+        "end": 12.68,
+        "text": "使它失效。"
+      },
+      {
+        "start": 13.2,
+        "end": 15.88,
+        "text": "设计审查与质量控制不足"
+      },
+      {
+        "start": 16.0,
+        "end": 17.2,
+        "text": "促成了这个错误"
+      },
+      {
+        "start": 17.36,
+        "end": 19.84,
+        "text": "检查与核载平极的不足"
+      },
+      {
+        "start": 19.96,
+        "end": 21.08,
+        "text": "促成了事故。"
+      }
+    ],
+    "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工核载使它失效设计审查与质量控制不足促成了这个错误检查与核载平极的不足促成了事故"
+  }
+]

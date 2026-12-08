@@ -1,0 +1,50 @@
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+2026-12-08 09:52:53,617 INFO input frame rate=25
+E:\t131_r3\envs\cosyvoice\lib\site-packages\torch\nn\utils\weight_norm.py:28: UserWarning: torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.
+  warnings.warn("torch.nn.utils.weight_norm is deprecated in favor of torch.nn.utils.parametrizations.weight_norm.")
+E:\t131_r3\envs\cosyvoice\lib\site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:69: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'AzureExecutionProvider, CPUExecutionProvider'
+  warnings.warn(
+2026-12-08 09:53:01,930 INFO use wetext frontend
+LOAD_OK seconds=32.49 sample_rate=24000
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 09:53:18,111 WARNING synthesis text 约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 09:53:21,062 INFO synthesis text 约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。
+E:\t131_r3\envs\cosyvoice\lib\site-packages\transformers\integrations\sdpa_attention.py:54: UserWarning: 1Torch was not compiled with flash attention. (Triggered internally at ..\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:455.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+2026-12-08 09:53:44,856 INFO yield speech len 9.22, rtf 2.5807076317627877
+
+100%|██████████| 1/1 [00:26<00:00, 26.76s/it]
+100%|██████████| 1/1 [00:26<00:00, 26.76s/it]
+{"job": "P03_speed1.10", "id": "P03", "kind": "narration_candidate", "text_source": "cue", "text": "约三百米的桥面桁架塌了；落进河里的，是其中约一百四十米的主跨，落差三十多米。", "text_sha256": "2f5d2ea108197cd30e54e777f1eaf0fa8c6bf34b218d78774821d5d75e3aa9c9", "speed": 1.1, "note": null, "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\raw\\P03_speed1.10_raw.wav", "sample_rate": 24000, "subtype": "PCM_16", "frames": 221280, "duration_s": 9.22, "peak_linear": 0.529098, "generation_seconds": 26.76, "gpu_max_allocated_mb": 3651.1, "gpu_max_reserved_mb": 4264.0, "device": "cuda", "cue_start": "00:00:32:03", "cue_target_end": "00:00:41:14", "cue_hard_end": "00:00:41:15", "char_count_no_spaces": 38}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 09:53:47,429 INFO synthesis text NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。
+2026-12-08 09:54:35,875 INFO yield speech len 21.02, rtf 2.3047484521294184
+
+100%|██████████| 1/1 [00:50<00:00, 51.00s/it]
+100%|██████████| 1/1 [00:50<00:00, 51.00s/it]
+{"job": "P16_speed1.20", "id": "P16", "kind": "narration_candidate", "text_source": "cue", "text": "NTSB 认定的可能原因是：U10 节点板承载力不足，源于设计错误；改造增重，加上当天交通与集中施工荷载，使它失效。设计审查与质量控制不足，促成了这个错误；检查与荷载评级的不足，促成了事故。", "text_sha256": "29d19dba8ce1d72fcbb848cb647b3c3b3d87e314f4c0c398b5d3295c9b8c310f", "speed": 1.2, "note": null, "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\raw\\P16_speed1.20_raw.wav", "sample_rate": 24000, "subtype": "PCM_16", "frames": 504480, "duration_s": 21.02, "peak_linear": 0.557505, "generation_seconds": 51.0, "gpu_max_allocated_mb": 4308.2, "gpu_max_reserved_mb": 4928.0, "device": "cuda", "cue_start": "00:04:24:00", "cue_target_end": "00:04:45:13", "cue_hard_end": "00:04:45:15", "char_count_no_spaces": 93}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 09:54:35,955 WARNING synthesis text NTSB。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 09:54:38,487 INFO synthesis text NTSB。
+2026-12-08 09:54:45,139 INFO yield speech len 1.64, rtf 4.055768687550615
+
+100%|██████████| 1/1 [00:09<00:00,  9.19s/it]
+100%|██████████| 1/1 [00:09<00:00,  9.19s/it]
+{"job": "probe_NTSB_literal", "id": "PROBE_NTSB_literal", "kind": "pronunciation_probe", "text_source": "inline", "text": "NTSB。", "text_sha256": "a2f84c377fa8e5cf5a328260614e877f915f3b01b112d1f248265434356ee341", "speed": 1.0, "note": "锁定稿原样缩写，用于检测模型默认读法", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes_raw\\probe_NTSB_literal_raw.wav", "sample_rate": 24000, "subtype": "PCM_16", "frames": 39360, "duration_s": 1.64, "peak_linear": 0.341385, "generation_seconds": 9.19, "gpu_max_allocated_mb": 3502.7, "gpu_max_reserved_mb": 3924.0, "device": "cuda"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 09:54:45,171 WARNING synthesis text N-T-S-B。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 09:54:47,612 INFO synthesis text N-T-S-B。
+2026-12-08 09:54:55,662 INFO yield speech len 2.64, rtf 3.0492454767227173
+
+100%|██████████| 1/1 [00:10<00:00, 10.50s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.50s/it]
+{"job": "probe_NTSB_hyphen", "id": "PROBE_NTSB_hyphen", "kind": "pronunciation_probe", "text_source": "inline", "text": "N-T-S-B。", "text_sha256": "59db32cb51b512c151dbdba76d61d2352329c761085c8b13e3f9066cb5ca37fc", "speed": 1.0, "note": "字母连字符分隔，仅作 TTS 发音输入试验，不改正式稿", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes_raw\\probe_NTSB_hyphen_raw.wav", "sample_rate": 24000, "subtype": "PCM_16", "frames": 63360, "duration_s": 2.64, "peak_linear": 0.716929, "generation_seconds": 10.5, "gpu_max_allocated_mb": 3504.6, "gpu_max_reserved_mb": 3938.0, "device": "cuda"}
+
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-08 09:54:55,698 WARNING synthesis text N T S B。 too short than prompt text You are a helpful assistant.<|endofprompt|>2007 年 8 月 1 日，明尼阿波利斯。一座每天都有车流经过的桥，塌了。, this may lead to bad performance
+2026-12-08 09:54:58,508 INFO synthesis text N T S B。
+2026-12-08 09:55:06,101 INFO yield speech len 2.44, rtf 3.112094128718142
+
+100%|██████████| 1/1 [00:10<00:00, 10.41s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.41s/it]
+{"job": "probe_NTSB_space", "id": "PROBE_NTSB_space", "kind": "pronunciation_probe", "text_source": "inline", "text": "N T S B。", "text_sha256": "2bef14f2e358f626042ca185f5b5a8691a75c65cb23dbfc799ba2336efa5e29a", "speed": 1.0, "note": "字母空格分隔，仅作 TTS 发音输入试验，不改正式稿", "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes_raw\\probe_NTSB_space_raw.wav", "sample_rate": 24000, "subtype": "PCM_16", "frames": 58560, "duration_s": 2.44, "peak_linear": 0.339729, "generation_seconds": 10.41, "gpu_max_allocated_mb": 3504.6, "gpu_max_reserved_mb": 3942.0, "device": "cuda"}
+METADATA G:\mywork\AI\Motion\project\T131：工程事故后，调查人员如何找到真正原因\Phase3\_github_upload\_work\AIProject\T131：工程事故后，调查人员如何找到真正原因\Phase4\10_WP-B_S1-R3_本地免费TTS模型评估\audio\cosyvoice_reference_r8\logs\r8_generation_metadata.json

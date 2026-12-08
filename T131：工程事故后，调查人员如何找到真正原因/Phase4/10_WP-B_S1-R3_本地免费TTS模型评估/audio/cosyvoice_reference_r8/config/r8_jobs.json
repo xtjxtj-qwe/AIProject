@@ -1,0 +1,52 @@
+{
+  "task": "T131-WPB-S1-R8-COSYVOICE-CUE-FIT",
+  "note": "P03/P16 文本一律从 config/narration_cues.json（V1.3 锁定稿）读取，jobs 内不复写正文，避免改稿风险。probe 项为独立发音控制小样，不属于旁白正文。",
+  "jobs": [
+    {
+      "job": "P03_speed1.10",
+      "id": "P03",
+      "kind": "narration_candidate",
+      "text_source": "cue",
+      "speed": 1.1,
+      "out_subdir": "raw"
+    },
+    {
+      "job": "P16_speed1.20",
+      "id": "P16",
+      "kind": "narration_candidate",
+      "text_source": "cue",
+      "speed": 1.2,
+      "out_subdir": "raw"
+    },
+    {
+      "job": "probe_NTSB_literal",
+      "id": "PROBE_NTSB_literal",
+      "kind": "pronunciation_probe",
+      "text_source": "inline",
+      "text": "NTSB。",
+      "note": "锁定稿原样缩写，用于检测模型默认读法",
+      "speed": 1.0,
+      "out_subdir": "probes/raw"
+    },
+    {
+      "job": "probe_NTSB_hyphen",
+      "id": "PROBE_NTSB_hyphen",
+      "kind": "pronunciation_probe",
+      "text_source": "inline",
+      "text": "N-T-S-B。",
+      "note": "字母连字符分隔，仅作 TTS 发音输入试验，不改正式稿",
+      "speed": 1.0,
+      "out_subdir": "probes/raw"
+    },
+    {
+      "job": "probe_NTSB_space",
+      "id": "PROBE_NTSB_space",
+      "kind": "pronunciation_probe",
+      "text_source": "inline",
+      "text": "N T S B。",
+      "note": "字母空格分隔，仅作 TTS 发音输入试验，不改正式稿",
+      "speed": 1.0,
+      "out_subdir": "probes/raw"
+    }
+  ]
+}

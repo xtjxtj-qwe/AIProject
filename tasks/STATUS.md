@@ -1,88 +1,89 @@
 # T131 项目状态 · STATUS
 
 - **更新时间**：2026-12-08
-- **当前任务编号**：`T131-WPB-S1-R7-COSYVOICE-REFERENCE-AUDIO`
-- **当前任务书**：`tasks/inbox/T131_WP-B_S1-R7_CosyVoice3_P01参考音频生成P03-P16试听任务书.md`
-- **任务书提交 SHA**：`36908edc666aa8029017ffa9c0df8dbe69d20962`
-- **主提交 SHA**：`171fa66040157fe8fdce483ea50c04312a45e693`
-- **回填提交 SHA**：`e2a7ec12f8e264ee8a6b86eafc698e32a5c9b798`
-- **当前任务状态**：**GPT技术审核通过；用户已确认P01/P03/P16为同一旁白角色；音色一致性通过，Cue时长与术语读法待后续处理；未进入S2**
-- **执行起点 HEAD**：`36908edc666aa8029017ffa9c0df8dbe69d20962`
+- **当前任务编号**：`T131-WPB-S1-R8-COSYVOICE-CUE-FIT`
+- **当前任务书**：`tasks/inbox/T131_WP-B_S1-R8_CosyVoice3语速适配与术语验证任务书.md`
+- **任务书提交 SHA**：`56a9f2ee03abc272a9f46cac861546befe115789`
+- **主提交 SHA**：`（主提交后回填）`
+- **回填提交 SHA**：`（回填后回填）`
+- **当前任务状态**：**待 GPT 审核、等待用户试听；不宣布自然度通过；未进入 S2**
+- **执行起点 HEAD**：`56a9f2ee03abc272a9f46cac861546befe115789`
 - **输入基线 V1.3 blob**：`eadbfd5998060aa012b93e4ad6aa475b14bc2e95`
-- **阶段**：Phase 4 / WP-B 声音制作 / S1-R7 CosyVoice3 零样本参考音频试听
-- **上一阶段**：R6 评估 Qwen Base 参考音频克隆路线，本地缺 Base 权重与 speaker encoder，未获下载授权，未推理；R5 同模型同 speaker 重筛 P03/P16，用户听感判定仍不像同一人，**音色一致性验收未通过**。
+- **阶段**：Phase 4 / WP-B 声音制作 / S1-R8 CosyVoice3 语速、Cue 与术语验证
+- **上一阶段**：R7 CosyVoice3 zero-shot 试听；GPT 技术审核通过，用户确认 P01/P03/P16 为同一旁白角色，**音色一致性通过**；Cue 超窗与术语读法留待 R8。
 
 ---
 
 ## 当前执行任务
 
-- 任务书：`tasks/inbox/T131_WP-B_S1-R7_CosyVoice3_P01参考音频生成P03-P16试听任务书.md`
-- 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/`
-- 路线：本机已有 `Fun-CosyVoice3-0.5B-2512`，官方 `inference_zero_shot`，以 R3 标准化 P01 合成音为 prompt audio、V1.3 P01 文本为 prompt text，共享同一参考生成 P03/P16。
+- 任务书：`tasks/inbox/T131_WP-B_S1-R8_CosyVoice3语速适配与术语验证任务书.md`
+- 工程目录：`T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/`
+- 路线：本机 `Fun-CosyVoice3-0.5B-2512` + `inference_zero_shot`，P01 参考音与 P01 参考文本不变，只改 `speed`。
 
-## 一、R7 本轮结果
+## 一、R8 本轮结果
 
-1. **真实生成两段小样**：P03、P16 各一条 CosyVoice3 zero-shot 输出；P01 未重新生成。
-2. **连续试听已制作**：`audio/preview/R7_连续试听_P01-P03-P16.wav`，顺序 P01→P03→P16，段间 1.0 s 静音。
-3. **技术检测完成**：两段无削波，True Peak 分别 −5.438 / −4.575 dBTP（raw），低于 −1.5 dBTP 上限；DC offset 约 3e-05。
-4. **Cue 时长超窗**：P03 10.160 s（硬上限 9.500 s，超 0.660 s）；P16 25.240 s（硬上限 21.625 s，超 3.615 s）。未裁剪、未变速、未压缩静音凑时长。
-5. **文本锁定未改**：P03/P16 文本 SHA256 与 V1.3 一致，QC `text_hash_verified=true`。
-6. **ASR 辅助复核**：P03 可疑“桁架/主跨”，P16 可疑“节点板/荷载/评级”；ASR 仅作提示，不替代人耳听感。
-7. **只读基线复核通过**：P01 五候选 5/5 哈希一致；V1.3 blob 未改；288 秒静音视频哈希未变；R3/R4/R5 历史样音与报告未覆盖。
-8. **无下载/付费/云端**：未下载新模型权重，未调用付费 API，未上传云端，未新增大型依赖。
+1. **speed 语义已核验（源码级）**：`CosyVoice3Model.token2wav` 在非流式 finalize 分支对 `tts_mel` 做 `F.interpolate(int(帧数/speed), mode='linear')`，是 mel 帧轴压缩：保音高、不换音色，压停顿与瞬态；帧栅格 20 ms。未凭参数名推断，未改第三方代码。
+2. **P03 达标**：`speed=1.10` 实测 **9.220 s**，Cue 目标 9.458 s / 硬上限 9.500 s，`within_target`，硬上限余量 0.280 s。
+3. **P16 达标**：`speed=1.20` 实测 **21.020 s**，Cue 目标 21.542 s / 硬上限 21.625 s，`within_target`，硬上限余量 0.605 s。
+4. **未凑时长**：正文一字未改，未裁剪、未切尾字、未压停顿；只有 `speed` 变化。最低所需倍率 1.0695 / 1.1672，实际 1.10 / 1.20。
+5. **技术指标**：P03 TP −5.351 dBTP、LUFS −24.206；P16 TP −4.998 dBTP、LUFS −25.439；均无削波、DC ~3e−05，远低于 −1.5 dBTP 上限。
+6. **音高保持（辅助）**：F0 中位数变化 P03 +0.419 半音、P16 +0.628 半音；真实移调应为 +1.65 / +3.16 半音，实测远小。
+7. **NTSB**：探针 literal `NTSB` 1.64 s / 4 个音节核，与逐字母读法一致；`N-T-S-B`、`N T S B` 更慢且分隔版本出现不自然长停顿。倾向“原样写法已逐字母读出、不需要改稿”，**待人耳确认**。
+8. **术语**：ASR 仍误识“桁架→横架、节点板→节点版、荷载→核载、评级→平极”，与 R7 同型，属 Whisper 专业词弱项，不作为判错依据。
+9. **对照试听**：`R8_对照试听_P01-R7-P03-R8-P03-R7-P16-R8-P16.wav`（84.280 s，TP −4.217 dBTP）；`R8_NTSB发音探针_三种输入对照.wav`（8.720 s，TP −2.827 dBTP）。
+10. **边界合规**：未下载模型、未付费调用、未上传云端、未装大型依赖；P01 五候选、V1.3、288 秒视频、R7 全部哈希复核一致；未改 P01–P05/Phase2/3/4 已验收工程；未进 S2。
 
 ## 二、验证摘要
 
 | 项 | 结果 |
 |---|---|
-| 模型/代码 | `Fun-CosyVoice3-0.5B-2512`；CosyVoice 仓库 commit `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc` |
-| 参考 P01 SHA256 | `7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f`（R3 标准化；非已确认通过倍率） |
-| raw P03 SHA256 | `fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b` |
-| raw P16 SHA256 | `bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15` |
-| 试听合集 SHA256 | `20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b` |
-| 环境 | Windows 10 / Python 3.10.22 / torch 2.3.1+cu121 / GTX 1060 6GB；float32、seed 131、speed 1.0 |
+| 模型/代码 | `Fun-CosyVoice3-0.5B-2512`；CosyVoice commit `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc` |
+| 参考 P01 SHA256 | `7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f` |
+| P03 候选 | 9.220 s / 48k24 / TP −5.351 dBTP / SHA256 `a5e6e3258f05d539e28b6f9805fd02315b19c9b67da645857faca6a1151e9139` |
+| P16 候选 | 21.020 s / 48k24 / TP −4.998 dBTP / SHA256 `10d9b4eb0f507d7ba6e51990a17251b615979423a07d4dfe5c5326a14e4e6be7` |
+| 主对照试听 | 84.280 s / TP −4.217 dBTP / SHA256 `7dd0088ed51245030964e558b0c65eed8b5a3a4f6305e810ea2412960ef1cc64` |
+| NTSB 探针试听 | 8.720 s / TP −2.827 dBTP / SHA256 `0dc587506a61bb5597f4446d302d9f24237f792e510d63feee5b487fc76cc4b3` |
 | 288 秒基线 | 未修改；SHA256 `db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09` |
-| 实际样音 | P03、P16 各 1 条；另含标准化副本与连续试听合集 |
 | 模型下载 | 0 字节新增权重；无付费调用、无云端上传 |
 
 ## 三、关键交付
 
-- 工程：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/`
-- 结论报告：`report/01_执行结果与路线结论.md`
-- 参考来源：`report/02_参考音频选择与来源.md`、`reference/P01_reference_manifest.md`
-- 环境参数：`report/03_模型环境与推理参数.md`
-- 技术检测：`report/04_音频技术检测与Cue时长.md`
-- 试听指引：`report/05_试听指引与限制.md`
-- 审计证据：`logs/04_environment_audit.json`、`logs/02_qc_metrics.json`、`logs/03_asr_spotcheck.json`、`checksums/audio_sha256.json`
-- 仓库任务报告：`tasks/reports/T131-WPB-S1-R7-COSYVOICE-REFERENCE-AUDIO.md`
+- 工程：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/`
+- 结论：`report/01_R8执行结果与正式配音可行性结论.md`
+- 参数与候选：`report/02_speed参数验证与候选对照.md`
+- 术语与 NTSB：`report/03_NTSB及专业术语验证.md`
+- 试听指引：`report/04_试听指引.md`
+- 证据：`logs/00_speed_semantics.md`、`logs/00_baseline_audit.json`、`logs/02_qc_metrics_r8.json`、`logs/04_asr_candidates_r8.json`、`logs/05_probe_nuclei_r8.json`、`logs/07_pitch_check_r8.json`、`checksums/audio_sha256_r8.json`
+- 仓库任务报告：`tasks/reports/T131-WPB-S1-R8-COSYVOICE-CUE-FIT.md`
 
 ## 四、风险与限制
 
-1. **音色一致性已由用户人耳确认通过**：用户明确反馈P01、P03、P16是同一个人；这一结论仅适用于本轮样音及当前参考配置。
-2. **时长超窗未修补**：P03/P16 均超 Cue 硬上限；S2 阶段需结合语速、停顿与画面 Cue 重新评估，本轮不做激进后处理。
-3. **文本归一化受限**：wetext 资源 403，`text_frontend=False`，本地直通占位不做真正归一化；数字/缩写读法需人耳复核。
-4. **参考音为合成音色**：P01 来自 Qwen3-TTS `Uncle_Fu`，非真人；声音人格权与最终可用性待确认。
-5. **硬件偏紧**：GTX 1060 6GB，vocoder 移 CPU 规避 cuFFT 崩溃；该 workaround 不构成音色后期处理。
+1. **自然度未验收**：speed 走 mel 线性插值，瞬态会被平滑；1.20 在 P16 长句是否“发闷/赶”只能人耳判定。
+2. **P03 余量偏薄**：0.280 s ≈ 14 帧，正式批量需保留“超窗重生成”流程。
+3. **P16 距目标上限 0.522 s**：安全但无冗余做额外层间停顿。
+4. **术语无本地强制手段**：只能靠重生成或人工录制兜底。
+5. **参考音为合成音色**：P01 来自 Qwen3-TTS `Uncle_Fu`，非真人。
 6. **未进入 S2**：无全片配音、音乐、音效、混音，未替换 288 秒视频。
 
 ## 五、当前结论与下一步
 
-1. GPT技术审核：R7本地CosyVoice3 zero-shot链路、文件交付、哈希保护与执行边界通过。
-2. **用户已试听确认：P01、P03、P16听起来是同一个人；R7音色一致性正式通过。**
-3. 后续旁白统一路线：以P01作为固定参考音频，使用本机CosyVoice3 zero-shot生成其余片段；P01保持只读，不再把Qwen3 CustomVoice作为分段主生成路线。
-4. 仍需处理：P03超Cue硬上限0.660秒；P16超Cue硬上限3.615秒；NTSB逐字母读法及ASR提示的术语需要复核。
-5. **当前仍不进入S2**：先安排一轮正式配音可行性/时长与术语优化任务，再根据结果决定后续全片配音。不得直接将R7两段小样当作最终母版。
+1. **工作包E 结论：A（有条件）** —— 语速可进 Cue、音高保持、NTSB 可控、术语无需改稿，具备进入正式全片配音准备的技术条件。
+2. 待 GPT 审核：speed 语义判断、Cue 判定、边界合规、哈希与日志完整性。
+3. 待用户试听：P03 1.10 / P16 1.20 自然度；NTSB 是否四个字母都读出；术语是否清楚。
+4. 若试听否决自然度：转 B 路线（分段录制 + 单句重生成），不得用后期变速或音高处理伪造。
+5. **未经明确指令不进入 S2**，不得把 R8 小样当作正式母版。
 
 ## 六、历史与目录
 
 - 旧真人准备包：`Phase4/07_WP-B_S1真人旁白试音/`，0 个 WAV，`WAITING_FOR_HUMAN_AUDIO`，保留。
 - 旧 Kokoro 工程：`Phase4/08_WP-B_S1_AI角色配音短样音/`，用户否决音色；保留、不覆盖。
 - R2 Azure 工程：`Phase4/09_WP-B_S1-R2_YunjianNeural情绪控制样音/`，0 请求、0 音频、0 元，阻塞报告保留。
-- R3 双模型评估：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`；Qwen/Cosy 各三段；用户选择 Qwen `Uncle_Fu`，Cosy 保留不覆盖。
+- R3 双模型评估：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/`；用户选择 Qwen `Uncle_Fu`。
 - R4 语速测试：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/speed_test/`。
-- R5 音色修复：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/voice_consistency_r5/`；工程候选通过，用户听感未通过。
-- R6 可行性评估：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/reference_audio_r6/`；未下载、未推理。
-- R7 CosyVoice3 零样本试听：`Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/`。
+- R5 音色修复：`.../audio/voice_consistency_r5/`；用户听感未通过。
+- R6 可行性评估：`.../audio/reference_audio_r6/`；未下载、未推理。
+- R7 CosyVoice3 零样本试听：`.../audio/cosyvoice_reference_r7/`；GPT 审核通过、用户确认音色一致。
+- R8 语速与术语：`.../audio/cosyvoice_reference_r8/`。
 
 ```text
 仓库根/
@@ -106,6 +107,7 @@
         audio/voice_consistency_r5/
         audio/reference_audio_r6/
         audio/cosyvoice_reference_r7/
+        audio/cosyvoice_reference_r8/
     资产/
     README.MD
 ```
@@ -118,4 +120,4 @@
 
 - 触发方式：手动 / 会话内触发；无后台常驻、无 Webhook、无定时轮询。
 - 已打通：GitHub 读任务书 → 基线核对 → 推理/测量 → 证据/报告 → 推送 → 更新 STATUS。
-- 本轮不得自行宣布验收通过；等待 GPT 技术审核与用户试听。
+- 本轮不得自行宣布自然度或正式配音验收通过；等待 GPT 技术审核与用户试听。

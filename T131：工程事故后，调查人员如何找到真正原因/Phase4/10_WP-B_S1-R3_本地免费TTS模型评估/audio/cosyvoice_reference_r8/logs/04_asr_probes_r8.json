@@ -1,0 +1,44 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes\\raw\\probe_NTSB_hyphen_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NT-SB",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.66,
+        "text": "NT-SB"
+      }
+    ],
+    "normalized_text": "ntsb"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes\\raw\\probe_NTSB_literal_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NTSB",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.0,
+        "text": "NTSB"
+      }
+    ],
+    "normalized_text": "ntsb"
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes\\raw\\probe_NTSB_space_raw.wav",
+    "model": "small",
+    "language": "zh",
+    "text": "NT-SB",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.3,
+        "text": "NT-SB"
+      }
+    ],
+    "normalized_text": "ntsb"
+  }
+]

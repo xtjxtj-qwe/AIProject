@@ -1,0 +1,16 @@
+{
+  "pairs": [
+    {
+      "id": "P03",
+      "speed": 1.1,
+      "baseline": "T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/standardized/P03_CosyVoice3_P01ref_48k24.wav",
+      "candidate": "T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/standardized/P03_speed1.10_48k24.wav"
+    },
+    {
+      "id": "P16",
+      "speed": 1.2,
+      "baseline": "T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r7/audio/standardized/P16_CosyVoice3_P01ref_48k24.wav",
+      "candidate": "T131：工程事故后，调查人员如何找到真正原因/Phase4/10_WP-B_S1-R3_本地免费TTS模型评估/audio/cosyvoice_reference_r8/audio/standardized/P16_speed1.20_48k24.wav"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "task": "T131-WPB-S1-R8-COSYVOICE-CUE-FIT",
+  "checks": [
+    {
+      "tag": "p01_raw",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\raw\\qwen3tts_unclefu_P01_raw.wav",
+      "status": "match",
+      "expected": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+      "actual": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f"
+    },
+    {
+      "tag": "p01_standardized_used_as_reference",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+      "status": "match",
+      "expected": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+      "actual": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f"
+    },
+    {
+      "tag": "p01_1.08x",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.08x_phase_vocoder.wav",
+      "status": "match",
+      "expected": "d9391d0e1ef303eda026836301a2e283ac29b6dc943063af38a8943876708961",
+      "actual": "d9391d0e1ef303eda026836301a2e283ac29b6dc943063af38a8943876708961"
+    },
+    {
+      "tag": "p01_1.15x",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.15x_phase_vocoder.wav",
+      "status": "match",
+      "expected": "5cbd6d22fb78c65c3e825a60d6beabfd1ddf8609e7e123ef46590e6da6f4ad82",
+      "actual": "5cbd6d22fb78c65c3e825a60d6beabfd1ddf8609e7e123ef46590e6da6f4ad82"
+    },
+    {
+      "tag": "p01_1.22x",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\speed_test\\wav\\P01_1.22x_phase_vocoder.wav",
+      "status": "match",
+      "expected": "a5359958676c2101ae98e156a1580aac073d430e5da28558008c7c115257ca56",
+      "actual": "a5359958676c2101ae98e156a1580aac073d430e5da28558008c7c115257ca56"
+    },
+    {
+      "tag": "v13_script_file",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\06_WP-B_声音制作准备\\script\\正式版旁白稿_V1.3_建议稿.md",
+      "status": "match",
+      "expected": "d25902a04b0e0b8217237044eeebd10ba147c222078c5f518d463d9dc8b79beb",
+      "actual": "d25902a04b0e0b8217237044eeebd10ba147c222078c5f518d463d9dc8b79beb"
+    },
+    {
+      "tag": "288s_silent_video",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\05_WP-A_第三幕与结尾P11-P16\\preview\\full_288s_silent.mp4",
+      "status": "match",
+      "expected": "db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09",
+      "actual": "db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09"
+    },
+    {
+      "tag": "r7_p03_raw",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\raw\\P03_CosyVoice3_P01ref_raw.wav",
+      "status": "match",
+      "expected": "fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b",
+      "actual": "fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b"
+    },
+    {
+      "tag": "r7_p16_raw",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\raw\\P16_CosyVoice3_P01ref_raw.wav",
+      "status": "match",
+      "expected": "bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15",
+      "actual": "bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15"
+    },
+    {
+      "tag": "r7_p03_std",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P03_CosyVoice3_P01ref_48k24.wav",
+      "status": "match",
+      "expected": "0a4f640c3065b8924d22a834be8d92299e43a3ea6351063b50dbde9e37e0f8e2",
+      "actual": "0a4f640c3065b8924d22a834be8d92299e43a3ea6351063b50dbde9e37e0f8e2"
+    },
+    {
+      "tag": "r7_p16_std",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P16_CosyVoice3_P01ref_48k24.wav",
+      "status": "match",
+      "expected": "675604b3ffb65311a9ff6a7a04af4cc16c669714fdd0052416aef4962bfd8343",
+      "actual": "675604b3ffb65311a9ff6a7a04af4cc16c669714fdd0052416aef4962bfd8343"
+    },
+    {
+      "tag": "r7_preview",
+      "path": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\preview\\R7_连续试听_P01-P03-P16.wav",
+      "status": "match",
+      "expected": "20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b",
+      "actual": "20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b"
+    }
+  ],
+  "v13_git_blob": {
+    "expected": "eadbfd5998060aa012b93e4ad6aa475b14bc2e95",
+    "actual": "eadbfd5998060aa012b93e4ad6aa475b14bc2e95",
+    "status": "match"
+  },
+  "all_baselines_match": true,
+  "git_status_porcelain_lines": [
+    "?? \"T131\\357\\274\\232\\345\\267\\245\\347\\250\\213\\344\\272\\213\\346\\225\\205\\345\\220\\216\\357\\274\\214\\350\\260\\203\\346\\237\\245\\344\\272\\272\\345\\221\\230\\345\\246\\202\\344\\275\\225\\346\\211\\276\\345\\210\\260\\347\\234\\237\\346\\255\\243\\345\\216\\237\\345\\233\\240/Phase4/10_WP-B_S1-R3_\\346\\234\\254\\345\\234\\260\\345\\205\\215\\350\\264\\271TTS\\346\\250\\241\\345\\236\\213\\350\\257\\204\\344\\274\\260/audio/cosyvoice_reference_r7/audio/preview_mp3/\"",
+    "?? \"T131\\357\\274\\232\\345\\267\\245\\347\\250\\213\\344\\272\\213\\346\\225\\205\\345\\220\\216\\357\\274\\214\\350\\260\\203\\346\\237\\245\\344\\272\\272\\345\\221\\230\\345\\246\\202\\344\\275\\225\\346\\211\\276\\345\\210\\260\\347\\234\\237\\346\\255\\243\\345\\216\\237\\345\\233\\240/Phase4/10_WP-B_S1-R3_\\346\\234\\254\\345\\234\\260\\345\\205\\215\\350\\264\\271TTS\\346\\250\\241\\345\\236\\213\\350\\257\\204\\344\\274\\260/audio/cosyvoice_reference_r8/\""
+  ],
+  "git_note": "R8 directory being written at audit time appears as untracked; that is expected"
+}

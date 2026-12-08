@@ -1,0 +1,32 @@
+[
+  {
+    "id": "P03",
+    "speed": 1.1,
+    "baseline": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P03_CosyVoice3_P01ref_48k24.wav",
+    "candidate": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\standardized\\P03_speed1.10_48k24.wav",
+    "baseline_duration_s": 10.16,
+    "candidate_duration_s": 9.22,
+    "duration_ratio": 1.102,
+    "median_f0_baseline_hz": 127.66,
+    "median_f0_candidate_hz": 130.79,
+    "median_f0_semitone_diff": 0.419,
+    "f0_frames_baseline": 430,
+    "f0_frames_candidate": 373,
+    "note": "autocorrelation F0 on voiced frames; supporting evidence for pitch preservation only"
+  },
+  {
+    "id": "P16",
+    "speed": 1.2,
+    "baseline": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P16_CosyVoice3_P01ref_48k24.wav",
+    "candidate": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\standardized\\P16_speed1.20_48k24.wav",
+    "baseline_duration_s": 25.24,
+    "candidate_duration_s": 21.02,
+    "duration_ratio": 1.2008,
+    "median_f0_baseline_hz": 131.51,
+    "median_f0_candidate_hz": 136.36,
+    "median_f0_semitone_diff": 0.628,
+    "f0_frames_baseline": 889,
+    "f0_frames_candidate": 733,
+    "note": "autocorrelation F0 on voiced frames; supporting evidence for pitch preservation only"
+  }
+]

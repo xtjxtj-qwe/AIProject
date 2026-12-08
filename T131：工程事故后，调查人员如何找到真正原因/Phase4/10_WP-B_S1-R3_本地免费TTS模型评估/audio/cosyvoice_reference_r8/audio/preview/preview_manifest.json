@@ -1,0 +1,94 @@
+[
+  {
+    "preview": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\preview\\R8_对照试听_P01-R7-P03-R8-P03-R7-P16-R8-P16.wav",
+    "sample_rate": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "frames": 4045440,
+    "duration_s": 84.28,
+    "gap_s": 1.2,
+    "peak_linear_before_safety_gain": 0.61414826,
+    "safety_gain": 1.0,
+    "processing": "concatenation + digital silence gaps only; no gain/EQ/compression/time-stretch",
+    "timeline": [
+      {
+        "index": 0,
+        "label": "P01 参考（音色基准，R3 标准化）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+        "start_s": 0.0,
+        "end_s": 13.84,
+        "duration_s": 13.84
+      },
+      {
+        "index": 1,
+        "label": "R7 P03（speed 1.00，10.160 s，超 Cue）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P03_CosyVoice3_P01ref_48k24.wav",
+        "start_s": 15.04,
+        "end_s": 25.2,
+        "duration_s": 10.16
+      },
+      {
+        "index": 2,
+        "label": "R8 P03（speed 1.10，候选）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\standardized\\P03_speed1.10_48k24.wav",
+        "start_s": 26.4,
+        "end_s": 35.62,
+        "duration_s": 9.22
+      },
+      {
+        "index": 3,
+        "label": "R7 P16（speed 1.00，25.240 s，超 Cue）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P16_CosyVoice3_P01ref_48k24.wav",
+        "start_s": 36.82,
+        "end_s": 62.06,
+        "duration_s": 25.24
+      },
+      {
+        "index": 4,
+        "label": "R8 P16（speed 1.20，候选）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\standardized\\P16_speed1.20_48k24.wav",
+        "start_s": 63.26,
+        "end_s": 84.28,
+        "duration_s": 21.02
+      }
+    ]
+  },
+  {
+    "preview": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\preview\\R8_NTSB发音探针_三种输入对照.wav",
+    "sample_rate": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "frames": 418560,
+    "duration_s": 8.72,
+    "gap_s": 1.0,
+    "peak_linear_before_safety_gain": 0.71728992,
+    "safety_gain": 1.0,
+    "processing": "concatenation + digital silence gaps only; no gain/EQ/compression/time-stretch",
+    "timeline": [
+      {
+        "index": 0,
+        "label": "输入 NTSB（锁定稿原样）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes\\standardized\\probe_NTSB_literal_48k24.wav",
+        "start_s": 0.0,
+        "end_s": 1.64,
+        "duration_s": 1.64
+      },
+      {
+        "index": 1,
+        "label": "输入 N-T-S-B（连字符）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes\\standardized\\probe_NTSB_hyphen_48k24.wav",
+        "start_s": 2.64,
+        "end_s": 5.28,
+        "duration_s": 2.64
+      },
+      {
+        "index": 2,
+        "label": "输入 N T S B（空格）",
+        "source": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r8\\audio\\probes\\standardized\\probe_NTSB_space_48k24.wav",
+        "start_s": 6.28,
+        "end_s": 8.72,
+        "duration_s": 2.44
+      }
+    ]
+  }
+]
