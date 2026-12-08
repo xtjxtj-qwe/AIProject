@@ -28,7 +28,9 @@ def row(seg: str, label: str, q: dict) -> dict:
         position = "总时长低于目标"
     else:
         position = "总时长在目标与硬上限之间"
-    if effective > hard:
+    if "trim" in label:
+        trim = "已交付去头尾+轻变速版本（非原始全时长）"
+    elif effective > hard:
         trim = "仅去头尾仍超硬窗"
     elif effective > target:
         trim = "仅去头尾可落入硬窗（未交付）"
@@ -54,6 +56,9 @@ def row(seg: str, label: str, q: dict) -> dict:
 def main() -> int:
     r3qc = load(R3 / "report" / "qc_all_standardized.json")
     r5qc = load(R5 / "report" / "qc_r5.json")
+    trim_qc = R5 / "report" / "qc_trim_variants.json"
+    if trim_qc.exists():
+        r5qc.update(load(trim_qc))
     rows = []
     p01 = r3qc["qwen3tts_unclefu_P01_48k24.wav"]
     rows.append(row("P01", "R3 P01 基准（未改动）", p01))
@@ -69,9 +74,9 @@ def main() -> int:
     lines = [
         "# R5 Cue 时长核验",
         "",
-        "说明：总时长含原始头尾静音；“有效语音+停顿”= 总时长 − 头静音 − 尾静音。本轮不剪切头尾，不用去头尾版本冒充 Cue 通过；最后一列只是算术判断。",
+        "说明：总时长含原始头尾静音；自然版与全时长变速版不剪切头尾；trim 版本为另行交付的去头尾轻变速备选，不冒充原始全时长版本。最后一列只作头尾说明。",
         "",
-        "| 段 | 文件 | 总时长(s) | 头静音(s) | 尾静音(s) | 有效语音+停顿(s) | 目标(s) | 硬上限(s) | 总时长−硬上限(s) | 有效−硬上限(s) | 判定 | 去头尾假设 |",
+        "| 段 | 文件 | 总时长(s) | 头静音(s) | 尾静音(s) | 有效语音+停顿(s) | 目标(s) | 硬上限(s) | 总时长−硬上限(s) | 有效−硬上限(s) | 判定 | 头尾说明 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     for r in rows:

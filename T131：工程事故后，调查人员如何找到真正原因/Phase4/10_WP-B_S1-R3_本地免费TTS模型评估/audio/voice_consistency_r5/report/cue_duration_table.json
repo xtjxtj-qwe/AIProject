@@ -45,6 +45,21 @@
     "head_tail_note": "仅去头尾仍超硬窗"
   },
   {
+    "segment": "P03",
+    "file": "P03_seed154_trim_1.1208x_phase_vocoder_48k24.wav",
+    "total_s": 9.44,
+    "lead_s": 0.02,
+    "tail_s": 0.04,
+    "effective_s": 9.38,
+    "target_s": 9.44,
+    "hard_s": 9.48,
+    "total_minus_target_s": 0.0,
+    "total_minus_hard_s": -0.04,
+    "effective_minus_hard_s": -0.1,
+    "position": "总时长在目标与硬上限之间",
+    "head_tail_note": "已交付去头尾+轻变速版本（非原始全时长）"
+  },
+  {
     "segment": "P16",
     "file": "P16_seed131_1.13x_phase_vocoder_48k24.wav",
     "total_s": 21.522125,
@@ -73,5 +88,20 @@
     "effective_minus_hard_s": 1.5,
     "position": "总时长超硬上限",
     "head_tail_note": "仅去头尾仍超硬窗"
+  },
+  {
+    "segment": "P16",
+    "file": "P16_seed131_trim_1.0762x_phase_vocoder_48k24.wav",
+    "total_s": 21.52,
+    "lead_s": 0.04,
+    "tail_s": 0.04,
+    "effective_s": 21.44,
+    "target_s": 21.52,
+    "hard_s": 21.6,
+    "total_minus_target_s": 0.0,
+    "total_minus_hard_s": -0.08,
+    "effective_minus_hard_s": -0.16,
+    "position": "总时长在目标与硬上限之间",
+    "head_tail_note": "已交付去头尾+轻变速版本（非原始全时长）"
   }
 ]

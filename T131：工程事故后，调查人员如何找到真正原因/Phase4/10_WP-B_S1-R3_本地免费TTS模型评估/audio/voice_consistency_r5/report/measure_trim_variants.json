@@ -1,0 +1,47 @@
+{
+  "reference": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+  "reference_features": {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+    "sr": 48000,
+    "duration_s": 13.84,
+    "peak_dbfs": -4.235,
+    "lufs": -23.78,
+    "f0_median_hz": 133.15,
+    "f0_p10_hz": 101.49,
+    "f0_p90_hz": 162.98,
+    "f0_p10_p90_st": 8.2,
+    "centroid_hz": 2801.7
+  },
+  "items": [
+    {
+      "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\speed\\P03_seed154_trim_1.1208x_phase_vocoder_48k24.wav",
+      "sr": 48000,
+      "duration_s": 9.44,
+      "peak_dbfs": -8.2,
+      "lufs": -25.21,
+      "f0_median_hz": 124.59,
+      "f0_p10_hz": 93.07,
+      "f0_p90_hz": 169.71,
+      "f0_p10_p90_st": 10.4,
+      "centroid_hz": 2566.0,
+      "f0_delta_cents_vs_P01": -115.0,
+      "centroid_delta_pct": -8.4,
+      "mfcc_cos_vs_P01": 0.9977
+    },
+    {
+      "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\speed\\P16_seed131_trim_1.0762x_phase_vocoder_48k24.wav",
+      "sr": 48000,
+      "duration_s": 21.52,
+      "peak_dbfs": -6.615,
+      "lufs": -26.45,
+      "f0_median_hz": 130.86,
+      "f0_p10_hz": 100.79,
+      "f0_p90_hz": 181.68,
+      "f0_p10_p90_st": 10.2,
+      "centroid_hz": 2605.0,
+      "f0_delta_cents_vs_P01": -30.0,
+      "centroid_delta_pct": -7.0,
+      "mfcc_cos_vs_P01": 0.9974
+    }
+  ]
+}

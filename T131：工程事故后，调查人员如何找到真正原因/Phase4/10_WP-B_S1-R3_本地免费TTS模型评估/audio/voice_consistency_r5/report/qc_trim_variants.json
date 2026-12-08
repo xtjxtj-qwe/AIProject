@@ -1,0 +1,34 @@
+[
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\speed\\P03_seed154_trim_1.1208x_phase_vocoder_48k24.wav",
+    "name": "P03_seed154_trim_1.1208x_phase_vocoder_48k24.wav",
+    "sr": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "duration_s": 9.44,
+    "peak_dbfs": -8.2,
+    "true_peak_dbtp": -8.195,
+    "rms_dbfs": -25.678,
+    "lufs": -25.21,
+    "clipped_samples": 0,
+    "dc_offset": -2.7e-06,
+    "leading_silence_s_at_minus_50dbfs": 0.02,
+    "trailing_silence_s_at_minus_50dbfs": 0.04
+  },
+  {
+    "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\voice_consistency_r5\\wav\\speed\\P16_seed131_trim_1.0762x_phase_vocoder_48k24.wav",
+    "name": "P16_seed131_trim_1.0762x_phase_vocoder_48k24.wav",
+    "sr": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "duration_s": 21.52,
+    "peak_dbfs": -6.615,
+    "true_peak_dbtp": -6.61,
+    "rms_dbfs": -26.76,
+    "lufs": -26.45,
+    "clipped_samples": 0,
+    "dc_offset": -1.98e-06,
+    "leading_silence_s_at_minus_50dbfs": 0.04,
+    "trailing_silence_s_at_minus_50dbfs": 0.04
+  }
+]
