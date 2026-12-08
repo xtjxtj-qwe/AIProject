@@ -1,0 +1,107 @@
+{
+  "task": "T131-WPB-S1-R6-REFERENCE-AUDIO-EVALUATION",
+  "mode": "read_only_feasibility_audit",
+  "inference_run": false,
+  "download_performed": false,
+  "paid_call": false,
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64"
+  },
+  "repo_root": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因",
+  "r3_eval_dir": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估",
+  "p01": [
+    {
+      "label": "R3 原始生成",
+      "rel": "audio/raw/qwen3tts_unclefu_P01_raw.wav",
+      "exists": true,
+      "sha256": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+      "sha_match": true,
+      "samplerate": 24000,
+      "channels": 1,
+      "frames": 332160,
+      "duration_s": 13.84,
+      "subtype": "PCM_16"
+    },
+    {
+      "label": "R3 标准化",
+      "rel": "audio/standardized/qwen3tts_unclefu_P01_48k24.wav",
+      "exists": true,
+      "sha256": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+      "sha_match": true,
+      "samplerate": 48000,
+      "channels": 1,
+      "frames": 664320,
+      "duration_s": 13.84,
+      "subtype": "PCM_24"
+    },
+    {
+      "label": "R4 1.08x",
+      "rel": "audio/speed_test/wav/P01_1.08x_phase_vocoder.wav",
+      "exists": true,
+      "sha256": "d9391d0e1ef303eda026836301a2e283ac29b6dc943063af38a8943876708961",
+      "sha_match": true,
+      "samplerate": 48000,
+      "channels": 1,
+      "frames": 615111,
+      "duration_s": 12.815,
+      "subtype": "PCM_24"
+    },
+    {
+      "label": "R4 1.15x",
+      "rel": "audio/speed_test/wav/P01_1.15x_phase_vocoder.wav",
+      "exists": true,
+      "sha256": "5cbd6d22fb78c65c3e825a60d6beabfd1ddf8609e7e123ef46590e6da6f4ad82",
+      "sha_match": true,
+      "samplerate": 48000,
+      "channels": 1,
+      "frames": 577670,
+      "duration_s": 12.035,
+      "subtype": "PCM_24"
+    },
+    {
+      "label": "R4 1.22x",
+      "rel": "audio/speed_test/wav/P01_1.22x_phase_vocoder.wav",
+      "exists": true,
+      "sha256": "a5359958676c2101ae98e156a1580aac073d430e5da28558008c7c115257ca56",
+      "sha_match": true,
+      "samplerate": 48000,
+      "channels": 1,
+      "frames": 544525,
+      "duration_s": 11.344,
+      "subtype": "PCM_24"
+    }
+  ],
+  "model_caches": {
+    "F_models": {
+      "root": "F:\\t131_r3_models",
+      "exists": true,
+      "children": [
+        "Qwen3-TTS-12Hz-0.6B-CustomVoice"
+      ],
+      "base_weight_hits": []
+    },
+    "E_models": {
+      "root": "E:\\t131_r3\\models",
+      "exists": true,
+      "children": [
+        "Fun-CosyVoice3-0.5B-2512"
+      ],
+      "base_weight_hits": []
+    },
+    "hf_hub": {
+      "root": "C:\\Users\\lms89\\.cache\\huggingface\\hub",
+      "exists": true,
+      "children": [
+        ".locks",
+        "CACHEDIR.TAG",
+        "models--hexgrad--Kokoro-82M",
+        "models--hexgrad--Kokoro-82M-v1.1-zh",
+        "version_diffusers_cache.txt"
+      ],
+      "base_weight_hits": []
+    }
+  },
+  "qwen_tts_version": "0.1.1"
+}
