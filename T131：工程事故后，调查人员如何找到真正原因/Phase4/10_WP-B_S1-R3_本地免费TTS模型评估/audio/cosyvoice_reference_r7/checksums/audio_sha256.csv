@@ -1,0 +1,7 @@
+﻿stage,relative_path,sha256,sample_rate,channels,subtype,frames,duration_s,note
+reference_p01,audio\standardized\qwen3tts_unclefu_P01_48k24.wav,7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f,48000,1,PCM_24,664320,13.84,"locked reference audio reused unchanged; Qwen3-TTS synthetic P01, not a real person"
+raw_model_output,audio\raw\P03_CosyVoice3_P01ref_raw.wav,fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b,24000,1,PCM_16,243840,10.16,raw stage; raw and post-processing hashes recorded separately
+raw_model_output,audio\raw\P16_CosyVoice3_P01ref_raw.wav,bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15,24000,1,PCM_16,605760,25.24,raw stage; raw and post-processing hashes recorded separately
+standardized_48k24,audio\standardized\P03_CosyVoice3_P01ref_48k24.wav,0a4f640c3065b8924d22a834be8d92299e43a3ea6351063b50dbde9e37e0f8e2,48000,1,PCM_24,487680,10.16,standardized stage; raw and post-processing hashes recorded separately
+standardized_48k24,audio\standardized\P16_CosyVoice3_P01ref_48k24.wav,675604b3ffb65311a9ff6a7a04af4cc16c669714fdd0052416aef4962bfd8343,48000,1,PCM_24,1211520,25.24,standardized stage; raw and post-processing hashes recorded separately
+preview_concatenation,audio\preview\R7_连续试听_P01-P03-P16.wav,20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b,48000,1,PCM_24,2459520,51.24,preview stage; raw and post-processing hashes recorded separately

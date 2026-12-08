@@ -1,0 +1,30 @@
+[
+  {
+    "input": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\raw\\P03_CosyVoice3_P01ref_raw.wav",
+    "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P03_CosyVoice3_P01ref_48k24.wav",
+    "input_sr": 24000,
+    "output_sr": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "frames": 487680,
+    "duration_s": 10.16,
+    "peak_in_linear": 0.53253174,
+    "peak_out_linear": 0.53280731,
+    "safety_gain": 1.0,
+    "loudness_processing": "none; only sample-rate conversion and PCM-24 quantization"
+  },
+  {
+    "input": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\raw\\P16_CosyVoice3_P01ref_raw.wav",
+    "output": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P16_CosyVoice3_P01ref_48k24.wav",
+    "input_sr": 24000,
+    "output_sr": 48000,
+    "subtype": "PCM_24",
+    "channels": 1,
+    "frames": 1211520,
+    "duration_s": 25.24,
+    "peak_in_linear": 0.57974243,
+    "peak_out_linear": 0.58887291,
+    "safety_gain": 1.0,
+    "loudness_processing": "none; only sample-rate conversion and PCM-24 quantization"
+  }
+]

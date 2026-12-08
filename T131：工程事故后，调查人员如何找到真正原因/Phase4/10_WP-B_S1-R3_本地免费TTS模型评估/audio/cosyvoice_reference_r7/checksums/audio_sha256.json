@@ -1,0 +1,68 @@
+[
+  {
+    "stage": "reference_p01",
+    "relative_path": "audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+    "sha256": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+    "sample_rate": 48000,
+    "channels": 1,
+    "subtype": "PCM_24",
+    "frames": 664320,
+    "duration_s": 13.84,
+    "note": "locked reference audio reused unchanged; Qwen3-TTS synthetic P01, not a real person"
+  },
+  {
+    "stage": "raw_model_output",
+    "relative_path": "audio\\raw\\P03_CosyVoice3_P01ref_raw.wav",
+    "sha256": "fb2486783761054647aaf7681322058a7f0a049a9c6a89ee125b75a47627d50b",
+    "sample_rate": 24000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "frames": 243840,
+    "duration_s": 10.16,
+    "note": "raw stage; raw and post-processing hashes recorded separately"
+  },
+  {
+    "stage": "raw_model_output",
+    "relative_path": "audio\\raw\\P16_CosyVoice3_P01ref_raw.wav",
+    "sha256": "bd0e70455bcca835ea0dada36da782270cbea728b5c61bfc2b4c9b93052cbf15",
+    "sample_rate": 24000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "frames": 605760,
+    "duration_s": 25.24,
+    "note": "raw stage; raw and post-processing hashes recorded separately"
+  },
+  {
+    "stage": "standardized_48k24",
+    "relative_path": "audio\\standardized\\P03_CosyVoice3_P01ref_48k24.wav",
+    "sha256": "0a4f640c3065b8924d22a834be8d92299e43a3ea6351063b50dbde9e37e0f8e2",
+    "sample_rate": 48000,
+    "channels": 1,
+    "subtype": "PCM_24",
+    "frames": 487680,
+    "duration_s": 10.16,
+    "note": "standardized stage; raw and post-processing hashes recorded separately"
+  },
+  {
+    "stage": "standardized_48k24",
+    "relative_path": "audio\\standardized\\P16_CosyVoice3_P01ref_48k24.wav",
+    "sha256": "675604b3ffb65311a9ff6a7a04af4cc16c669714fdd0052416aef4962bfd8343",
+    "sample_rate": 48000,
+    "channels": 1,
+    "subtype": "PCM_24",
+    "frames": 1211520,
+    "duration_s": 25.24,
+    "note": "standardized stage; raw and post-processing hashes recorded separately"
+  },
+  {
+    "stage": "preview_concatenation",
+    "relative_path": "audio\\preview\\R7_连续试听_P01-P03-P16.wav",
+    "sha256": "20120321e51079d9c97200e9a2150e6390363aed9bff4fe260d7a293a9faf67b",
+    "sample_rate": 48000,
+    "channels": 1,
+    "subtype": "PCM_24",
+    "frames": 2459520,
+    "duration_s": 51.24,
+    "note": "preview stage; raw and post-processing hashes recorded separately"
+  }
+]

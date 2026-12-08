@@ -1,0 +1,16 @@
+{
+  "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\preview\\R7_连续试听_P01-P03-P16.wav",
+  "duration_s": 51.24,
+  "sample_rate": 48000,
+  "channels": 1,
+  "subtype": "PCM_24",
+  "frames": 2459520,
+  "peak_linear": 0.61414826,
+  "peak_dbfs": -4.235,
+  "true_peak_linear_4x": 0.61537544,
+  "true_peak_dbtp_4x": -4.217,
+  "rms_dbfs": -24.95,
+  "lufs_integrated": -24.233,
+  "clipping_samples_ge_minus_0_001db": 0,
+  "dc_offset": 1.98595e-05
+}

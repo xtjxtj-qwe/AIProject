@@ -1,0 +1,31 @@
+# 首次调用异常记录（技术修正，非音色抽卡）
+
+时间：2026-12-08 09:18（首次尝试）
+
+## 现象
+首次以 `inference_zero_shot(tts_text, prompt_text=P01转写, prompt_wav=P01)` 调用时，
+CosyVoice3 LLM 线程抛出断言，随后 flow/vocoder 因 token 为空触发卷积长度错误：
+
+```
+AssertionError: <|endofprompt|> not detected in CosyVoice3 text or prompt_text, check your input!
+  File "cosyvoice/llm/llm.py", line 479, in inference
+    assert 151646 in text, '<|endofprompt|> not detected ...'
+
+RuntimeError: Calculated padded input size per channel: (3). Kernel size: (4).
+Kernel size can't be greater than actual input size
+  File "cosyvoice/hifigan/f0_predictor.py" ...
+```
+
+## 定位
+对照仓库 `example.py` 的 CosyVoice3 zero-shot 官方示例（第 76、94 行），
+`prompt_text` 需使用 `You are a helpful assistant.<|endofprompt|>` 前缀再接转写文本；
+token 151646 即 `<|endofprompt|>`。
+
+## 处置
+按官方示例在模型提示中加入该控制前缀；V1.3 旁白正文未改。修正后 P03/P16 各成功生成一条，
+不存在为挑选音色而批量生成多版候选的情况。首次异常未产出有效 WAV，未覆盖任何历史文件。
+
+## 说明
+- 前缀是模型控制标记，不进入旁白稿；
+- 该异常属于接口调用格式问题，不是截断/漏读/爆音等音频内容技术错误；
+- 成功运行的完整 stdout/stderr 见 `01_generate_r7.log`。

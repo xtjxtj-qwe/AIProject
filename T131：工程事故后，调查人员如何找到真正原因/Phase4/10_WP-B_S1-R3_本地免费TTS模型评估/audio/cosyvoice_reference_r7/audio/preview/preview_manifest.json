@@ -1,0 +1,19 @@
+{
+  "file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\preview\\R7_连续试听_P01-P03-P16.wav",
+  "order": [
+    "P01_reference",
+    "P03_R7",
+    "P16_R7"
+  ],
+  "inputs": [
+    "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\standardized\\qwen3tts_unclefu_P01_48k24.wav",
+    "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P03_CosyVoice3_P01ref_48k24.wav",
+    "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\standardized\\P16_CosyVoice3_P01ref_48k24.wav"
+  ],
+  "gap_s": 1.0,
+  "duration_s": 51.24,
+  "sample_rate": 48000,
+  "subtype": "PCM_24",
+  "channels": 1,
+  "processing": "concatenation with silence gaps only; no gain/EQ/compression/time-stretch"
+}

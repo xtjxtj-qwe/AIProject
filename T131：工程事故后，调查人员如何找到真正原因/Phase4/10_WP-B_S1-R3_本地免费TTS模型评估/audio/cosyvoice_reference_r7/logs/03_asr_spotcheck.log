@@ -1,0 +1,10 @@
+
+  0%|          | 0/1016 [00:00<?, ?frames/s]
+100%|██████████| 1016/1016 [00:02<00:00, 473.91frames/s]
+100%|██████████| 1016/1016 [00:02<00:00, 473.91frames/s]
+{"file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\raw\\P03_CosyVoice3_P01ref_raw.wav", "model": "small", "language": "zh", "text": "约三百米的桥面横架塌了,落进河里的是其中约140米的主框,落差三十多米。", "segments": [{"start": 0.0, "end": 10.0, "text": "约三百米的桥面横架塌了,落进河里的是其中约140米的主框,落差三十多米。"}], "normalized_text": "约三百米的桥面横架塌了落进河里的是其中约140米的主框落差三十多米"}
+
+  0%|          | 0/2524 [00:00<?, ?frames/s]
+100%|██████████| 2524/2524 [00:03<00:00, 752.10frames/s]
+100%|██████████| 2524/2524 [00:03<00:00, 752.10frames/s]
+{"file": "G:\\mywork\\AI\\Motion\\project\\T131：工程事故后，调查人员如何找到真正原因\\Phase3\\_github_upload\\_work\\AIProject\\T131：工程事故后，调查人员如何找到真正原因\\Phase4\\10_WP-B_S1-R3_本地免费TTS模型评估\\audio\\cosyvoice_reference_r7\\audio\\raw\\P16_CosyVoice3_P01ref_raw.wav", "model": "small", "language": "zh", "text": "NTSB 认定的可能原因是,U10 节点版承载力不足,源于设计错误、改造增重,加上当天交通与集中施工核载,使它失效。设计审查与质量控制不足,促成了这个错误。检查与核载平极的不足,促成了事故。", "segments": [{"start": 0.0, "end": 3.4, "text": "NTSB 认定的可能原因是,"}, {"start": 3.64, "end": 6.84, "text": "U10 节点版承载力不足,"}, {"start": 7.08, "end": 9.84, "text": "源于设计错误、改造增重,"}, {"start": 10.08, "end": 15.2, "text": "加上当天交通与集中施工核载,使它失效。"}, {"start": 15.88, "end": 20.68, "text": "设计审查与质量控制不足,促成了这个错误。"}, {"start": 20.92, "end": 25.28, "text": "检查与核载平极的不足,促成了事故。"}], "normalized_text": "ntsb认定的可能原因是u10节点版承载力不足源于设计错误改造增重加上当天交通与集中施工核载使它失效设计审查与质量控制不足促成了这个错误检查与核载平极的不足促成了事故"}

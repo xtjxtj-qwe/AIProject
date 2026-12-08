@@ -1,0 +1,49 @@
+# R7 执行命令记录（Windows PowerShell 7, 工作副本 AIProject 根目录）
+
+隔离 Python: E:\t131_r3\envs\cosyvoice\Scripts\python.exe（推理/审计/ASR）
+QC/标准化/试听/Python 计算: E:\t131_r3\envs\qwen3tts\Scripts\python.exe
+
+## 1. 环境与基线审计
+python tools/audit_env_r7.py
+- 输入: 本地 CosyVoice3 权重目录、P01 五候选、V1.3 blob、288 秒静音视频
+- 输出: logs/04_environment_audit.json, logs/04_environment_audit.log
+
+## 2. 生成 P03/P16（zero-shot prompt audio）
+python tools/generate_r7.py \
+  --cosy-repo E:\t131_r3\repos\CosyVoice \
+  --model-dir E:\t131_r3\models\Fun-CosyVoice3-0.5B-2512 \
+  --prompt-wav <R3 评估目录>/audio/standardized/qwen3tts_unclefu_P01_48k24.wav \
+  --out-dir audio/raw \
+  --seed 131 --speed 1.0 --ids P03,P16
+- 输出: audio/raw/P03_CosyVoice3_P01ref_raw.wav, audio/raw/P16_CosyVoice3_P01ref_raw.wav
+- 元数据: logs/r7_generation_metadata.json
+- 控制台: logs/01_generate_r7.log
+
+## 3. 标准化（48k24 mono，无响度处理）
+python tools/standardize_r7.py \
+  --input-dir audio/raw --output-dir audio/standardized --target-sr 48000
+
+## 4. 技术质检（分段 raw + standardized）
+python tools/qc_r7.py \
+  --metadata logs/r7_generation_metadata.json \
+  --raw-dir audio/raw --std-dir audio/standardized \
+  --out-json logs/02_qc_metrics.json --out-csv logs/02_qc_metrics.csv
+
+## 5. ASR 辅助复核（本地 Whisper small 缓存，不下载新模型）
+python <R3 评估目录>/tools/asr_check.py \
+  --input-dir audio/raw --out logs/03_asr_spotcheck.json
+
+## 6. 连续试听合集（P01->P03->P16, 1.0s 静音间隔）
+python tools/make_preview_r7.py \
+  --p01 <R3 评估目录>/audio/standardized/qwen3tts_unclefu_P01_48k24.wav \
+  --std-dir audio/standardized --out-dir audio/preview
+
+## 7. 合集质检
+python tools/qc_preview_r7.py \
+  --preview audio/preview/R7_连续试听_P01-P03-P16.wav \
+  --out logs/05_preview_qc.json
+
+## 8. 音频 SHA256 清单
+python tools/checksums_r7.py \
+  --root . --p01 <R3 评估目录>/audio/standardized/qwen3tts_unclefu_P01_48k24.wav \
+  --out-json checksums/audio_sha256.json --out-csv checksums/audio_sha256.csv

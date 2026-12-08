@@ -1,0 +1,189 @@
+{
+  "task": "T131-WPB-S1-R7-COSYVOICE-REFERENCE-AUDIO",
+  "download_performed": false,
+  "paid_call": false,
+  "cloud_upload": false,
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64",
+    "python": "3.10.22"
+  },
+  "torch": {
+    "version": "2.3.1+cu121",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "gpu": "NVIDIA GeForce GTX 1060 6GB"
+  },
+  "cosyvoice": {
+    "repo": "E:\\t131_r3\\repos\\CosyVoice",
+    "repo_commit": "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc",
+    "license": "Apache-2.0 (repository LICENSE; R3-verified)",
+    "model_dir": "E:\\t131_r3\\models\\Fun-CosyVoice3-0.5B-2512",
+    "model_card_url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+    "model_license_note": "R3 recorded model card license Apache-2.0; this run reused the existing local weights, no remote fetch.",
+    "files": [
+      {
+        "rel": "campplus.onnx",
+        "size_bytes": 28303423,
+        "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+      },
+      {
+        "rel": "config.json",
+        "size_bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "rel": "configuration.json",
+        "size_bytes": 47,
+        "sha256": "c502b6328c67638b401df8dd05de89e9e8d1cff9cd0ada10dfbdbe13556c20de"
+      },
+      {
+        "rel": "CosyVoice-BlankEN\\config.json",
+        "size_bytes": 659,
+        "sha256": "168aa1bd401abc3bc262ba15ba4e499627a8b4e006e9d050b47c22de20660185"
+      },
+      {
+        "rel": "CosyVoice-BlankEN\\generation_config.json",
+        "size_bytes": 242,
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+      },
+      {
+        "rel": "CosyVoice-BlankEN\\merges.txt",
+        "size_bytes": 1402109,
+        "sha256": "ac8ff86a72bee70828fbc1119bc4398c6f3a9a6e490d7b0dbe917be025478bd0"
+      },
+      {
+        "rel": "CosyVoice-BlankEN\\model.safetensors",
+        "size_bytes": 988097824,
+        "sha256": null
+      },
+      {
+        "rel": "CosyVoice-BlankEN\\tokenizer_config.json",
+        "size_bytes": 1287,
+        "sha256": "482bd979881423375ca5414e4e0d94cd7c5349dbb17fffd46b4d36d71e62a1bc"
+      },
+      {
+        "rel": "CosyVoice-BlankEN\\vocab.json",
+        "size_bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "rel": "cosyvoice3.yaml",
+        "size_bytes": 6934,
+        "sha256": "f5a6b2c6f05139d0f18861a1fe506f751e787026b77c05f7e8fef9f8a4405965"
+      },
+      {
+        "rel": "download_manifest.json",
+        "size_bytes": 1995,
+        "sha256": "552e5ad1dca3aa989298dade94e95ccb4da71fe08c8a2886389e80362b2a9864"
+      },
+      {
+        "rel": "flow.pt",
+        "size_bytes": 1329116148,
+        "sha256": null
+      },
+      {
+        "rel": "hift.pt",
+        "size_bytes": 83202622,
+        "sha256": null
+      },
+      {
+        "rel": "llm.pt",
+        "size_bytes": 2024669519,
+        "sha256": null
+      },
+      {
+        "rel": "speech_tokenizer_v3.onnx",
+        "size_bytes": 969451503,
+        "sha256": null
+      }
+    ]
+  },
+  "protected_baselines": {
+    "p01_candidates": [
+      {
+        "label": "R3 原始生成",
+        "rel": "audio/raw/qwen3tts_unclefu_P01_raw.wav",
+        "sha256": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+        "exists": true,
+        "sha256_current": "bcffe3a7d18ca632c2a9ecaad8d7c58d1182fd082a0e6e0c742c3615a283ab4f",
+        "sha_match": true,
+        "sample_rate": 24000,
+        "channels": 1,
+        "subtype": "PCM_16",
+        "frames": 332160,
+        "duration_s": 13.84
+      },
+      {
+        "label": "R3 标准化",
+        "rel": "audio/standardized/qwen3tts_unclefu_P01_48k24.wav",
+        "sha256": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+        "exists": true,
+        "sha256_current": "7901f8845921723fbae2026c0805486ef6284b5dcb1177b6bd076f610eb8169f",
+        "sha_match": true,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "frames": 664320,
+        "duration_s": 13.84
+      },
+      {
+        "label": "R4 1.08x",
+        "rel": "audio/speed_test/wav/P01_1.08x_phase_vocoder.wav",
+        "sha256": "d9391d0e1ef303eda026836301a2e283ac29b6dc943063af38a8943876708961",
+        "exists": true,
+        "sha256_current": "d9391d0e1ef303eda026836301a2e283ac29b6dc943063af38a8943876708961",
+        "sha_match": true,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "frames": 615111,
+        "duration_s": 12.814813
+      },
+      {
+        "label": "R4 1.15x",
+        "rel": "audio/speed_test/wav/P01_1.15x_phase_vocoder.wav",
+        "sha256": "5cbd6d22fb78c65c3e825a60d6beabfd1ddf8609e7e123ef46590e6da6f4ad82",
+        "exists": true,
+        "sha256_current": "5cbd6d22fb78c65c3e825a60d6beabfd1ddf8609e7e123ef46590e6da6f4ad82",
+        "sha_match": true,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "frames": 577670,
+        "duration_s": 12.034792
+      },
+      {
+        "label": "R4 1.22x",
+        "rel": "audio/speed_test/wav/P01_1.22x_phase_vocoder.wav",
+        "sha256": "a5359958676c2101ae98e156a1580aac073d430e5da28558008c7c115257ca56",
+        "exists": true,
+        "sha256_current": "a5359958676c2101ae98e156a1580aac073d430e5da28558008c7c115257ca56",
+        "sha_match": true,
+        "sample_rate": 48000,
+        "channels": 1,
+        "subtype": "PCM_24",
+        "frames": 544525,
+        "duration_s": 11.344271
+      }
+    ],
+    "v13": {
+      "path": "T131：工程事故后，调查人员如何找到真正原因\\Phase4\\06_WP-B_声音制作准备\\script\\正式版旁白稿_V1.3_建议稿.md",
+      "exists": true,
+      "blob_sha1": "eadbfd5998060aa012b93e4ad6aa475b14bc2e95",
+      "expected_blob_sha1": "eadbfd5998060aa012b93e4ad6aa475b14bc2e95",
+      "match": true
+    },
+    "video_288s": {
+      "path": "T131：工程事故后，调查人员如何找到真正原因\\Phase4\\05_WP-A_第三幕与结尾P11-P16\\preview\\full_288s_silent.mp4",
+      "exists": true,
+      "sha256": "db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09",
+      "expected_sha256": "db1b0ac1e29bcf7b182daf68bc374dd4df104bd861d15272ea3cf4e744a61e09",
+      "match": true
+    }
+  },
+  "git": {
+    "repo_head": "36908edc666aa8029017ffa9c0df8dbe69d20962"
+  }
+}
