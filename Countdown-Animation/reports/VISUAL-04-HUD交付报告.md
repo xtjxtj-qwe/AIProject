@@ -32,7 +32,7 @@
 
 ## 3. 实现文件
 
-全部位于 `Countdown-Animation/src/styles/hud/`（20 个文件）：
+全部位于 `Countdown-Animation/src/styles/hud/`（18 个文件）：
 
 - `camera.ts`：五段透视摄影机 `HUD_SHOT_SEGMENTS`、边界连续、`sampleHudCamera`、`projectHudPoint`、`hudCameraDistance`。
 - `theme.ts`：冷青/琥珀/红色 token、面板、字体、布局常量。
