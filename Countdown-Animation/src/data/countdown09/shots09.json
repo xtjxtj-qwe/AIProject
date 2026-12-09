@@ -1,0 +1,1943 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 5400,
+  "zeroFrame": 3240,
+  "sequences": [
+    {
+      "id": "A1",
+      "title": "雨夜与关店",
+      "from": 0,
+      "to": 600,
+      "func": "建立城市、主角与日常；声音先于画面出现异常"
+    },
+    {
+      "id": "A2",
+      "title": "便利店内的第一次数字",
+      "from": 600,
+      "to": 1050,
+      "func": "在封闭空间里第一次看见数字；确认“别人有、他没有”"
+    },
+    {
+      "id": "A3",
+      "title": "整条街都在抬头",
+      "from": 1050,
+      "to": 1560,
+      "func": "数字扩散为公共事件；他成为唯一平视的人"
+    },
+    {
+      "id": "B",
+      "title": "唯一低头的人",
+      "from": 1560,
+      "to": 2400,
+      "func": "建立苏晚与她的 47 秒；主角决定穿过车流"
+    },
+    {
+      "id": "C",
+      "title": "最后五秒",
+      "from": 2400,
+      "to": 3240,
+      "func": "喊话、回头、滑倒、归零；因果由主角的善意触发"
+    },
+    {
+      "id": "D",
+      "title": "冻结",
+      "from": 3240,
+      "to": 3660,
+      "func": "世界停止；声音被抽空；只有他还在动"
+    },
+    {
+      "id": "E",
+      "title": "静止世界",
+      "from": 3660,
+      "to": 4200,
+      "func": "探索冻结的物理细节；CCTV 证明“系统里没有他”"
+    },
+    {
+      "id": "F",
+      "title": "轮到你了",
+      "from": 4200,
+      "to": 4560,
+      "func": "点名；他的 00:09 出现；主观秒开始"
+    },
+    {
+      "id": "G",
+      "title": "抉择",
+      "from": 4560,
+      "to": 5100,
+      "func": "在 00:00 前把她拖出车道；冻结者像雕塑一样被移动"
+    },
+    {
+      "id": "H",
+      "title": "第九秒",
+      "from": 5100,
+      "to": 5400,
+      "func": "00:00 什么也没发生；全城数字变成 00:09；黑场"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S09-01",
+      "seq": "A1",
+      "from": 0,
+      "to": 120,
+      "size": "大远景",
+      "camera": {
+        "posStart": [
+          12,
+          34,
+          58
+        ],
+        "posEnd": [
+          4,
+          20,
+          30
+        ],
+        "targetStart": [
+          0,
+          2,
+          -6
+        ],
+        "targetEnd": [
+          0,
+          2,
+          -6
+        ],
+        "fovStart": 40,
+        "fovEnd": 36
+      },
+      "scene": "望江路北段，雨夜，街灯与车流",
+      "action": "行人撑伞穿行，车流缓慢；无主角特写",
+      "expression": "—",
+      "fx": "雨丝、湿路反射、霓虹泛光",
+      "sound": "AMB-09-01；BGM-09-A 起",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-02",
+      "seq": "A1",
+      "from": 120,
+      "to": 270,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          6.6,
+          1.62,
+          -10.2
+        ],
+        "posEnd": [
+          6.8,
+          1.58,
+          -10.6
+        ],
+        "targetStart": [
+          10,
+          1.35,
+          -13
+        ],
+        "targetEnd": [
+          10,
+          1.35,
+          -13
+        ],
+        "fovStart": 36,
+        "fovEnd": 36
+      },
+      "scene": "RECORDS 门口（x9.9,z-13）",
+      "action": "拉下卷帘、上锁、钥匙入兜、抬头看雨",
+      "expression": "疲惫、空白",
+      "fx": "雨棚滴水、玻璃反射招牌",
+      "sound": "SFX-09-01/02；雨",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-03",
+      "seq": "A1",
+      "from": 270,
+      "to": 420,
+      "size": "全景",
+      "camera": {
+        "posStart": [
+          6.4,
+          1.1,
+          -8
+        ],
+        "posEnd": [
+          6.4,
+          1.1,
+          -1.5
+        ],
+        "targetStart": [
+          9.8,
+          1.1,
+          -4
+        ],
+        "targetEnd": [
+          9.8,
+          1.1,
+          0.5
+        ],
+        "fovStart": 42,
+        "fovEnd": 42
+      },
+      "scene": "东侧人行道 z-13→-6",
+      "action": "拉上兜帽，手插兜向南走；与一个抬头路人擦肩",
+      "expression": "无表情",
+      "fx": "湿地反射、雨打肩",
+      "sound": "脚步、雨、远警笛",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-04",
+      "seq": "A1",
+      "from": 420,
+      "to": 600,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          6,
+          1.58,
+          4
+        ],
+        "posEnd": [
+          6,
+          1.58,
+          4
+        ],
+        "targetStart": [
+          9.8,
+          1.4,
+          1
+        ],
+        "targetEnd": [
+          9.8,
+          1.4,
+          1
+        ],
+        "fovStart": 34,
+        "fovEnd": 34
+      },
+      "scene": "24H 便利店门口（z1）",
+      "action": "收伞、抖水、推门、进店",
+      "expression": "略放松",
+      "fx": "玻璃雨痕、冷暖交界",
+      "sound": "SFX-09-03/04；雨被门切断",
+      "transition": "匹配剪辑",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-05",
+      "seq": "A2",
+      "from": 600,
+      "to": 750,
+      "size": "全景",
+      "camera": {
+        "posStart": [
+          10.2,
+          1.62,
+          2.8
+        ],
+        "posEnd": [
+          11.6,
+          1.58,
+          2.2
+        ],
+        "targetStart": [
+          13.6,
+          1.4,
+          0.2
+        ],
+        "targetEnd": [
+          13.6,
+          1.4,
+          0.2
+        ],
+        "fovStart": 40,
+        "fovEnd": 40
+      },
+      "scene": "店内：货架／冷柜／收银台",
+      "action": "走向冷柜，拉门，取一罐咖啡",
+      "expression": "日常",
+      "fx": "荧光灯轻频闪、冷柜白雾",
+      "sound": "冰柜嗡鸣、灯管电流",
+      "transition": "硬切",
+      "sceneMode": "store"
+    },
+    {
+      "id": "S09-06",
+      "seq": "A2",
+      "from": 750,
+      "to": 870,
+      "size": "中近景（过肩）",
+      "camera": {
+        "posStart": [
+          11.8,
+          1.55,
+          1.6
+        ],
+        "posEnd": [
+          11.8,
+          1.55,
+          1.6
+        ],
+        "targetStart": [
+          14,
+          1.4,
+          -0.2
+        ],
+        "targetEnd": [
+          14,
+          1.4,
+          -0.2
+        ],
+        "fovStart": 30,
+        "fovEnd": 30
+      },
+      "scene": "冷柜前",
+      "action": "关门；手停；侧头看玻璃反射",
+      "expression": "疑惑",
+      "fx": "HUD 首次出现（虚→实）",
+      "sound": "冷柜门轻响；SFX-09-06 单 tick",
+      "transition": "硬切",
+      "sceneMode": "store"
+    },
+    {
+      "id": "S09-07",
+      "seq": "A2",
+      "from": 870,
+      "to": 990,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          11.4,
+          1.45,
+          -0.6
+        ],
+        "posEnd": [
+          11.4,
+          1.45,
+          -0.6
+        ],
+        "targetStart": [
+          13.4,
+          1.3,
+          -1
+        ],
+        "targetEnd": [
+          13.4,
+          1.3,
+          -1
+        ],
+        "fovStart": 32,
+        "fovEnd": 32
+      },
+      "scene": "收银台",
+      "action": "店员抬头看自己头顶；关东煮勺停在半空；汤汁滴落",
+      "expression": "茫然、好奇",
+      "fx": "她头顶 00:52 淡入；热气",
+      "sound": "VO-09-00「要袋子吗？」；汤汁滴落；冰柜声变大",
+      "transition": "硬切",
+      "sceneMode": "store"
+    },
+    {
+      "id": "S09-08",
+      "seq": "A2",
+      "from": 990,
+      "to": 1050,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          12.2,
+          1.58,
+          0.4
+        ],
+        "posEnd": [
+          12.35,
+          1.58,
+          0.3
+        ],
+        "targetStart": [
+          12.45,
+          1.55,
+          0.35
+        ],
+        "targetEnd": [
+          12.45,
+          1.55,
+          0.35
+        ],
+        "fovStart": 26,
+        "fovEnd": 26
+      },
+      "scene": "店内，背景虚化",
+      "action": "眨眼；视线从店员移向窗外",
+      "expression": "迷惑→警觉",
+      "fx": "浅景深、瞳孔高光",
+      "sound": "环境声抽远（主观）",
+      "transition": "硬切",
+      "sceneMode": "store"
+    },
+    {
+      "id": "S09-09",
+      "seq": "A3",
+      "from": 1050,
+      "to": 1170,
+      "size": "全景",
+      "camera": {
+        "posStart": [
+          9.4,
+          1.6,
+          2.6
+        ],
+        "posEnd": [
+          9.2,
+          2.1,
+          3.4
+        ],
+        "targetStart": [
+          4,
+          1.5,
+          6
+        ],
+        "targetEnd": [
+          4,
+          1.5,
+          6
+        ],
+        "fovStart": 38,
+        "fovEnd": 38
+      },
+      "scene": "店门口→人行道",
+      "action": "出门、停住、环视",
+      "expression": "震惊",
+      "fx": "12 个 HUD 在不同深度淡入；雨",
+      "sound": "门铃、雨、底噪压低、tick 层叠",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-10",
+      "seq": "A3",
+      "from": 1170,
+      "to": 1290,
+      "size": "横移中景",
+      "camera": {
+        "posStart": [
+          4.8,
+          1.5,
+          0
+        ],
+        "posEnd": [
+          4.8,
+          1.5,
+          4.6
+        ],
+        "targetStart": [
+          9.4,
+          1.55,
+          2
+        ],
+        "targetEnd": [
+          9.4,
+          1.55,
+          5
+        ],
+        "fovStart": 36,
+        "fovEnd": 36
+      },
+      "scene": "东侧人行道 z1→5",
+      "action": "骑手抬头车把歪；老人摸头顶；学生举手机拍数字",
+      "expression": "各自困惑、兴奋",
+      "fx": "三个 HUD 锚点；手机屏",
+      "sound": "电动车喇叭、快门、雨",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-11",
+      "seq": "A3",
+      "from": 1290,
+      "to": 1410,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          5.4,
+          1.6,
+          6.8
+        ],
+        "posEnd": [
+          5.4,
+          1.6,
+          6.8
+        ],
+        "targetStart": [
+          2.2,
+          1.55,
+          5.2
+        ],
+        "targetEnd": [
+          2.2,
+          1.55,
+          5.2
+        ],
+        "fovStart": 34,
+        "fovEnd": 34
+      },
+      "scene": "人行道",
+      "action": "摸自己头顶——空的；再看别人",
+      "expression": "震惊→被排除的失落",
+      "fx": "他的头顶无 HUD",
+      "sound": "雨回到前景；心跳极轻",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-12",
+      "seq": "A3",
+      "from": 1410,
+      "to": 1500,
+      "size": "近景",
+      "camera": {
+        "posStart": [
+          3,
+          1.62,
+          6.4
+        ],
+        "posEnd": [
+          3,
+          1.62,
+          6.4
+        ],
+        "targetStart": [
+          2.1,
+          1.6,
+          5.1
+        ],
+        "targetEnd": [
+          2.1,
+          1.6,
+          5.1
+        ],
+        "fovStart": 28,
+        "fovEnd": 28
+      },
+      "scene": "人行道",
+      "action": "眼球从左到右扫过人群，停住",
+      "expression": "困惑→注意",
+      "fx": "背景数字虚化",
+      "sound": "VO-09-01「那是什么？」",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-13",
+      "seq": "A3",
+      "from": 1500,
+      "to": 1560,
+      "size": "主观急推",
+      "camera": {
+        "posStart": [
+          7.6,
+          1.55,
+          9.6
+        ],
+        "posEnd": [
+          7.6,
+          1.55,
+          9.6
+        ],
+        "targetStart": [
+          -4.2,
+          1.55,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.55,
+          4.6
+        ],
+        "fovStart": 10,
+        "fovEnd": 10
+      },
+      "scene": "看向街对面斑马线",
+      "action": "苏晚低头看手机，笑了一下",
+      "expression": "柔软、毫无防备",
+      "fx": "长焦压缩、HUD 00:58 高亮",
+      "sound": "低频“咚”；车流压成一条",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-14",
+      "seq": "B",
+      "from": 1560,
+      "to": 1680,
+      "size": "中景（长焦）",
+      "camera": {
+        "posStart": [
+          7.6,
+          1.55,
+          9.6
+        ],
+        "posEnd": [
+          7.6,
+          1.55,
+          9.6
+        ],
+        "targetStart": [
+          -4.2,
+          1.55,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.55,
+          4.6
+        ],
+        "fovStart": 10,
+        "fovEnd": 10
+      },
+      "scene": "斑马线 x-4.2,z4.6",
+      "action": "打字、停、笑；数字侧背对",
+      "expression": "期待",
+      "fx": "雨、车灯光斑划过前景",
+      "sound": "车流、雨、手机提示音",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-15",
+      "seq": "B",
+      "from": 1680,
+      "to": 1800,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          6.4,
+          1.55,
+          6.6
+        ],
+        "posEnd": [
+          6.4,
+          1.55,
+          6.6
+        ],
+        "targetStart": [
+          -1,
+          1.5,
+          5.2
+        ],
+        "targetEnd": [
+          -1,
+          1.5,
+          5.2
+        ],
+        "fovStart": 30,
+        "fovEnd": 30
+      },
+      "scene": "东侧人行道 z5→7",
+      "action": "逆行、侧身挤过、说“借过”",
+      "expression": "急",
+      "fx": "人群 HUD 形成“数字河”",
+      "sound": "脚步、肩擦、雨",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-16",
+      "seq": "B",
+      "from": 1800,
+      "to": 1920,
+      "size": "中近景",
+      "camera": {
+        "posStart": [
+          5.2,
+          1.55,
+          6.9
+        ],
+        "posEnd": [
+          5.2,
+          1.55,
+          6.9
+        ],
+        "targetStart": [
+          -4.2,
+          1.6,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.6,
+          4.6
+        ],
+        "fovStart": 12,
+        "fovEnd": 12
+      },
+      "scene": "斑马线",
+      "action": "抬头看路口，又低头；笑收住",
+      "expression": "笑→眉心轻皱",
+      "fx": "手机光；HUD 00:47（1830 起）",
+      "sound": "车流、雨；BGM 脉冲进入",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-17",
+      "seq": "B",
+      "from": 1920,
+      "to": 2040,
+      "size": "主观",
+      "camera": {
+        "posStart": [
+          7.6,
+          1.55,
+          9.6
+        ],
+        "posEnd": [
+          7.6,
+          1.55,
+          9.6
+        ],
+        "targetStart": [
+          -4.2,
+          1.55,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.55,
+          4.6
+        ],
+        "fovStart": 9,
+        "fovEnd": 9
+      },
+      "scene": "人行道→斑马线",
+      "action": "抬手想挥；出租车横穿切断视线；手放下",
+      "expression": "犹豫",
+      "fx": "车灯光晕、雨被照亮",
+      "sound": "出租车驶过、喇叭",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-18",
+      "seq": "B",
+      "from": 2040,
+      "to": 2160,
+      "size": "俯拍全景",
+      "camera": {
+        "posStart": [
+          0,
+          12.5,
+          9.5
+        ],
+        "posEnd": [
+          0,
+          12.5,
+          9.5
+        ],
+        "targetStart": [
+          -2,
+          0.4,
+          4.6
+        ],
+        "targetEnd": [
+          -2,
+          0.4,
+          4.6
+        ],
+        "fovStart": 38,
+        "fovEnd": 38
+      },
+      "scene": "路口",
+      "action": "人群抬头如钉住；她唯一低头打字",
+      "expression": "—",
+      "fx": "雨的同心圆；HUD 成排光标",
+      "sound": "雨、车流、稀疏 tick",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-19",
+      "seq": "B",
+      "from": 2160,
+      "to": 2280,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          3,
+          1.6,
+          6.2
+        ],
+        "posEnd": [
+          3,
+          1.6,
+          6.2
+        ],
+        "targetStart": [
+          0.6,
+          1.55,
+          5
+        ],
+        "targetEnd": [
+          0.6,
+          1.55,
+          5
+        ],
+        "fovStart": 32,
+        "fovEnd": 32
+      },
+      "scene": "东侧路缘",
+      "action": "被抬头者撞到；咖啡洒在手背；护杯；继续看对面",
+      "expression": "烦躁→坚持",
+      "fx": "少量咖啡飞溅",
+      "sound": "撞击、液体、模糊道歉",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-20",
+      "seq": "B",
+      "from": 2280,
+      "to": 2400,
+      "size": "近景",
+      "camera": {
+        "posStart": [
+          6.8,
+          1.55,
+          8.2
+        ],
+        "posEnd": [
+          6.8,
+          1.55,
+          8.2
+        ],
+        "targetStart": [
+          -4.2,
+          1.6,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.6,
+          4.6
+        ],
+        "fovStart": 9,
+        "fovEnd": 9
+      },
+      "scene": "路缘",
+      "action": "看清 00:32；瞳孔收缩；嘴唇动了一下",
+      "expression": "恐惧",
+      "fx": "HUD 00:32（2310 起 00:31）",
+      "sound": "BGM 低频加重；心跳",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-21",
+      "seq": "C",
+      "from": 2400,
+      "to": 2520,
+      "size": "手持中景",
+      "camera": {
+        "posStart": [
+          6.6,
+          1.35,
+          5.2
+        ],
+        "posEnd": [
+          5.2,
+          1.35,
+          4.9
+        ],
+        "targetStart": [
+          1,
+          1.3,
+          4.9
+        ],
+        "targetEnd": [
+          1,
+          1.3,
+          4.9
+        ],
+        "fovStart": 36,
+        "fovEnd": 36
+      },
+      "scene": "东侧路缘 z5→3",
+      "action": "沿路缘跑；咖啡罐脱手；抬手挡雨；喊",
+      "expression": "急",
+      "fx": "雨丝拉线、水花",
+      "sound": "脚步、水、呼吸",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-22",
+      "seq": "C",
+      "from": 2520,
+      "to": 2640,
+      "size": "低机位广角",
+      "camera": {
+        "posStart": [
+          0.6,
+          0.55,
+          6.2
+        ],
+        "posEnd": [
+          0.6,
+          0.55,
+          6.2
+        ],
+        "targetStart": [
+          -4.2,
+          1.2,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.2,
+          4.6
+        ],
+        "fovStart": 44,
+        "fovEnd": 44
+      },
+      "scene": "车行道 x2→0",
+      "action": "踏进车道；出租车从左侧逼近；侧身避开",
+      "expression": "惊",
+      "fx": "车灯 bloom、雨在光束里",
+      "sound": "喇叭长鸣、轮胎压水",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-23",
+      "seq": "C",
+      "from": 2640,
+      "to": 2760,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          3.4,
+          1.62,
+          6.4
+        ],
+        "posEnd": [
+          3.4,
+          1.62,
+          6.4
+        ],
+        "targetStart": [
+          0.8,
+          1.6,
+          4.9
+        ],
+        "targetEnd": [
+          0.8,
+          1.6,
+          4.9
+        ],
+        "fovStart": 32,
+        "fovEnd": 32
+      },
+      "scene": "斑马线东侧 x1.2",
+      "action": "双手做喇叭状喊；雨打进嘴",
+      "expression": "急迫",
+      "fx": "呼吸白气、雨",
+      "sound": "VO-09-02「别看上面！」",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-24",
+      "seq": "C",
+      "from": 2760,
+      "to": 2880,
+      "size": "近景（长焦）",
+      "camera": {
+        "posStart": [
+          7,
+          1.55,
+          7.6
+        ],
+        "posEnd": [
+          7,
+          1.55,
+          7.6
+        ],
+        "targetStart": [
+          -4.2,
+          1.6,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.6,
+          4.6
+        ],
+        "fovStart": 10,
+        "fovEnd": 10
+      },
+      "scene": "斑马线 x-3.0",
+      "action": "放下手机；皱眉；向他走半步",
+      "expression": "不悦→困惑",
+      "fx": "手机屏暗下；HUD 00:16",
+      "sound": "VO-09-03「什么？」；车流变远",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-25",
+      "seq": "C",
+      "from": 2880,
+      "to": 3000,
+      "size": "中近景",
+      "camera": {
+        "posStart": [
+          4.6,
+          1.62,
+          6.2
+        ],
+        "posEnd": [
+          4.6,
+          1.62,
+          6.2
+        ],
+        "targetStart": [
+          -4.2,
+          1.62,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.62,
+          4.6
+        ],
+        "fovStart": 22,
+        "fovEnd": 22
+      },
+      "scene": "斑马线",
+      "action": "他抬手指她头顶；她顺视线抬头；瞳孔放大",
+      "expression": "困惑→恐惧",
+      "fx": "HUD 00:12→00:09 发亮",
+      "sound": "跳变 tick；BGM 抽空",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-26",
+      "seq": "C",
+      "from": 3000,
+      "to": 3120,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          1.6,
+          0.85,
+          6.6
+        ],
+        "posEnd": [
+          1.6,
+          0.85,
+          6.6
+        ],
+        "targetStart": [
+          -3.8,
+          1.5,
+          4.6
+        ],
+        "targetEnd": [
+          -3.8,
+          1.5,
+          4.6
+        ],
+        "fovStart": 40,
+        "fovEnd": 40
+      },
+      "scene": "斑马线 x-4.2",
+      "action": "鞋跟一滑；手抓空；手机掉落",
+      "expression": "惊恐",
+      "fx": "鞋跟刮痕、数字红移",
+      "sound": "鞋跟刮地、心跳、tick 加速",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-27",
+      "seq": "C",
+      "from": 3120,
+      "to": 3240,
+      "size": "大特写（慢动作）",
+      "camera": {
+        "posStart": [
+          0.2,
+          0.9,
+          6.4
+        ],
+        "posEnd": [
+          0.2,
+          0.9,
+          6.4
+        ],
+        "targetStart": [
+          -4.2,
+          1.35,
+          4.6
+        ],
+        "targetEnd": [
+          -4.2,
+          1.35,
+          4.6
+        ],
+        "fovStart": 40,
+        "fovEnd": 40
+      },
+      "scene": "斑马线",
+      "action": "00:04→00:00；后仰；咖啡脱手成线；出租车入景深",
+      "expression": "失神",
+      "fx": "咖啡 ribbon、悬停雨、车灯 bloom",
+      "sound": "时间拉伸、低频、最后一拍；3240 静音",
+      "transition": "冻结",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-28",
+      "seq": "D",
+      "from": 3240,
+      "to": 3300,
+      "size": "全景",
+      "camera": {
+        "posStart": [
+          4.6,
+          2.4,
+          9
+        ],
+        "posEnd": [
+          4.6,
+          2.4,
+          8.8
+        ],
+        "targetStart": [
+          -2,
+          1.2,
+          4.6
+        ],
+        "targetEnd": [
+          -2,
+          1.2,
+          4.6
+        ],
+        "fovStart": 34,
+        "fovEnd": 34
+      },
+      "scene": "斑马线",
+      "action": "全静止；出租车定格；她悬在半空",
+      "expression": "失神定格",
+      "fx": "6 帧静默暗角（无色差、无白闪）",
+      "sound": "SFX-09-18（24 帧）；3264 起静音",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-29",
+      "seq": "D",
+      "from": 3300,
+      "to": 3420,
+      "size": "微距",
+      "camera": {
+        "posStart": [
+          -4.9,
+          1.52,
+          5.6
+        ],
+        "posEnd": [
+          -4.6,
+          1.52,
+          5.4
+        ],
+        "targetStart": [
+          -4.35,
+          1.6,
+          4.65
+        ],
+        "targetEnd": [
+          -4.35,
+          1.6,
+          4.65
+        ],
+        "fovStart": 18,
+        "fovEnd": 18
+      },
+      "scene": "她的脸旁",
+      "action": "无",
+      "expression": "眼睛睁着，瞳孔有车灯",
+      "fx": "雨滴折射、发丝",
+      "sound": "绝对静音；耳鸣高频",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-30",
+      "seq": "D",
+      "from": 3420,
+      "to": 3540,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          3,
+          0.8,
+          8
+        ],
+        "posEnd": [
+          3,
+          0.8,
+          8
+        ],
+        "targetStart": [
+          0.2,
+          1,
+          5
+        ],
+        "targetEnd": [
+          0.2,
+          1,
+          5
+        ],
+        "fovStart": 32,
+        "fovEnd": 32
+      },
+      "scene": "斑马线东侧 x1.0",
+      "action": "跪地；手撑水；抬头；喘",
+      "expression": "惊恐、茫然",
+      "fx": "呼吸白气；袖口滴水",
+      "sound": "喘息、心跳、衣料",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-31",
+      "seq": "D",
+      "from": 3540,
+      "to": 3660,
+      "size": "全景",
+      "camera": {
+        "posStart": [
+          2,
+          1.2,
+          10.5
+        ],
+        "posEnd": [
+          2,
+          6.5,
+          15
+        ],
+        "targetStart": [
+          -1,
+          1.2,
+          4
+        ],
+        "targetEnd": [
+          -1,
+          1.2,
+          4
+        ],
+        "fovStart": 34,
+        "fovEnd": 40
+      },
+      "scene": "望江路",
+      "action": "他站起，成为唯一动的东西",
+      "expression": "渺小",
+      "fx": "雾、体积光、悬停雨",
+      "sound": "耳鸣、极远水滴",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-32",
+      "seq": "E",
+      "from": 3660,
+      "to": 3780,
+      "size": "跟拍中景",
+      "camera": {
+        "posStart": [
+          0,
+          1.4,
+          6
+        ],
+        "posEnd": [
+          4,
+          1.4,
+          4
+        ],
+        "targetStart": [
+          1,
+          1.4,
+          4.9
+        ],
+        "targetEnd": [
+          1,
+          1.4,
+          4.9
+        ],
+        "fovStart": 36,
+        "fovEnd": 36
+      },
+      "scene": "车行道",
+      "action": "走过出租车；手划光束；回头看",
+      "expression": "不敢相信",
+      "fx": "体积光、悬停雨",
+      "sound": "脚步、衣料、呼吸",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-33",
+      "seq": "E",
+      "from": 3780,
+      "to": 3900,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          8.4,
+          1.55,
+          1.2
+        ],
+        "posEnd": [
+          8.4,
+          1.55,
+          1.2
+        ],
+        "targetStart": [
+          13.4,
+          1.4,
+          0.8
+        ],
+        "targetEnd": [
+          13.4,
+          1.4,
+          0.8
+        ],
+        "fovStart": 30,
+        "fovEnd": 30
+      },
+      "scene": "便利店橱窗",
+      "action": "贴近玻璃；玻璃倒影与店内重叠",
+      "expression": "难过",
+      "fx": "热气冻结成珊瑚、荧光灯",
+      "sound": "无；只有呼吸",
+      "transition": "硬切",
+      "sceneMode": "store"
+    },
+    {
+      "id": "S09-34",
+      "seq": "E",
+      "from": 3900,
+      "to": 4020,
+      "size": "画中画特写",
+      "camera": {
+        "posStart": [
+          12,
+          1.5,
+          -0.2
+        ],
+        "posEnd": [
+          12,
+          1.5,
+          -0.2
+        ],
+        "targetStart": [
+          13.5,
+          1.42,
+          -0.5
+        ],
+        "targetEnd": [
+          13.5,
+          1.42,
+          -0.5
+        ],
+        "fovStart": 22,
+        "fovEnd": 22
+      },
+      "scene": "收银台",
+      "action": "他伸手进画面；监视器里没有手",
+      "expression": "发冷",
+      "fx": "2D CCTV、扫描线、23:59:59",
+      "sound": "电流嗡鸣、错拍 tick",
+      "transition": "硬切",
+      "sceneMode": "cctv"
+    },
+    {
+      "id": "S09-35",
+      "seq": "E",
+      "from": 4020,
+      "to": 4140,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          11,
+          1.55,
+          0.2
+        ],
+        "posEnd": [
+          11,
+          1.55,
+          0.2
+        ],
+        "targetStart": [
+          13.4,
+          1.4,
+          -0.6
+        ],
+        "targetEnd": [
+          13.4,
+          1.4,
+          -0.6
+        ],
+        "fovStart": 30,
+        "fovEnd": 30
+      },
+      "scene": "店内",
+      "action": "退后一步；监视器里的“他”延迟 12 帧",
+      "expression": "恐惧",
+      "fx": "延迟剪影、CRT 失真",
+      "sound": "电流、心跳",
+      "transition": "硬切",
+      "sceneMode": "cctv"
+    },
+    {
+      "id": "S09-36",
+      "seq": "E",
+      "from": 4140,
+      "to": 4200,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          -3,
+          1.55,
+          5.8
+        ],
+        "posEnd": [
+          -3,
+          1.55,
+          5.8
+        ],
+        "targetStart": [
+          -4.2,
+          1.62,
+          4.7
+        ],
+        "targetEnd": [
+          -4.2,
+          1.62,
+          4.7
+        ],
+        "fovStart": 20,
+        "fovEnd": 20
+      },
+      "scene": "斑马线",
+      "action": "无",
+      "expression": "定格在惊恐前一瞬",
+      "fx": "睫毛雨滴、浅景深",
+      "sound": "静；SFX-09-23 前奏",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-37",
+      "seq": "F",
+      "from": 4200,
+      "to": 4290,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          1,
+          1.6,
+          5
+        ],
+        "posEnd": [
+          1,
+          1.6,
+          5
+        ],
+        "targetStart": [
+          1,
+          1.55,
+          2
+        ],
+        "targetEnd": [
+          6,
+          1.55,
+          5
+        ],
+        "fovStart": 36,
+        "fovEnd": 36
+      },
+      "scene": "街心",
+      "action": "转身；找声源；没有人",
+      "expression": "警觉",
+      "fx": "悬停雨、车灯；远处 HUD 00:09 极小淡入",
+      "sound": "SFX-09-23 低频空间音；VO-09-04「轮到你了。」；tick 09",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-38",
+      "seq": "F",
+      "from": 4290,
+      "to": 4380,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          0.2,
+          1.62,
+          6.4
+        ],
+        "posEnd": [
+          0.2,
+          1.62,
+          6.4
+        ],
+        "targetStart": [
+          1,
+          1.6,
+          5
+        ],
+        "targetEnd": [
+          1,
+          1.6,
+          5
+        ],
+        "fovStart": 24,
+        "fovEnd": 24
+      },
+      "scene": "街心",
+      "action": "僵住；眼球转向声音",
+      "expression": "屏住呼吸",
+      "fx": "耳廓高光、雨滴",
+      "sound": "静；心跳；眼球转向声音",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-39",
+      "seq": "F",
+      "from": 4380,
+      "to": 4470,
+      "size": "仰角中景",
+      "camera": {
+        "posStart": [
+          0.6,
+          0.95,
+          7.4
+        ],
+        "posEnd": [
+          0.6,
+          0.95,
+          7.4
+        ],
+        "targetStart": [
+          1,
+          1.85,
+          4.9
+        ],
+        "targetEnd": [
+          1,
+          1.85,
+          4.9
+        ],
+        "fovStart": 30,
+        "fovEnd": 30
+      },
+      "scene": "街心",
+      "action": "慢慢抬头",
+      "expression": "恐惧",
+      "fx": "HUD 00:08 上浮（近景确认）",
+      "sound": "心跳；无 tick（下一拍 4440）",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-40",
+      "seq": "F",
+      "from": 4470,
+      "to": 4560,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          2,
+          1.62,
+          6.2
+        ],
+        "posEnd": [
+          2,
+          1.62,
+          6.2
+        ],
+        "targetStart": [
+          1,
+          1.62,
+          4.9
+        ],
+        "targetEnd": [
+          1,
+          1.62,
+          4.9
+        ],
+        "fovStart": 22,
+        "fovEnd": 22
+      },
+      "scene": "街心",
+      "action": "眨眼；瞳孔收缩",
+      "expression": "恐惧→接受",
+      "fx": "数字在瞳孔反射；00:07",
+      "sound": "心跳；BGM 低频进入（下一拍 4560）",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-41",
+      "seq": "G",
+      "from": 4560,
+      "to": 4680,
+      "size": "环绕全景",
+      "camera": {
+        "posStart": [
+          3.6,
+          1.6,
+          8
+        ],
+        "posEnd": [
+          1.2,
+          1.6,
+          7
+        ],
+        "targetStart": [
+          -2.4,
+          1.4,
+          4.7
+        ],
+        "targetEnd": [
+          -2.4,
+          1.4,
+          4.7
+        ],
+        "fovStart": 34,
+        "fovEnd": 34
+      },
+      "scene": "斑马线",
+      "action": "看她，又看画外自己的数字",
+      "expression": "挣扎",
+      "fx": "两个 HUD 同框；雨",
+      "sound": "心跳、tick 06",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-42",
+      "seq": "G",
+      "from": 4680,
+      "to": 4800,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          -2.6,
+          1.5,
+          6.2
+        ],
+        "posEnd": [
+          -2.6,
+          1.5,
+          6.2
+        ],
+        "targetStart": [
+          -4.2,
+          1.6,
+          4.7
+        ],
+        "targetEnd": [
+          -4.2,
+          1.6,
+          4.7
+        ],
+        "fovStart": 22,
+        "fovEnd": 22
+      },
+      "scene": "斑马线",
+      "action": "无",
+      "expression": "她定格",
+      "fx": "00:00 灰化；焦点转移",
+      "sound": "tick 05（画外）；无环境声",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-43",
+      "seq": "G",
+      "from": 4800,
+      "to": 4920,
+      "size": "中景",
+      "camera": {
+        "posStart": [
+          2.2,
+          1.45,
+          6.8
+        ],
+        "posEnd": [
+          0.8,
+          1.45,
+          5.6
+        ],
+        "targetStart": [
+          0,
+          1.45,
+          4.7
+        ],
+        "targetEnd": [
+          0,
+          1.45,
+          4.7
+        ],
+        "fovStart": 34,
+        "fovEnd": 34
+      },
+      "scene": "斑马线",
+      "action": "转身跑；伸手；呼吸",
+      "expression": "决绝",
+      "fx": "他的水花（唯一运动的水）",
+      "sound": "脚步、水、呼吸、tick 04",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-44",
+      "seq": "G",
+      "from": 4920,
+      "to": 5040,
+      "size": "近景",
+      "camera": {
+        "posStart": [
+          0.2,
+          1.55,
+          5.6
+        ],
+        "posEnd": [
+          0.2,
+          1.55,
+          5.6
+        ],
+        "targetStart": [
+          -3,
+          1.5,
+          4.7
+        ],
+        "targetEnd": [
+          -3,
+          1.5,
+          4.7
+        ],
+        "fovStart": 32,
+        "fovEnd": 32
+      },
+      "scene": "斑马线",
+      "action": "抓手腕；拉；她整体倾斜，关节不动",
+      "expression": "用力；她定格",
+      "fx": "接触点衣料轻形变、雨水带动",
+      "sound": "布料、鞋跟刮地、tick 03",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-45",
+      "seq": "G",
+      "from": 5040,
+      "to": 5100,
+      "size": "全景",
+      "camera": {
+        "posStart": [
+          4.2,
+          1.35,
+          7.6
+        ],
+        "posEnd": [
+          4.2,
+          1.35,
+          7.6
+        ],
+        "targetStart": [
+          -2.6,
+          1,
+          4.8
+        ],
+        "targetEnd": [
+          -2.6,
+          1,
+          4.8
+        ],
+        "fovStart": 36,
+        "fovEnd": 36
+      },
+      "scene": "斑马线→路中央",
+      "action": "拖出左车道；车头停在她刚才的位置；鞋跟划线",
+      "expression": "咬牙",
+      "fx": "拖痕、车灯、悬停雨",
+      "sound": "拖拽、心跳、tick 02",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-46",
+      "seq": "H",
+      "from": 5100,
+      "to": 5220,
+      "size": "俯拍中景",
+      "camera": {
+        "posStart": [
+          0,
+          3.2,
+          6
+        ],
+        "posEnd": [
+          0,
+          2.6,
+          5.8
+        ],
+        "targetStart": [
+          -2,
+          0.8,
+          5.2
+        ],
+        "targetEnd": [
+          -2,
+          0.8,
+          5.2
+        ],
+        "fovStart": 38,
+        "fovEnd": 38
+      },
+      "scene": "路中央路面",
+      "action": "放平她；喘；手停在她脸旁不敢碰",
+      "expression": "疲惫、愧疚",
+      "fx": "悬停雨、路灯",
+      "sound": "VO-09-05「我抓住你了。」；喘气、衣料、tick 01",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-47",
+      "seq": "H",
+      "from": 5220,
+      "to": 5310,
+      "size": "仰角近景",
+      "camera": {
+        "posStart": [
+          -1,
+          1,
+          7
+        ],
+        "posEnd": [
+          -1,
+          1,
+          7
+        ],
+        "targetStart": [
+          -1.4,
+          1.75,
+          5.4
+        ],
+        "targetEnd": [
+          -1.4,
+          1.75,
+          5.4
+        ],
+        "fovStart": 38,
+        "fovEnd": 38
+      },
+      "scene": "路中央路面",
+      "action": "等；屏息；00:01→00:00",
+      "expression": "等待审判",
+      "fx": "数字 00:01→00:00→灰",
+      "sound": "00:00 无 tick；5280 起绝对静默",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-48",
+      "seq": "H",
+      "from": 5310,
+      "to": 5370,
+      "size": "特写",
+      "camera": {
+        "posStart": [
+          -2.6,
+          1.55,
+          6.4
+        ],
+        "posEnd": [
+          -2.6,
+          1.55,
+          6.4
+        ],
+        "targetStart": [
+          -2,
+          1.55,
+          5.4
+        ],
+        "targetEnd": [
+          -2,
+          1.55,
+          5.4
+        ],
+        "fovStart": 24,
+        "fovEnd": 24
+      },
+      "scene": "路中央路面",
+      "action": "眨眼；呼吸；慢慢抬头看四周",
+      "expression": "困惑→更深恐惧",
+      "fx": "无",
+      "sound": "绝对静默（无呼吸声）",
+      "transition": "硬切",
+      "sceneMode": "street"
+    },
+    {
+      "id": "S09-49",
+      "seq": "H",
+      "from": 5370,
+      "to": 5400,
+      "size": "大远景",
+      "camera": {
+        "posStart": [
+          -1,
+          1.5,
+          8
+        ],
+        "posEnd": [
+          -1,
+          7,
+          18
+        ],
+        "targetStart": [
+          -0.5,
+          1.2,
+          4.5
+        ],
+        "targetEnd": [
+          -0.5,
+          1.2,
+          4.5
+        ],
+        "fovStart": 34,
+        "fovEnd": 46
+      },
+      "scene": "望江路",
+      "action": "他转身，看无数个 00:09",
+      "expression": "恐惧",
+      "fx": "22+ HUD 同时跳变；数字微光连片；末帧黑",
+      "sound": "几十个 tick 同时响；黑后余响",
+      "transition": "黑场",
+      "sceneMode": "street"
+    }
+  ]
+}

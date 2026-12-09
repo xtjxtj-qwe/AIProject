@@ -7,6 +7,8 @@ import {CountdownHUD} from './styles/hud/CountdownHUD';
 import {CountdownLowPoly} from './styles/lowpoly/CountdownLowPoly';
 import {CountdownMotion2D} from './styles/motion2d/CountdownMotion2D';
 import {Countdown25D} from './styles/twoPointFiveD/Countdown25D';
+import {Countdown09} from './styles/twoPointFiveD/countdown09/Countdown09';
+import {TIMELINE09} from './styles/twoPointFiveD/countdown09/shots09';
 import {CountdownCloseup} from './styles/twoPointFiveD/closeup/CountdownCloseup';
 import {CLOSEUP_DURATION} from './styles/twoPointFiveD/closeup/performance';
 import {Visual08Sheet} from './Visual08Sheet';
@@ -112,6 +114,14 @@ export const RemotionRoot = () => (
       fps={FPS}
       width={WIDTH}
       height={HEIGHT}
+    />
+    <Composition
+      id="Countdown09"
+      component={Countdown09}
+      durationInFrames={TIMELINE09.durationInFrames}
+      fps={TIMELINE09.fps}
+      width={TIMELINE09.width}
+      height={TIMELINE09.height}
     />
   </>
 );
